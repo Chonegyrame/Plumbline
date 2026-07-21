@@ -1,7 +1,7 @@
 # Session State
 
 Last updated: 2026-07-21 (late evening — arena concept done, flicker bug open)
-Branch: main (git initialized, no commits yet)
+Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
 
