@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
+.env*.local
+.DS_Store
+*.log
+.vercel
+# reviewed exports land in Downloads first; keep only curated batches in content/
+reviewed-*.json

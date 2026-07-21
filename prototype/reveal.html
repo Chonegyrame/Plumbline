@@ -1,0 +1,487 @@
+<title>Plumbline — The Reveal</title>
+<style>
+:root{
+  --yellow:#FFC400;
+  --ink:#151210;
+  --bone:#F7F4EC;
+  --red:#E8331C;
+  --blue:#2440C9;
+  --brass:#C08A2E;
+  --display:"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
+  --ui:system-ui,"Segoe UI",Roboto,sans-serif;
+  --num:"Cascadia Code","SF Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--yellow);
+  color:var(--ink);
+  font-family:var(--ui);
+  overflow:hidden;
+  transition:background-color 140ms linear;
+}
+#shake{height:100vh;display:flex;flex-direction:column;will-change:transform}
+
+/* ---------- top ---------- */
+.top{padding:14px 20px 0;display:flex;align-items:flex-start;gap:16px}
+.hp{flex:1;max-width:230px}
+.hp .nm{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:lowercase;opacity:.65;margin-bottom:5px}
+.bar{height:13px;background:rgba(21,18,16,.16);position:relative;overflow:hidden}
+.bar .ghost{position:absolute;inset:0 auto 0 0;height:100%;background:var(--bone);transition:width 620ms cubic-bezier(.3,.9,.3,1) 300ms}
+.bar .fill{position:absolute;inset:0 auto 0 0;height:100%;background:var(--ink);transition:width 90ms linear}
+.hp.r .bar .ghost,.hp.r .bar .fill{left:auto;right:0}
+.hp.r .nm{text-align:right}
+.hpn{font-family:var(--num);font-size:13px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.hp.r .hpn{text-align:right}
+
+.q{flex:2;text-align:center;font-family:var(--display);font-weight:800;
+  font-size:clamp(15px,2.1vw,21px);line-height:1.25;letter-spacing:-.01em;
+  max-width:30ch;margin:0 auto;text-wrap:balance}
+
+/* ---------- stage ---------- */
+.stage{flex:1;position:relative;min-height:0}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.tick{font-family:var(--num);font-size:9.5px;fill:var(--ink);opacity:.42;font-variant-numeric:tabular-nums}
+.chip{font-family:var(--num);font-size:12.5px;font-weight:700;fill:var(--ink)}
+.chipbg{fill:var(--bone);stroke:var(--ink);stroke-width:1.6}
+
+/* ---------- bottom ---------- */
+.bottom{padding:0 20px 18px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.field{display:flex;align-items:center;background:var(--bone);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);padding:0 14px}
+.field input{border:none;background:none;outline:none;font-family:var(--num);font-weight:700;
+  font-size:19px;width:170px;padding:11px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+.field input::placeholder{color:rgba(21,18,16,.3)}
+.field .u{font-family:var(--num);font-size:11.5px;opacity:.55;padding-left:8px;white-space:nowrap}
+button{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.01em;
+  background:var(--ink);color:var(--yellow);border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 rgba(21,18,16,.35);padding:12px 22px;cursor:pointer}
+button:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 rgba(21,18,16,.35)}
+button:active{transform:translate(4px,4px);box-shadow:none}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 rgba(21,18,16,.2)}
+button.ghost{background:none;color:var(--ink);box-shadow:4px 4px 0 rgba(21,18,16,.22)}
+
+.verdict{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-7deg);
+  font-family:var(--display);font-weight:800;font-size:clamp(30px,7vw,64px);letter-spacing:-.03em;
+  color:var(--red);opacity:0;pointer-events:none;white-space:nowrap;
+  -webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill}
+
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--num);
+  font-size:10px;opacity:.42;letter-spacing:.05em}
+.note{position:absolute;top:10px;right:14px;font-family:var(--num);font-size:9.5px;opacity:.4;text-align:right;line-height:1.5}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+
+<div id="shake">
+  <div class="top">
+    <div class="hp" id="hpYouBox">
+      <div class="nm">you</div>
+      <div class="bar"><div class="ghost" id="gy"></div><div class="fill" id="fy"></div></div>
+      <div class="hpn" id="ny">10,000</div>
+    </div>
+    <p class="q" id="qtext">How many litres of drinking water does one person consume over a 75-year lifetime?</p>
+    <div class="hp r" id="hpOppBox">
+      <div class="nm">vega</div>
+      <div class="bar"><div class="ghost" id="go"></div><div class="fill" id="fo"></div></div>
+      <div class="hpn" id="no">10,000</div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg id="sv" viewBox="0 0 420 620" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="verdict" id="verdict">OFF THE BOARD</div>
+    <div class="note">rough build · placeholder fonts<br>vanilla JS, no libraries</div>
+  </div>
+
+  <div class="bottom">
+    <label class="field">
+      <input id="guess" type="text" inputmode="decimal" value="8000" autocomplete="off" placeholder="your estimate">
+      <span class="u">litres</span>
+    </label>
+    <button id="lock">Lock in</button>
+    <button id="again" class="ghost" style="display:none">Again</button>
+  </div>
+  <div class="hint">try 55000 (perfect) · 8000 · 200 · 90000000 to see how the damage scales</div>
+</div>
+
+<script>
+/* ==========================================================
+   PLUMBLINE — the reveal, rough build
+   One round. Vertical wire = log scale. Truth falls and hits it.
+   ========================================================== */
+
+const SV=document.getElementById('sv');
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const $=id=>document.getElementById(id);
+
+const ANSWER=55000, UNIT='litres';
+const W=420,H=620, WX=210, TOP=52, BOT=560;      // wire geometry
+const LO=Math.log10(ANSWER)-3, SPAN=6;            // 6 decades, truth centred
+
+let MAXHP=10000, hpYou=MAXHP, hpOpp=MAXHP;
+
+// value -> y  (values increase DOWNWARD: a plumb line hangs)
+const yFor=v=>TOP+(Math.log10(Math.max(v,1e-9))-LO)/SPAN*(BOT-TOP);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=n=>{const a=Math.abs(n);
+  if(a>=1e9)return (n/1e9).toFixed(a>=1e10?0:1)+'B';
+  if(a>=1e6)return (n/1e6).toFixed(a>=1e7?0:1)+'M';
+  if(a>=1e3)return (n/1e3).toFixed(a>=1e4?0:1)+'K';
+  return Math.round(n).toString();};
+const commas=n=>Math.round(n).toLocaleString('en-US');
+
+/* ---------- audio: tiny hand-rolled synth ---------- */
+let AC=null; const ac=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC;};
+function tone(f,dur,type,vol,to){
+  const c=ac(); if(!c)return;
+  const o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(f,c.currentTime);
+  if(to)o.frequency.exponentialRampToValueAtTime(to,c.currentTime+dur);
+  g.gain.setValueAtTime(0,c.currentTime);
+  g.gain.linearRampToValueAtTime(vol,c.currentTime+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur+.02);
+}
+function noise(dur,vol){
+  const c=ac(); if(!c)return;
+  const n=c.sampleRate*dur, b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
+  const s=c.createBufferSource(); s.buffer=b;
+  const g=c.createGain(); g.gain.value=vol;
+  const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900;
+  s.connect(f);f.connect(g);g.connect(c.destination);s.start();
+}
+const sTok  =()=>tone(680,.07,'square',.05,430);
+const sWhis =()=>tone(300,.62,'sine',.055,1250);
+const sThunk=()=>{tone(78,.5,'sine',.34,38);noise(.3,.24);};
+const sTwang=(p)=>tone(150+p*420,.5,'triangle',.13,90+p*160);
+const sSqueak=()=>tone(900,.2,'sawtooth',.045,1500);
+
+/* ---------- persistent scene nodes ---------- */
+let wire,wireHit,bobs=[],truth,truthShadow,chips=[],ticksG;
+let state=null;
+
+function buildScene(){
+  SV.innerHTML='';
+  ticksG=el('g'); SV.appendChild(ticksG);
+
+  // decade ticks
+  for(let k=Math.ceil(LO);k<=Math.floor(LO+SPAN);k++){
+    const v=Math.pow(10,k), y=yFor(v);
+    ticksG.appendChild(el('line',{x1:WX-13,y1:y,x2:WX+13,y2:y,stroke:'#151210','stroke-width':2,opacity:.34}));
+    const t=el('text',{x:WX-22,y:y+3.5,'text-anchor':'end',class:'tick'});
+    t.textContent=fmt(v); ticksG.appendChild(t);
+  }
+
+  wire=el('path',{stroke:'#151210','stroke-width':3.4,fill:'none','stroke-linecap':'round'});
+  SV.appendChild(wire);
+
+  truthShadow=el('ellipse',{cx:WX,cy:yFor(ANSWER),rx:0,ry:0,fill:'#151210',opacity:0});
+  SV.appendChild(truthShadow);
+
+  bobs=[mkBob(-1,'#C08A2E'),mkBob(1,'#C08A2E')];
+  bobs.forEach(b=>SV.appendChild(b.g));
+
+  truth=mkTruth(); SV.appendChild(truth.g);
+  drawWire(0);
+}
+
+/* ---------- the Bob: a plumb bob with a face ---------- */
+function mkBob(dir,fill){
+  const g=el('g',{opacity:0});
+  const string=el('line',{stroke:'#151210','stroke-width':2});
+  const clampX=el('rect',{width:14,height:7,fill:'#151210',rx:1});
+  const body=el('path',{fill:fill,stroke:'#151210','stroke-width':2.6,'stroke-linejoin':'round'});
+  const eyeL=el('circle',{r:2.6,fill:'#151210'});
+  const eyeR=el('circle',{r:2.6,fill:'#151210'});
+  const browL=el('line',{stroke:'#151210','stroke-width':2,'stroke-linecap':'round'});
+  const browR=el('line',{stroke:'#151210','stroke-width':2,'stroke-linecap':'round'});
+  const mouth=el('path',{stroke:'#151210','stroke-width':2,fill:'none','stroke-linecap':'round'});
+  g.append(string,clampX,body,eyeL,eyeR,browL,browR,mouth);
+  return {g,string,clampX,body,eyeL,eyeR,browL,browR,mouth,dir,
+          y:yFor(ANSWER),ang:dir*.16,vel:0,face:'idle',len:66};
+}
+
+// body outline: rounded shoulder tapering to a nib
+function bobPath(cx,cy){
+  const w=17,h=30,nib=15;
+  return `M ${cx-w} ${cy-h*.30}
+          C ${cx-w} ${cy-h*.95} ${cx+w} ${cy-h*.95} ${cx+w} ${cy-h*.30}
+          L ${cx+w*.55} ${cy+h*.34}
+          L ${cx} ${cy+h*.34+nib}
+          L ${cx-w*.55} ${cy+h*.34} Z`;
+}
+
+function drawBob(b){
+  const ax=WX+b.dir*9, ay=b.y;                 // clamp anchor on the wire
+  const cx=ax+Math.sin(b.ang)*b.len, cy=ay+Math.cos(b.ang)*b.len;
+  b.string.setAttribute('x1',ax); b.string.setAttribute('y1',ay);
+  b.string.setAttribute('x2',cx); b.string.setAttribute('y2',cy);
+  b.clampX.setAttribute('x',WX-7); b.clampX.setAttribute('y',ay-3.5);
+  b.body.setAttribute('d',bobPath(cx,cy));
+
+  const ex=4.6, ey=cy-7;
+  const shut=b.face==='locked', wide=b.face==='shock';
+  b.eyeL.setAttribute('cx',cx-ex); b.eyeL.setAttribute('cy',ey);
+  b.eyeR.setAttribute('cx',cx+ex); b.eyeR.setAttribute('cy',ey);
+  b.eyeL.setAttribute('r',shut?.9:(wide?4.4:2.6));
+  b.eyeR.setAttribute('r',shut?.9:(wide?4.4:2.6));
+
+  const bl=b.face==='smug'?-2.5:(wide?-4:-1);
+  b.browL.setAttribute('x1',cx-ex-3.4); b.browL.setAttribute('y1',ey-6+bl);
+  b.browL.setAttribute('x2',cx-ex+2.4); b.browL.setAttribute('y2',ey-7.4+bl);
+  b.browR.setAttribute('x1',cx+ex+3.4); b.browR.setAttribute('y1',ey-6+bl);
+  b.browR.setAttribute('x2',cx+ex-2.4); b.browR.setAttribute('y2',ey-7.4+bl);
+  const showBrow=b.face==='smug'||b.face==='shock';
+  b.browL.setAttribute('opacity',showBrow?1:0);
+  b.browR.setAttribute('opacity',showBrow?1:0);
+
+  const my=cy+3.5;
+  let d;
+  if(b.face==='smug')       d=`M ${cx-5} ${my-1} Q ${cx} ${my+4} ${cx+5} ${my-2.5}`;
+  else if(b.face==='shock') d=`M ${cx-3.6} ${my} Q ${cx} ${my+6} ${cx+3.6} ${my}`;
+  else if(b.face==='locked')d=`M ${cx-4.5} ${my+1} L ${cx+4.5} ${my+1}`;
+  else                      d=`M ${cx-4} ${my} Q ${cx} ${my+2} ${cx+4} ${my}`;
+  b.mouth.setAttribute('d',d);
+}
+
+function mkTruth(){
+  const g=el('g',{opacity:0});
+  const line=el('line',{stroke:'#E8331C','stroke-width':2.6,opacity:.55});
+  const wt=el('path',{fill:'#E8331C',stroke:'#151210','stroke-width':2.6,'stroke-linejoin':'round'});
+  const tagBg=el('rect',{fill:'#E8331C',stroke:'#151210','stroke-width':2,height:22,rx:0});
+  const tag=el('text',{class:'chip',fill:'#F7F4EC','text-anchor':'middle','font-size':13});
+  g.append(line,wt,tagBg,tag);
+  return {g,line,wt,tagBg,tag,y:-70};
+}
+function drawTruth(t){
+  const cy=t.y, w=15,h=26,nib=16;
+  t.line.setAttribute('x1',WX); t.line.setAttribute('y1',-20);
+  t.line.setAttribute('x2',WX); t.line.setAttribute('y2',cy-h*.9);
+  t.wt.setAttribute('d',`M ${WX-w} ${cy-h*.35}
+     C ${WX-w} ${cy-h} ${WX+w} ${cy-h} ${WX+w} ${cy-h*.35}
+     L ${WX+w*.5} ${cy+h*.3} L ${WX} ${cy+h*.3+nib} L ${WX-w*.5} ${cy+h*.3} Z`);
+  const label=fmt(ANSWER)+' '+UNIT, tw=label.length*7.6+16;
+  t.tagBg.setAttribute('x',WX+30); t.tagBg.setAttribute('y',cy-24);
+  t.tagBg.setAttribute('width',tw);
+  t.tag.setAttribute('x',WX+30+tw/2); t.tag.setAttribute('y',cy-8.5);
+  t.tag.textContent=label;
+}
+
+/* ---------- the wire, and its shockwave ---------- */
+let wave={t:-1,origin:0,amp:0};
+function drawWire(time){
+  let d='M '+WX+' '+TOP;
+  const STEP=8;
+  for(let y=TOP+STEP;y<=BOT;y+=STEP){
+    let x=WX;
+    if(wave.t>=0){
+      const dist=Math.abs(y-wave.origin);
+      const front=wave.t*1.45;                       // px/ms travel
+      if(dist<front){
+        const local=(front-dist)/150;
+        const decay=Math.exp(-wave.t/260)*Math.exp(-dist/420);
+        x=WX+Math.sin(local*Math.PI*2.6)*wave.amp*decay;
+      }
+    }
+    d+=' L '+x.toFixed(2)+' '+y;
+  }
+  wire.setAttribute('d',d);
+}
+function wireX(y){
+  if(wave.t<0)return WX;
+  const dist=Math.abs(y-wave.origin), front=wave.t*1.45;
+  if(dist>=front)return WX;
+  const local=(front-dist)/150;
+  const decay=Math.exp(-wave.t/260)*Math.exp(-dist/420);
+  return WX+Math.sin(local*Math.PI*2.6)*wave.amp*decay;
+}
+
+/* ---------- chips: the guess numbers ---------- */
+function mkChip(val,dir){
+  const g=el('g',{opacity:0});
+  const label=fmt(val);
+  const w=label.length*8.4+18;
+  const bg=el('rect',{class:'chipbg',width:w,height:24,x:-w/2,y:-12});
+  const tx=el('text',{class:'chip','text-anchor':'middle',y:4.5});
+  tx.textContent=label;
+  g.append(bg,tx);
+  return {g,dir,w};
+}
+
+/* ---------- scoring (the real math) ---------- */
+const scoreOf=(g,a)=>g>0?Math.round(5000*Math.exp(-Math.abs(Math.log10(g)-Math.log10(a)))):0;
+const errOf  =(g,a)=>g>0?Math.abs(Math.log10(g)-Math.log10(a)):6;
+
+/* ---------- the timeline ---------- */
+const B={HOLD:560, CHIPS:560, CHIPS_END:1120, SHADOW:1320, IMPACT:1900, HITSTOP:90};
+let clock=0,last=0,running=false,frozenUntil=0,shakeTrauma=0,raf=null;
+
+function setBg(c){document.body.style.backgroundColor=c;}
+function setHP(){
+  $('fy').style.width=clamp(hpYou/MAXHP*100,0,100)+'%';
+  $('gy').style.width=clamp(hpYou/MAXHP*100,0,100)+'%';
+  $('fo').style.width=clamp(hpOpp/MAXHP*100,0,100)+'%';
+  $('go').style.width=clamp(hpOpp/MAXHP*100,0,100)+'%';
+  $('ny').textContent=commas(Math.max(0,hpYou));
+  $('no').textContent=commas(Math.max(0,hpOpp));
+}
+function ghostHP(){ // ghost lags, then catches up
+  $('gy').style.width=clamp(hpYou/MAXHP*100,0,100)+'%';
+  $('go').style.width=clamp(hpOpp/MAXHP*100,0,100)+'%';
+}
+
+function start(youGuess){
+  const oppGuess=ANSWER*Math.pow(10,1.05);          // Vega is ~11x high
+  const sYou=scoreOf(youGuess,ANSWER), sOpp=scoreOf(oppGuess,ANSWER);
+  const eYou=errOf(youGuess,ANSWER),  eOpp=errOf(oppGuess,ANSWER);
+  const youWins=sYou>=sOpp;
+  const dmg=Math.round(Math.abs(sYou-sOpp));
+
+  state={youGuess,oppGuess,sYou,sOpp,eYou,eOpp,youWins,dmg,
+         chipsDone:false,impacted:false,damaged:false};
+
+  buildScene();
+  bobs[0].y=yFor(youGuess); bobs[1].y=yFor(oppGuess);
+  bobs[0].face='idle'; bobs[1].face='idle';
+  bobs[0].ang=-.14; bobs[1].ang=.14; bobs[0].vel=0; bobs[1].vel=0;
+  drawBob(bobs[0]); drawBob(bobs[1]);
+
+  chips=[mkChip(youGuess,-1),mkChip(oppGuess,1)];
+  chips.forEach(c=>SV.appendChild(c.g));
+  drawTruth(truth);
+
+  setBg('#F7F4EC');                                  // [hold] page goes bone
+  clock=0; last=performance.now(); frozenUntil=0; shakeTrauma=0;
+  wave={t:-1,origin:yFor(ANSWER),amp:0};
+  running=true;
+  $('verdict').style.opacity=0;
+  cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
+}
+
+function frame(now){
+  let dt=now-last; last=now;
+  if(now<frozenUntil)dt=0;                           // ← HITSTOP: the clock stops
+  clock+=dt;
+  const t=clock;
+
+  // [hold] 0-560ms — nothing moves. deliberate silence.
+  // [chips] guesses fly onto the wire
+  if(t>=B.CHIPS&&!state.chipsDone){
+    chips.forEach((c,i)=>{
+      const b=bobs[i], delay=i*95;
+      if(t>=B.CHIPS+delay){
+        c.g.setAttribute('opacity',1);
+        const p=clamp((t-B.CHIPS-delay)/260,0,1), e=1-Math.pow(1-p,3);
+        const sx=WX+c.dir*180, sy=BOT+60;
+        const tx=WX+c.dir*74, ty=b.y;
+        c.g.setAttribute('transform',`translate(${sx+(tx-sx)*e},${sy+(ty-sy)*e})`);
+        if(p>=1&&!c.landed){c.landed=true;sTok();b.g.setAttribute('opacity',1);b.face='locked';}
+      }
+    });
+    if(t>=B.CHIPS_END)state.chipsDone=true;
+  }
+  if(t>=B.CHIPS)bobs.forEach(b=>b.g.setAttribute('opacity',1));
+
+  // [drop] a shadow arrives before the object does
+  if(t>=B.SHADOW&&t<B.IMPACT){
+    const p=clamp((t-B.SHADOW)/(B.IMPACT-B.SHADOW),0,1);
+    truthShadow.setAttribute('opacity',.10+p*.30);
+    truthShadow.setAttribute('rx',6+p*30);
+    truthShadow.setAttribute('ry',2+p*7);
+    if(!state.whistled){state.whistled=true;sWhis();}
+    truth.g.setAttribute('opacity',1);
+    truth.y=-70+(yFor(ANSWER)+70)*Math.pow(p,2.4);   // accelerating fall
+    drawTruth(truth);
+  }
+
+  // [impact]
+  if(t>=B.IMPACT&&!state.impacted){
+    state.impacted=true;
+    truth.y=yFor(ANSWER); drawTruth(truth);
+    truthShadow.setAttribute('opacity',0);
+    frozenUntil=now+B.HITSTOP;                       // freeze everything
+    sThunk(); sTwang(clamp(1-state.eYou/3,0,1));
+    setBg('#F7F4EC');
+    setTimeout(()=>setBg('#E8331C'),110);
+    setTimeout(()=>setBg('#2440C9'),620);
+    setTimeout(()=>setBg('#FFC400'),1500);
+
+    const loserErr=Math.max(state.eYou,state.eOpp);
+    shakeTrauma=clamp(loserErr/3,.18,1);
+    wave={t:0,origin:yFor(ANSWER),amp:22+loserErr*13};
+
+    // fling: velocity proportional to each player's own error
+    bobs.forEach((b,i)=>{
+      const e=i===0?state.eYou:state.eOpp;
+      const wins=(i===0)===state.youWins;
+      b.vel=b.dir*(wins?.004:.010+e*.011);
+      b.face=wins?'smug':'shock';
+      if(!wins)setTimeout(sSqueak,190);
+    });
+
+    // did anyone fly off the board?
+    const off=Math.max(state.eYou,state.eOpp)>2.6;
+    if(off){
+      const v=$('verdict');
+      v.textContent=state.eYou>state.eOpp?'OFF THE BOARD':'VEGA IS GONE';
+      setTimeout(()=>{v.style.transition='opacity 180ms';v.style.opacity=1;},260);
+    }
+  }
+
+  // wave travels + decays
+  if(wave.t>=0){ wave.t+=dt; if(wave.t>1400)wave={t:-1,origin:0,amp:0}; }
+  drawWire(t);
+
+  // bobs: pendulum, driven by the wire's local displacement
+  bobs.forEach(b=>{
+    const wx=wireX(b.y), push=(wx-WX)*.00028;
+    b.vel+=(-Math.sin(b.ang)*.0016+push)*dt;
+    b.vel*=Math.pow(.9975,dt);
+    b.ang+=b.vel*dt;
+    if(t<B.IMPACT&&state.chipsDone)b.ang*=Math.pow(.986,dt);   // locked in = hang still
+    drawBob(b);
+  });
+  // chips ride their bob's clamp
+  chips.forEach((c,i)=>{ if(c.landed)c.g.setAttribute('transform',`translate(${WX+c.dir*74},${bobs[i].y})`); });
+
+  // [damage]
+  if(state.impacted&&!state.damaged&&t>=B.IMPACT+520){
+    state.damaged=true;
+    if(state.youWins)hpOpp-=state.dmg; else hpYou-=state.dmg;
+    setHP(); setTimeout(ghostHP,40);
+    $('again').style.display='';
+  }
+
+  // screenshake — trauma squared, on the wrapper only
+  if(shakeTrauma>0){
+    shakeTrauma=Math.max(0,shakeTrauma-dt/1800*1.8);
+    const m=14*shakeTrauma*shakeTrauma;
+    const rx=(Math.random()*2-1)*m, ry=(Math.random()*2-1)*m;
+    $('shake').style.transform=`translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`;
+  }else $('shake').style.transform='';
+
+  if(t<B.IMPACT+3000)raf=requestAnimationFrame(frame);
+  else running=false;
+}
+
+/* ---------- wiring ---------- */
+function go(){
+  const raw=parseFloat($('guess').value.replace(/[, ]/g,''));
+  if(!(raw>0))return;
+  $('lock').disabled=true; $('again').style.display='none';
+  start(raw);
+}
+$('lock').addEventListener('click',go);
+$('guess').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+$('again').addEventListener('click',()=>{
+  hpYou=MAXHP;hpOpp=MAXHP;setHP();
+  $('lock').disabled=false;$('again').style.display='none';
+  setBg('#FFC400');SV.innerHTML='';$('verdict').style.opacity=0;
+});
+
+setHP(); buildScene();
+bobs.forEach(b=>b.g.setAttribute('opacity',0));
+</script>

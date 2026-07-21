@@ -1,0 +1,838 @@
+// ============================================================
+// PLUMBLINE — floating light-colosseum arena concept
+// Three.js. Everything procedural — no art assets.
+// The grid floor is the answer space: distance from the
+// central axis = how wrong you were. The demo runner shows a
+// "player" landing on a cell after an answer.
+// ============================================================
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// ---------- palette ----------
+const GOLD = new THREE.Color(1.0, 0.72, 0.35);
+const WARM = new THREE.Color(1.0, 0.92, 0.78);
+const MAGENTA = new THREE.Color(1.0, 0.31, 0.66);
+const VOID = new THREE.Color(0x05030f);
+
+const CELL = 2.0; // grid cell size in world units
+const R_FLOOR = 22;
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// diagnostics: a multi-second black screen = the GPU driver resetting.
+// log both events so we can prove or rule that out from the console.
+renderer.domElement.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  console.error('[arena] WebGL context LOST — GPU driver reset');
+});
+renderer.domElement.addEventListener('webglcontextrestored', () => {
+  console.error('[arena] WebGL context RESTORED');
+});
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.92;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070512, 0.0048);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 900);
+camera.position.set(30, 15, 26);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 4, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.55;
+controls.enablePan = false;
+controls.minDistance = 14;
+controls.maxDistance = 70;
+controls.maxPolarAngle = 1.38;
+
+// the whole arena floats gently
+const arena = new THREE.Group();
+scene.add(arena);
+const spinners = [];
+
+// ---------- background: deep space gradient ----------
+{
+  const geo = new THREE.SphereGeometry(450, 32, 24);
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    fog: false,
+    depthWrite: false,
+    uniforms: {},
+    vertexShader: `
+      varying vec3 vP;
+      void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `
+      varying vec3 vP;
+      void main(){
+        float h = normalize(vP).y;            // -1 .. 1
+        vec3 top  = vec3(0.012,0.008,0.045);
+        vec3 mid  = vec3(0.055,0.038,0.13);
+        vec3 bot  = vec3(0.02,0.012,0.05);
+        vec3 c = mix(mid, top, smoothstep(0.05, 0.7, h));
+        c = mix(bot, c, smoothstep(-0.5, 0.05, h));
+        // faint warm glow at the horizon behind the arena
+        c += vec3(0.045,0.026,0.01) * pow(max(0.0, 1.0-abs(h-0.02)*6.0), 2.0);
+        gl_FragColor = vec4(c, 1.0);
+      }`
+  });
+  scene.add(new THREE.Mesh(geo, mat));
+}
+
+// ---------- lights ----------
+scene.add(new THREE.AmbientLight(0x1a1636, 0.55));
+const key = new THREE.DirectionalLight(0xffe3b3, 0.85);
+key.position.set(18, 32, 12);
+scene.add(key);
+const gateL1 = new THREE.PointLight(0xffc46b, 28, 36, 1.8);
+gateL1.position.set(24, 3, 0);
+const gateL2 = gateL1.clone();
+gateL2.position.set(-24, 3, 0);
+arena.add(gateL1, gateL2);
+
+// ---------- the grid floor (the answer space) ----------
+const MAXCELLS = 8;
+const floorUniforms = {
+  uTime: { value: 0 },
+  uCell: { value: CELL },
+  uCells: { value: Array.from({ length: MAXCELLS }, () => new THREE.Vector4(999, 999, 0, 0)) },
+  uBurst: { value: new THREE.Vector4(0, 0, -10, 0) }, // x,z,startTime,strength
+};
+{
+  const geo = new THREE.CircleGeometry(R_FLOOR, 96);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms: floorUniforms,
+    vertexShader: `
+      varying vec3 vW;
+      void main(){
+        vec4 w = modelMatrix * vec4(position,1.0);
+        vW = w.xyz;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: `
+      uniform float uTime, uCell;
+      uniform vec4 uCells[${MAXCELLS}];
+      uniform vec4 uBurst;
+      varying vec3 vW;
+
+      float gridLine(vec2 c){
+        vec2 g = abs(fract(c - 0.5) - 0.5) / fwidth(c);
+        return 1.0 - min(min(g.x, g.y), 1.0);
+      }
+
+      void main(){
+        vec2 p = vW.xz;
+        float r = length(p);
+        vec3 gold = vec3(1.0, 0.72, 0.35);
+
+        // grid: fine cells + major every 5
+        float fine  = gridLine(p / uCell);
+        float major = gridLine(p / (uCell * 5.0));
+
+        // central axis (the log scale) runs along X, through the gates
+        float ax = exp(-pow(vW.z / 0.16, 2.0));
+        float ticks  = exp(-pow(mod(p.x + 1.0, 2.0) - 1.0, 2.0) / 0.004)
+                     * exp(-pow(vW.z / 0.55, 2.0)) * 0.55;
+        float ticks10 = exp(-pow(mod(p.x + 5.0, 10.0) - 5.0, 2.0) / 0.012)
+                     * exp(-pow(vW.z / 1.0, 2.0)) * 0.9;
+
+        // slow breathing rings from the centre
+        float pulse = smoothstep(0.86, 1.0, sin(r * 0.55 - uTime * 1.1))
+                    * max(0.0, 1.0 - r / 24.0);
+
+        // lit cells (players moving to their answers)
+        // w encodes the owner: 0 = you (gold), 1 = opponent (magenta), 2 = truth (red)
+        vec3 glowCol = vec3(0.0);
+        for (int i = 0; i < ${MAXCELLS}; i++){
+          vec2 cc = uCells[i].xy;
+          float inten = uCells[i].z;
+          if (inten <= 0.001) continue;
+          vec2 lc = p - (cc + 0.5) * uCell;
+          float d = length(lc) / uCell;
+          float g = inten * exp(-d * d * 3.2);
+          vec3 cCol = uCells[i].w < 0.5 ? gold
+                    : (uCells[i].w < 1.5 ? vec3(0.45, 0.62, 1.0) : vec3(1.0, 0.30, 0.16));
+          glowCol += cCol * g;
+        }
+
+        // impact ripple from a landed answer
+        float age = uTime - uBurst.z;
+        float ring = 0.0;
+        if (age > 0.0 && age < 2.0){
+          float d = length(p - uBurst.xy);
+          ring = exp(-pow((d - age * 9.0) / 1.25, 2.0)) * exp(-age * 1.9) * uBurst.w;
+        }
+
+        vec3 base = vec3(0.035, 0.028, 0.075);
+        vec3 col = base
+          + gold * (fine * 0.10 + major * 0.17)
+          + gold * ax * 0.85
+          + gold * (ticks + ticks10) * 0.6
+          + vec3(0.55, 0.45, 0.95) * pulse * 0.12
+          + glowCol * 1.7
+          + vec3(1.0, 0.35, 0.2) * ring * 1.4
+          + gold * 0.05 * exp(-r * r / 40.0);
+
+        float alpha = 1.0 - smoothstep(20.4, 22.0, r);
+        gl_FragColor = vec4(col, alpha);
+      }`
+  });
+  const floor = new THREE.Mesh(geo, mat);
+  arena.add(floor);
+}
+
+// rim of the platform — a bright edge the bloom can catch
+{
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(R_FLOOR, 0.10, 12, 128),
+    new THREE.MeshStandardMaterial({ color: 0x000000, emissive: GOLD, emissiveIntensity: 2.2 })
+  );
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.05;
+  arena.add(rim);
+}
+
+// broken light track floating just outside the rim
+{
+  const mat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: GOLD, emissiveIntensity: 1.1 });
+  const track = new THREE.Group();
+  for (let i = 0; i < 4; i++) {
+    const seg = new THREE.Mesh(new THREE.TorusGeometry(26, 0.06, 8, 48, Math.PI * 0.34), mat);
+    seg.rotation.x = Math.PI / 2;
+    seg.rotation.z = i * Math.PI * 0.5 + 0.4;
+    track.add(seg);
+  }
+  track.position.y = 0.5;
+  track.userData.spinY = 0.05;
+  arena.add(track);
+  spinners.push(track);
+}
+
+// ---------- the stands: stepped terraces with a live crowd ----------
+const crowdLights = [];
+function stands(rInner, baseY, rows) {
+  const rowStep = 1.7, rise = 0.8;
+  const gateHalf = 0.16; // keep the two gates on the X axis clear
+  const deckMat = new THREE.MeshStandardMaterial({ color: 0x100c26, roughness: 0.75, metalness: 0.25, side: THREE.DoubleSide });
+  const lipMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: GOLD, emissiveIntensity: 0.85 });
+
+  // one seated silhouette: body + head, merged so the whole crowd is one draw call
+  const bodyG = new THREE.BoxGeometry(0.4, 0.52, 0.26); bodyG.translate(0, 0.26, 0);
+  const headG = new THREE.SphereGeometry(0.16, 8, 6); headG.translate(0, 0.62, 0);
+  const person = mergeGeometries([bodyG, headG]);
+  const crowdMat = new THREE.MeshStandardMaterial({ color: 0x0d0a1e, roughness: 0.85, metalness: 0.1 });
+
+  const seats = [];
+  const lights = [];
+
+  for (let row = 0; row < rows; row++) {
+    const r = rInner + row * rowStep;
+    const y = baseY + row * rise;
+
+    const deck = new THREE.Mesh(new THREE.RingGeometry(r - 0.85, r + 0.85, 128), deckMat);
+    deck.rotation.x = -Math.PI / 2; deck.position.y = y; arena.add(deck);
+
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(r - 0.85, 0.035, 6, 128), lipMat);
+    lip.rotation.x = Math.PI / 2; lip.position.y = y + 0.02; arena.add(lip);
+
+    const count = Math.floor((Math.PI * 2 * r) / 1.05);
+    for (let i = 0; i < count; i++) {
+      const a = (i / count + (row % 2) * 0.5 / count) * Math.PI * 2;
+      const w = Math.atan2(Math.sin(a), Math.cos(a));
+      if (Math.abs(w) < gateHalf || Math.abs(Math.abs(w) - Math.PI) < gateHalf) continue;
+      if (Math.random() < 0.22) continue; // empty seats read as real
+      seats.push({ a, r: r + (Math.random() - 0.5) * 0.3, y, s: 0.85 + Math.random() * 0.35 });
+      if (Math.random() < 0.05) lights.push({ a, r, y });
+    }
+  }
+
+  const crowd = new THREE.InstancedMesh(person, crowdMat, seats.length);
+  crowd.frustumCulled = false; // instances ring the arena; default culling blinks them out
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+  const col = new THREE.Color();
+  seats.forEach((s, i) => {
+    q.setFromAxisAngle(up, -s.a + Math.PI / 2 + (Math.random() - 0.5) * 0.24);
+    m.compose(new THREE.Vector3(Math.cos(s.a) * s.r, s.y, Math.sin(s.a) * s.r), q, new THREE.Vector3(s.s, s.s, s.s));
+    crowd.setMatrixAt(i, m);
+    col.setHSL(0.70 + Math.random() * 0.08, 0.25, 0.045 + Math.random() * 0.07);
+    crowd.setColorAt(i, col);
+  });
+  arena.add(crowd);
+
+  // phone lights scattered through the dark
+  if (lights.length) {
+    const lm = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.07, 6, 4),
+      new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffd9a0, emissiveIntensity: 2.8 }),
+      lights.length
+    );
+    lm.frustumCulled = false;
+    const qi = new THREE.Quaternion();
+    lights.forEach((L, i) => {
+      m.compose(
+        new THREE.Vector3(Math.cos(L.a) * L.r + (Math.random() - 0.5) * 0.25, L.y + 0.78, Math.sin(L.a) * L.r + (Math.random() - 0.5) * 0.25),
+        qi, new THREE.Vector3(1, 1, 1)
+      );
+      lm.setMatrixAt(i, m);
+    });
+    arena.add(lm);
+    crowdLights.push(lm.material);
+  }
+
+  // dark wall behind the top row with a light band on its crown
+  const wallR = rInner + rows * rowStep + 0.8;
+  const wall = new THREE.Mesh(
+    new THREE.CylinderGeometry(wallR, wallR, 2.6, 128, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x0b0820, roughness: 0.8, side: THREE.DoubleSide })
+  );
+  wall.position.y = baseY + rows * rise + 0.9; arena.add(wall);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(wallR, 0.055, 8, 128), lipMat.clone());
+  band.material.emissiveIntensity = 1.5;
+  band.rotation.x = Math.PI / 2; band.position.y = baseY + rows * rise + 2.2; arena.add(band);
+}
+stands(27.5, 2.2, 4);
+stands(35.5, 6.2, 5);
+stands(45.0, 11.0, 6);
+
+// floodlight masts ringing the bowl
+{
+  const mastMat = new THREE.MeshStandardMaterial({ color: 0x141030, roughness: 0.5, metalness: 0.6 });
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xfff1d0, emissiveIntensity: 3.0 });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+    const h = 9 + (i % 2) * 2;
+    const x = Math.cos(a) * 57, z = Math.sin(a) * 57;
+    const mast = new THREE.Mesh(new THREE.BoxGeometry(0.5, h, 0.5), mastMat);
+    mast.position.set(x, 12 + h / 2, z);
+    arena.add(mast);
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.5, 0.5), lampMat);
+    lamp.position.set(x, 12 + h + 0.25, z);
+    lamp.lookAt(0, 2, 0);
+    arena.add(lamp);
+  }
+}
+
+// ---------- the ribbon board: a 360° LED screen between tier 1 and 2 ----------
+let ledTex = null;
+{
+  const c = document.createElement('canvas');
+  c.width = 4096; c.height = 160;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0a0714';
+  g.fillRect(0, 0, c.width, c.height);
+
+  // fit the message into one 2048px tile so the wrap is seamless
+  const msg = 'PLUMBLINE   ◆   GUSTAV  VS  VEGA   ◆   ROUND 3   ◆';
+  let fs = 92;
+  g.font = `700 ${fs}px system-ui, "Segoe UI", sans-serif`;
+  const w = g.measureText(msg).width;
+  if (w > 1940) { fs = Math.floor(fs * 1940 / w); g.font = `700 ${fs}px system-ui, "Segoe UI", sans-serif`; }
+  g.textBaseline = 'middle';
+  for (const x0 of [0, 2048]) {
+    g.fillStyle = '#d89a4e';
+    g.fillText(msg, x0 + 50, 82);
+  }
+  // LED pixel structure
+  g.fillStyle = 'rgba(0,0,0,0.35)';
+  for (let y = 0; y < c.height; y += 4) g.fillRect(0, y, c.width, 1);
+  g.fillStyle = 'rgba(0,0,0,0.2)';
+  for (let x = 0; x < c.width; x += 4) g.fillRect(x, 0, 1, c.height);
+
+  ledTex = new THREE.CanvasTexture(c);
+  ledTex.wrapS = THREE.RepeatWrapping;
+  ledTex.colorSpace = THREE.SRGBColorSpace;
+  ledTex.repeat.x = 2;
+
+  const geo = new THREE.CylinderGeometry(35.35, 35.35, 1.35, 160, 1, true);
+  geo.scale(-1, 1, 1); // flip so the inner face reads the right way round
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x000000, emissive: 0xffffff, emissiveMap: ledTex,
+    emissiveIntensity: 0.62, side: THREE.DoubleSide,
+  });
+  const ribbon = new THREE.Mesh(geo, mat);
+  ribbon.position.y = 6.35;
+  arena.add(ribbon);
+
+  // thin gold trim above and below the screen
+  [5.55, 7.15].forEach((y) => {
+    const trim = new THREE.Mesh(
+      new THREE.TorusGeometry(35.4, 0.04, 6, 128),
+      new THREE.MeshStandardMaterial({ color: 0x000000, emissive: GOLD, emissiveIntensity: 0.7 })
+    );
+    trim.rotation.x = Math.PI / 2;
+    trim.position.y = y;
+    arena.add(trim);
+  });
+}
+
+// ---------- the banderoll section between tier 2 and 3 ----------
+{
+  const c = document.createElement('canvas');
+  c.width = 2048; c.height = 256;
+  const g = c.getContext('2d');
+  const PANEL = 256;
+  for (let i = 0; i < 8; i++) {
+    const x = i * PANEL;
+    g.fillStyle = i % 2 ? '#151034' : '#1b1440';
+    g.fillRect(x, 0, PANEL, 256);
+    // gold frame
+    g.strokeStyle = 'rgba(255,196,107,0.55)';
+    g.lineWidth = 5;
+    g.strokeRect(x + 10, 12, PANEL - 20, 232);
+    // alternating content: wordmark / diamond
+    if (i % 2) {
+      g.fillStyle = '#c9a25e';
+      g.font = '700 64px system-ui, "Segoe UI", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('PLUMBLINE', x + PANEL / 2, 130);
+    } else {
+      g.fillStyle = i === 4 ? '#ff4fa8' : '#c9a25e';
+      g.font = '700 110px system-ui, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('◆', x + PANEL / 2, 132);
+    }
+    g.textAlign = 'left';
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.repeat.x = 4;
+
+  const geo = new THREE.CylinderGeometry(45.05, 45.05, 1.5, 160, 1, true);
+  geo.scale(-1, 1, 1);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x0e0b22, emissive: 0xffffff, emissiveMap: tex,
+    emissiveIntensity: 0.38, side: THREE.DoubleSide,
+  });
+  const band = new THREE.Mesh(geo, mat);
+  band.position.y = 11.15;
+  arena.add(band);
+}
+
+// ---------- halo rings above ----------
+function halo(radius, y, tube, color, intensity, tilt, speed) {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(radius, tube, 10, 128),
+    new THREE.MeshStandardMaterial({ color: 0x000000, emissive: color, emissiveIntensity: intensity })
+  );
+  ring.rotation.x = Math.PI / 2 + tilt;
+  ring.position.y = y;
+  ring.userData.spin = speed;
+  arena.add(ring);
+  spinners.push(ring);
+}
+halo(16, 16, 0.10, GOLD, 1.8, 0.10, 0.10);
+halo(27, 22, 0.07, MAGENTA, 1.2, -0.07, -0.06);
+
+// ---------- underside: the arena floats on a crystal cone ----------
+{
+  const cone = new THREE.Mesh(
+    new THREE.CylinderGeometry(R_FLOOR, 1.4, 14, 64, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x0c0920, roughness: 0.55, metalness: 0.45, side: THREE.DoubleSide })
+  );
+  cone.position.y = -7;
+  arena.add(cone);
+  [[17, -2.5, 1.0], [10, -6, 0.7], [4.5, -10, 0.5]].forEach(([r, y, k]) => {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(r, 0.06, 8, 96),
+      new THREE.MeshStandardMaterial({ color: 0x000000, emissive: GOLD, emissiveIntensity: k })
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = y;
+    arena.add(ring);
+  });
+}
+
+// ---------- orbiting shards ----------
+const shards = [];
+{
+  const geo = new THREE.TetrahedronGeometry(1, 0);
+  const dark = new THREE.MeshStandardMaterial({ color: 0x141030, roughness: 0.5, metalness: 0.5, flatShading: true });
+  const mesh = new THREE.InstancedMesh(geo, dark, 46);
+  mesh.frustumCulled = false;
+  for (let i = 0; i < 46; i++) {
+    shards.push({
+      r: 30 + Math.random() * 22,
+      y: -18 + Math.random() * 11,
+      a: Math.random() * Math.PI * 2,
+      s: 0.2 + Math.random() * 0.5,
+      w: (0.02 + Math.random() * 0.05) * (Math.random() < 0.5 ? 1 : -1),
+      rot: Math.random() * Math.PI * 2,
+      wr: (Math.random() - 0.5) * 0.6,
+    });
+  }
+  mesh.userData.isShards = true;
+  arena.add(mesh);
+  shards.mesh = mesh;
+
+  // a few glowing ones
+  const lit = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: GOLD, emissiveIntensity: 2.0 });
+  for (let i = 0; i < 5; i++) {
+    const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.28 + Math.random() * 0.2, 0), i === 4
+      ? new THREE.MeshStandardMaterial({ color: 0x000000, emissive: MAGENTA, emissiveIntensity: 1.6 })
+      : lit);
+    s.userData.orbit = { r: 26 + Math.random() * 18, y: 4 + Math.random() * 16, a: Math.random() * Math.PI * 2, w: 0.05 + Math.random() * 0.06 };
+    arena.add(s);
+    spinners.push(s);
+  }
+}
+
+// ---------- soft light beams ----------
+const beamMat = (color, opacity) => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { uColor: { value: color }, uOpacity: { value: opacity } },
+  vertexShader: `
+    varying float vY; varying vec3 vN; varying vec3 vV;
+    void main(){
+      vY = uv.y;
+      vec4 w = modelMatrix * vec4(position,1.0);
+      vN = normalize(mat3(modelMatrix) * normal);
+      vV = normalize(cameraPosition - w.xyz);
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+  fragmentShader: `
+    uniform vec3 uColor; uniform float uOpacity;
+    varying float vY; varying vec3 vN; varying vec3 vV;
+    void main(){
+      float fade = pow(1.0 - vY, 1.7);
+      float fres = pow(1.0 - abs(dot(normalize(vV), normalize(vN))), 1.1);
+      gl_FragColor = vec4(uColor, fade * (0.3 + 0.7 * fres) * uOpacity);
+    }`
+});
+{
+  const geo = new THREE.CylinderGeometry(0.5, 3.4, 26, 24, 1, true);
+  [0.7, 2.8, 4.9].forEach((a) => {
+    const beam = new THREE.Mesh(geo, beamMat(new THREE.Color(1.0, 0.93, 0.8), 0.10));
+    const r = 15;
+    beam.position.set(Math.cos(a) * r, 13, Math.sin(a) * r);
+    beam.rotation.z = Math.cos(a) * 0.16;
+    beam.rotation.x = -Math.sin(a) * 0.16;
+    beam.userData.sway = { a, phase: Math.random() * 6 };
+    arena.add(beam);
+    spinners.push(beam);
+  });
+}
+
+// ---------- dust + stars ----------
+function spriteTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,240,210,1)');
+  grad.addColorStop(0.35, 'rgba(255,220,160,0.45)');
+  grad.addColorStop(1, 'rgba(255,220,160,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+const dustGeo = new THREE.BufferGeometry();
+const DUST = 500;
+{
+  const pos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    const r = Math.sqrt(Math.random()) * 26, a = Math.random() * Math.PI * 2;
+    pos[i * 3] = Math.cos(a) * r;
+    pos[i * 3 + 1] = Math.random() * 18;
+    pos[i * 3 + 2] = Math.sin(a) * r;
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({
+    size: 0.16, map: spriteTexture(), transparent: true, opacity: 0.5,
+    depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffdca0,
+  });
+  arena.add(new THREE.Points(dustGeo, mat));
+}
+{
+  const N = 1400;
+  const pos = new Float32Array(N * 3);
+  const col = new Float32Array(N * 3);
+  const tints = [[1, 1, 1], [0.8, 0.75, 1], [1, 0.85, 0.6]];
+  for (let i = 0; i < N; i++) {
+    const v = new THREE.Vector3().randomDirection().multiplyScalar(300 + Math.random() * 80);
+    pos.set([v.x, Math.abs(v.y) * 0.9 - 20, v.z], i * 3);
+    const t = tints[(Math.random() * 3) | 0];
+    const b = 0.4 + Math.random() * 0.6;
+    col.set([t[0] * b, t[1] * b, t[2] * b], i * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.PointsMaterial({ size: 1.1, vertexColors: true, transparent: true, opacity: 0.85, fog: false, sizeAttenuation: true });
+  scene.add(new THREE.Points(g, m));
+}
+
+// ---------- the answer demo: a runner lights cells, then a column lands ----------
+const activeCells = []; // transient trail cells {cx, cz, i, col}
+const heldCells = [];   // persistent marks: locked answers + the truth
+const columns = [];     // {mesh, born, life}
+const colGeo = new THREE.CylinderGeometry(0.7, 1.1, 10, 20, 1, true);
+
+function lightCell(cx, cz, i, colorIdx) { activeCells.push({ cx, cz, i, col: colorIdx }); }
+
+// the truth ALWAYS lands dead center — the plumb line falls plumb.
+// the arena is an error space: distance thrown from center = how wrong you were.
+function spawnTruthColumn() {
+  const mesh = new THREE.Mesh(colGeo, beamMat(new THREE.Color(1.0, 0.34, 0.18), 0.9));
+  mesh.position.set(0, 5, 0);
+  mesh.scale.y = 0.04;
+  arena.add(mesh);
+  columns.push({ mesh, born: clockTime, life: 5.5 });
+  floorUniforms.uBurst.value.set(0, 0, clockTime, 1.0);
+}
+
+// demo duel: truth slams the center, the blast knocks each player outward
+// into their own half — west is you, east is the opponent. Mirror symmetric.
+let demoTimer = 2.2;
+let runners = [];
+let pendingTruth = null;
+
+// ---------- the broadcast camera ----------
+// during a round the camera CUTS to the shot: side-on, you left, opponent
+// right, truth center. free orbit only between rounds.
+let camAnim = null;
+let camReleaseAt = 0;
+const SHOT_POS = new THREE.Vector3(0, 13, 41);
+const SHOT_TGT = new THREE.Vector3(0, 3.5, 0);
+
+function cutToShot() {
+  controls.enabled = false;
+  camAnim = {
+    t: 0, dur: 0.9,
+    fromPos: camera.position.clone(),
+    fromTgt: controls.target.clone(),
+  };
+}
+function releaseCamera() {
+  controls.target.copy(SHOT_TGT);
+  controls.enabled = true;
+  camAnim = null;
+}
+
+function startAnswerDemo() {
+  heldCells.length = 0; // new round wipes the previous round's marks
+  runners = [];
+  pendingTruth = { at: clockTime + 0.9 };
+  cutToShot();
+}
+
+let firstCycle = true;
+function fireKnockback() {
+  // a fatal blow throws you PAST the rim — the platform has 11 cells per half
+  const fatalIdx = firstCycle ? ((Math.random() * 2) | 0)
+    : (Math.random() < 0.28 ? ((Math.random() * 2) | 0) : -1);
+  firstCycle = false;
+  const err = (i) => (fatalIdx === i ? 14 : 1 + ((Math.random() * 7) | 0));
+  const mkKnock = (dir, lane, colorIdx, e) => {
+    const fatal = e > 11;
+    const cells = [];
+    // thrown outward from the center, cell by cell, into your own half —
+    // but never marked past the rim: past the rim you aren't on the board anymore
+    for (let k = 0; k < Math.min(e, 11); k++) cells.push([dir < 0 ? -1 - k : k, lane]);
+    return { cells, idx: 0, next: 0, colorIdx, dir, lane, fatal };
+  };
+  runners = [
+    mkKnock(-1, -1, 0, err(0)), // you: hurled west, gold
+    mkKnock(1, 0, 1, err(1)),   // opponent: hurled east, blue
+  ];
+}
+
+// death: carried over the rim, falling into the void below the island
+const fallers = [];
+function spawnFaller(dir, lane, colorIdx) {
+  const col = colorIdx === 0 ? 0xffb85c : 0x73a0ff;
+  const m = new THREE.Mesh(
+    new THREE.SphereGeometry(0.38, 12, 10),
+    new THREE.MeshStandardMaterial({ color: 0x000000, emissive: col, emissiveIntensity: 2.6, transparent: true, opacity: 1 })
+  );
+  m.position.set(dir * (R_FLOOR - 0.6), 0.6, (lane + 0.5) * CELL);
+  arena.add(m);
+  fallers.push({ mesh: m, vx: dir * (6.5 + Math.random() * 2), vy: 3, born: clockTime });
+}
+
+function tickDemo(dt) {
+  demoTimer -= dt;
+  if (demoTimer <= 0 && !pendingTruth) {
+    startAnswerDemo();
+    demoTimer = 10.0; // let the round's marks sit readable before the next cycle
+  }
+  for (const r of runners) {
+    if (r.idx >= r.cells.length) continue;
+    r.next -= dt;
+    if (r.next <= 0) {
+      const c = r.cells[r.idx];
+      lightCell(c[0], c[1], 1.0, r.colorIdx);
+      r.idx++;
+      r.next = 0.05; // it's a blast — fast
+      // came to rest: your landing spot stays marked. distance = your error.
+      // unless the blow was fatal — then you go over the edge instead.
+      if (r.idx >= r.cells.length) {
+        if (r.fatal) spawnFaller(r.dir, r.lane, r.colorIdx);
+        else heldCells.push({ cx: c[0], cz: c[1], col: r.colorIdx, i: 1.1 });
+      }
+    }
+  }
+  if (pendingTruth && clockTime >= pendingTruth.at) {
+    spawnTruthColumn();
+    fireKnockback(); // the blast hurls both players outward
+    camReleaseAt = clockTime + 5.4; // hold the shot through the tableau
+    pendingTruth = null;
+  }
+  // decay lit cells, write the strongest into the uniform array
+  for (const c of activeCells) c.i -= dt * 1.35;
+  for (let i = activeCells.length - 1; i >= 0; i--) if (activeCells[i].i <= 0) activeCells.splice(i, 1);
+  // held marks first (they never decay), trails fill the remaining slots
+  const pulseK = 0.85 + 0.15 * Math.sin(clockTime * 3.2);
+  const merged = [
+    ...heldCells.map((c) => ({ ...c, i: c.col === 2 ? c.i * pulseK : c.i })),
+    ...[...activeCells].sort((a, b) => b.i - a.i),
+  ].slice(0, MAXCELLS);
+  for (let i = 0; i < MAXCELLS; i++) {
+    const u = floorUniforms.uCells.value[i];
+    if (i < merged.length) u.set(merged[i].cx, merged[i].cz, Math.min(merged[i].i, 1.2), merged[i].col);
+    else u.set(999, 999, 0, 0);
+  }
+  // columns rise then fade
+  for (let i = columns.length - 1; i >= 0; i--) {
+    const c = columns[i];
+    const age = clockTime - c.born;
+    const grow = Math.min(age / 0.12, 1);
+    c.mesh.scale.y = 0.04 + grow * 0.96;
+    // hold at full strength, then a slow burn-off
+    const HOLD = 1.8;
+    const fade = age < HOLD ? 1 : Math.max(0, 1 - (age - HOLD) / (c.life - HOLD));
+    c.mesh.material.uniforms.uOpacity.value = 0.9 * fade * fade;
+    if (fade <= 0) { arena.remove(c.mesh); c.mesh.material.dispose(); columns.splice(i, 1); }
+  }
+}
+
+// ---------- post ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.5, 0.45, 0.82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- loop ----------
+let clockTime = 0;
+const clock = new THREE.Clock();
+const dustPos = dustGeo.attributes.position;
+
+function frame() {
+  const rawDt = clock.getDelta();
+  if (rawDt > 0.4) console.warn('[arena] frame stall: ' + rawDt.toFixed(2) + 's');
+  const dt = Math.min(rawDt, 0.05);
+  clockTime += dt;
+  floorUniforms.uTime.value = clockTime;
+
+  arena.position.y = Math.sin(clockTime * 0.35) * 0.35;
+
+  for (const s of spinners) {
+    if (s.userData.spin) s.rotation.z += s.userData.spin * dt;
+    if (s.userData.spinY) s.rotation.y += s.userData.spinY * dt;
+    if (s.userData.orbit) {
+      const o = s.userData.orbit;
+      o.a += o.w * dt;
+      s.position.set(Math.cos(o.a) * o.r, o.y + Math.sin(clockTime * 0.5 + o.r) * 0.8, Math.sin(o.a) * o.r);
+      s.rotation.x += dt * 0.4; s.rotation.y += dt * 0.3;
+    }
+    if (s.userData.sway) {
+      const w = s.userData.sway;
+      s.rotation.y = Math.sin(clockTime * 0.15 + w.phase) * 0.2;
+    }
+  }
+
+  // shards orbit slowly
+  if (shards.mesh) {
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    shards.forEach((s, i) => {
+      s.a += s.w * dt;
+      s.rot += s.wr * dt;
+      e.set(s.rot, s.a, s.rot * 0.7);
+      q.setFromEuler(e);
+      m.compose(
+        new THREE.Vector3(Math.cos(s.a) * s.r, s.y + Math.sin(clockTime * 0.4 + i) * 0.6, Math.sin(s.a) * s.r),
+        q, new THREE.Vector3(s.s, s.s, s.s)
+      );
+      shards.mesh.setMatrixAt(i, m);
+    });
+    shards.mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  // dust drifts upward
+  for (let i = 0; i < DUST; i++) {
+    let y = dustPos.getY(i) + dt * 0.35;
+    if (y > 18) y = 0;
+    dustPos.setY(i, y);
+  }
+  dustPos.needsUpdate = true;
+
+  // the crowd's lights breathe
+  crowdLights.forEach((mat, i) => {
+    mat.emissiveIntensity = 2.4 + Math.sin(clockTime * 2.1 + i * 2.7) * 0.6;
+  });
+
+  // the ribbon board circulates
+  if (ledTex) ledTex.offset.x = (ledTex.offset.x + dt * 0.014) % 1;
+
+  // the fallen tumble into the void
+  for (let i = fallers.length - 1; i >= 0; i--) {
+    const f = fallers[i];
+    const age = clockTime - f.born;
+    f.vy -= 22 * dt;
+    f.vx *= Math.pow(0.6, dt);
+    f.mesh.position.x += f.vx * dt;
+    f.mesh.position.y += f.vy * dt;
+    const fade = Math.max(0, 1 - Math.max(0, age - 0.8) / 1.6);
+    f.mesh.material.opacity = fade;
+    f.mesh.material.emissiveIntensity = 2.6 * fade;
+    if (fade <= 0) {
+      arena.remove(f.mesh);
+      f.mesh.material.dispose();
+      f.mesh.geometry.dispose();
+      fallers.splice(i, 1);
+    }
+  }
+
+  tickDemo(dt);
+
+  // broadcast-camera choreography
+  if (camAnim) {
+    camAnim.t += dt;
+    const p = Math.min(camAnim.t / camAnim.dur, 1);
+    const k = p * p * (3 - 2 * p); // smooth in-out
+    camera.position.lerpVectors(camAnim.fromPos, SHOT_POS, k);
+    const tgt = new THREE.Vector3().lerpVectors(camAnim.fromTgt, SHOT_TGT, k);
+    camera.lookAt(tgt);
+    if (p >= 1) camAnim = null;
+  } else if (!controls.enabled) {
+    camera.lookAt(SHOT_TGT); // hold the shot
+  }
+  if (camReleaseAt && clockTime >= camReleaseAt) {
+    releaseCamera();
+    camReleaseAt = 0;
+  }
+  if (controls.enabled) controls.update();
+  composer.render();
+  requestAnimationFrame(frame);
+}
+frame();

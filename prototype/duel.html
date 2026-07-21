@@ -1,0 +1,579 @@
+<title>Plumbline — Duel Prototype</title>
+<style>
+/* ============================================================
+   PLUMBLINE — playable duel prototype
+   Deliberately single-theme: this is a game screen, an instrument
+   panel, not a document. It commits to one visual world.
+   ============================================================ */
+:root{
+  --void:#090D11;
+  --panel:#111820;
+  --panel-2:#0C1219;
+  --ink:#E6EDF3;
+  --soft:#A8B6C2;
+  --muted:#68798A;
+  --hair:#1C2832;
+  --hair-lit:#2A3A47;
+
+  --brass:#E0A03C;   /* you — the plumb bob */
+  --steel:#6E9CC4;   /* opponent */
+  --bone:#F4F1E8;    /* truth */
+  --rust:#C4553D;    /* damage */
+  --moss:#5B9E6F;    /* gain */
+
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:"Cascadia Code","SF Mono",ui-monospace,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, #14202B 0%, transparent 60%),
+    var(--void);
+  color:var(--ink);
+  font-family:var(--sans);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{max-width:860px;margin:0 auto;padding:18px 20px 60px;display:flex;flex-direction:column;gap:20px}
+
+/* ---------- chrome ---------- */
+.chrome{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.mark b{color:var(--ink);font-weight:600}
+.chrome .sp{flex:1}
+.mode{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--hair);padding:4px 10px;border-radius:99px}
+.snd{background:none;border:1px solid var(--hair);color:var(--muted);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;cursor:pointer}
+.snd:hover{color:var(--ink);border-color:var(--hair-lit)}
+.snd[aria-pressed="true"]{color:var(--brass);border-color:var(--brass)}
+
+/* ---------- health ---------- */
+.vitals{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.who{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.hp{position:relative;height:9px;border-radius:99px;background:var(--panel-2);border:1px solid var(--hair);overflow:hidden}
+.hp i{position:absolute;inset:0 auto 0 0;display:block;height:100%;width:100%;
+  transition:width .85s cubic-bezier(.2,.8,.25,1)}
+.side-you .hp i{background:linear-gradient(90deg,#B87C24,var(--brass))}
+.side-opp{text-align:right}
+.side-opp .hp i{left:auto;right:0;background:linear-gradient(270deg,#4B7BA3,var(--steel))}
+.hpnum{font-family:var(--mono);font-size:12.5px;margin-top:7px;color:var(--soft);font-variant-numeric:tabular-nums}
+.side-you .hpnum{color:var(--brass)}
+.side-opp .hpnum{color:var(--steel)}
+.rounddot{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-align:center;white-space:nowrap}
+.rounddot b{color:var(--ink);font-size:15px;display:block;margin-bottom:2px}
+
+/* ---------- question ---------- */
+.card{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--hair);
+  border-radius:16px;padding:26px 28px}
+.qmeta{display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  border:1px solid var(--hair-lit);color:var(--muted);padding:3px 9px;border-radius:99px}
+.chip.hot{color:var(--brass);border-color:color-mix(in srgb,var(--brass) 45%,var(--hair))}
+.q{font-family:var(--serif);font-size:clamp(20px,3.1vw,27px);line-height:1.34;margin:0;
+  letter-spacing:-.005em;text-wrap:balance;color:var(--ink)}
+
+/* ---------- timer ---------- */
+.timer{height:2px;background:var(--hair);border-radius:99px;overflow:hidden;margin-top:22px}
+.timer i{display:block;height:100%;width:100%;background:var(--brass);transform-origin:left}
+.timer.warn i{background:var(--rust)}
+
+/* ---------- input ---------- */
+.entry{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.numwrap{flex:1;min-width:210px;position:relative;display:flex;align-items:center;
+  background:var(--panel-2);border:1px solid var(--hair-lit);border-radius:11px;padding:0 14px}
+.numwrap:focus-within{border-color:var(--brass)}
+input[type=text]{flex:1;background:none;border:none;outline:none;color:var(--ink);
+  font-family:var(--mono);font-size:21px;padding:14px 0;width:100%;font-variant-numeric:tabular-nums}
+input[type=text]::placeholder{color:#3E4E5C}
+.unit{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;white-space:nowrap;padding-left:10px}
+.go{background:var(--brass);color:#1A1206;border:none;border-radius:11px;padding:0 26px;
+  font-family:var(--sans);font-weight:700;font-size:15px;cursor:pointer;letter-spacing:.01em}
+.go:hover{filter:brightness(1.08)}
+.go:disabled{opacity:.35;cursor:not-allowed;filter:none}
+
+/* binary entry */
+.binrow{display:flex;gap:10px;margin-top:18px}
+.bin{flex:1;background:var(--panel-2);border:1px solid var(--hair-lit);color:var(--soft);
+  font-family:var(--sans);font-weight:700;font-size:16px;padding:15px;border-radius:11px;cursor:pointer;letter-spacing:.02em}
+.bin:hover{border-color:var(--hair-lit);color:var(--ink)}
+.bin[aria-pressed="true"]{background:color-mix(in srgb,var(--brass) 16%,var(--panel-2));border-color:var(--brass);color:var(--brass)}
+.confbox{margin-top:16px}
+.conflab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.conflab b{color:var(--brass);font-size:13px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:none;height:20px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--hair-lit);border-radius:99px}
+input[type=range]::-moz-range-track{height:3px;background:var(--hair-lit);border-radius:99px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--brass);margin-top:-6.5px;border:none}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--brass);border:none}
+
+/* ---------- the scale (signature) ---------- */
+.scalewrap{margin-top:4px;opacity:0;transition:opacity .35s;pointer-events:none;height:0;overflow:hidden}
+.scalewrap.on{opacity:1;height:auto;overflow:visible}
+.axislab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0}
+.track{position:relative;height:132px;margin:0 6px}
+.rail{position:absolute;left:0;right:0;top:86px;height:1px;background:var(--hair-lit)}
+.tick{position:absolute;top:80px;width:1px;height:7px;background:var(--hair-lit);transform:translateX(-50%)}
+.ticklab{position:absolute;top:96px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:#4A5A68;white-space:nowrap}
+
+.pin{position:absolute;top:0;transform:translateX(-50%);transition:left .9s cubic-bezier(.16,.9,.3,1);pointer-events:none}
+.pin .stem{position:absolute;left:50%;width:1px;background:currentColor;opacity:.45;transform:translateX(-50%)}
+.pin .dot{position:absolute;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+.pin .tag{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:6px;
+  background:var(--panel);border:1px solid currentColor}
+
+/* you */
+.pin-you{color:var(--brass);opacity:0}
+.pin-you .stem{top:52px;height:34px}
+.pin-you .dot{top:86px;width:9px;height:9px;background:var(--brass);box-shadow:0 0 0 4px color-mix(in srgb,var(--brass) 22%,transparent)}
+.pin-you .tag{top:28px}
+/* opponent */
+.pin-opp{color:var(--steel);opacity:0}
+.pin-opp .stem{top:96px;height:26px}
+.pin-opp .dot{top:86px;width:9px;height:9px;background:var(--steel);box-shadow:0 0 0 4px color-mix(in srgb,var(--steel) 22%,transparent)}
+.pin-opp .tag{top:120px}
+.pin.in{opacity:1}
+
+/* the plumb bob — truth drops from above */
+.truth{position:absolute;top:0;transform:translateX(-50%);color:var(--bone);opacity:0}
+.truth .line{position:absolute;left:50%;top:0;width:1px;height:86px;background:var(--bone);opacity:.5;transform:translateX(-50%)}
+.truth .bob{position:absolute;left:50%;top:86px;width:0;height:0;transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--bone);box-shadow:0 0 18px 3px color-mix(in srgb,var(--bone) 40%,transparent)}
+.truth .tag{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);white-space:nowrap;
+  font-family:var(--mono);font-size:12px;font-weight:700;color:#141A12;background:var(--bone);
+  padding:4px 10px;border-radius:6px;letter-spacing:.02em}
+.truth.drop{animation:plumb .62s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes plumb{
+  0%{opacity:0;transform:translateX(-50%) translateY(-70px)}
+  60%{opacity:1}
+  100%{opacity:1;transform:translateX(-50%) translateY(0)}
+}
+.truth.drop .bob{animation:bob .62s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes bob{to{width:11px;height:11px}}
+.flash{position:absolute;left:0;right:0;top:86px;height:1px;background:var(--bone);opacity:0}
+.flash.hit{animation:fl .55s ease-out}
+@keyframes fl{0%{opacity:.9;box-shadow:0 0 22px 5px var(--bone)}100%{opacity:0}}
+
+/* gap bars */
+.gap{position:absolute;top:86px;height:2px;opacity:0;transition:opacity .3s}
+.gap.on{opacity:.55}
+.gap-you{background:var(--brass)}
+.gap-opp{background:var(--steel)}
+
+/* ---------- result strip ---------- */
+.result{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:6px;
+  opacity:0;transition:opacity .4s}
+.result.on{opacity:1}
+.sc{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sc .n{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.sc .l{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.sc.you .n{color:var(--brass)} .sc.opp{text-align:right} .sc.opp .n{color:var(--steel)}
+.dmg{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-align:center;color:var(--muted);white-space:nowrap}
+.dmg b{display:block;font-size:19px;margin-bottom:1px}
+.dmg.to-opp b{color:var(--moss)} .dmg.to-you b{color:var(--rust)}
+
+.why{margin-top:18px;padding-top:18px;border-top:1px solid var(--hair);font-family:var(--serif);
+  font-size:15.5px;line-height:1.6;color:var(--soft);opacity:0;transition:opacity .4s}
+.why.on{opacity:1}
+.why b{color:var(--ink);font-weight:600}
+
+/* ---------- end card ---------- */
+.endcard{text-align:center;padding:40px 28px}
+.verdict{font-family:var(--sans);font-weight:800;font-size:clamp(30px,6vw,46px);letter-spacing:-.03em;margin:0 0 6px}
+.verdict.win{color:var(--brass)} .verdict.loss{color:var(--steel)}
+.sub{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sharegrid{display:flex;justify-content:center;gap:5px;margin:28px 0 8px;flex-wrap:wrap}
+.sq{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;border:1px solid var(--hair-lit);color:var(--muted)}
+.sq.w{background:color-mix(in srgb,var(--brass) 20%,transparent);border-color:var(--brass);color:var(--brass)}
+.sq.l{background:color-mix(in srgb,var(--steel) 16%,transparent);border-color:var(--steel);color:var(--steel)}
+.foot{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.1em;margin-top:20px}
+
+.actions{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.ghost{background:none;border:1px solid var(--hair-lit);color:var(--soft);border-radius:11px;
+  padding:13px 24px;font-family:var(--sans);font-weight:600;font-size:14.5px;cursor:pointer}
+.ghost:hover{border-color:var(--brass);color:var(--brass)}
+
+.note{font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--muted);
+  letter-spacing:.04em;border-top:1px solid var(--hair);padding-top:18px}
+.note b{color:var(--soft)}
+
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+@media(max-width:560px){
+  .track{height:126px}
+  .entry{flex-direction:column}
+  .go{padding:15px}
+}
+</style>
+
+<div class="stage">
+
+  <div class="chrome">
+    <span class="mark">◈ <b>PLUMBLINE</b></span>
+    <span class="sp"></span>
+    <span class="mode" id="modeLab">Blitz · 5 rounds</span>
+    <button class="snd" id="sndBtn" aria-pressed="true">♪ Sound</button>
+  </div>
+
+  <div class="vitals">
+    <div class="side-you">
+      <div class="who">You</div>
+      <div class="hp"><i id="hpYou"></i></div>
+      <div class="hpnum" id="hpYouN">10,000</div>
+    </div>
+    <div class="rounddot"><b id="rNum">1</b>of 5</div>
+    <div class="side-opp">
+      <div class="who">Opponent · Vega</div>
+      <div class="hp"><i id="hpOpp"></i></div>
+      <div class="hpnum" id="hpOppN">10,000</div>
+    </div>
+  </div>
+
+  <div class="card" id="board"></div>
+
+  <p class="note">
+    <b>Prototype.</b> The reveal is the point — watch the plumb bob drop onto the log scale.
+    Opponent is scripted. Real build: Next.js + Motion + Supabase Realtime.
+  </p>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const ROUNDS=[
+  {type:'fermi',tier:2,tag:'Arithmetic chain',
+   q:'How many litres of drinking water does one person consume over a 75-year lifetime?',
+   unit:'litres',answer:55000,
+   why:'About <b>2 litres a day × 365 × 75 ≈ 55,000 litres</b>. The surprise is how small that is — a lifetime of drinking is a tank, not a lake.',
+   oppErr:1.15},
+  {type:'fermi',tier:2,tag:'Arithmetic chain',
+   q:'What is the combined mass of every living human on Earth, in tonnes?',
+   unit:'tonnes',answer:500000000,
+   why:'<b>8.1 billion people × ~62 kg</b> average = 5×10¹¹ kg = 500 million tonnes. Most people overshoot by forgetting children pull the average down.',
+   oppErr:-0.18},
+  {type:'binary',tier:3,tag:'Trend chain',
+   q:'Has more than half of all the concrete ever produced by humanity been poured since the year 2000?',
+   answerBool:true,
+   why:'<b>Yes.</b> China poured more concrete in 2011–2013 than the United States did in the entire 20th century. When growth accelerates, the recent slice dominates the whole.',
+   oppBool:true,oppConf:.62},
+  {type:'fermi',tier:2,tag:'Arithmetic chain',
+   q:'How many steps would an average adult take to walk once around the Earth’s equator?',
+   unit:'steps',answer:53000000,
+   why:'<b>40,075 km ÷ 0.75 m per step ≈ 53 million.</b> Two inputs, and you can estimate one of them by pacing your own hallway.',
+   oppErr:.55},
+  {type:'binary',tier:2,tag:'Trend chain',
+   q:'If you stacked 1 billion sheets of standard printer paper, would the stack reach higher than the International Space Station’s orbit?',
+   answerBool:false,
+   why:'<b>No.</b> A sheet is 0.1 mm, so a billion of them is 100 km — that is the edge of space, and still four times short of the ISS at 400 km.',
+   oppBool:true,oppConf:.86}
+];
+
+const MAXHP=10000;
+let hpYou=MAXHP,hpOpp=MAXHP,idx=0,log=[],locked=false,timerId=null,soundOn=true;
+
+/* ============================================================
+   SOUND — tiny Web Audio synth, no assets
+   ============================================================ */
+let ac=null;
+const actx=()=>{ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } return ac; };
+function blip(freq,dur,type,vol,slideTo){
+  if(!soundOn)return; const c=actx(); if(!c)return;
+  const o=c.createOscillator(),g=c.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,c.currentTime);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,c.currentTime+dur);
+  g.gain.setValueAtTime(0,c.currentTime);
+  g.gain.linearRampToValueAtTime(vol||.16,c.currentTime+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur+.02);
+}
+const sTick =()=>blip(1500,.03,'square',.03);
+const sSlide=()=>blip(420,.12,'sine',.07,620);
+const sDrop =()=>{blip(150,.5,'sine',.3,44); setTimeout(()=>blip(2400,.05,'triangle',.09),20);};
+const sHit  =()=>blip(90,.28,'sawtooth',.13,50);
+const sWin  =()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.3,'triangle',.11),i*80));};
+const sLose =()=>{[440,370,294].forEach((f,i)=>setTimeout(()=>blip(f,.4,'sine',.11),i*110));};
+
+/* ============================================================
+   SCORING — the real engine, no AI anywhere in it
+   ============================================================ */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fermiScore(guess,answer){
+  if(!(guess>0))return 0;
+  const err=Math.abs(Math.log10(guess)-Math.log10(answer));
+  return Math.round(5000*Math.exp(-err));
+}
+function brierScore(pYes,outcome){           // outcome 1 = YES is true
+  const b=Math.pow(pYes-outcome,2);
+  return Math.round(5000*(1-2*b));           // may go negative — confidently wrong hurts
+}
+const multiplier=r=>r<2?1:(r<4?1.5:2);
+
+/* ============================================================
+   FORMATTING
+   ============================================================ */
+function compact(n){
+  const a=Math.abs(n);
+  if(a>=1e12)return trim(n/1e12)+'T';
+  if(a>=1e9) return trim(n/1e9)+'B';
+  if(a>=1e6) return trim(n/1e6)+'M';
+  if(a>=1e3) return trim(n/1e3)+'K';
+  if(a>=1)   return trim(n);
+  return n.toPrecision(2);
+}
+const trim=x=>{const r=Math.round(x*10)/10;return (r%1===0?r.toFixed(0):r.toFixed(1));};
+const commas=n=>Math.round(n).toLocaleString('en-US');
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const board=$('board');
+
+function paintVitals(){
+  $('hpYou').style.width=clamp(hpYou/MAXHP*100,0,100)+'%';
+  $('hpOpp').style.width=clamp(hpOpp/MAXHP*100,0,100)+'%';
+  $('hpYouN').textContent=commas(Math.max(0,hpYou));
+  $('hpOppN').textContent=commas(Math.max(0,hpOpp));
+  $('rNum').textContent=Math.min(idx+1,ROUNDS.length);
+}
+
+function render(){
+  paintVitals();
+  if(idx>=ROUNDS.length||hpYou<=0||hpOpp<=0){return renderEnd();}
+  const R=ROUNDS[idx];
+  locked=false;
+
+  board.innerHTML=
+    '<div class="qmeta">'+
+      '<span class="chip hot">'+(R.type==='fermi'?'Estimate':'Yes / No + confidence')+'</span>'+
+      '<span class="chip">Tier '+R.tier+'</span>'+
+      '<span class="chip">'+R.tag+'</span>'+
+      '<span class="chip">×'+multiplier(idx)+' damage</span>'+
+    '</div>'+
+    '<p class="q">'+R.q+'</p>'+
+    '<div class="timer" id="tw"><i id="tbar"></i></div>'+
+    (R.type==='fermi'
+      ? '<div class="entry">'+
+          '<label class="numwrap"><input type="text" id="ans" inputmode="decimal" autocomplete="off" placeholder="your estimate">'+
+          '<span class="unit">'+R.unit+'</span></label>'+
+          '<button class="go" id="lock" disabled>Lock in</button>'+
+        '</div>'
+      : '<div class="binrow">'+
+          '<button class="bin" id="bYes" aria-pressed="false">YES</button>'+
+          '<button class="bin" id="bNo"  aria-pressed="false">NO</button>'+
+        '</div>'+
+        '<div class="confbox">'+
+          '<div class="conflab"><span>How sure are you?</span><b id="cv">75%</b></div>'+
+          '<input type="range" id="conf" min="50" max="99" value="75">'+
+        '</div>'+
+        '<div class="entry"><button class="go" id="lock" style="flex:1" disabled>Lock in</button></div>')+
+    '<div class="scalewrap" id="sw">'+
+      '<div class="track" id="track">'+
+        '<div class="rail"></div><div class="flash" id="flash"></div>'+
+        '<div class="gap gap-you" id="gapYou"></div>'+
+        '<div class="gap gap-opp" id="gapOpp"></div>'+
+      '</div>'+
+      '<div class="axislab"><span id="axL"></span><span id="axR"></span></div>'+
+    '</div>'+
+    '<div class="result" id="res"></div>'+
+    '<div class="why" id="why">'+R.why+'</div>';
+
+  R.type==='fermi'?wireFermi(R):wireBinary(R);
+  startTimer();
+}
+
+function wireFermi(R){
+  const inp=$('ans'),btn=$('lock');
+  inp.addEventListener('input',()=>{ btn.disabled=!(parseFloat(inp.value.replace(/[, ]/g,''))>0); });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!btn.disabled)submitFermi(R); });
+  btn.addEventListener('click',()=>submitFermi(R));
+  setTimeout(()=>inp.focus(),60);
+}
+function wireBinary(R){
+  let choice=null; const btn=$('lock');
+  const set=v=>{choice=v;
+    $('bYes').setAttribute('aria-pressed',v==='yes');
+    $('bNo').setAttribute('aria-pressed',v==='no');
+    btn.disabled=false; sTick();};
+  $('bYes').addEventListener('click',()=>set('yes'));
+  $('bNo').addEventListener('click',()=>set('no'));
+  $('conf').addEventListener('input',e=>{$('cv').textContent=e.target.value+'%';});
+  btn.addEventListener('click',()=>{ if(choice)submitBinary(R,choice,+$('conf').value/100); });
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+  const bar=$('tbar'),wrap=$('tw'); if(!bar)return;
+  const LIMIT=25000; let t0=performance.now();
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    if(locked){clearInterval(timerId);return;}
+    const el=performance.now()-t0, left=Math.max(0,1-el/LIMIT);
+    bar.style.transform='scaleX('+left+')';
+    if(left<.3)wrap.classList.add('warn');
+    if(left<=0){clearInterval(timerId); autoSubmit();}
+  },50);
+}
+function autoSubmit(){
+  const R=ROUNDS[idx]; if(locked)return;
+  if(R.type==='fermi'){
+    const v=parseFloat(($('ans')||{}).value?.replace(/[, ]/g,'')||'0');
+    submitFermi(R, v>0?v:null);
+  }else submitBinary(R,'yes',.5);
+}
+
+/* ============================================================
+   THE REVEAL
+   ============================================================ */
+function submitFermi(R,forced){
+  if(locked)return; locked=true; clearInterval(timerId);
+  const raw=forced!==undefined?forced:parseFloat($('ans').value.replace(/[, ]/g,''));
+  const you=raw&&raw>0?raw:R.answer/1e4;
+  const opp=R.answer*Math.pow(10,R.oppErr);
+
+  const lo=Math.log10(R.answer)-3, span=6;
+  const pos=v=>clamp((Math.log10(Math.max(v,1e-9))-lo)/span*100,1.5,98.5);
+
+  buildAxis(R,lo,span);
+  reveal({
+    posYou:pos(you), posOpp:pos(opp), posT:pos(R.answer),
+    tagYou:compact(you), tagOpp:compact(opp), tagT:compact(R.answer)+' '+R.unit,
+    scYou:fermiScore(you,R.answer), scOpp:fermiScore(opp,R.answer)
+  });
+}
+
+function submitBinary(R,choice,conf){
+  if(locked)return; locked=true; clearInterval(timerId);
+  const pYou = choice==='yes'?conf:1-conf;
+  const pOpp = R.oppBool?R.oppConf:1-R.oppConf;
+  const out  = R.answerBool?1:0;
+
+  $('axL').textContent='Certainly NO'; $('axR').textContent='Certainly YES';
+  const track=$('track');
+  [0,25,50,75,100].forEach(p=>{
+    const t=document.createElement('div'); t.className='tick'; t.style.left=p+'%'; track.appendChild(t);
+    const l=document.createElement('div'); l.className='ticklab'; l.style.left=p+'%'; l.textContent=p+'%'; track.appendChild(l);
+  });
+
+  reveal({
+    posYou:clamp(pYou*100,1.5,98.5), posOpp:clamp(pOpp*100,1.5,98.5), posT:out?98.5:1.5,
+    tagYou:Math.round(pYou*100)+'% yes', tagOpp:Math.round(pOpp*100)+'% yes',
+    tagT:R.answerBool?'YES':'NO',
+    scYou:brierScore(pYou,out), scOpp:brierScore(pOpp,out)
+  });
+}
+
+function buildAxis(R,lo,span){
+  const track=$('track');
+  for(let k=Math.ceil(lo);k<=Math.floor(lo+span);k++){
+    const p=(k-lo)/span*100;
+    const t=document.createElement('div'); t.className='tick'; t.style.left=p+'%'; track.appendChild(t);
+    const l=document.createElement('div'); l.className='ticklab'; l.style.left=p+'%';
+    l.textContent=compact(Math.pow(10,k)); track.appendChild(l);
+  }
+  $('axL').textContent='lower'; $('axR').textContent='higher';
+}
+
+function reveal(o){
+  const track=$('track');
+  $('sw').classList.add('on');
+
+  const mk=(cls,tag)=>{
+    const d=document.createElement('div');
+    d.className='pin '+cls;
+    d.innerHTML='<div class="stem"></div><div class="dot"></div><div class="tag">'+tag+'</div>';
+    d.style.left='50%'; track.appendChild(d); return d;
+  };
+  const pY=mk('pin-you',o.tagYou), pO=mk('pin-opp',o.tagOpp);
+
+  const T=document.createElement('div');
+  T.className='truth';
+  T.innerHTML='<div class="line"></div><div class="bob"></div><div class="tag">'+o.tagT+'</div>';
+  T.style.left=o.posT+'%'; track.appendChild(T);
+
+  // choreography
+  setTimeout(()=>{ pY.classList.add('in'); pY.style.left=o.posYou+'%'; sSlide(); },140);
+  setTimeout(()=>{ pO.classList.add('in'); pO.style.left=o.posOpp+'%'; sSlide(); },560);
+
+  setTimeout(()=>{ T.classList.add('drop'); sDrop(); },1180);
+  setTimeout(()=>{ $('flash').classList.add('hit'); drawGaps(o); },1720);
+
+  setTimeout(()=>{ showScores(o); },2150);
+  setTimeout(()=>{ applyDamage(o); },2600);
+}
+
+function drawGaps(o){
+  const g1=$('gapYou'),g2=$('gapOpp');
+  const a=Math.min(o.posYou,o.posT), b=Math.max(o.posYou,o.posT);
+  g1.style.left=a+'%'; g1.style.width=(b-a)+'%'; g1.classList.add('on');
+  const c=Math.min(o.posOpp,o.posT), d=Math.max(o.posOpp,o.posT);
+  g2.style.left=c+'%'; g2.style.width=(d-c)+'%'; g2.classList.add('on');
+}
+
+function showScores(o){
+  const r=$('res');
+  const dmg=Math.round(Math.abs(o.scYou-o.scOpp)*multiplier(idx));
+  const toOpp=o.scYou>o.scOpp;
+  r.innerHTML=
+    '<div class="sc you"><div class="n">'+commas(o.scYou)+'</div><div class="l">your score</div></div>'+
+    '<div class="dmg '+(toOpp?'to-opp':'to-you')+'"><b>'+(toOpp?'−':'−')+commas(dmg)+'</b>'+
+      (toOpp?'dealt to Vega':'you took')+'</div>'+
+    '<div class="sc opp"><div class="n">'+commas(o.scOpp)+'</div><div class="l">Vega</div></div>';
+  r.classList.add('on'); $('why').classList.add('on');
+  o._dmg=dmg; o._toOpp=toOpp;
+}
+
+function applyDamage(o){
+  sHit();
+  if(o._toOpp)hpOpp-=o._dmg; else hpYou-=o._dmg;
+  log.push(o._toOpp?'w':'l');
+  paintVitals();
+  setTimeout(()=>{
+    const done=(idx>=ROUNDS.length-1)||hpYou<=0||hpOpp<=0;
+    const b=document.createElement('div');
+    b.className='actions';
+    b.innerHTML='<button class="ghost" id="next">'+(done?'See result':'Next round →')+'</button>';
+    board.appendChild(b);
+    $('next').addEventListener('click',()=>{ idx++; render(); });
+    $('next').focus();
+  },700);
+}
+
+/* ============================================================
+   END
+   ============================================================ */
+function renderEnd(){
+  const won=hpYou>hpOpp;
+  won?sWin():sLose();
+  board.className='card endcard';
+  board.innerHTML=
+    '<h2 class="verdict '+(won?'win':'loss')+'">'+(won?'Victory':'Defeat')+'</h2>'+
+    '<div class="sub">Blitz · '+log.length+' rounds · '+commas(Math.max(0,hpYou))+' HP remaining</div>'+
+    '<div class="sharegrid">'+
+      log.map((x,i)=>'<div class="sq '+x+'">'+(i+1)+'</div>').join('')+
+    '</div>'+
+    '<div class="sub" style="letter-spacing:.06em">'+log.filter(x=>x==='w').length+' rounds won of '+log.length+'</div>'+
+    '<div class="foot">plumbline · the game that proves you can think</div>'+
+    '<div class="actions"><button class="ghost" id="again">Play again</button></div>';
+  $('again').addEventListener('click',()=>{
+    hpYou=hpOpp=MAXHP; idx=0; log=[]; board.className='card'; render();
+  });
+}
+
+/* sound toggle */
+$('sndBtn').addEventListener('click',e=>{
+  soundOn=!soundOn; e.currentTarget.setAttribute('aria-pressed',soundOn);
+  e.currentTarget.textContent=soundOn?'♪ Sound':'♪ Muted';
+  if(soundOn)sTick();
+});
+
+render();
+</script>

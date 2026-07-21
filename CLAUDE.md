@@ -1,0 +1,131 @@
+# Plumbline
+
+## What this is
+
+A web-first 1v1 duel game for reasoning and estimation — "GeoGuessr, but for how you think."
+Two players get the same question, estimate an answer, and are scored on how close their
+reasoning got them. Ranked ladder, hidden-until-earned rating, shareable result card.
+
+Working name only. Easily renamed.
+
+## Core product decisions (locked)
+
+- **V1 = Rationality Duel only.** Numeric/Fermi estimates + yes-no-with-confidence. Nothing else.
+- **V1 scoring uses NO AI.** Log-scale error for Fermi, Brier score for binary. Closed-form,
+  deterministic, sub-millisecond, free, auditable in front of the player. This is deliberate:
+  a ranked ladder must never be disputable as "the AI graded me wrong."
+- **Embeddings are Phase 2+**, only for free-text answers, and free-text launches **unranked**.
+- **EQ / video mode is out of scope** for beta. If it ever ships it's a casual plurality mode
+  ("what did most players say?"), never a scored ladder — no defensible ground truth.
+- **Never claim to measure or improve IQ.** Frame as a skill you climb. Lumosity paid $2M to
+  the FTC for the other framing. Language: "sharp thinking", "calibration", "good judgment".
+- **Monetization: subscription-led** (~$5/mo) gating the ranked ladder. Free tier keeps the
+  daily challenge + casual duels forever. Ads are a free-tier-only, at-scale afterthought.
+  Never take away something that was free.
+
+## The fairness rule (non-negotiable)
+
+A question may not enter the **ranked** pool unless it has:
+1. An answer value, AND
+2. A defensible `accept_range`, AND
+3. A real, checked `source_url`, AND
+4. `verified: true` set by a human who checked the source.
+
+One viral "this question was rigged" moment attacks the premise of a reasoning-branded
+product, not just a feature. Fairness is existential here, not a nice-to-have.
+
+## The derivation rule (the editorial standard for the rationality mode)
+
+Derived from Gustav's review of seed batch 01, 2026-07-21. This is the primary accept/reject
+test for any rationality-mode question.
+
+> **Every input must be common knowledge or player-estimable. If the answer hinges on one
+> specific memorized magnitude, reject it.**
+
+Test to apply: *could a sharp person who knows nothing about this particular topic build a
+chain of reasoning to within an order of magnitude?* If no → reject.
+
+- **PASS** — total mass of all humans (population × average body mass), litres of drinking
+  water in a lifetime (L/day × days), mass of water in a pool (volume × density), paint to
+  cover a surface (area ÷ coverage per litre). Every input is knowable or estimable, and the
+  answer is the product of a chain. The skill is building the chain and not dropping a link.
+- **FAIL** — trees on Earth (3 trillion), ants on Earth (2×10¹⁶), McDonald's locations
+  (42,000), cars in the world (1.5bn), cells in a body, metres of DNA per cell. There is no
+  chain to these. You either memorized the magnitude or you guess blind, and the "reasoning"
+  is theatre. **This is trivia wearing a lab coat** — the exact failure the research flagged
+  as fatal to a reasoning-branded ladder.
+
+Fact-anchored questions are not worthless — they belong in the **common-knowledge mode**
+(a separate ladder, Phase 3+), never in the rationality ladder.
+
+### The two legal archetypes
+
+Both satisfy the derivation rule; they differ in the *kind* of chain.
+
+1. **Arithmetic chain** — multiply/divide known or estimable quantities without dropping a
+   link. (Lifetime drinking water, total human mass, paint to cover a surface.) The skill is
+   carrying the unit chain to the end.
+2. **Structural / trend chain** — reason about the *shape* of a system or of history rather
+   than compute. (`binary-010`, concrete poured since 2000: accelerating growth means the
+   recent slice dominates the whole.) Inputs are still non-memorized — "China built
+   enormously", "urbanisation compounds" — so the rule holds. Gustav rates this archetype
+   highest: "way more out of the box... requires weird estimation thinking."
+
+Strongest questions in archetype 2 are ones where the acceleration intuition is a **trap**.
+Canonical example: *are more than half of all humans who ever lived alive today?* Answer is
+**no** (~7%). It punishes pattern-matching and rewards actual reasoning.
+
+### Generation constraints (hard requirements, not preferences)
+
+- **Global by default.** Seed batch 01 was heavily US-centric (LA, Texas/Manhattan, McDonald's,
+  Empire State, Chicago, Grand Canyon). On a global ladder this hands American players an
+  unearned edge on a game that claims to measure reasoning. Use worldwide referents; prefer
+  landmarks with published metric dimensions.
+- **Template diversity is a generation constraint.** Batch 01 used "how many people fit inside
+  X" three times and it read as stale by the third. A bank of 1,000 that is really 12 templates
+  × 80 reskins dies of repetition — this is how HQ Trivia went.
+- **Both "closer to" endpoints must be unambiguous.** See `binary-012` below.
+
+### Corollary: good question ≠ verifiable answer
+
+These are two independent gates. `fermi-020` (paint on the Empire State Building) is an
+excellent question by the derivation rule — pure chain, un-googleable, real geometry — and
+still fails, because no authoritative source publishes the building's facade area. When a
+question passes gate one and fails gate two, **keep the shape and swap the target** to
+something with published dimensions.
+
+## Anti-cheat posture
+
+An LLM is good at Fermi estimation. Question design cannot defeat this — a model derives as
+well as it recalls. The defence is time, not cleverness.
+
+- **Short round timers (15–25s) are the primary anti-cheat.** Copy → paste → read → type back
+  costs ~15–20s. Make the round shorter than the cheat loop. This also happens to be the
+  product fantasy: snap judgment under pressure.
+- **Symmetry helps.** Both players get the same question at the same instant; cheating only
+  wins if the opponent isn't.
+- **Statistical detection at high ranks** (Phase 5+). Consistently near-perfect calibration
+  across many orders of magnitude, delivered fast, is itself a signal.
+- **Casual runs on good faith; ranked is defended.** Chess.com staffs a whole anti-cheat team
+  and still fights this daily. Ranked needs to be *credible*, not perfect.
+
+## Conventions
+
+- Difficulty tiers exist for **morale, not fairness** — both duellists get the same question,
+  so a brutal question is symmetric. Tiering stops beginners feeling stupid and churning.
+- Fermi "correct answer" always means **a sourced value plus an accepted band**, never a
+  single exact number.
+- Every question stores a `reasoning` field — shown after the round. Losing must read as
+  "you anchored too high", never as "you are dumb."
+
+## Stack
+
+- Next.js + TypeScript, deployed on Vercel
+- Supabase — Postgres, auth, realtime (realtime drives the duel loop)
+- Both on free tiers through beta; target infra cost through beta is $0
+
+## How to run
+
+Nothing to run yet — currently at Phase 0 (question pipeline validation).
+To review questions: open `tools/review.html` in a browser, load a batch from
+`content/questions/`, export the reviewed file.

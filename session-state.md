@@ -1,0 +1,330 @@
+# Session State
+
+Last updated: 2026-07-21 (late evening — arena concept done, flicker bug open)
+Branch: main (git initialized, no commits yet)
+
+## ⇒ START HERE (next session pick-up)
+
+**Where we are:** the arena VISUAL CONCEPT is done and Gustav-approved. It is a
+concept prototype with SCRIPTED FAKE PLAYERS (glowing cells, not characters), no game
+logic, no input, no networking. The look/feel/spatial-model is locked; the actual game
+is not built yet.
+
+**Two things to do next, in order:**
+
+1. **FIX THE FLICKER BUG (do first — it's blocking).** On Gustav's Windows 11 machine the
+   arena flickers a near-fullscreen BLACK SQUARE for ~0.1s intermittently. Diagnosis below.
+   Instrumentation is already in `arena/main.js` (context-loss listeners + frame-stall log):
+   when it recurs, Gustav opens Chrome F12 → Console and reads the `[arena]` line:
+   - `WebGL context LOST` → machine/driver cause (dual-GPU switch, stale driver, TDR reset)
+   - `frame stall: X.XXs` → the app itself hitched → scene-code cause
+   That one word decides the fix. NOTE: a completed research workflow on this returned NOTHING
+   (all agents hit the usage limit). Do NOT re-run a multi-agent workflow for this — Gustav
+   explicitly said it drains too much usage. Diagnose from the console line + the notes below.
+2. **CHARACTERS.** Gustav makes a Ready Player Me avatar (free, readyplayer.me, full-body),
+   sends the `.glb`/URL → load in Three.js → Mixamo clips (idle/walk/knockback/fall) → the
+   lit-cell paths become actual figures. This is the step that turns the demo into the game.
+
+### The flicker bug — what's known (2026-07-21)
+
+- **Baseline symptom:** intermittent ~0.1s near-fullscreen black flash while viewing/orbiting.
+- **A bad fix made it WORSE, now REVERTED:** setting `EffectComposer` renderTarget1/2.samples=4
+  (offscreen MSAA) caused full black screens for 3+ SECONDS = almost certainly Windows TDR
+  driver resets from the added GPU bandwidth. That change is reverted; do NOT reintroduce
+  MSAA-on-composer-target on this machine.
+- **Leading baseline causes (unconfirmed, ranked):**
+  1. TWO copies rendering at once — during the session both the Chrome tab AND the desktop
+     app's embedded Chromium pane ran the same heavy scene on one GPU. The preview pane copy
+     is now closed. This alone may have been it.
+  2. Dozens of Vite hot-reloads each spawning a fresh WebGL context (Chrome kills oldest) —
+     a dev-only artifact, gone in normal use.
+  3. Dual-GPU laptop (Intel iGPU + discrete) switching adapters mid-frame — check
+     `chrome://gpu`; if two GPUs, pin Chrome to one via Windows Graphics settings.
+  4. Stale GPU driver + Chrome compositor under bloom load.
+- **Cheap code-side hardening not yet tried if it persists:** lower `UnrealBloomPass` cost or
+  DPR cap; guard the floor ShaderMaterial against NaN (fwidth edge cases); confirm no per-frame
+  material recompiles. Try these only if the console says `frame stall`, not `context LOST`.
+- Fixes already applied and kept: `frustumCulled=false` on the crowd + shard InstancedMeshes
+  (they could blink out when arena center left the frustum); shards shrunk/pushed deeper.
+
+## MAJOR PIVOT — visual direction is now the 3D light colosseum
+
+Gustav rejected both 2D prototypes ("standard AI slop") and the BOB & WIRE flat direction.
+Reference he supplied: GeoGuessr's 3D-avatar + glossy game-UI XP screen. The build that
+finally landed: a procedural Three.js floating arena — **he approved it enthusiastically.**
+
+Live prototype: `arena/` — Vite + Three.js. Run: `npm run dev --prefix arena` (port 5173,
+launch.json name "arena"). All procedural, zero art assets, ~700 lines.
+
+**The arena:** floating platform in a violet void, grid floor, three stepped crowd tiers
+(~2,700 instanced silhouettes, twinkling phone lights, deliberate empty seats), a 360° LED
+ribbon board between tiers 1–2 (canvas texture, scrolling player names — future ad space),
+a banderoll band between tiers 2–3, floodlight masts, halo rings, light beams, dust, stars.
+Exposure tuned to Gustav's pick (brighter than my instinct — his call, it works).
+
+**THE SPATIAL MODEL (locked, Gustav's design):**
+- **Truth ALWAYS lands dead center.** The plumb line falls plumb. Fixed, symmetric stage.
+- **The arena floor is an ERROR space, not a value space.** One cell = half an order of
+  magnitude of error. Gustav's insight: a shared value-axis reads as favouring whichever
+  side truth lands on; what matters is the DIFF between players' errors.
+- **You own the west half, opponent the east.** The center blast knocks each player outward
+  into their own half — distance thrown = own error. Gap between the two = round result.
+- **Persistence:** locked answers stay lit (gold = you, steel blue = opponent), truth cells
+  pulse red until the next round wipes. Red is truth-only — magenta was dropped as the
+  opponent colour because bloom made it indistinguishable from red.
+- **Death = knocked past the rim** and falling into the void below the floating island
+  (Gustav's idea). Fatal knockback simply doesn't stop at the edge. Demo: first cycle after
+  load always shows one death fall; ~28% of cycles thereafter.
+- Over/undershoot direction is NOT shown in the arena (only magnitude); it belongs in the
+  HUD (e.g. "truth 55,000 — you said 8,000, 6.9× under"). Optional ▲▼ badge later.
+- Value-line info (actual numbers) lives in HUD + LED ribbon, not floor geometry.
+- **Broadcast camera (locked):** the game is watched fighting-game style, never first-person.
+  Each round the camera cuts to THE SHOT — side-on, you always left, opponent always right,
+  truth column center — holds through blast + tableau (~5s), then releases to free orbit
+  between rounds. Implemented and verified in the demo. Gustav confirmed he understands and
+  approves the model.
+
+**Demo loop (every ~10s):** round wipe → 0.9s hold → red truth column slams center (stands
+~5.5s, slow burn-off) → shockwave ripple → both players blasted outward cell-by-cell →
+marks sit readable until next wipe.
+
+**Next agreed step: characters.** Gustav makes a Ready Player Me avatar (free, readyplayer.me,
+full-body) → load .glb in Three.js → Mixamo clips (walk/idle/knockback/fall) → the lit-cell
+paths become actual figures. RPM avatars use the standard humanoid rig Mixamo targets.
+Blender's role deferred to cosmetics only (custom hats etc. on the head bone). Blender MCP
+bridge currently NOT connected (addon not installed; known Win11+Blender 5.1 timeout issue).
+
+## Earlier session log (2D era — mechanics still canonical, aesthetics superseded)
+
+## What this is
+
+Plumbline — a web-first 1v1 reasoning/estimation duel game. "GeoGuessr, but for how you
+think." Two players get the same question, estimate an answer, and are scored on how close
+their reasoning got them. Ranked ladder, hidden-until-earned rating, shareable result card.
+
+See `CLAUDE.md` for the locked product decisions.
+
+## Session log — 2026-07-21
+
+### Research (completed)
+
+Ran 5 parallel Sonnet research agents covering the market, competitive landscape,
+monetization, competitiveness psychology, and scoring feasibility. Output is a full
+viability brief published as an artifact:
+https://claude.ai/code/artifact/bf901a22-5c5d-49ea-af39-360956f83ea3
+
+Load-bearing conclusions:
+
+- **The niche is real and empty.** Estimation/calibration tools exist (Quantified Intuitions,
+  The Estimation Game, Metaculus, Manifold) but are microscopic — the flagship calibration
+  trainer gets ~90 visitors/month. Nobody has attached a ranked duel + status + streamer loop
+  to estimation. That intersection is the whole opportunity.
+- **The genre monetizes hugely with a competitive status loop** (GeoGuessr ~$45M/yr at ~40%
+  margin; Chess.com ~$150M/yr, 88% subscriptions) and **dies without one** (HQ Trivia, QuizUp —
+  massive engagement, no money model, both dead).
+- **Subscription, not ads.** At small scale subscription earns ~7× more per user. Ads only
+  matter above ~100M MAU. Threshold for "real money" is roughly 100K engaged MAU.
+- **Never claim to measure or improve IQ.** Lumosity paid a $2M FTC settlement for that
+  framing. Elevate survived by rebranding to "cognitive fitness" and avoiding the word.
+- **Biggest risk is distribution/cold-start**, not product. Share-card and watchable duels
+  are core V1 scope, not polish.
+- **Scoring feasibility:** numeric/Fermi and yes-no-with-confidence are GREEN (closed-form,
+  no AI). Free-text is YELLOW (hybrid embedding + LLM judge, launch unranked). EQ/video is
+  RED (no defensible ground truth). Question generation is the permanent bottleneck.
+
+### Decisions locked (by Gustav, this session)
+
+- Platform: **web-first**. Stack: **Next.js + Supabase** (free tiers, $0 infra through beta;
+  no self-run backend — cost was the deciding factor).
+- Monetization to pursue: **subscription-led, ads as a later free-tier-only layer**.
+- **EQ mode dropped from beta** entirely.
+- **Scoring must not depend on AI.** Confirmed this is satisfied: V1 (Fermi + binary) is pure
+  arithmetic — log-scale error and Brier score. Embeddings only arrive with free-text in a
+  later, unranked phase.
+- Every question must have a defined right answer. Refined to: Fermi answers are **a sourced
+  value plus an accepted band**, never a bare number.
+- Difficulty tiers scale with rank — noted this is for **morale, not fairness** (both duellists
+  see the same question, so difficulty is symmetric; tiering exists so beginners don't churn).
+- Question bank target: **~1,000 for beta**, generated then human-approved by Gustav.
+
+### Built this session
+
+```
+plumbline/
+├── CLAUDE.md                          locked product decisions + fairness rule
+├── session-state.md                   this file
+├── .gitignore
+├── content/
+│   ├── SCHEMA.md                      question schema, rules, scoring definitions
+│   └── questions/seed-batch-01.json   32 seed questions
+└── tools/review.html                  zero-dependency review tool (A/R keyboard flow)
+```
+
+- **Question schema** defined: id, type, tier, prompt, unit, answer, accept_range,
+  answer_bool, reasoning, source_note, source_url, verified, status, tags, review_note.
+- **Fairness rule** written into CLAUDE.md: nothing enters the ranked pool without a checked
+  `source_url` and `verified: true`. Draft questions are casual/unranked only.
+- **Seed batch 01**: 32 questions (20 Fermi, 12 binary; tiers 1/2/3 = 8/15/9). Validated —
+  no duplicate IDs, no Fermi answer falling outside its own accept band.
+- **Review tool**: loads a batch, approve/reject/skip by keyboard, captures reject notes,
+  displays live accept rate, exports the reviewed JSON.
+
+### Known caveats
+
+- **All 32 questions are `verified: false` with `source_url: null`.** Answer values were
+  written from model knowledge and have NOT been source-checked. Approving a question means
+  "good question," not "confirmed number" — two separate gates by design.
+- **Three questions were deliberately planted as rejects** to test the review gate, tagged
+  `review-carefully`: `fermi-020` (Empire State paint — facade area is unsourceable),
+  `binary-007` (blue whale tongue vs elephant — answer flips on male vs female elephant),
+  `binary-008` (lungs vs tennis court — contested in the literature, 70 m² vs 100–140 m²).
+
+## Phase 0 results — Fermi half reviewed, 2026-07-21
+
+Gustav reviewed the 20 Fermi questions in chat (convention: no comment = acceptable).
+
+**Rough accept rate: ~30% strong, ~60% usable.** Mid-range → tune generation before scaling.
+This is the good outcome: the tuning target was identified in one batch rather than after 800.
+
+**The finding — the derivation rule.** Every rejected question failed the same way, and it is
+now written into `CLAUDE.md` as the primary editorial standard: inputs must be common
+knowledge or player-estimable; questions hinging on a single memorized magnitude are trivia
+wearing a lab coat and belong in the (later) common-knowledge mode.
+
+- Liked: F-010 (total human mass), F-013 (lifetime drinking water), F-020 (paint), plus the
+  uncommented F-001/002/004. All are chain-of-estimable-inputs questions.
+- Rejected: F-019 (McDonald's, "bad"), F-017 (cars — googleable), F-011 (piano tuners, too
+  specific), and unease about F-005 (ants) / F-006 (trees) / F-007 (DNA) as knowledge-gated.
+- Lukewarm: F-008, F-009, F-012, F-014, F-016, F-018.
+
+**Planted-reject outcome:** Gustav *liked* `fermi-020`, which was flagged as a plant. Both
+were right — it is an excellent question with no defensible answer. This validated the
+two-gate design (good question and verifiable answer are independent) and is now documented
+in CLAUDE.md as a corollary. `binary-007` and `binary-008` not yet reached.
+
+**Anti-cheat raised by Gustav** (prompted by F-017 being trivially googleable). Conclusion
+written into CLAUDE.md: an LLM does Fermi well, so question design cannot defeat cheating —
+short round timers (15–25s) are the primary defence, plus symmetry, high-rank statistical
+detection, and accepting that casual play runs on good faith.
+
+**Still pending:** Gustav is reviewing the 12 binary questions. Assessment offered and
+accepted: the binary/confidence mode may be the *stronger* format — comparison questions
+(e.g. B-004, paper stack vs ISS) draw only on common knowledge, resist search because nobody
+has written that specific comparison down, and score with Brier, which is ungameable.
+
+## Phase 0 results — binary half reviewed, 2026-07-21
+
+**Binary accept rate: ~3 clear keeps of 12, ~50% salvageable. Combined batch ≈ 30% strong.**
+Confirms "tune generation before scaling," now with four concrete levers.
+
+- **Keep:** B-001 (stars vs sand), B-004 (paper stack vs ISS), **B-010 (concrete since 2000 —
+  rated best question in the whole batch)**.
+- **Maybe:** B-002 (LA — but it collapses to one division), B-005 (Texas/Manhattan — works but
+  very US-niche), B-011 (Sun's mass — wants a banded answer, see below).
+- **Reject:** B-003 (gold in oceans — gated on knowing gold dissolves), B-007 (planted; Gustav
+  agreed it is weak, suggested a more obvious contrast e.g. blue whale heart), B-008 (planted;
+  "bad"), B-009 (third "people fit inside X" — template fatigue), B-012 (**broken, see below**).
+
+### B-012 was genuinely defective — not a taste call
+
+`binary-012` (grain of sand closer in mass to a bacterium or a human) is ambiguous *and* had a
+wrong answer key. On a log scale sand sits 9 orders above a bacterium but only 7.8 below a
+human, so it is closer to the **human**; on a linear scale it is obviously closer to the
+bacterium. The shipped answer said "bacterium" while the reasoning text spelled out 7.8 < 9 and
+concluded the opposite. Ambiguous scope + contradictory key is the exact failure mode that
+destroys trust in a ranked ladder. Caught by Gustav reporting confusion. Rule added to
+CLAUDE.md: both endpoints of any "closer to" comparison must be unambiguous.
+
+### New findings written into CLAUDE.md
+
+1. **Two legal archetypes** — arithmetic chains and structural/trend chains. B-010 established
+   the second one; Gustav rates it highest.
+2. **The acceleration trap** — best archetype-2 questions are ones where "recent dominates" is
+   *wrong*. Canonical: "are more than half of all humans who ever lived alive today?" (No, ~7%.)
+3. **Global by default** — batch 01 was heavily US-centric; flagged by Gustav as handing US
+   players an unearned edge. Now a hard generation constraint.
+4. **Template diversity** — a hard constraint, not a preference. Repetition is what killed
+   HQ Trivia.
+
+### Open format proposal: bounded percentage answers
+
+Gustav proposed multiple choice for B-011 (options 3 / 24 / 81 / 99%). Counter-proposed and
+pending his decision: keep the intent but ask for the percentage as a **typed number**, scored
+on error. Preserves the full ordering, removes the 25% guessing floor (guess-luck is variance
+indistinguishable from skill on a ladder), avoids answer-key debate. Cost: one new answer type
+(bounded 0–100, linear or log-odds error rather than log-error) in the scoring engine.
+
+## Duel format — decided 2026-07-21
+
+**Relative-damage HP model, adapted from GeoGuessr Duels.** Both players answer the same
+question simultaneously; the worse answer takes damage equal to the score gap.
+
+- Round score: `5000 × e^(−err)` where `err = |log10(guess) − log10(answer)|`.
+  Spot on 5000 · 1 order off 1839 · 2 orders 677 · 3 orders 249 · 4 orders 92.
+  The curve shape matters: perfect→10×-off costs 3161 points, but 3-orders→4-orders costs
+  only 157. Precision at the top decides duels; flailing at the bottom doesn't differentiate.
+- Damage = score gap × round multiplier (1.0 rounds 1–2, 1.5 rounds 3–4, 2.0 rounds 5+).
+- Binary rounds use Brier and may go **negative** — a confidently wrong answer hands over a
+  huge swing. Intentional: overconfidence is the flaw the game exists to punish.
+
+**Key consequence: relative damage dissolves the difficulty-fairness problem.** A brutal
+question that leaves both players two orders off does almost nothing. You only bleed when the
+opponent reasoned better on the same question at the same moment. Difficulty tiering is now
+purely about whether a round *feels* fun — enforced by the scoring rather than by curation.
+
+**Modes (Gustav chose 10 rounds):**
+- **Standard** — 10 rounds, ~20,000 health. Ranked. Ten rounds is the typical length; death
+  before round 10 is real but uncommon. Health bar for feel, round count for measurement.
+- **Blitz** — 5 rounds, ~10,000 health. Quick/casual.
+
+## Post-MVP candidate: the skip ("safe") mechanic
+
+Gustav's idea, explicitly flagged as not-for-initial-build. Bail on a question and take a
+fixed damage amount instead of playing it.
+
+**Why it fits:** recognising that you have no basis for an estimate *is* the skill — knowing
+what you don't know is metacognition, the purest form of what the game claims to measure. It
+is thematically load-bearing, not merely a comfort feature.
+
+**The calibration that decides it:** set the cost at roughly the **median damage of a bad
+round** (~2,000). Cheaper and skipping becomes the dominant strategy and the game turns into
+a skip-management puzzle; more expensive and nobody uses it. At the median it functions as
+**insurance, not escape** — expected damage unchanged, tail risk capped. Limit to 1–2 per
+duel so it stays a moment rather than a habit.
+
+**Deeper variant for later — range answers.** Let players submit `[low, high]` instead of a
+point estimate: narrow range = high reward / high risk, wide range = guaranteed small score.
+Continuous "safeing" with no button, and literally how professional calibration training works
+(90% confidence intervals). Makes the real skill legible — good players' ranges contain the
+answer at the rate they claim. **Cost:** slower to enter under a 20s timer and harder to grasp
+in a first game. Verdict: skip button for fast modes, ranges as an advanced/ranked variant.
+
+## Content bottleneck math
+
+At 5 rounds/duel, 1,000 questions = 200 unique duels. A tester doing 5 duels/day burns
+25 questions/day and exhausts the bank in ~40 days. 1k is right for closed beta, thin for
+public launch. Curation is a permanent standing cost, not a launch task.
+
+## Build phases
+
+- **Phase 0 — validate the question pipeline (CURRENT, awaiting Gustav's review).**
+- **Phase 1 — question schema + review tooling.** Done.
+- **Phase 2 — scoring engine.** Pure functions, unit-tested. Log-error + Brier. No AI.
+  Can be built in parallel — has no dependency on the question bank.
+- **Phase 3 — duel loop.** Next.js + Supabase realtime, matchmaking, rounds, hidden rating.
+- **Phase 4 — share card + spectator view.** The distribution engine.
+
+## What comes next
+
+1. Gustav reviews seed batch 01 and reports the accept rate + what he rejected and why.
+   - 60%+ → scale toward 1,000 questions
+   - 35–60% → tune generation first
+   - under 35% → generation approach is wrong, fix before producing more
+2. Source-verify approved questions (`verified: true`) before any ranked use.
+3. Build the scoring engine (Phase 2).
+
+## Open questions
+
+- Final product name ("plumbline" is a working name).
+- Duel format: rounds per duel, timer length, HP-style or cumulative points.
+- Whether the daily challenge (free-tier funnel) ships with V1 or immediately after.
