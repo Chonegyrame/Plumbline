@@ -128,7 +128,8 @@ const floorUniforms = {
       varying vec3 vW;
 
       float gridLine(vec2 c){
-        vec2 g = abs(fract(c - 0.5) - 0.5) / fwidth(c);
+        // guard fwidth against 0 → 0.0/0.0 = NaN, which the bloom pass would spray fullscreen
+        vec2 g = abs(fract(c - 0.5) - 0.5) / max(fwidth(c), vec2(1e-5));
         return 1.0 - min(min(g.x, g.y), 1.0);
       }
 
@@ -186,6 +187,9 @@ const floorUniforms = {
           + gold * 0.05 * exp(-r * r / 40.0);
 
         float alpha = 1.0 - smoothstep(20.4, 22.0, r);
+        // sanitize before the bloom pass: zero any NaN (self-inequality is true only for NaN), cap Inf
+        col = mix(col, vec3(0.0), vec3(notEqual(col, col)));
+        col = clamp(col, 0.0, 32.0);
         gl_FragColor = vec4(col, alpha);
       }`
   });
@@ -506,9 +510,10 @@ const beamMat = (color, opacity) => new THREE.ShaderMaterial({
     uniform vec3 uColor; uniform float uOpacity;
     varying float vY; varying vec3 vN; varying vec3 vV;
     void main(){
-      float fade = pow(1.0 - vY, 1.7);
-      float fres = pow(1.0 - abs(dot(normalize(vV), normalize(vN))), 1.1);
-      gl_FragColor = vec4(uColor, fade * (0.3 + 0.7 * fres) * uOpacity);
+      // clamp the pow bases >= 0: float error can push them slightly negative -> pow() = NaN
+      float fade = pow(max(0.0, 1.0 - vY), 1.7);
+      float fres = pow(max(0.0, 1.0 - abs(dot(normalize(vV), normalize(vN)))), 1.1);
+      gl_FragColor = vec4(uColor, clamp(fade * (0.3 + 0.7 * fres) * uOpacity, 0.0, 1.0));
     }`
 });
 {

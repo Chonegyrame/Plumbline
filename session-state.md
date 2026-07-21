@@ -10,22 +10,26 @@ concept prototype with SCRIPTED FAKE PLAYERS (glowing cells, not characters), no
 logic, no input, no networking. The look/feel/spatial-model is locked; the actual game
 is not built yet.
 
-**Two things to do next, in order:**
+**Next step: CHARACTERS.** Gustav makes a Ready Player Me avatar (free, readyplayer.me,
+full-body), sends the `.glb`/URL → load in Three.js → Mixamo clips (idle/walk/knockback/fall)
+→ the lit-cell paths become actual figures. This is the step that turns the demo into the game.
 
-1. **FIX THE FLICKER BUG (do first — it's blocking).** On Gustav's Windows 11 machine the
-   arena flickers a near-fullscreen BLACK SQUARE for ~0.1s intermittently. Diagnosis below.
-   Instrumentation is already in `arena/main.js` (context-loss listeners + frame-stall log):
-   when it recurs, Gustav opens Chrome F12 → Console and reads the `[arena]` line:
-   - `WebGL context LOST` → machine/driver cause (dual-GPU switch, stale driver, TDR reset)
-   - `frame stall: X.XXs` → the app itself hitched → scene-code cause
-   That one word decides the fix. NOTE: a completed research workflow on this returned NOTHING
-   (all agents hit the usage limit). Do NOT re-run a multi-agent workflow for this — Gustav
-   explicitly said it drains too much usage. Diagnose from the console line + the notes below.
-2. **CHARACTERS.** Gustav makes a Ready Player Me avatar (free, readyplayer.me, full-body),
-   sends the `.glb`/URL → load in Three.js → Mixamo clips (idle/walk/knockback/fall) → the
-   lit-cell paths become actual figures. This is the step that turns the demo into the game.
+**The flicker bug is FIXED (2026-07-22, confirmed on Gustav's machine — "no glitches").** Root
+cause: NaN pixels sprayed fullscreen by the bloom pass. A single NaN fragment from a shader gets
+blurred across the whole frame by UnrealBloomPass for ~one frame, then clears when the view
+shifts — which is why it was intermittent, view-dependent, and SILENT in the console (never a
+`context LOST` or `frame stall`, so the diagnostic split never fired and the research workflow
+found nothing). None of the ranked hypotheses below (two-copies, dual-GPU, driver, TDR) was the
+cause. Two NaN sources found and guarded in `arena/main.js`:
+1. Floor grid shader divided by `fwidth()`, which can be 0 → `0.0/0.0` = NaN. Now `max(fwidth, 1e-5)`.
+2. Beam / truth-column shader did `pow(1.0 - abs(dot(...)), n)` whose base can go slightly negative
+   from float error → `pow(neg, n)` = NaN. Now `pow(max(0.0, ...), n)`.
+Plus a NaN/Inf sanitize clamp on the floor colour before it reaches bloom. The context-loss and
+frame-stall instrumentation is left in `main.js` as a tripwire in case anything regresses.
 
-### The flicker bug — what's known (2026-07-21)
+### The flicker bug — what's known (2026-07-21) — RESOLVED 2026-07-22
+> **RESOLVED (2026-07-22):** the actual cause was NaN→bloom (see START HERE above). None of the
+> causes ranked in this section was it — this is kept only as the investigation trail.
 
 - **Baseline symptom:** intermittent ~0.1s near-fullscreen black flash while viewing/orbiting.
 - **A bad fix made it WORSE, now REVERTED:** setting `EffectComposer` renderTarget1/2.samples=4
