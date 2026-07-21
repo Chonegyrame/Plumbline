@@ -1,6 +1,6 @@
 # Session State
 
-Last updated: 2026-07-21 (late evening — arena concept done, flicker bug open)
+Last updated: 2026-07-22 (flicker bug FIXED + committed; repo pushed to private GitHub; characters direction still open — Gustav leaning custom/Blender)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
@@ -10,9 +10,16 @@ concept prototype with SCRIPTED FAKE PLAYERS (glowing cells, not characters), no
 logic, no input, no networking. The look/feel/spatial-model is locked; the actual game
 is not built yet.
 
-**Next step: CHARACTERS.** Gustav makes a Ready Player Me avatar (free, readyplayer.me,
-full-body), sends the `.glb`/URL → load in Three.js → Mixamo clips (idle/walk/knockback/fall)
-→ the lit-cell paths become actual figures. This is the step that turns the demo into the game.
+**Next step: CHARACTERS — direction still OPEN (Gustav deciding).** ⚠️ Ready Player Me (the original
+plan) SHUT DOWN 2026-01-31 — Netflix acquired it and killed the public avatar creator + APIs; the
+domain no longer resolves. Approach unchanged: load a rigged humanoid → drive it with Mixamo
+animation clips (idle/walk/knockback/fall) → the lit-cell paths become real figures; only the avatar
+SOURCE moves. Gustav surveyed the live stylized sources (Kenney / Poly.pizza / VRoid / Meshy /
+Avaturn — full list in the 2026-07-22 log below) and did not like the look of any right now. He is
+leaning toward a CUSTOM character, possibly built in BLENDER (maybe with Claude's help). Nothing
+chosen yet. KEY ENABLER: Mixamo's auto-rigger accepts ANY humanoid T-pose mesh, so the character can
+come from anywhere (Blender included) and still get the Mixamo animation library. The Blender route
+needs the Blender MCP bridge connected first (currently NOT — see 2026-07-22 log).
 
 **The flicker bug is FIXED (2026-07-22, confirmed on Gustav's machine — "no glitches").** Root
 cause: NaN pixels sprayed fullscreen by the bloom pass. A single NaN fragment from a shader gets
@@ -50,6 +57,37 @@ frame-stall instrumentation is left in `main.js` as a tripwire in case anything 
   material recompiles. Try these only if the console says `frame stall`, not `context LOST`.
 - Fixes already applied and kept: `frustumCulled=false` on the crowd + shard InstancedMeshes
   (they could blink out when arena center left the frustum); shards shrunk/pushed deeper.
+
+## Session log — 2026-07-22
+
+**Git + offsite backup (DONE).** The repo had zero commits — captured the full working state as the
+initial commit (`d4d786d`), then created a PRIVATE GitHub repo and pushed. Remote:
+https://github.com/Chonegyrame/Plumbline (local/remote verified in sync). Future saves: just
+`git commit` + `git push` (GitHub sign-in cached via Windows Credential Manager, won't re-prompt).
+Two-folder quirk this session: it opened with cwd = `jobb saker` and plumbline as an ADDED working
+directory — so run git/npm against the plumbline path explicitly, or open plumbline on its own next
+time for a clean session.
+
+**Flicker bug — FIXED (`1a1a75b`).** Root cause NaN→bloom (full writeup in the RESOLVED section
+above). Guarded two shader NaN sources in `arena/main.js` (floor `fwidth` divide; beam/column `pow`
+of a possibly-negative base) plus a sanitize clamp before bloom. Confirmed on Gustav's machine ("no
+glitches"). Note for future graphics debugging: the in-app browser preview pane could NOT reproduce
+it — it runs hidden/throttled with a 0×0 canvas and screenshots of heavy WebGL time out, so
+GPU-visual bugs must be tested in Gustav's real Chrome.
+
+**Characters — researched, direction left open.** RPM dead (above). Live stylized sources surveyed so
+we don't re-research next time:
+- Kenney "Blocky Characters" (kenney.nl) — CC0, rigged, Wii/Mii-blocky.
+- Poly.pizza (poly.pizza) — free low-poly people, GLB/FBX.
+- itch.io low-poly character packs — free, rigged, various body types.
+- VRoid Studio (vroid.com) — free desktop app, make-your-own stylized avatar (anime-leaning), VRM/GLB.
+- Meshy / Tripo (meshy.ai) — AI text→3D character, then auto-rig.
+- Sketchfab — browse "stylized rigged character" (mind per-model licenses).
+- Avaturn (avaturn.me) — realistic selfie→GLB, Mixamo-compatible (if realism is ever wanted).
+Gustav didn't like any of these looks right now → leaning toward a CUSTOM character in Blender.
+BLENDER-PATH PREREQUISITE: the Blender MCP bridge is NOT connected (addon not installed; known
+Win11 + Blender 5.1 timeout issue). It must be set up before any "Claude builds it in Blender" work.
+Gustav has Blender 5.1 installed.
 
 ## MAJOR PIVOT — visual direction is now the 3D light colosseum
 
@@ -92,9 +130,10 @@ Exposure tuned to Gustav's pick (brighter than my instinct — his call, it work
 ~5.5s, slow burn-off) → shockwave ripple → both players blasted outward cell-by-cell →
 marks sit readable until next wipe.
 
-**Next agreed step: characters.** Gustav makes a Ready Player Me avatar (free, readyplayer.me,
-full-body) → load .glb in Three.js → Mixamo clips (walk/idle/knockback/fall) → the lit-cell
-paths become actual figures. RPM avatars use the standard humanoid rig Mixamo targets.
+**Next agreed step: characters.** [⚠️ Ready Player Me shut down 2026-01-31 — see START HERE for the
+pivot to Mixamo/Avaturn.] Approach unchanged: load a rigged humanoid (`.glb` or FBX) in Three.js →
+Mixamo clips (walk/idle/knockback/fall) → the lit-cell paths become actual figures. The avatar must
+use the standard humanoid rig Mixamo targets.
 Blender's role deferred to cosmetics only (custom hats etc. on the head bone). Blender MCP
 bridge currently NOT connected (addon not installed; known Win11+Blender 5.1 timeout issue).
 
