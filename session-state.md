@@ -1,16 +1,23 @@
 # Session State
 
-Last updated: 2026-07-22 (flicker bug FIXED + committed; repo pushed to private GitHub; characters direction still open — Gustav leaning custom/Blender)
+Last updated: 2026-07-23 (MAJOR: game-structure session — 3-category model defined; focus pivoted from visuals to mechanics/engine; characters PARKED. See "Session log — 2026-07-23".)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
 
-**Where we are:** the arena VISUAL CONCEPT is done and Gustav-approved. It is a
+**⚡ NEW DIRECTION (2026-07-23):** focus pivoted OFF visuals/characters and onto game
+mechanics + structure (Gustav's call — he tends to rabbit-hole on visuals). The big output is
+a **3-category game model** (Common Knowledge / Reasoning-Estimation / Gamified-novel) — read
+**"Session log — 2026-07-23"** below; it supersedes "characters" as the live thread. Top open
+decisions: (1) the launch wedge — which category ships first, (2) band scoring (Option A?).
+The scoring curve itself is settled and ready to build once those two are pinned.
+
+**Where we are (visuals):** the arena VISUAL CONCEPT is done and Gustav-approved. It is a
 concept prototype with SCRIPTED FAKE PLAYERS (glowing cells, not characters), no game
 logic, no input, no networking. The look/feel/spatial-model is locked; the actual game
 is not built yet.
 
-**Next step: CHARACTERS — direction still OPEN (Gustav deciding).** ⚠️ Ready Player Me (the original
+**PARKED — CHARACTERS (was the next step; deprioritized 2026-07-23, not dead).** ⚠️ Ready Player Me (the original
 plan) SHUT DOWN 2026-01-31 — Netflix acquired it and killed the public avatar creator + APIs; the
 domain no longer resolves. Approach unchanged: load a rigged humanoid → drive it with Mixamo
 animation clips (idle/walk/knockback/fall) → the lit-cell paths become real figures; only the avatar
@@ -57,6 +64,116 @@ frame-stall instrumentation is left in `main.js` as a tripwire in case anything 
   material recompiles. Try these only if the console says `frame stall`, not `context LOST`.
 - Fixes already applied and kept: `frustumCulled=false` on the crowd + shard InstancedMeshes
   (they could blink out when arena center left the frustum); shards shrunk/pushed deeper.
+
+## Session log — 2026-07-23 — GAME STRUCTURE (the big one)
+
+**Focus pivot (Gustav's call).** Deliberately steered OFF visuals/characters this session —
+Gustav: "i have a tendency of getting hooked on visuals and ui so i want to focus on the real
+engine this time." This session was pure game-design / product thinking: *what IS this game.*
+Characters/Blender is PARKED (not dead — see 2026-07-22 log).
+
+### The headline output: a 3-category game structure (Gustav's model)
+
+The project is no longer "a Fermi estimation duel." It's a duel platform with **three main
+categories, each its own thing, walled off so it never becomes a soup:**
+
+1. **Common Knowledge** — factual/trivia questions, "closest answer wins" numeric format (e.g.
+   birth years, dates, quantities). SUB-CATEGORIES (History, Science, Geography, …), each with
+   its OWN rank, PLUS an overall Common-Knowledge rank. Short timers.
+   ROLE = **acquisition** (wide, accessible, mass-appeal front door). Market caveat: this is a
+   RED OCEAN (Trivia Crack, Sporcle, HQ) — accessible but not a differentiator on its own.
+2. **Reasoning / Estimation** — the original Fermi + binary + weird out-of-the-box stuff.
+   Longer timers (you need time to derive). ROLE = **the moat / the brand** — this is the
+   "real and empty" niche the research identified, i.e. the actual opportunity. It's what makes
+   this "for how you think" and not "just another trivia app."
+3. **Gamified / novel** — least defined, most novel, potentially the eventual MAIN SELLING
+   POINT / the thing people share. Home for the outwit mechanics (pick-from-bank, below),
+   higher/lower duels, bluff/economy ideas. Deferred, but flagged as possibly-the-star.
+
+**Per-category role overlay (keep in head):** CK = acquisition, Reasoning = moat, Gamified =
+virality. Different jobs → different timers, different cheat postures, different content.
+
+### Key design principles established this session
+
+- **The real wall is "dispute-proof vs not," NOT "ranked vs casual."** (Correction to an earlier
+  oversimplification.) Multiple RANKED ladders are fine — chess has bullet/blitz/rapid. Anything
+  symmetric + verifiable-answer + formula-scored can be its own ranked ladder. Only subjective/
+  asymmetric content (free-write outwit) is barred from ranked.
+- **Timer length is a PER-CATEGORY lever — both anti-cheat AND feel.** Common Knowledge → very
+  short (3–5s): recall is instant if you know it, so extra time only helps cheaters; short timer
+  = anti-cheat + fun buzzer feel. Reasoning → longer: you need time to derive.
+- **Anti-cheat standard is "credible, not perfect"** (already in CLAUDE.md; reaffirmed as the bar
+  that makes trivia-ranked acceptable). Short timer kills ~99% (casual manual Googling). A
+  purpose-built bot (OCR→LLM→autotype) beats any timer — but nothing stops those on any trivia,
+  so the defence there is STATISTICAL DETECTION, which is *easier* in trivia: human knowledge is
+  spiky (nail some, whiff others), so perfect + fast + broad-domain = obviously a bot. Trivia is
+  easier to cheat AND easier to detect → roughly cancels. Rankable with eyes open.
+
+### Trivia questions — the debate and where it landed
+
+Gustav raised: "what year was Hitler born, closest wins" — viable? He suspects concrete factual
+questions may be MORE broadly appreciated than the weird estimation stuff he started with.
+- Verdict: **viable as a game, probably more popular, but raw single-fact trivia** (a) measures
+  recall not reasoning (off-brand for a "how you think" product), (b) is culturally biased (a
+  global ladder on Western-history facts hands geography/education edges — *worse* than the
+  US-centric estimation problem, because you can't reason your way into a fact you don't know),
+  and (c) is the most cheatable content that exists. → Belongs in the **Common-Knowledge**
+  category, NOT the reasoning ladder. Consistent with the CLAUDE.md derivation rule.
+- **The bridge format (important):** fact-ANCHORED but reasoning-SHAPED / compound questions.
+  Example: "How many years before the first Moon landing was Hitler born?" (1969 − 1889 = 80).
+  Needs two facts + arithmetic → not a single lookup, cheat-resistant, and rewards partial
+  knowledge. Keeps the satisfying "I sort of know this" feel while restoring a reasoning chain.
+  CLAUDE.md already reserved a "common-knowledge ladder" for exactly this instinct.
+
+### The pick / "weaponize the bank" mechanic (gamified-category seed)
+
+Gustav's "make your opponent's question" idea, refined into something that survives ranked:
+- You DON'T write your opponent's question — you PICK it from the verified bank (hit them where
+  they're weak, choose the brutal tier). Outwit fantasy intact, every question still fair/verified.
+- Gustav's extension: both players see the same pool (e.g. 4 questions); each picks which one the
+  opponent must answer.
+- **Fairness fix (required):** since players then answer DIFFERENT questions, raw scores aren't
+  comparable. Score each answer as a **percentile vs everyone who has ever faced that question**,
+  then compare the two percentiles. Makes "I fed you your weakest" a real, fair edge.
+- Deeper later: a limited number of "hard picks," a confidence-bet economy, drafting. The kind of
+  thing that could make category 3 the standout.
+
+### Scoring engine recon (did NOT build yet — pivoted to structure first)
+
+The scoring curve is already prototyped and consistent across `prototype/duel.html`
+(`fermiScore` / `brierScore`, ~line 308), `prototype/reveal.html`, and the "decided" duel format:
+- **Fermi:** `5000 · e^(−err)`, err = |log10(guess) − log10(answer)|. Spot-on 5000 · 1 order 1839
+  · 2 orders 677 · 3 orders 249.
+- **Binary:** `5000 · (1 − 2·(p − outcome)²)`, range [−5000, +5000].
+- **Damage** = score gap × round multiplier (×1 r1–2, ×1.5 r3–4, ×2 r5+).
+- **ONE OPEN QUESTION (band scoring):** SCHEMA.md says "inside accept_range = full marks"; the
+  prototype ignores the band and scores pure exp from the single answer value. Recommended
+  **Option A** (band = full marks; err measured from the nearest band edge, 0 inside) as the
+  fairness-safe choice, with the corollary that ranked bands must be TIGHT (≤ ~½ order wide) or
+  good players perpetually draw. NOT YET CONFIRMED by Gustav — decide before building the engine.
+  (Explained orders-of-magnitude + the band trade-off to Gustav in plain English this session.)
+
+### Ideas parked / noted (don't re-derive next time)
+
+- **Bots for cold-start** — needed to fill matchmaking when few real players are online. For
+  estimation, NO real AI required: a bot of skill S answers with an error sampled from a
+  distribution that narrows as S rises. Deterministic, free, on-brand. Triples as matchmaking
+  filler + practice/onboarding opponent + a way to calibrate the rating curve *before* real
+  players exist.
+- **Friend-challenge links** (async, Wordfeud / Chess.com style) — the viral/distribution loop.
+  Explicitly LATER, just noted.
+- **Higher/lower** guessing duel — clean (symmetric, verifiable) → ranked-eligible.
+- **Bounded percentage** answers — still on the table.
+
+### OPEN DECISIONS (for next session)
+
+1. **The launch wedge — which category ships first.** Can't build all three at once; the content
+   bottleneck multiplies per category. Recommendation: lead the BRAND with Reasoning/Gamified
+   (the empty-niche moat = the actual opportunity), use Common Knowledge as the wide accessible
+   on-ramp. Do NOT lead with CK alone (red ocean = "just another trivia app"). Gustav's call.
+2. **Band scoring** — confirm Option A vs pure-exp (above), then the engine is unblocked.
+3. Whether/when to graduate this 3-category model from session-state into CLAUDE.md — it's the
+   kind of "locked product decision" that belongs there, once actually locked.
 
 ## Session log — 2026-07-22
 
