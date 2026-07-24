@@ -630,6 +630,7 @@ function startAnswerDemo() {
   heldCells.length = 0; // new round wipes the previous round's marks
   runners = [];
   pendingTruth = { at: clockTime + 0.9 };
+  resetBlobs(); // the duelists return to centre for the new round
   cutToShot();
 }
 
@@ -648,10 +649,13 @@ function fireKnockback() {
     for (let k = 0; k < Math.min(e, 11); k++) cells.push([dir < 0 ? -1 - k : k, lane]);
     return { cells, idx: 0, next: 0, colorIdx, dir, lane, fatal };
   };
+  const e0 = err(0), e1 = err(1);
   runners = [
-    mkKnock(-1, -1, 0, err(0)), // you: hurled west, gold
-    mkKnock(1, 0, 1, err(1)),   // opponent: hurled east, blue
+    mkKnock(-1, -1, 0, e0), // you: hurled west, gold
+    mkKnock(1, 0, 1, e1),   // opponent: hurled east, blue
   ];
+  knockBlob(youBlob, -1, e0); // the figures take the same blow as the floor marks
+  knockBlob(oppBlob, 1, e1);
 }
 
 // death: carried over the rim, falling into the void below the island
@@ -667,9 +671,124 @@ function spawnFaller(dir, lane, colorIdx) {
   fallers.push({ mesh: m, vx: dir * (6.5 + Math.random() * 2), vy: 3, born: clockTime });
 }
 
+// ---------- the duelists: two blob characters on the floor ----------
+// These replace the abstract lit "players" with real figures. Distance
+// thrown from centre = error. A hat rides the head anchor -> a future
+// skin/cosmetic sticks to the character through every bounce and fall.
+const easeOutBack = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const clampv = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function makeBlob(color, facesCentreFromLeft, withHat) {
+  const char = new THREE.Group();
+  const facing = new THREE.Group();
+  facing.rotation.y = facesCentreFromLeft ? Math.PI / 2 : -Math.PI / 2; // eyes toward centre
+  char.add(facing);
+  const bodyPivot = new THREE.Group(); // squash scales from the ground up
+  facing.add(bodyPivot);
+
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05 });
+  const bodyR = 1.2;
+  const body = new THREE.Mesh(new THREE.SphereGeometry(bodyR, 40, 32), mat);
+  body.scale.set(1, 1.3, 1);
+  body.position.y = bodyR * 1.3; // base sits on the floor
+  bodyPivot.add(body);
+  const headY = bodyR * 1.3 * 2 - 0.2;
+
+  const white = new THREE.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.4 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x140f1c, roughness: 0.3 });
+  for (const sx of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 20), white);
+    eye.position.set(sx * 0.42, headY * 0.74, 0.96); bodyPivot.add(eye);
+    const pup = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), dark);
+    pup.position.set(sx * 0.42, headY * 0.74, 1.16); bodyPivot.add(pup);
+  }
+  const hands = [];
+  for (const sx of [-1, 1]) {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.38, 22, 22), mat);
+    h.position.set(sx * 1.34, 0.95, 0.16); bodyPivot.add(h); hands.push(h);
+  }
+  if (withHat) { // COSMETIC anchor demo: a party hat parented to the head
+    const hat = new THREE.Group();
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.66, 1.1, 24),
+      new THREE.MeshStandardMaterial({ color: 0xff5aa0, roughness: 0.5 }));
+    cone.position.y = 0.55; hat.add(cone);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xffe08a, emissive: 0x4a3300, emissiveIntensity: 0.4 }));
+    pom.position.y = 1.16; hat.add(pom);
+    hat.position.set(0, headY + 0.2, 0.06);
+    hat.rotation.z = facesCentreFromLeft ? -0.12 : 0.12;
+    bodyPivot.add(hat);
+  }
+  arena.add(char);
+  return { char, bodyPivot, hands, x: 0, y: 0, lean: 0, spin: 0, lastY: 0, homeX: 0, lane: 0, kb: null, dead: false };
+}
+
+const youBlob = makeBlob(0xf0b64c, true, true);   // gold, west half, wears the hat
+const oppBlob = makeBlob(0x7fb0e0, false, false);  // steel, east half
+youBlob.homeX = -2.5; youBlob.lane = -1;
+oppBlob.homeX = 2.5; oppBlob.lane = 0;
+function seatBlob(b) { b.x = b.homeX; b.y = 0; b.lean = 0; b.spin = 0; b.lastY = 0; b.dead = false; b.kb = null; b.char.position.set(b.x, 0, (b.lane + 0.5) * CELL); }
+seatBlob(youBlob); seatBlob(oppBlob);
+
+function knockBlob(b, dir, e) {
+  const fatal = e > 11;
+  b.kb = {
+    t: -0.12, dur: 0.85,                       // negative t = wind-up crouch
+    x0: b.x, x1: dir * (fatal ? R_FLOOR + 6 : Math.min(e, 11) * CELL),
+    hop: clampv(0.8 + e * 0.18, 0.8, 3.4),
+    lean: dir * clampv(0.3 + e * 0.05, 0.3, 0.95),
+    die: fatal, falling: false, fallV: 0
+  };
+}
+function homeBlob(b) {                          // walk back to centre for the next round
+  if (b.dead) { b.x = b.homeX; b.y = 0; b.lastY = 0; }
+  b.dead = false;
+  b.kb = { t: 0, dur: 0.6, x0: b.x, x1: b.homeX, hop: 0.5, lean: 0, die: false, falling: false, fallV: 0, returning: true };
+}
+function resetBlobs() { homeBlob(youBlob); homeBlob(oppBlob); }
+
+function updateBlobs(dt, time) {
+  for (const b of [youBlob, oppBlob]) {
+    if (b.kb) {
+      const k = b.kb;
+      if (k.falling) {                          // tumbling into the void
+        k.fallV += 26 * dt; b.y -= k.fallV * dt;
+        b.x += Math.sign(k.x1 || 1) * 5 * dt; b.spin += 8 * dt;
+        if (b.y < -40) { b.kb = null; b.dead = true; }
+      } else {
+        k.t += dt;
+        if (k.t < 0) {                          // crouch
+          b.y = 0; b.lean = k.lean * 0.15 * (1 - (-k.t / 0.12));
+        } else {
+          const p = clampv(k.t / k.dur, 0, 1);
+          const ease = k.returning ? (p * p * (3 - 2 * p)) : easeOutBack(p);
+          b.x = k.x0 + (k.x1 - k.x0) * ease;
+          b.y = Math.sin(p * Math.PI) * k.hop;
+          b.lean = k.lean * Math.sin(p * Math.PI);
+          if (p >= 1) {
+            if (k.die) { k.falling = true; k.fallV = -2; }
+            else { b.kb = null; b.y = 0; b.lean = 0; }
+          }
+        }
+      }
+    }
+    // squash & stretch from vertical velocity; idle breathing at rest
+    const vy = (b.y - b.lastY) / Math.max(dt, 1e-4);
+    b.lastY = b.y;
+    const sy = b.kb ? clampv(1 + vy * 0.06, 0.6, 1.35) : 1 + Math.sin(time * 2.0 + b.homeX) * 0.03;
+    const sxz = 1 / Math.sqrt(sy);
+    b.bodyPivot.scale.set(sxz, sy, sxz);
+    const splay = clampv(Math.abs(vy) * 0.09, 0, 0.7);
+    b.hands[0].position.x = -1.34 - splay; b.hands[0].position.y = 0.95 + splay * 0.5;
+    b.hands[1].position.x = 1.34 + splay; b.hands[1].position.y = 0.95 + splay * 0.5;
+    b.char.position.set(b.x, b.y, (b.lane + 0.5) * CELL);
+    b.char.rotation.z = -b.lean + (b.kb && b.kb.falling ? b.spin : 0);
+  }
+}
+
 function tickDemo(dt) {
   demoTimer -= dt;
-  if (demoTimer <= 0 && !pendingTruth) {
+  if (DEMO_ON && demoTimer <= 0 && !pendingTruth) {
     startAnswerDemo();
     demoTimer = 10.0; // let the round's marks sit readable before the next cycle
   }
@@ -683,9 +802,10 @@ function tickDemo(dt) {
       r.next = 0.05; // it's a blast — fast
       // came to rest: your landing spot stays marked. distance = your error.
       // unless the blow was fatal — then you go over the edge instead.
-      if (r.idx >= r.cells.length) {
-        if (r.fatal) spawnFaller(r.dir, r.lane, r.colorIdx);
-        else heldCells.push({ cx: c[0], cz: c[1], col: r.colorIdx, i: 1.1 });
+      if (r.idx >= r.cells.length && !r.fatal) {
+        // non-fatal: leave a scorch mark where the figure came to rest.
+        // fatal: the blob itself falls into the void (see updateBlobs).
+        heldCells.push({ cx: c[0], cz: c[1], col: r.colorIdx, i: 1.1 });
       }
     }
   }
@@ -819,6 +939,7 @@ function frame() {
   }
 
   tickDemo(dt);
+  updateBlobs(dt, clockTime);
 
   // broadcast-camera choreography
   if (camAnim) {
@@ -836,8 +957,41 @@ function frame() {
     releaseCamera();
     camReleaseAt = 0;
   }
+  // shell camera: dolly toward the UI's target distance while the arena slowly spins
+  {
+    const off = camera.position.clone().sub(controls.target);
+    const cur = off.length();
+    if (cur > 0.001 && Math.abs(cur - targetDist) > 0.01) {
+      const nd = cur + (targetDist - cur) * Math.min(1, dt * 2.0);
+      camera.position.copy(controls.target).add(off.multiplyScalar(nd / cur));
+    }
+  }
   if (controls.enabled) controls.update();
   composer.render();
   requestAnimationFrame(frame);
 }
+
+// ---------- shell UI: navbar / play / mode boxes drive the arena camera ----------
+let DEMO_ON = false;                 // auto knockback demo OFF — the UI drives the arena now
+const HOME_DIST = 56, ZOOM_DIST = 30;
+let targetDist = HOME_DIST;          // land on the full-size, slowly-spinning arena
+
+const uiEl = (id) => document.getElementById(id);
+uiEl('playBtn').addEventListener('click', () => {
+  uiEl('landing').classList.add('hidden');
+  uiEl('modes').classList.remove('hidden');       // pop the 3 mode boxes
+});
+document.querySelectorAll('.modebox').forEach((box) => {
+  box.addEventListener('click', () => {
+    uiEl('modes').classList.add('hidden');
+    uiEl('backBtn').classList.remove('hidden');
+    targetDist = ZOOM_DIST;                        // zoom into the real arena
+  });
+});
+uiEl('backBtn').addEventListener('click', () => {
+  uiEl('backBtn').classList.add('hidden');
+  uiEl('landing').classList.remove('hidden');
+  targetDist = HOME_DIST;                          // pull back out to full size
+});
+
 frame();

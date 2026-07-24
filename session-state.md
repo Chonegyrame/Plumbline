@@ -1,9 +1,44 @@
 # Session State
 
-Last updated: 2026-07-23 (later session — recovered a lost 105-question binary batch, generated 180 new numeric + higher/lower questions, explained the confidence-bet scoring. See "Session log — 2026-07-23 (content run)" immediately below.)
+Last updated: 2026-07-24 (BUILDING STARTED — two blob characters live in the REAL arena + a shell UI Gustav approved; strategy locked to SHIP-FOR-SIGNAL. See "Session log — 2026-07-24" and the updated START HERE. NOTE: a separate content run also landed on the remote — a recovered 105-question binary batch + 180 new numeric/higher-lower questions + review tools; see "Session log — 2026-07-23 (content run)".)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
+
+**⚡⚡ NEW DIRECTION (2026-07-24) — BUILDING STARTED. Read "Session log — 2026-07-24" first.**
+Flipped from planning to building, and re-scoped around Gustav's reframe: **the game is
+fundamentally two CHARACTERS getting physically knocked around by how wrong they were** — the
+estimation just drives the physics. Characters/movement moved from PARKED → CORE. What now
+exists and RUNS (`arena/`, Vite on 5173 via `npm run dev --prefix arena`):
+- **Two blob duelists live in the real arena** (`arena/main.js`): gold = you/west (wears a hat),
+  steel = opponent/east. Knockback = error: wind-up crouch, hop, squash/stretch, lean; a fatal
+  blow throws you off the rim into the void. Procedural three.js — **no Blender needed for a blob.**
+- **A shell UI** (`arena/index.html`) Gustav approved ("hell yeahh thats looking good"): landing =
+  full-size slowly-spinning arena; 5-item navbar (X/Y/Z/W/D placeholders); a **Play** button →
+  **3 placeholder mode boxes (1/2/3)**; clicking a box **zooms the camera into the real arena**
+  (dist 56→30); ← back pulls out. The auto-knockback demo is switched OFF (`DEMO_ON=false`) —
+  the UI drives the arena now. (All 3 boxes currently do the same thing: zoom. No game logic yet.)
+- Throwaway movement testbed at `arena/blob-knockback.html` (bare stage, isolates the blob feel).
+
+**THE STRATEGY (locked this session): SHIP FOR SIGNAL, don't polish.** Get a thin playable +
+shareable slice in front of ~20 real people fast — that's the only real answer to "is this worth
+it." Named Gustav's recurring pattern (start-for-money → doubt hits early, before any real
+signal); the fix is cheap real-world signal, NOT more polish or quitting. Frame: a high-variance
+lottery ticket that's genuinely fun to build. Motion fluidity is ~20% of its ceiling and
+improvable, but it's the visual rabbit hole — **do NOT sink weeks into it now.**
+
+**IMMEDIATE NEXT STEP:** make mode box **"1" actually start a round** — port the scoring from
+`prototype/duel.html` (`fermiScore` / `brierScore`), show a DOM question/input/timer HUD over the
+zoomed arena, and drive the blob knockback from the REAL error. That's the first playable slice
+(solo vs a scripted/bot opponent). Then: HP over ~10 rounds → result + share card → thin
+invite-link multiplayer on Supabase. Stay in Vite/three for the solo prototype; move to Next.js
+only when accounts/networking arrive.
+
+The 2026-07-23 3-category model and its open decisions (band scoring, launch wedge) are STILL
+LIVE. Two research briefs were produced this session (Supabase realtime backend; frontend
+game-feel/stack) — load-bearing conclusions captured in "Session log — 2026-07-24".
+
+---
 
 **⚡ NEW DIRECTION (2026-07-23):** focus pivoted OFF visuals/characters and onto game
 mechanics + structure (Gustav's call — he tends to rabbit-hole on visuals). The big output is
@@ -65,6 +100,79 @@ frame-stall instrumentation is left in `main.js` as a tripwire in case anything 
 - Fixes already applied and kept: `frustumCulled=false` on the crowd + shard InstancedMeshes
   (they could blink out when arena center left the frustum); shards shrunk/pushed deeper.
 
+## Session log — 2026-07-24 — BUILDING: blobs in the real arena + shell UI
+
+Flipped from planning to building. Gustav pushed back (correctly) on earlier "it's nearly a
+playable game" framing: the scoring/timer/reveal exist only as code in `prototype/duel.html`, he'd
+never seen them run, and the visuals he HAD seen looked bad. Re-grounded honestly.
+
+### Gustav's reframe (the load-bearing product shift)
+The game is **two characters physically knocked around by how wrong they were**; estimation drives
+the physics. Consequences:
+- Character + movement is now CORE, not parked polish.
+- **Cosmetics (hats/skins) are a monetization lever.** Technical enabler: rig the character with
+  **named anchors (head, hands) from day one** — skip that and every future cosmetic needs manual
+  refitting (the thing that kills solo-dev cosmetic catalogues).
+- On his "5000 hp = 5000 incremental bounces" worry: the granular position mapping is the EASY
+  part (position is a float — effectively infinite resolution); 1 HP is sub-pixel, so per-HP
+  bounces are pointless. Right model: damage dealt **per round** (a visible animated lurch),
+  cumulative position = total HP lost, off the rim = dead. That's what got built.
+
+### Built this session
+- **Blob character, procedural three.js** (no Blender). Pipeline explained: a Blender character
+  carries into the game as one **`.glb`** (mesh + materials + rig/armature + clips in one file);
+  three.js loads it; POSITION is driven by game code, LIFE by bones/procedural; cosmetics parent
+  to bone anchors. **Blender MCP is NOT connected this session** (tools absent — matches the old
+  "bridge never finished" note), so procedural is the path until a custom non-blob character is
+  wanted.
+- **Blobs integrated into the real arena** (`arena/main.js`, additive — arena dressing untouched):
+  `makeBlob()` (body/eyes/mitts/optional hat; hierarchy char→facing→bodyPivot so squash scales
+  from the ground and the hat rides the head), plus `knockBlob` / `homeBlob` / `updateBlobs`.
+  Wired into the existing demo's error values; a fatal blow makes the blob fall into the void
+  (replaced the abstract sphere `spawnFaller`, now unused).
+- **Shell UI** (`arena/index.html` overlay + `main.js` wiring): `DEMO_ON=false`; landing spins at
+  full size (dist 56); navbar 5 placeholders; Play → 3 mode boxes → click zooms to dist 30; back
+  pulls out. A camera dolly was added to the frame loop (lerps toward `targetDist` while
+  auto-rotating).
+- **Tooling:** all 3D prototypes now served by the arena's own Vite (`npm run dev --prefix arena`,
+  5173). Movement testbed lives at `arena/blob-knockback.html`.
+
+### Research produced this session (2 background agents — value is in these takeaways)
+**Backend (Supabase realtime duel):**
+- Transport = **Broadcast**, specifically **"Broadcast from the Database"** (a Postgres trigger
+  calls `realtime.broadcast_changes()`). **Postgres IS the game server** — RPCs (`join_queue`,
+  `start_round`, `submit_answer`) + triggers do the authoritative writes; Presence only for
+  liveness; AVOID Postgres Changes (doesn't scale). Dissolves the "no persistent server" problem.
+- **Server-authoritative timing** without a server: round writes `server_started_at = now()`;
+  `submit_answer` computes elapsed server-side; client-claimed time is never trusted. Matches the
+  "credible not perfect" anti-cheat bar.
+- Matchmaking = one RPC with `FOR UPDATE SKIP LOCKED`. The opponent's answer is **RLS-gated until
+  reveal** and the questions table is never directly client-readable — cheating blocked at the DB.
+- Invite links / **async challenges** (two solo runs over a frozen `question_ids` set + a compare
+  card) need NO realtime and are the cheapest first ship. Bots via `pg_cron`-scheduled answers,
+  casual-only. **Free tier fits a few-hundred-user beta; the first wall is 200 concurrent realtime
+  connections** (not messages/DB). Riskiest unknown: broadcast-from-DB latency — measure first.
+- **Thinnest V1:** invite-link live duel (no matchmaking/bots/ranked), or async first (even cheaper).
+
+**Frontend (game feel / stack):**
+- **2D and 3D are the same game at two fidelities** — the arena's radial-error floor == the 2D log
+  axis. Don't choose; layer. DOM game shell + arena as the persistent 3D stage behind it.
+- **Build the REVEAL moment first, alone, to final quality** before breadth. Juice = sequencing,
+  not decoration: silence before impact, 60–90ms hitstop (share one clock with the shader),
+  trauma²-scaled screenshake WITH a little rotation, shadow-before-object, camera-as-shot.
+- Stack: **GSAP** (now 100% free incl. all plugins) for the reveal timeline; Motion for the shell;
+  keep text/input in the DOM (never WebGL); keep the reveal moment OUT of React (no setState mid-
+  animation). NumberFlow for ticking numbers; `@vercel/og` for share images.
+- **Share card:** the viral vector is a **plain-text/emoji grid** (Wordle's real trick) carrying
+  the "off by 29.6×" money line; plus an OG image and a deterministic **replay link**.
+- The 2D prototype's navy+brass skin IS the AI-slop fingerprint — the mechanic was never the
+  problem; commit to the arena's violet/gold world.
+
+### Housekeeping / caveats
+- Two background dev servers were left running (Vite 5173; a redundant python `http.server` on
+  8777) — harmless, die on shutdown.
+- Blobs don't cast shadows (arena never enabled `shadowMap`; left as-is given the flicker history).
+- `.claude/` is untracked (local Claude Code dir) — not committed.
 ## Session log — 2026-07-23 (content run) — RECOVERY + FORMAT EXPANSION
 
 **Recovered a lost batch.** A prior session (`ae47e0f5`) fanned out 7 Sonnet agents to generate

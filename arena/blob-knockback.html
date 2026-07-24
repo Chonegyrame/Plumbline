@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plumbline — Blob Knockback Proof</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#0b0714;overflow:hidden;
+    font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:#e8e2f5}
+  #c{position:fixed;inset:0}
+  .hud{position:fixed;top:18px;left:0;right:0;display:flex;justify-content:space-between;
+    padding:0 26px;pointer-events:none;font-variant-numeric:tabular-nums}
+  .side{min-width:180px}
+  .side.opp{text-align:right}
+  .name{font-size:13px;letter-spacing:.02em;opacity:.75;margin-bottom:6px}
+  .name.you b{color:#f0b64c}
+  .hpwrap{height:7px;border-radius:99px;background:#1b1430;overflow:hidden}
+  .hpwrap i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.25,1)}
+  .you .hpwrap i{background:linear-gradient(90deg,#8a5a1c,#f0b64c)}
+  .opp .hpwrap i{margin-left:auto;background:linear-gradient(270deg,#3a5f88,#7fb0e0)}
+  .hpn{font-size:12px;margin-top:6px;opacity:.65}
+  .center{position:fixed;left:0;right:0;top:14px;text-align:center;pointer-events:none}
+  .center b{font-size:13px;letter-spacing:.04em;opacity:.55}
+  .bar{position:fixed;left:0;right:0;bottom:22px;text-align:center;pointer-events:none}
+  .bar span{display:inline-block;background:#171029;border:1px solid #2a2044;color:#cfc6e6;
+    padding:9px 16px;border-radius:11px;font-size:13px;letter-spacing:.02em}
+  kbd{background:#2a2044;border-radius:5px;padding:1px 7px;font-family:inherit;font-size:12px;color:#fff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div class="side you"><div class="name">You</div>
+    <div class="hpwrap"><i id="hpYou" style="width:100%"></i></div>
+    <div class="hpn" id="hpYouN">5000 hp</div></div>
+  <div class="side opp"><div class="name">Opponent</div>
+    <div class="hpwrap"><i id="hpOpp" style="width:100%"></i></div>
+    <div class="hpn" id="hpOppN">5000 hp</div></div>
+</div>
+<div class="center"><b id="round">round 0 — truth lands dead center</b></div>
+<div class="bar"><span><kbd>space</kbd> resolve a round &nbsp;·&nbsp; <kbd>r</kbd> reset &nbsp;·&nbsp; drag to orbit</span></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ============================================================
+   PLUMBLINE — movable-character proof.
+   Point: prove the GAME-SIDE half of the pipeline.
+   - a blob character built procedurally (no Blender needed yet)
+   - its POSITION is driven by the damage number (health = distance from home)
+   - squash & stretch + lean + tumble give it life (procedural, no rig)
+   - a hat rides the head  => cosmetics attach to an anchor
+   - knocked past the rim = falls into the void (death)
+   Judge the MOVEMENT/FEEL, not the polygon count.
+   ============================================================ */
+
+const MAXHP = 5000;          // Gustav's number
+const R      = 9;            // platform radius
+const HOME    = 3.0;         // resting distance from center
+const RIM     = 8.3;         // past this = off the board
+const DMG_SCALE = 0.5;       // tuned so a match lasts a few rounds
+
+/* ---------- scene ---------- */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0714);
+scene.fog = new THREE.Fog(0x0b0714, 22, 46);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 200);
+const camBase = new THREE.Vector3(0, 6.5, 18);
+camera.position.copy(camBase);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 1.8, 0);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI*0.49;
+controls.minDistance = 10; controls.maxDistance = 34;
+
+/* ---------- lights ---------- */
+scene.add(new THREE.HemisphereLight(0x9a7bff, 0x140a24, 0.55));
+const key = new THREE.DirectionalLight(0xfff2df, 2.2);
+key.position.set(6, 14, 10);
+key.castShadow = true;
+key.shadow.mapSize.set(2048,2048);
+key.shadow.camera.left=-14; key.shadow.camera.right=14;
+key.shadow.camera.top=14; key.shadow.camera.bottom=-14;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xb060ff, 1.4);
+rim.position.set(-8, 6, -10);
+scene.add(rim);
+
+/* ---------- the floating stage ---------- */
+const disc = new THREE.Mesh(
+  new THREE.CylinderGeometry(R, R*0.86, 1.1, 64),
+  new THREE.MeshStandardMaterial({color:0x1a1230, roughness:0.85, metalness:0.1})
+);
+disc.position.y = -0.55; disc.receiveShadow = true;
+scene.add(disc);
+
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(R, 0.09, 12, 80),
+  new THREE.MeshStandardMaterial({color:0x8b5cff, emissive:0x6a3cff, emissiveIntensity:2.2})
+);
+ring.rotation.x = Math.PI/2; ring.position.y = 0.02;
+scene.add(ring);
+
+// center "truth" marker — where the plumb lands
+const truth = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.05,0.05,0.02,16),
+  new THREE.MeshStandardMaterial({color:0xff3b28, emissive:0xff2a18, emissiveIntensity:2.5})
+);
+truth.position.y = 0.03; scene.add(truth);
+const truthGlow = new THREE.PointLight(0xff3b28, 0, 8);
+truthGlow.position.set(0,1.2,0); scene.add(truthGlow);
+
+// subtle stars in the void
+const starGeo = new THREE.BufferGeometry();
+const sp = [];
+for(let i=0;i<400;i++){ const r=40+Math.random()*40, a=Math.random()*Math.PI*2, y=(Math.random()-0.4)*50;
+  sp.push(Math.cos(a)*r, y, Math.sin(a)*r); }
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({color:0x6b4fa0, size:0.13})));
+
+/* ============================================================
+   THE BLOB — built from primitives, structured like a real rig
+   so the same anchors survive a later Blender/GLB upgrade.
+   hierarchy:  char(world pos + world lean/tumble)
+                └ facing(rotates to look at center)
+                   └ bodyPivot(squash, scales from the ground up)
+                        body, eyes, hands, [hat on head anchor]
+   ============================================================ */
+function makeBlob(color, facesRight, withHat){
+  const char = new THREE.Group();
+  const facing = new THREE.Group();
+  facing.rotation.y = facesRight ? Math.PI/2 : -Math.PI/2;   // eyes toward center
+  char.add(facing);
+  const bodyPivot = new THREE.Group();
+  facing.add(bodyPivot);
+
+  const mat = new THREE.MeshStandardMaterial({color, roughness:0.55, metalness:0.05});
+  const bodyR = 0.9;
+  const body = new THREE.Mesh(new THREE.SphereGeometry(bodyR, 40, 32), mat);
+  body.scale.set(1, 1.32, 1);
+  body.position.y = bodyR*1.32;      // base sits on ground
+  body.castShadow = true;
+  bodyPivot.add(body);
+  const headY = bodyR*1.32*2 - 0.15;
+
+  // eyes (front = +z after facing rotation)
+  const white = new THREE.MeshStandardMaterial({color:0xf7f4ee, roughness:0.4});
+  const dark  = new THREE.MeshStandardMaterial({color:0x140f1c, roughness:0.3});
+  for(const sx of [-1,1]){
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.19,20,20), white);
+    eye.position.set(sx*0.33, headY*0.72, 0.72); eye.castShadow=true; bodyPivot.add(eye);
+    const pup = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,16), dark);
+    pup.position.set(sx*0.33, headY*0.72, 0.88); bodyPivot.add(pup);
+  }
+
+  // stubby mitts
+  const hands=[];
+  for(const sx of [-1,1]){
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.29,22,22), mat);
+    h.position.set(sx*1.02, 0.72, 0.12); h.castShadow=true; bodyPivot.add(h); hands.push(h);
+  }
+
+  // COSMETIC: a party hat parented to the head anchor -> rides all motion
+  if(withHat){
+    const hat = new THREE.Group();
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.5,0.85,24),
+      new THREE.MeshStandardMaterial({color:0xff5aa0, roughness:0.5}));
+    cone.position.y = 0.42; cone.castShadow=true; hat.add(cone);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),
+      new THREE.MeshStandardMaterial({color:0xffe08a, emissive:0x664400, emissiveIntensity:0.4}));
+    pom.position.y = 0.9; hat.add(pom);
+    hat.position.set(0, headY+0.15, 0.05);
+    hat.rotation.z = facesRight ? -0.12 : 0.12;     // jaunty tilt
+    bodyPivot.add(hat);
+  }
+
+  scene.add(char);
+  return {char, facing, bodyPivot, hands, sign: facesRight?1:-1};
+}
+
+// player owns the LEFT half, opponent the RIGHT (arena spatial model)
+const you = makeBlob(0xf0b64c, true,  true);   // gold, faces right(center), has hat
+const opp = makeBlob(0x7fb0e0, false, false);  // steel, faces left(center)
+
+/* ============================================================
+   STATE
+   ============================================================ */
+function fresh(P, homeSign){
+  P.dmg=0; P.dead=false; P.homeX=homeSign*HOME;
+  P.x=P.homeX; P.y=0; P.lean=0; P.spin=0; P.lastY=0;
+  P.kb=null; P.react=0; P.homeSign=homeSign;
+  place(P);
+}
+function place(P){ P.char.position.set(P.x, P.y, 0); }
+
+fresh(you, -1);   // player on -x
+fresh(opp, +1);   // opponent on +x
+
+let round=0, matchOver=false, shake=0;
+
+/* ---------- easing ---------- */
+const easeOutBack = t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- sound: tiny web-audio thunk ---------- */
+let ac=null;
+function thunk(power){
+  try{ ac=ac||new (AudioContext||webkitAudioContext)(); }catch(e){ return; }
+  const t=ac.currentTime;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(38,t+.22);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.28*power,t+.01);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+.3);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(t+.32);
+}
+
+/* ============================================================
+   A ROUND: random errors -> log-scale scores -> loser is knocked
+   (this is the real scoring shape, just driving the physics)
+   ============================================================ */
+function resolve(){
+  if(matchOver) return;
+  round++;
+  const errY = Math.random()*3;          // orders of magnitude off
+  const errO = Math.random()*3;
+  const sY = 5000*Math.exp(-errY), sO = 5000*Math.exp(-errO);
+  const gap = Math.abs(sY-sO);
+  const dmg = Math.round(gap*DMG_SCALE);
+  const youLost = sY < sO;
+  const L = youLost ? you : opp;
+  const W = youLost ? opp : you;
+
+  L.dmg = Math.min(MAXHP, L.dmg + dmg);
+  knock(L, dmg);
+  celebrate(W);
+
+  // truth flash at center
+  truthGlow.intensity = 3.5;
+  shake = clamp(dmg/1400, 0.15, 1);
+  thunk(clamp(dmg/1400,0.2,1));
+
+  paintHUD(youLost ? 'you' : 'opp', dmg);
+  if(L.dmg>=MAXHP) L.dead = true;
+}
+
+function knock(P, dmg){
+  const frac = P.dmg/MAXHP;
+  const targetMag = HOME + frac*(RIM-HOME);
+  const willDie = P.dmg>=MAXHP;
+  P.kb = {
+    t:-0.12, dur:0.8,                       // negative t = wind-up crouch
+    x0:P.x, x1:P.homeSign*(willDie?RIM+2.5:targetMag),
+    hop: clamp(0.6+dmg/900, 0.6, 3.2),
+    lean: P.homeSign*clamp(0.25+dmg/2600,0.25,0.9),
+    die: willDie, falling:false, fallV:0
+  };
+}
+function celebrate(P){ if(!P.dead) P.react = 0.0001; }   // triggers a happy hop
+
+/* ---------- per-frame character update ---------- */
+function updateBlob(P, dt, time){
+  // knockback / fall
+  if(P.kb){
+    const k=P.kb;
+    if(k.falling){
+      k.fallV += 26*dt; P.y -= k.fallV*dt;
+      P.x += P.homeSign*3.4*dt; P.spin += 9*dt;
+      if(P.y<-30){ P.kb=null; }
+    } else {
+      k.t += dt;
+      if(k.t < 0){                          // wind-up crouch
+        const c = 1 - (-k.t/0.12);
+        P.y = 0; P.lean = k.lean*0.15*c;
+      } else {
+        const p = clamp(k.t/k.dur,0,1);
+        P.x = k.x0 + (k.x1-k.x0)*easeOutBack(p);
+        P.y = Math.sin(p*Math.PI)*k.hop;
+        P.lean = k.lean*Math.sin(p*Math.PI);
+        if(p>=1){
+          if(k.die){ k.falling=true; k.fallV=-2; }
+          else { P.kb=null; P.y=0; P.lean=0; }
+        }
+      }
+    }
+  }
+  // happy hop for the winner
+  if(P.react>0 && !P.kb){
+    P.react += dt; const p=clamp(P.react/0.5,0,1);
+    P.y = Math.sin(p*Math.PI)*0.55;
+    if(p>=1){ P.react=0; P.y=0; }
+  }
+
+  // squash & stretch from vertical velocity (the juice, no rig needed)
+  const vy = (P.y - P.lastY)/Math.max(dt,1e-4);
+  P.lastY = P.y;
+  let sy;
+  if(P.kb || P.react>0){ sy = clamp(1 + vy*0.09, 0.55, 1.4); }
+  else { sy = 1 + Math.sin(time*2.2 + P.homeSign)*0.03; }   // idle breathing
+  const sxz = 1/Math.sqrt(sy);
+  P.bodyPivot.scale.set(sxz, sy, sxz);
+
+  // arms splay when flying
+  const splay = clamp(Math.abs(vy)*0.12, 0, 0.7);
+  P.hands[0].position.y = 0.72 + splay*0.4; P.hands[0].position.x = -1.02 - splay;
+  P.hands[1].position.y = 0.72 + splay*0.4; P.hands[1].position.x =  1.02 + splay;
+
+  // commit world transform
+  P.char.position.set(P.x, P.y, 0);
+  P.char.rotation.z = -P.lean + (P.kb&&P.kb.falling?P.spin:0);
+}
+
+/* ---------- HUD ---------- */
+function paintHUD(loser, dmg){
+  const pctY = clamp((MAXHP-you.dmg)/MAXHP*100,0,100);
+  const pctO = clamp((MAXHP-opp.dmg)/MAXHP*100,0,100);
+  hpYou.style.width=pctY+'%'; hpOpp.style.width=pctO+'%';
+  hpYouN.textContent=Math.max(0,MAXHP-you.dmg)+' hp';
+  hpOppN.textContent=Math.max(0,MAXHP-opp.dmg)+' hp';
+  const who = loser==='you' ? 'you took' : 'opponent took';
+  document.getElementById('round').textContent =
+    `round ${round} — ${who} ${dmg} damage`;
+  if(you.dead||opp.dead){
+    matchOver=true;
+    document.getElementById('round').textContent =
+      (you.dead?'you were knocked into the void':'opponent knocked into the void') + ' — press R';
+  }
+}
+const hpYou=document.getElementById('hpYou'), hpOpp=document.getElementById('hpOpp');
+const hpYouN=document.getElementById('hpYouN'), hpOppN=document.getElementById('hpOppN');
+
+/* ---------- loop ---------- */
+let last=performance.now();
+function frame(now){
+  const dt=Math.min((now-last)/1000,0.05); last=now;
+  const time=now/1000;
+  updateBlob(you, dt, time);
+  updateBlob(opp, dt, time);
+
+  ring.material.emissiveIntensity = 2.0 + Math.sin(time*1.5)*0.4;
+  truthGlow.intensity *= 0.90;
+
+  // trauma^2 camera shake
+  camera.position.copy(camBase);
+  if(shake>0.01){
+    const s=shake*shake;
+    camera.position.x += (Math.random()-0.5)*s*1.4;
+    camera.position.y += (Math.random()-0.5)*s*1.0;
+    shake *= 0.86;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- input ---------- */
+addEventListener('keydown', e=>{
+  if(e.code==='Space'){ e.preventDefault(); resolve(); }
+  if(e.key==='r'||e.key==='R'){
+    round=0; matchOver=false; fresh(you,-1); fresh(opp,+1);
+    paintHUD('you',0); document.getElementById('round').textContent='round 0 — truth lands dead center';
+  }
+});
+addEventListener('resize', ()=>{
+  camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+renderer.setSize(innerWidth,innerHeight);
+</script>
+</body>
+</html>

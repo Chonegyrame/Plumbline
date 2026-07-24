@@ -7,17 +7,81 @@
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#05030f}
   canvas{display:block}
-  .cap{
-    position:fixed;left:18px;bottom:14px;z-index:2;
-    font:12px/1.5 system-ui,"Segoe UI",sans-serif;
-    color:rgba(255,244,214,.48);letter-spacing:.02em;
-    user-select:none;pointer-events:none;
+  :root{
+    --gold:#f2b957; --gold-hi:#ffd38a; --ink:#f4ecdd; --void:#05030f;
+    --panel:rgba(22,15,38,.62); --line:rgba(242,185,87,.28);
+    --ui:system-ui,"Segoe UI",Roboto,sans-serif;
   }
-  .cap b{color:rgba(255,214,150,.85);font-weight:600}
+  #ui{position:fixed;inset:0;z-index:10;pointer-events:none;
+    font-family:var(--ui);color:var(--ink)}
+  #ui button,#ui a,#ui .modebox{pointer-events:auto;cursor:pointer}
+
+  /* navbar */
+  #navbar{position:absolute;top:0;left:0;right:0;height:58px;display:flex;align-items:center;
+    gap:26px;padding:0 26px;
+    background:linear-gradient(180deg,rgba(5,3,15,.72),rgba(5,3,15,0))}
+  .brand{font-weight:700;letter-spacing:.16em;font-size:14px;color:var(--gold)}
+  .brand b{color:var(--ink);font-weight:700}
+  .navsp{flex:1}
+  .navitem{font-size:13px;letter-spacing:.06em;color:rgba(244,236,221,.6);
+    text-decoration:none;text-transform:uppercase;transition:color .2s}
+  .navitem:hover{color:var(--gold-hi)}
+
+  /* centred screens */
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:22px}
+  .hidden{display:none}
+
+  #playBtn{border:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));
+    color:#2a1c05;font-weight:800;font-size:22px;letter-spacing:.03em;
+    padding:18px 66px;border-radius:999px;
+    box-shadow:0 10px 40px rgba(242,185,87,.35),0 0 0 1px rgba(255,211,138,.5) inset;
+    transition:transform .15s,box-shadow .2s}
+  #playBtn:hover{transform:translateY(-2px);box-shadow:0 16px 52px rgba(242,185,87,.5)}
+  #playBtn:active{transform:translateY(0)}
+
+  #modes{flex-direction:row;gap:20px}
+  .modebox{width:190px;height:250px;border-radius:18px;
+    background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(9px);
+    display:flex;align-items:center;justify-content:center;
+    font-size:64px;font-weight:800;color:var(--gold-hi);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+    transition:transform .18s,border-color .2s,box-shadow .2s;
+    animation:pop .32s cubic-bezier(.2,.9,.3,1.2) both}
+  .modebox:nth-child(2){animation-delay:.06s}
+  .modebox:nth-child(3){animation-delay:.12s}
+  .modebox:hover{transform:translateY(-6px);border-color:var(--gold);
+    box-shadow:0 28px 64px rgba(242,185,87,.28)}
+  @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1}}
+
+  #backBtn{position:absolute;left:24px;bottom:22px;
+    background:rgba(22,15,38,.6);border:1px solid var(--line);color:var(--ink);
+    font-size:14px;padding:10px 18px;border-radius:11px;backdrop-filter:blur(6px)}
+  #backBtn:hover{border-color:var(--gold)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="cap"><b>plumbline</b> — arena concept · drag to orbit · scroll to zoom</div>
+<div id="ui">
+  <nav id="navbar">
+    <span class="brand">◈ <b>PLUMBLINE</b></span>
+    <span class="navsp"></span>
+    <a class="navitem">X</a><a class="navitem">Y</a><a class="navitem">Z</a><a class="navitem">W</a><a class="navitem">D</a>
+  </nav>
+
+  <div id="landing" class="screen">
+    <button id="playBtn">Play</button>
+  </div>
+
+  <div id="modes" class="screen hidden">
+    <div class="modebox" data-mode="1">1</div>
+    <div class="modebox" data-mode="2">2</div>
+    <div class="modebox" data-mode="3">3</div>
+  </div>
+
+  <button id="backBtn" class="hidden">← back</button>
+</div>
 <script type="module" src="/main.js"></script>
 </body>
 </html>
