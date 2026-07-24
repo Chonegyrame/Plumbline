@@ -1,6 +1,6 @@
 # Session State
 
-Last updated: 2026-07-23 (MAJOR: game-structure session — 3-category model defined; focus pivoted from visuals to mechanics/engine; characters PARKED. See "Session log — 2026-07-23".)
+Last updated: 2026-07-23 (later session — recovered a lost 105-question binary batch, generated 180 new numeric + higher/lower questions, explained the confidence-bet scoring. See "Session log — 2026-07-23 (content run)" immediately below.)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
@@ -64,6 +64,44 @@ frame-stall instrumentation is left in `main.js` as a tripwire in case anything 
   material recompiles. Try these only if the console says `frame stall`, not `context LOST`.
 - Fixes already applied and kept: `frustumCulled=false` on the crowd + shard InstancedMeshes
   (they could blink out when arena center left the frustum); shards shrunk/pushed deeper.
+
+## Session log — 2026-07-23 (content run) — RECOVERY + FORMAT EXPANSION
+
+**Recovered a lost batch.** A prior session (`ae47e0f5`) fanned out 7 Sonnet agents to generate
+binary questions but NEVER wrote them to a file — output lived only in that session's context and
+vanished when it closed (this is what Gustav saw "disappear"). Recovered all 105 from the subagent
+transcripts on disk and filed them as `content/questions/questions-binary.json` (ids binary-013..117,
+tiers 33/43/29). **Lesson, now a hard rule: generation runs MUST write to a file as they go, never
+return-only.** The new run below does exactly that.
+
+**Format expansion (this run).** Gustav's steer: a whole mode of pure yes/no is repetitive, and he
+correctly spotted higher/lower is mechanically the same as binary (same Brier scoring). So we widened
+formats. Generated 180 new questions via 6 file-writing agents, all held to the derivation rule,
+global-by-default, template-diverse:
+- `content/questions/questions-numeric.json` — **120 Fermi / type-a-number** estimates (num-001..120,
+  tiers 34/52/34). THIS is the format that actually adds variety + is the reasoning moat.
+- `content/questions/questions-higher-lower.json` — **60 comparison** duels (hl-001..060, tiers
+  19/24/17).
+- 16 total questions auto-flagged `review-carefully` from the agents' own honesty: `borderline-derivation`
+  (lean on a memorized magnitude), `arguable-winner` (contestable comparison margin — fairness risk),
+  or `time-sensitive` (margin drifts with the calendar). Each keeps its original id in a `gen_id` field.
+- Review pages (self-contained, data embedded, open straight into the A/R/S flow):
+  `tools/review-batch-02.html` (binary), `tools/review-numeric.html`, `tools/review-higher-lower.html`.
+  `review.html` was patched to render the new `higher_lower` type.
+
+**Bank now:** seed-batch-01 (32 mixed) + 105 binary + 120 numeric + 60 higher/lower = **~317 questions**
+toward Gustav's ~300 starting target for the estimation mode. All `verified:false`, `status:draft` —
+none ranked-eligible until source-checked per the fairness rule.
+
+### Confidence-bet scoring — explained to Gustav (was a gap in his mental model)
+
+Binary/higher-lower isn't a bare YES/NO — you pick a side AND a confidence %, scored by Brier:
+`5000 · (1 − 2·(p − outcome)²)`, range [−5000, +5000]. Worked table (confidence in your pick →
+points if right / if wrong): 50%→ +2500/+2500 · 60%→ +3400/+1400 · 75%→ +4375/−625 · 90%→
++4900/−3100 · 100%→ +5000/−5000. So confident+right = max reward, confident+wrong = max punishment
+(10k swing), ~75% is where being wrong starts to cost. This is the calibration skill and it's
+ungameable (no confidence level is free money). The review tool shows the flat answer only because
+you're judging questions, not playing — the confidence layer is a play-time mechanic.
 
 ## Session log — 2026-07-23 — GAME STRUCTURE (the big one)
 
