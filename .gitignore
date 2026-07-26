@@ -1,6 +1,8 @@
 node_modules/
 .next/
 dist/
+# local Claude Code working dir — contains git worktrees (full repo copies)
+.claude/
 build/
 .env
 .env.local

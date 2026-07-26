@@ -43,7 +43,7 @@
   #modes{flex-direction:row;gap:20px}
   .modebox{width:190px;height:250px;border-radius:18px;
     background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(9px);
-    display:flex;align-items:center;justify-content:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
     font-size:64px;font-weight:800;color:var(--gold-hi);
     box-shadow:0 20px 50px rgba(0,0,0,.45);
     transition:transform .18s,border-color .2s,box-shadow .2s;
@@ -53,11 +53,199 @@
   .modebox:hover{transform:translateY(-6px);border-color:var(--gold);
     box-shadow:0 28px 64px rgba(242,185,87,.28)}
   @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1}}
+  .modebox em{font-size:12px;font-weight:500;font-style:normal;letter-spacing:.09em;
+    text-transform:uppercase;color:rgba(244,236,221,.5)}
 
   #backBtn{position:absolute;left:24px;bottom:22px;
     background:rgba(22,15,38,.6);border:1px solid var(--line);color:var(--ink);
     font-size:14px;padding:10px 18px;border-radius:11px;backdrop-filter:blur(6px)}
   #backBtn:hover{border-color:var(--gold)}
+
+  /* ============ round HUD ============ */
+  #hud{position:absolute;inset:0}
+  #hud.hidden{display:none}
+  #hud button,#hud input{pointer-events:auto}
+
+  /* health rails — distance from arena centre is the REAL bar; these are the readout */
+  /* The rails sit over the halo ring, which is the brightest thing on screen —
+     they need their own backing or the numbers vanish into it. */
+  .hud-top{position:absolute;top:64px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    padding:9px 20px;border-radius:99px;
+    background:rgba(12,7,24,.66);border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  .rail{display:flex;align-items:center;gap:10px;width:min(26vw,250px)}
+  .rail-opp{flex-direction:row}
+  .rail .who{font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(244,236,221,.55);white-space:nowrap}
+  .rail b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink);min-width:52px}
+  .rail-you b{text-align:right}
+  .rail .bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.09);
+    overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+  .rail .bar i{display:block;height:100%;width:100%;border-radius:99px;
+    transition:width .6s cubic-bezier(.2,.8,.3,1)}
+  .rail-you .bar i{background:linear-gradient(90deg,#f0b64c,#ffd38a);float:right}
+  .rail-opp .bar i{background:linear-gradient(90deg,#7fb0e0,#bcd9f5)}
+  .roundpip{font-size:12px;letter-spacing:.08em;color:var(--gold-hi);font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    padding:4px 11px;border-radius:99px;background:rgba(242,185,87,.14);
+    border:1px solid rgba(242,185,87,.3)}
+  .roundpip em{opacity:.5;font-style:normal;margin:0 2px;font-weight:400}
+
+  /* the question card */
+  /* Hard cap: the card never eats more than the bottom half of the screen.
+     Above it must stay the arena — the knockback is the real feedback. */
+  .hud-card{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+    width:min(680px,calc(100vw - 48px));max-height:56vh;overflow-y:auto;overscroll-behavior:contain;
+    background:rgba(18,12,32,.82);border:1px solid var(--line);border-radius:20px;
+    backdrop-filter:blur(14px);padding:22px 24px 20px;
+    box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .hud-card::-webkit-scrollbar{width:5px}
+  .hud-card::-webkit-scrollbar-track{background:transparent}
+  .hud-card::-webkit-scrollbar-thumb{background:rgba(242,185,87,.22);border-radius:99px}
+  .hud-card.in{animation:rise .34s cubic-bezier(.2,.9,.3,1.1) both}
+  @keyframes rise{from{opacity:0;transform:translate(-50%,22px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  .qmeta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.14);
+    color:rgba(244,236,221,.62)}
+  .chip.hot{border-color:rgba(242,185,87,.5);color:var(--gold-hi)}
+  .q{font-size:19px;line-height:1.42;margin:0 0 14px;color:var(--ink)}
+
+  .timer{height:3px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
+  .timer i{display:block;height:100%;background:var(--gold);transform-origin:left;
+    transform:scaleX(1);transition:background .3s}
+  .timer.warn i{background:#ff6b6b}
+  .timer.spent{opacity:.25}
+
+  .entry{display:flex;gap:10px}
+  .numwrap{flex:1;display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:0 14px}
+  .numwrap:focus-within{border-color:var(--gold)}
+  .numwrap input{flex:1;background:none;border:none;outline:none;color:var(--ink);
+    font-size:19px;font-family:inherit;padding:13px 0;min-width:0}
+  .numwrap .unit{font-size:12.5px;color:rgba(244,236,221,.5);white-space:nowrap}
+  .go{border:none;border-radius:12px;padding:13px 26px;font-size:14.5px;font-weight:700;
+    font-family:inherit;color:#2a1c05;cursor:pointer;
+    background:linear-gradient(180deg,var(--gold-hi),var(--gold));transition:opacity .2s,transform .12s}
+  .go.wide{width:100%}
+  .go:disabled{opacity:.34;cursor:default}
+  .go:not(:disabled):hover{transform:translateY(-1px)}
+
+  .binrow{display:flex;gap:10px;margin-bottom:12px}
+  .bin{flex:1;padding:15px 12px;border-radius:12px;font-family:inherit;font-size:15px;
+    font-weight:600;cursor:pointer;color:var(--ink);
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    transition:border-color .18s,background .18s}
+  .binrow.hl .bin{font-size:13.5px;font-weight:500;line-height:1.35;text-align:left}
+  .bin:hover{border-color:rgba(242,185,87,.55)}
+  .bin[aria-pressed="true"]{background:rgba(242,185,87,.16);border-color:var(--gold);color:var(--gold-hi)}
+  .metric{font-size:11.5px;color:rgba(244,236,221,.45);margin:-6px 0 12px}
+
+  .confbox{margin-bottom:12px}
+  .conflab{display:flex;justify-content:space-between;font-size:12px;
+    color:rgba(244,236,221,.6);margin-bottom:7px}
+  .conflab b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+  .confbox input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+
+  /* ===== the raise ===== */
+  .raisebox{margin-top:4px;padding:14px 15px;border-radius:14px;
+    background:rgba(242,185,87,.07);border:1px solid rgba(242,185,87,.28);
+    animation:fadeUp .25s ease both}
+  .raisebox.offered{background:rgba(255,110,110,.09);border-color:rgba(255,140,140,.45)}
+  .raise-head{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:rgba(244,236,221,.45);margin-bottom:10px}
+  .raise-head b{font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .raise-bar{height:3px;border-radius:99px;background:rgba(255,255,255,.1);
+    overflow:hidden;margin-bottom:12px}
+  .raise-bar i{display:block;height:100%;background:var(--gold);
+    transform-origin:left;transform:scaleX(1)}
+  .raise-actions{display:flex;gap:10px}
+  .go.raise{flex:1;background:linear-gradient(180deg,#ffd38a,#f2a03f)}
+  .raise-actions .ghost{flex:1}
+  .raise-note{margin-top:9px;font-size:11.5px;color:rgba(244,236,221,.45)}
+  .raise-note.hot{color:#ffbe7a}
+
+  .raise-banner{margin-bottom:10px;padding:8px 11px;border-radius:9px;
+    font-size:12px;letter-spacing:.02em;
+    background:rgba(242,185,87,.13);border:1px solid rgba(242,185,87,.3);
+    color:var(--gold-hi)}
+  .raise-banner.fold{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);
+    color:rgba(244,236,221,.6)}
+
+  /* echo — reads back what we parsed, so a mistyped magnitude is caught
+     BEFORE lock-in rather than after the round is scored */
+  .echo{margin-top:9px;min-height:17px;font-size:12.5px;letter-spacing:.02em;
+    color:var(--gold-hi);opacity:0;transition:opacity .18s;
+    font-variant-numeric:tabular-nums}
+  .echo.on{opacity:.85}
+  .echo.bad{color:#ff9a9a}
+
+  /* spectator strip — replaces the input controls in demo mode */
+  .thinking{display:flex;align-items:center;gap:7px;padding:14px 2px;
+    font-size:12.5px;letter-spacing:.05em;color:rgba(244,236,221,.5)}
+  .thinking i{width:6px;height:6px;border-radius:99px;background:var(--gold);
+    opacity:.35;animation:pulse 1.1s ease-in-out infinite}
+  .thinking i:nth-child(2){animation-delay:.16s}
+  .thinking i:nth-child(3){animation-delay:.32s}
+  .thinking span{margin-left:6px}
+  @keyframes pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+  .demo-next{margin-top:12px;color:rgba(244,236,221,.42);letter-spacing:.08em}
+
+  /* reveal — the card SHRINKS here so the arena stays readable behind it */
+  .hud-card.revealed{padding:16px 22px 16px}
+  .hud-card.revealed .qmeta{margin-bottom:8px}
+  .hud-card.revealed .q{font-size:14px;line-height:1.4;margin:0;
+    color:rgba(244,236,221,.62);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .reveal{display:none}
+  .reveal.on{display:block;animation:fadeUp .3s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .truthline{display:flex;align-items:baseline;gap:10px;margin:12px 0 10px;
+    padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}
+  .truthline span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(244,236,221,.45)}
+  .truthline b{font-size:22px;color:#ff8f5c}
+  .scores{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-bottom:12px}
+  .sc .n{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+  .sc.you .n{color:var(--gold-hi)}
+  .sc.opp .n{color:#9ecbf0;text-align:right}
+  .sc .l{font-size:12.5px;color:rgba(244,236,221,.7)}
+  .sc .off{font-size:11px;color:rgba(244,236,221,.42);margin-top:2px}
+  .sc.opp .l,.sc.opp .off{text-align:right}
+  .vs{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;
+    padding:5px 11px;border-radius:9px;white-space:nowrap;color:rgba(244,236,221,.4)}
+  .vs.to-opp{color:#7ee6a8;background:rgba(126,230,168,.12)}
+  .vs.to-you{color:#ff8080;background:rgba(255,128,128,.12)}
+  .why{font-size:12px;line-height:1.5;color:rgba(244,236,221,.58);
+    background:rgba(255,255,255,.035);border-radius:11px;padding:11px 13px;
+    max-height:5.2em;overflow-y:auto}
+  .why b{color:var(--ink)}
+
+  .actions{display:flex;gap:10px;margin-top:14px}
+  .ghost{flex:1;padding:12px;border-radius:11px;font-family:inherit;font-size:14px;
+    cursor:pointer;color:var(--ink);background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);transition:border-color .2s}
+  .ghost:hover{border-color:var(--gold)}
+
+  /* result card */
+  .endcard{text-align:center}
+  .verdict{font-size:40px;margin:6px 0 4px;letter-spacing:-.01em}
+  .verdict.win{color:var(--gold-hi)}
+  .verdict.loss{color:#ff8080}
+  .endcard .sub{font-size:12.5px;color:rgba(244,236,221,.55);margin-bottom:14px}
+  .sharegrid{display:flex;gap:6px;justify-content:center;margin:14px 0}
+  .sq{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;
+    justify-content:center;font-size:11px;font-weight:700;color:#12081f}
+  .sq.w{background:var(--gold)}
+  .sq.l{background:rgba(255,255,255,.14);color:rgba(244,236,221,.6)}
+  .sq.d{background:rgba(255,255,255,.28);color:#12081f}
+  .sharetext{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
+    line-height:1.5;color:rgba(244,236,221,.7);background:rgba(0,0,0,.3);
+    border-radius:10px;padding:11px;margin:12px 0 0;white-space:pre-wrap}
 
   @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -75,10 +263,12 @@
   </div>
 
   <div id="modes" class="screen hidden">
-    <div class="modebox" data-mode="1">1</div>
-    <div class="modebox" data-mode="2">2</div>
+    <div class="modebox" data-mode="1">1<em>duel a bot</em></div>
+    <div class="modebox" data-mode="2">2<em>watch a demo</em></div>
     <div class="modebox" data-mode="3">3</div>
   </div>
+
+  <div id="hud" class="hidden"></div>
 
   <button id="backBtn" class="hidden">← back</button>
 </div>

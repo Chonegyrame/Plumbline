@@ -1,11 +1,39 @@
 # Session State
 
-Last updated: 2026-07-24 (BUILDING STARTED — two blob characters live in the REAL arena + a shell UI Gustav approved; strategy locked to SHIP-FOR-SIGNAL. See "Session log — 2026-07-24" and the updated START HERE. NOTE: a separate content run also landed on the remote — a recovered 105-question binary batch + 180 new numeric/higher-lower questions + review tools; see "Session log — 2026-07-23 (content run)".)
+Last updated: 2026-07-25 (**IT IS A PLAYABLE GAME** — the engine exists, mode box 1 runs a real
+8-round duel against a bot in the real arena, verified in Chrome. See "Session log — 2026-07-25".)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
 
-**⚡⚡ NEW DIRECTION (2026-07-24) — BUILDING STARTED. Read "Session log — 2026-07-24" first.**
+**⚡⚡⚡ 2026-07-25 — THE GAME ENGINE EXISTS AND THE LOOP IS PLAYABLE. Read
+"Session log — 2026-07-25" first; it supersedes the 07-24 "immediate next step".**
+
+Run it: `npm run dev --prefix arena` → localhost:5173 → Play → box 1.
+
+**NEXT UP, in Gustav's stated order:**
+1. **THE REVEAL MOMENT — explicitly PARKED until Gustav says go.** He has seen the current
+   version (plain DOM fade) and deliberately deferred it. Do NOT start this unprompted. When
+   he calls it: hitstop 60–90ms on a shared clock, trauma²-scaled screenshake with rotation,
+   truth column landing on the same frame as the number, camera-as-shot. Build it alone to
+   final quality (per the 07-24 frontend research brief).
+2. **Sound** — `prototype/duel.html` already has a working assetless Web Audio synth
+   (tick/slide/drop/hit/win/lose). Not yet ported. Cheap, big feel payoff.
+3. **Knockout path VERIFIED live** (`[demo] match 1 — KNOCKOUT at round 7`). Still not
+   eyeballed frame-by-frame: the fall-into-the-void animation and the knockout result card.
+   Mode 2 logs a running knockout tally to the console — leave it running and watch.
+4. Then: share card → invite-link async duel on Supabase.
+
+**Question curation is DEFERRED by Gustav's explicit call (2026-07-25).** He will pass/fail
+every question himself later, once the game has more work in it. Do not spend session time on
+it. Known and accepted: the bank contains questions its own derivation rule REJECTS (a live
+round served "how many ants are alive on Earth", named in CLAUDE.md as a canonical FAIL), and
+nothing in the bank is `verified: true`, so none of it is ranked-legal yet. `pickRounds()` does
+not filter on status — that filter is where curation will plug in.
+
+---
+
+**⚡⚡ 2026-07-24 — BUILDING STARTED. Superseded by 07-25 above, kept for context.**
 Flipped from planning to building, and re-scoped around Gustav's reframe: **the game is
 fundamentally two CHARACTERS getting physically knocked around by how wrong they were** — the
 estimation just drives the physics. Characters/movement moved from PARKED → CORE. What now
@@ -99,6 +127,374 @@ frame-stall instrumentation is left in `main.js` as a tripwire in case anything 
   material recompiles. Try these only if the console says `frame stall`, not `context LOST`.
 - Fixes already applied and kept: `frustumCulled=false` on the crowd + shard InstancedMeshes
   (they could blink out when arena center left the frustum); shards shrunk/pushed deeper.
+
+## ⚡ THE RAISE — BUILT AND WORKING (2026-07-25)
+
+Gustav chose it and closed the question: *"lets fix raise properly and keep it at that."*
+**ONE outplay mechanic. Not two. Do not add the challenge or call-your-shot on top.**
+
+### Gustav's correction, recorded because it was right
+An earlier claim that the physical knockback is a structural differentiator was **overstated
+and Gustav pushed back correctly**: it's presentation, not mechanics — nothing about the
+knockback changes what a player *does* on a turn. A quiz game with a health bar is still a
+quiz game. What actually differentiates Plumbline is the SCORING MODEL (scored on how wrong,
+in orders of magnitude; confidence is part of the answer; un-googleable by construction).
+Don't reach for the visuals as a design argument again.
+
+### How it plays
+1. Question, both answer, both lock in. **Nothing is revealed** — not the truth, not the
+   opponent's answer, not their confidence.
+2. A ~5s window opens. Either player may **Raise**.
+3. Both raised -> round plays at 2x, no fold offered. Neither raised -> normal.
+   Exactly one raised -> the other must **Accept** (2x) or **Fold**.
+4. A fold does NOT score the round; the folder eats a fixed cost and the raiser takes nothing.
+5. Then reveal and damage, at whatever stake resulted.
+
+### Why it doesn't break the calibration claim (the load-bearing reason)
+The bluff lives in the RAISE ACTION, never in the confidence slider. Brier stays a proper
+scoring rule — honest confidence is still the score-maximising play — so the ladder keeps
+measuring calibration. **Any future mechanic must preserve this.** If a mechanic makes
+misreporting confidence profitable, it silently converts the ladder into poker.
+
+The information structure that makes it interesting: at the window you know roughly how good
+YOUR answer was but not theirs; they know theirs plus the single fact that you raised.
+
+### Where it lives (decided)
+**Everywhere, not ranked-only, and NOT tied to difficulty tiers.** Tiers control which
+questions you get, not which rules apply (CLAUDE.md: tiers are "for morale, not fairness"). If
+casual played by different rules, nobody practising there would be practising the real game.
+Instead it's **hidden for a new player's first few matches** so the base loop is learned first
+(`raiseEnabled` option on `createMatch`). The daily challenge is solo, so it has no raise.
+
+### Numbers (tunable in `raise.js`)
+- `RAISE_MULT` 2 · `FOLD_FRACTION` 0.25 of the format's damage cap · `RAISE_WINDOW_MS` 5000
+- Fold cost: 750 fermi / 1,500 binary
+- **Take point 63.9%** — accept unless you're more than ~64% sure you lost. `takePoint()`
+  derives this; the maths is in the file. Both actions stay live at this value. Too near 50%
+  and everyone folds constantly; too high and folding is never right and a raise is a free hit.
+- Bot policy in `raise.js` (`botShouldRaise` / `botShouldAccept`): judges **its own answer
+  only** — same information a human has. Raises when confident, bluffs ~12% scaled by skill.
+  It never peeks at the opponent's answer or the truth; that would make it unbeatable rather
+  than readable.
+
+### Files
+`arena/game/raise.js` (new, pure logic + bot policy) · `match.js` (PHASE.RAISE, `declareRaise`,
+`respondRaise`, `settleRaise`, `baseDamage` kept separate from final `damage`) · `bot.js`
+(`wantsToRaise`/`acceptsRaise` + `qualityOf`) · `hud.js` (window, offer, resolution banner) ·
+`demo.js` (the ghost plays the raise too, so mode 2 exercises it) · `index.html` (styles).
+
+### Verified live
+Demo produced *"Both raised — this round played for double"* and the round scored at 2x.
+**NOT yet observed: the FOLD path**, and a player-side raise (browser-automation latency
+exceeds the 5s window, so I can't click in time — Gustav should test this by hand).
+**KNOWN GAP: `tools/sim-balance.mjs` does NOT model the raise**, so the measured 8.3-round
+average is now optimistic — doubled rounds will shorten matches somewhat. Re-measure before
+tuning anything else.
+
+---
+
+## Design discussion — 2026-07-25 — DRAFT (pick/ban) + DUEL OUTPLAY MECHANICS
+### ⚠ NOTHING HERE IS BUILT INTO THE GAME YET. Gustav asked for this to be written
+### down to read later. `categories.js` / `draft.js` exist but are wired to NOTHING.
+
+### Scope (Gustav, confirmed)
+Topic categories are for **COMMON-KNOWLEDGE mode only**. Reasoning-estimation is just one
+mode and is NOT topic-split — its natural axis is the kind of chain (arithmetic vs
+structural/trend, per CLAUDE.md), and most topic questions (music, literature) fail the
+derivation rule outright, so topic-splitting the reasoning ladder would create categories
+that can't legally be filled.
+
+### The 8 proposed categories
+Earth & Geography · Life & Nature · Science & Technology · Space & Astronomy ·
+History & Civilisation · Society & Economy · Culture & Arts (music/film/literature/art/
+language) · Sport & Games.
+
+### Gustav's draft proposal (2026-07-25) — ADOPT THIS SHAPE
+> each player bans one sector · then **3 random sectors are offered to each player** ·
+> each picks 1 of their 3 · **questions alternate between the two chosen sectors**
+
+Two properties that make it better than either pure ban or pure pick:
+1. **The randomised offer breaks specialisation.** You can't reliably steer into a
+   favourite because you only see 3 at random, so no category has to sustain a dedicated
+   specialist forever.
+2. **Alternating guarantees you face the opponent's sector for half the match.** You can
+   never fully dodge what you're weak at, so the ladder keeps measuring general judgment
+   rather than speciality.
+
+**OPEN EDGE CASE — not yet decided:** what happens if both players pick the SAME sector?
+Then it's 100% that sector. Either allow it (it's a nice "we both want this" moment) or
+re-roll the second picker's offer. Needs a call.
+
+### ⚠️ CORRECTION — the "pick costs 8x more content" claim was WRONG
+An earlier claim this session that pick-style drafting multiplies the content bill by the
+number of categories (9,960 vs 1,245 questions for 30 days) was **badly overstated**. It
+came from a worst-case model — "one player picks one category and plays ONLY that forever" —
+which no real draft produces. Total consumption is FIXED by how much people play; drafting
+only changes the DISTRIBUTION across categories.
+
+Measured, `node tools/sim-draft.mjs` (20,000 matches, deliberately skewed player taste):
+
+| model | hottest category | concentration | hottest cat needs, 30 days |
+|---|---|---|---|
+| ban-only | 15.6% | 1.2x uniform | 194 |
+| **Gustav's 3-of-3** | 23.1% | 1.8x uniform | **288** |
+| free-pick | 29.8% | 2.4x uniform | 372 |
+
+Total bank for 30 days is **1,245 in every model**. Drafting is AFFORDABLE. Gustav's
+instinct was right and the earlier objection was wrong.
+
+**The real lesson is different: do NOT author evenly across categories.** Under Gustav's
+model the tail is barely played — society 5.7%, culture 2.1%, sport 0.9%. Authoring Sport
+questions nobody draws is wasted effort under the fairness rule (every question needs a
+human source-check). Two consequences:
+- **Launch with 4–5 categories, not 8.** The bottom three absorb under 9% combined.
+- **Author proportional to real play**, learned from telemetry, not evenly up front.
+
+### Content reality check
+Existing bank is 317 questions, but it was authored mostly under the DERIVATION RULE — it
+is largely reasoning-mode material. The genuine common-knowledge bank is **closer to empty
+than to 317**, so `tools/category-coverage.mjs` numbers are an upper bound and an overcount.
+Burn rate: 8.3 rounds/match × 5 matches/day = **42 questions/day per engaged player.**
+
+### GeoGuessr is not the right comparison
+Gustav asked how many images GeoGuessr has. No reliable figure found and none invented;
+their coverage is 107 countries, all derived from Google Street View. The number isn't the
+point — GeoGuessr **samples** a corpus someone else maintains and expands for free, while
+Plumbline **authors** every question and then a human must verify it against a real source.
+Different content economy entirely.
+
+---
+
+## ⚡ THE CHALLENGE MECHANIC — the sharp problem, and three ways out
+### (this is sections "3 and 4" Gustav asked to be saved for later reading)
+
+**Gustav's proposal:** player A answers blind; B sees A's estimate and either gives their own
+estimate or "challenges" (claims it's too low/high). His own note: *"en riktning är ett mycket
+svagare påstående än en siffra, så utdelningen ska vara mindre. men det roliga är vad den gör
+med confidence-skalan, den blir plötsligt ett signalvärde som kan ljuga."*
+His two worries: (a) B has information superiority, (b) it breaks the confidence scale.
+
+### Worry (b) is correct and has a precise name: PROPER SCORING RULES
+**Brier is a proper scoring rule.** Defining property: *your expected score is maximised by
+reporting your TRUE probability.* This is not a nice side effect — it is the entire
+mathematical justification for scoring calibration, and the reason a ranked result is
+defensible rather than a matter of nerve.
+
+The moment stated confidence ALSO functions as a signal that changes the opponent's decision,
+it acquires strategic value separate from its scoring value, and optimal play can involve
+misreporting. At that point Brier is still proper **as a formula** but no longer proper **as
+played** — the equilibrium moves off honesty, and the ladder quietly stops measuring
+calibration and starts measuring poker. That directly contradicts CLAUDE.md's positioning
+("calibration", "good judgment"), and it is very hard to walk back once a ladder exists.
+
+Gustav's proposed patch (1 challenge each per round) reduces the FREQUENCY but not the
+STRUCTURE — it makes the corruption occasional rather than constant.
+
+**The structural fix: separate the bluffing channel from the scored channel.** If what you
+bluff with is not what you're scored on, both survive intact.
+
+### Option A — THE RAISE (recommended)
+Straight from backgammon's doubling cube, the canonical mechanic that adds huge strategic
+depth without touching how the underlying game is scored.
+> Both players lock answers BLIND. Before the reveal, either may **Raise** — doubling the
+> round's damage. The opponent must **Accept** (round plays at 2x) or **Fold** (take a small
+> fixed hit; the round doesn't score).
+- **Zero asymmetry** — both lock blind, both may raise. Gustav's information-superiority
+  worry never arises rather than being patched.
+- **Brier untouched.** Confidence stays honestly scored; the bluff lives in a separate action.
+- **The maths is solved.** Backgammon's take point is ~25% (a 1:3 risk/reward ratio), so this
+  can be TUNED rather than guessed.
+- **Creates reads** — "he raises every time on geography." That's the duel texture wanted.
+- **Fits the arena physically** — the truth column could visibly escalate.
+- Cheapest of the three to build and the easiest to explain to a new player.
+
+### Option B — the challenge, restructured so it can't corrupt confidence
+Keep the asymmetry, but **confidence is never visible pre-decision**. B sees A's NUMBER only.
+B may answer normally, or Challenge ("too high"/"too low"). A correct challenge takes a modest
+FIXED amount; a wrong one costs the same — matching Gustav's own "utdelningen ska vara mindre".
+Alternate who answers first each round to even the seats.
+
+### Option C — "call your shot" (the floor)
+Before answering, optionally declare *"I'll be within 2x."* Correct = bonus, wrong = penalty.
+Self-imposed risk, no opponent modelling, no bluffing. Simplest, least outplay.
+
+**Ranking for what Gustav asked for: A > B > C.**
+
+### Built for this discussion (WIRED TO NOTHING — scaffolding only)
+- `arena/game/categories.js` — taxonomy + tag→category classifier. Returns `null` rather than
+  guessing on ties: a miscategorised question inside a picked category is a broken promise to
+  the player. **89 of 317 are unclassified and need a human pass.**
+- `arena/game/draft.js` — pick/ban state machine. Runs `ban` / `ban-pick` / `pick`, alternating
+  seats with the pick order swapped so neither seat has a structural edge. Smoke-tested.
+  **Does NOT yet implement Gustav's 3-of-3 random-offer shape** — that's the next step.
+- `tools/category-coverage.mjs` — bank distribution vs the taxonomy.
+- `tools/sim-draft.mjs` — category consumption share per draft model (the table above).
+
+---
+
+## Session log — 2026-07-25 — THE GAME ENGINE (mode 1 is playable end to end)
+
+Built the engine and wired it to mode box 1. Verified in Chrome: question → timer → answer →
+reveal → damage → next round runs, all three formats render, scoring matches `duel.html`.
+
+### Architecture (the load-bearing decision)
+`arena/game/` is **pure engine — no three.js, no DOM**. It emits events; the arena and the HUD
+subscribe. That's what lets the same rules later drive a server-authoritative Supabase duel
+without a rewrite.
+- `scoring.js` — `fermiScore` (5000·e^−|Δlog10|) and `brierScore` (5000·(1−2·(p−o)²)) ported
+  VERBATIM from `prototype/duel.html` so the numbers stay the ones Gustav reviewed. Plus
+  `offByLine()` ("off by 29.6× high" — the share-card money line) and damage→cells mapping.
+- `questions.js` — imports the real bank (285 after de-dupe: 120 fermi / 105 binary / 60
+  higher-lower / seed-batch-01). Round selection round-robins formats and caps any tag at 2 per
+  match — template diversity is a hard constraint, not a preference. Seeded RNG throughout so a
+  match is replayable from a seed (the replay link is a product requirement).
+- `bot.js` — 3 presets on one skill dial. **Emits ANSWERS, never scores**, through the identical
+  scoring path, so swapping in a real opponent is a transport change not a rules change. Fermi
+  error is drawn from a normal in LOG space (σ 1.45 decades novice → 0.25 sharp).
+  KNOWN GAP: the bot is *unbiased* (errors centred on truth). Real humans are systematically
+  biased — they anchor, they undershoot compounding quantities. A Maia-style per-question-type
+  bias would make it feel like it thinks badly rather than rolls dice badly. Not urgent.
+- `match.js` — state machine (idle→question→locked→reveal→round_end→match_end), clock, HP,
+  death, share grid. Withholds the answer field from the question object until reveal, mirroring
+  the RLS rule the real backend needs.
+- `hud.js` — DOM card over the arena. Text/input NEVER in WebGL.
+
+### Locked design call (Gustav approved 2026-07-25)
+**Position is cumulative — distance from arena centre IS the health bar.** Blobs do NOT reset
+between rounds. Round loser eats `|scoreYou − scoreOpp| × multiplier` (×1/×1.5/×2 by round) and
+is driven that much further out; reaching the rim = fall into the void = match over.
+Consequence Gustav accepted: **only the loser moves each round.** The rejected alternative was
+both blobs knocked by their own raw error — more active, but stops being a duel.
+
+### NO ROUND CAP — one win condition only (Gustav, 2026-07-25)
+**You play until one duellist goes over the rim. There is no round limit and no points
+decision.** Originally shipped with an 8-round cap + "most HP wins" fallback, inherited
+unthinkingly from `prototype/duel.html` and grafted onto the rim model without reconciling the
+two. Gustav caught it: *"you cant win unless opponent is knocked outside?"* — correct, and the
+cap was removed.
+`SAFETY_ROUNDS = 30` in `match.js` is **NOT a game rule** — it's a backstop against a
+degenerate match that can never resolve (two players answering identically deal 0 damage
+forever). If it fires, `endedBySafetyCap` is set and a console warning prints. It should never
+fire in practice.
+
+### Balance is now MEASURED, not guessed — `tools/sim-balance.mjs`
+`node tools/sim-balance.mjs [rounds] [maxHp] [trials]`. Imports the REAL scoring and REAL bot
+(only the question bank is stubbed — scoring never reads the prompt, only the answer), so it
+cannot drift from the game. Enabled by moving `rng` out of `questions.js` into `rand.js` so the
+bot can be imported without dragging in the JSON bank.
+Results, 8,000 matches, steady vs steady, 10k HP, uncapped:
+- **100% end in a knockout. Average round 6.1. 98% done by round 11. Nothing past round 13.**
+- With the old 8-round cap: 92.1% knockouts, 7.9% points decisions — and in those the "winner"
+  was only ahead of an opponent with 15% of the floor left. So the cap was deciding almost
+  nothing, which is why removing it cost only 0.3 rounds of average match length.
+**CORRECTION for the record:** an earlier claim in this session that knockouts "may be rare
+enough that most players never see it" was WRONG and unmeasured — it was inferred from four
+screenshots sampled every 10–20s on ~12s rounds. Verified live afterwards:
+`[demo] match 1 — KNOCKOUT at round 7 | you 0 vs opp 8123`. Measure before asserting.
+
+### World scale — now fixed to real units (Gustav's call)
+Small knockbacks were invisible (a close round ≈ 300 dmg ≈ 0.34 cells ≈ a few pixels). Fix was
+**shrink the characters**, not amplify the motion: `ARENA_DIAMETER_M = 50`, `BLOB_HEIGHT_M = 1.0`
+in `main.js` derive `BLOB_SCALE`. **Change `BLOB_HEIGHT_M` to resize the characters; nothing else
+needs touching.** Hop heights deliberately NOT scaled — they read as bigger arcs on a small body,
+which is what made small hits legible. Match camera pulled in to (0,7,25)→(0,−4.5,0), framed to
+cover the full floor width so a fatal fly-off happens on screen.
+
+### Round timers — SCALED TO PROMPT LENGTH (revised after Gustav playtested, 2026-07-25)
+`timeLimitFor(q)` in `match.js` = **words × 400ms + 5000ms**. Flat timers were wrong: Gustav
+hit a 3-sentence prompt that took ~8s just to READ out of a 14s round.
+**The original anti-cheat reasoning was partly wrong and is corrected here.** Short rounds were
+justified as beating the copy-paste-into-an-LLM loop — but READING TIME PUNISHES ONLY THE
+HONEST PLAYER. A cheat doesn't read the prompt, it selects and pastes it. Charging reading time
+against the answer clock made the game harder for real players and no harder for a cheat. Per
+CLAUDE.md the bar is "credible, not perfect" — tune the clock for the player first.
+Dials: `READ_MS_PER_WORD` (400) and `ANSWER_MS` (5000).
+WATCH FOR: binary/higher-lower need TWO interactions (pick a side, then set confidence) but get
+the same 5s answer budget as typing one number. If the slider feels rushed, `ANSWER_MS` should
+become per-format. Related: if everyone leaves the slider at its 75% default the calibration
+signal dies — replace it with three one-tap buttons (60/75/90).
+
+### Damage model — REBUILT (Gustav playtested and caught a real bug, 2026-07-25)
+**The bug he hit:** 8,000 HP, one confidently-wrong binary, **16,000 damage, instant death.**
+Two stacked faults:
+1. **The formats were never on the same damage scale.** Fermi scores 0..5000 → max gap 5,000.
+   Brier is SIGNED, −5000..+5000 → max gap 10,000. So a yes/no question dealt exactly 2× an
+   estimate for no design reason — an artifact of one formula being signed and the other not.
+2. **A single round could exceed the whole health pool** (max was 10,000 gap × 2 multiplier =
+   20,000 vs a 10,000 bar), which makes the cumulative-position mechanic meaningless.
+NOTE for future reference — three terms that got conflated and confused everyone including me:
+**score** (what a player earns) ≠ **gap** (difference between the two) ≠ **damage** (what the
+loser takes). Gustav's "max is 5k" was right about the SCORE. Damage was the gap, then doubled.
+
+**The model now:** normalise each format's gap to 0..1, curve it, scale by a per-format cap.
+- `MAX_GAP` = { fermi 5000, binary/hl 10000 } — the honest range of each formula
+- `DAMAGE_CAP` = { fermi 3000, binary/hl 6000 } — Gustav's numbers. The 2:1 ratio is KEPT
+  deliberately: being confidently wrong on a binary should hurt ~2× a sloppy estimate. Both sit
+  under MAX_HP so nothing one-shots a full bar.
+- `DAMAGE_CURVE` = 0.5. **Do not remove this.** Max gaps are rare, so a LINEAR map left the
+  ordinary round doing ~10% of a bar and matches ran 16.5 rounds. An exponent below 1 lifts the
+  middle of the range without touching the ceiling.
+- **Multiplier is now FLAT (×1).** Gustav: *"i dont want dmg to increase as rounds go on doesnt
+  make sense."* `multiplier()` kept as a function returning 1 so callers don't change if
+  revisited. The ×N chip is gone from the HUD.
+
+**Measured (8,000 matches, `node tools/sim-balance.mjs 40 10000 8000`):**
+average damage 2,001/round · largest single round 5,814 (58% of a bar) · 100% knockouts ·
+**average knockout round 8.3**.
+Dead end worth not re-walking: lowering MAX_HP to shorten matches REINTRODUCES one-shots (at
+3,000 HP a 5,631 round is 188% of the bar). The curve is the right lever, not the health pool.
+
+### Number entry — `arena/game/parse.js` (2026-07-25)
+Gustav: typing raw zeroes for large Fermi answers is unreadable and error-prone — and an
+off-by-one-zero typo is a full decade of error in a game scored on decades.
+- **Accepts magnitude shorthand**: `2m`, `2 million`, `500k`, `1.5b`, `2e6`, `2 000 000`.
+  Deterministic lookup table + one regex, ~25 lines. NO NLP, NO embeddings — for the same
+  reason scoring has no AI: a disputed ANSWER PARSE damages trust exactly as much as a
+  disputed score. (Gustav asked directly whether this needed vectors. It does not.)
+- **Autofills space-separated thousands as you type** — the player never types a separator.
+  `GROUP_SEP` is a single constant if commas are ever wanted instead.
+- **Echo line under the field** reads back the parsed value + magnitude label
+  ("2 000 000 litres · 2 million"), so a mistyped magnitude is caught BEFORE lock-in.
+- **English short scale ONLY.** Swedish *biljon* is 10¹² but English *billion* is 10⁹ — a
+  silent 1000× locale mismatch would be catastrophic on a ladder scored in magnitudes.
+- **Comma disambiguation**: a lone comma followed by 1–2 digits is a decimal point (`1,5` →
+  1.5, the Swedish convention Gustav uses); anything else is a thousands separator and is
+  discarded (`2,000` → 2000). Nobody groups thousands in twos, so the rule is unambiguous.
+- 15/15 parser cases pass; re-run the check in the 2026-07-25 log if `parse.js` is touched.
+
+### Bugs found and fixed while testing
+- **The reveal card covered the entire arena** — it grew downward and swallowed the screen, so
+  the knockback (the whole point) was invisible. Now the card SHRINKS on reveal: input controls
+  removed outright, question collapses to 2 dimmed lines, capped at 56vh.
+- **Two camera systems fought for `camera.position` every frame** — the shell's zoom dolly and
+  the broadcast cut. Dolly now yields while `camAnim` is active or controls are disabled.
+- `cutToShot()` generalised to take a pos/target so the match shot differs from the demo shot.
+- Health rails were invisible against the halo ring (brightest thing on screen) — own backing pill.
+
+### Demo / attract mode — mode box 2 (added 2026-07-25)
+`arena/game/demo.js`. Two bots duel each other on the REAL arena, forever. **Not a separate
+fake path** — it drives the same `createMatch()` engine with a second bot standing in for the
+player, so real questions, real scoring, real cumulative knockback. If the demo looks wrong,
+the game is wrong. It doubles as a physics soak test.
+- Preset pairing rotates each re-rack (`presets[n%3]` vs `presets[(n+2)%3]`, which can never
+  collide), so the attract loop isn't the same duel twice.
+- Beats: 2.2–4.2s "thinking" (always clamped to beat the clock — a timeout would read as a
+  bug), 4.2s to sit in the tableau after damage, 5.2s after the result before re-racking.
+- The demo bot reads the answer from `match.state.question`, NOT from the public question
+  object — the engine's withhold-until-reveal rule stays intact.
+- `hud.js` gained `opts.spectator`: same card and same events, but inputs are replaced by a
+  pulsing "both duellists are answering…" strip, no Next button (the driver advances), no
+  share/replay buttons on the result card. `opts.youName` labels the left rail with the bot.
+- Verified: 3 full matches cycled cleanly, no console errors, cumulative knockback plainly
+  visible (a losing blob walks steadily toward its rim over a match).
+
+### Still rough (known, not yet fixed)
+- Reveal is a plain DOM fade — PARKED by Gustav, see START HERE.
+- No sound.
+- Fatal fly-off and the result card have not been observed running.
+- Testing note: browser-automation round trips exceed the 14s timer, so a bot-driven test will
+  time out mid-round. That is the harness being slow, not a bug — the timeout path scores
+  correctly (binary no-answer = 2,500 = brier at p=0.5).
 
 ## Session log — 2026-07-24 — BUILDING: blobs in the real arena + shell UI
 

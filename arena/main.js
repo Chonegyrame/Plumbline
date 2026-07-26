@@ -612,16 +612,32 @@ let camReleaseAt = 0;
 const SHOT_POS = new THREE.Vector3(0, 13, 41);
 const SHOT_TGT = new THREE.Vector3(0, 3.5, 0);
 
-function cutToShot() {
+// The MATCH shot is framed differently from the demo shot: the HUD card owns
+// the bottom half of the screen, so the camera looks at a point BELOW the
+// duellists to push them into the upper half where they're actually visible.
+// Framed to cover the FULL width of the floor — a fatal blow throws you past
+// the rim, and that has to happen on screen. The low target pushes the
+// duellists into the upper half, clear of the HUD card.
+const MATCH_POS = new THREE.Vector3(0, 7, 25);
+const MATCH_TGT = new THREE.Vector3(0, -4.5, 0);
+
+// where the current cut is heading — mutated by cutToShot()
+const shotPos = SHOT_POS.clone();
+const shotTgt = SHOT_TGT.clone();
+
+function cutToShot(pos, tgt, dur) {
+  if (pos) shotPos.copy(pos);
+  if (tgt) shotTgt.copy(tgt);
   controls.enabled = false;
   camAnim = {
-    t: 0, dur: 0.9,
+    t: 0, dur: dur == null ? 0.9 : dur,
     fromPos: camera.position.clone(),
     fromTgt: controls.target.clone(),
   };
 }
 function releaseCamera() {
   controls.target.copy(SHOT_TGT);
+  shotPos.copy(SHOT_POS); shotTgt.copy(SHOT_TGT);
   controls.enabled = true;
   camAnim = null;
 }
@@ -678,6 +694,18 @@ function spawnFaller(dir, lane, colorIdx) {
 const easeOutBack = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 const clampv = (v, a, b) => Math.max(a, Math.min(b, v));
 
+// ---------- the world's real scale ----------
+// Fixing a physical scale is what makes knockback legible: a small hit has to
+// still MOVE you relative to your own body, and a big hit has to send you
+// genuinely flying. Shrinking the duellists buys both at once — the floor is a
+// stadium, not a boxing ring.
+//   change BLOB_HEIGHT_M to resize the characters; nothing else needs touching.
+const ARENA_DIAMETER_M = 50;
+const BLOB_HEIGHT_M = 1.0;
+const UNITS_PER_M = (R_FLOOR * 2) / ARENA_DIAMETER_M;   // world units in one metre
+const BLOB_RAW_HEIGHT = 3.12;                            // makeBlob's unscaled height
+const BLOB_SCALE = (BLOB_HEIGHT_M * UNITS_PER_M) / BLOB_RAW_HEIGHT;
+
 function makeBlob(color, facesCentreFromLeft, withHat) {
   const char = new THREE.Group();
   const facing = new THREE.Group();
@@ -719,6 +747,7 @@ function makeBlob(color, facesCentreFromLeft, withHat) {
     hat.rotation.z = facesCentreFromLeft ? -0.12 : 0.12;
     bodyPivot.add(hat);
   }
+  char.scale.setScalar(BLOB_SCALE); // 1 metre tall on a 50-metre floor
   arena.add(char);
   return { char, bodyPivot, hands, x: 0, y: 0, lean: 0, spin: 0, lastY: 0, homeX: 0, lane: 0, kb: null, dead: false };
 }
@@ -792,6 +821,7 @@ function tickDemo(dt) {
     startAnswerDemo();
     demoTimer = 10.0; // let the round's marks sit readable before the next cycle
   }
+  if (runners.length > 6) runners = runners.filter((r) => r.idx < r.cells.length);
   for (const r of runners) {
     if (r.idx >= r.cells.length) continue;
     r.next -= dt;
@@ -946,19 +976,22 @@ function frame() {
     camAnim.t += dt;
     const p = Math.min(camAnim.t / camAnim.dur, 1);
     const k = p * p * (3 - 2 * p); // smooth in-out
-    camera.position.lerpVectors(camAnim.fromPos, SHOT_POS, k);
-    const tgt = new THREE.Vector3().lerpVectors(camAnim.fromTgt, SHOT_TGT, k);
+    camera.position.lerpVectors(camAnim.fromPos, shotPos, k);
+    const tgt = new THREE.Vector3().lerpVectors(camAnim.fromTgt, shotTgt, k);
     camera.lookAt(tgt);
-    if (p >= 1) camAnim = null;
+    if (p >= 1) { camAnim = null; camera.position.copy(shotPos); }
   } else if (!controls.enabled) {
-    camera.lookAt(SHOT_TGT); // hold the shot
+    camera.position.copy(shotPos);
+    camera.lookAt(shotTgt); // hold the shot
   }
   if (camReleaseAt && clockTime >= camReleaseAt) {
     releaseCamera();
     camReleaseAt = 0;
   }
-  // shell camera: dolly toward the UI's target distance while the arena slowly spins
-  {
+  // shell camera: dolly toward the UI's target distance while the arena slowly
+  // spins. Skipped during a broadcast shot — otherwise the dolly and the shot
+  // lerp fight each other for the camera every frame.
+  if (controls.enabled && !camAnim) {
     const off = camera.position.clone().sub(controls.target);
     const cur = off.length();
     if (cur > 0.001 && Math.abs(cur - targetDist) > 0.01) {
@@ -976,22 +1009,168 @@ let DEMO_ON = false;                 // auto knockback demo OFF — the UI drive
 const HOME_DIST = 56, ZOOM_DIST = 30;
 let targetDist = HOME_DIST;          // land on the full-size, slowly-spinning arena
 
+// ---------- arena API: the surface the game engine drives ----------
+// The engine (game/match.js) knows nothing about three.js. It emits events;
+// this adapter turns them into physics. Everything below is presentation —
+// no scoring, no rules.
+const HOME_X = 2.5;                  // where a blob stands at full health
+const RIM_X = R_FLOOR - 1.6;         // the last spot still ON the platform
+const xForCells = (cells) => HOME_X + (cells / 11) * (RIM_X - HOME_X);
+
+// Drive a blob to an ABSOLUTE cumulative position. `blowCells` is how hard
+// THIS round hit (drives hop height and lean), separate from where it lands —
+// that's what makes a small nudge late in a match still read as a small nudge.
+function driveBlob(b, dir, totalCells, blowCells, fatal) {
+  b.kb = {
+    t: -0.12, dur: fatal ? 0.95 : 0.7 + Math.min(blowCells, 6) * 0.05,
+    x0: b.x,
+    x1: dir * (fatal ? R_FLOOR + 6 : xForCells(Math.min(totalCells, 11))),
+    hop: clampv(0.5 + blowCells * 0.42, 0.35, 3.4),
+    lean: dir * clampv(0.2 + blowCells * 0.12, 0.2, 0.95),
+    die: !!fatal, falling: false, fallV: 0
+  };
+}
+
+// The scorch trail: cells lit from the previous resting place out to the new
+// one, so the eye reads the DISTANCE MOVED, not just the endpoint.
+function markTrail(dir, lane, colorIdx, fromCells, toCells, fatal) {
+  const a = Math.max(0, Math.floor(fromCells));
+  const bEnd = Math.min(Math.ceil(toCells), 11);
+  const cells = [];
+  for (let k = a; k <= bEnd; k++) cells.push([dir < 0 ? -1 - k : k, lane]);
+  runners.push({ cells, idx: 0, next: 0, colorIdx, dir, lane, fatal: !!fatal });
+}
+
+const ArenaAPI = {
+  // called when a match begins: clear the floor, seat both blobs, cut the shot
+  beginMatch() {
+    heldCells.length = 0;
+    runners = [];
+    seatBlob(youBlob); seatBlob(oppBlob);
+    youBlob.x = -HOME_X; oppBlob.x = HOME_X;
+    cutToShot(MATCH_POS, MATCH_TGT, 1.2);
+    camReleaseAt = 0;
+  },
+
+  // the truth lands dead centre — always. the arena is an error space.
+  playReveal() {
+    camReleaseAt = 0;
+    spawnTruthColumn();
+  },
+
+  // the blow itself: only the round's loser is moved
+  playDamage(d) {
+    const loserIsYou = d.loser === 'you';
+    const b = loserIsYou ? youBlob : oppBlob;
+    const dir = loserIsYou ? -1 : 1;
+    const side = loserIsYou ? d.you : d.opp;
+    const before = Math.abs(b.x) <= HOME_X + 0.01 ? 0 : ((Math.abs(b.x) - HOME_X) / (RIM_X - HOME_X)) * 11;
+    const blow = Math.max(0, side.cells - before);
+
+    driveBlob(b, dir, side.cells, blow, d.fatal);
+    markTrail(dir, b.lane, loserIsYou ? 0 : 1, before, side.cells, d.fatal);
+    floorUniforms.uBurst.value.set(0, 0, clockTime, 1.0);
+  },
+
+  playMatchEnd() {
+    camReleaseAt = clockTime + 3.2;  // hand the camera back for the result card
+  },
+
+  endMatch() {
+    seatBlob(youBlob); seatBlob(oppBlob);
+    youBlob.x = -HOME_X; oppBlob.x = HOME_X;
+    heldCells.length = 0;
+    runners = [];
+    releaseCamera();
+  },
+
+  zoom(dist) { targetDist = dist; },
+};
+
+// ---------- shell wiring ----------
 const uiEl = (id) => document.getElementById(id);
-uiEl('playBtn').addEventListener('click', () => {
-  uiEl('landing').classList.add('hidden');
-  uiEl('modes').classList.remove('hidden');       // pop the 3 mode boxes
-});
+const hudRoot = uiEl('hud');
+let match = null, hud = null, demo = null;
+
+const showScreen = (id) => {
+  ['landing', 'modes'].forEach((s) => uiEl(s).classList.toggle('hidden', s !== id));
+  uiEl('backBtn').classList.toggle('hidden', id === 'landing');
+};
+
+function teardown() {
+  if (demo) { demo.stop(); demo = null; }
+  if (hud) { hud.destroy(); hud = null; }
+  if (match) { match.destroy(); match = null; }
+}
+
+async function startMatch(opts) {
+  const [{ createMatch }, { createHud }] = await Promise.all([
+    import('./game/match.js'),
+    import('./game/hud.js'),
+  ]);
+  teardown();
+
+  showScreen(null);
+  targetDist = ZOOM_DIST;
+  ArenaAPI.beginMatch();
+
+  match = createMatch(opts);
+  hud = createHud(hudRoot, match, ArenaAPI);
+  match.start();
+}
+
+// Demo / attract mode: two bots duel each other on the real arena, forever.
+// It runs the SAME engine as a played match — real questions, real scoring,
+// real cumulative knockback — so it doubles as a physics soak test.
+async function startDemo() {
+  const [{ createDemo }, { createHud }] = await Promise.all([
+    import('./game/demo.js'),
+    import('./game/hud.js'),
+  ]);
+  teardown();
+
+  showScreen(null);
+  targetDist = ZOOM_DIST;
+
+  demo = createDemo({
+    arena: ArenaAPI,
+    seed: (Math.random() * 1e9) | 0,
+    // each re-rack builds a new match, so the HUD is rebuilt with it
+    onMatch: (m, info) => {
+      match = m;
+      ArenaAPI.beginMatch();
+      if (hud) hud.destroy();
+      hud = createHud(hudRoot, m, ArenaAPI, { spectator: true, youName: info.youName });
+    },
+  });
+}
+
+function quitMatch() {
+  teardown();
+  ArenaAPI.endMatch();
+  targetDist = HOME_DIST;
+  showScreen('landing');
+}
+
+uiEl('playBtn').addEventListener('click', () => showScreen('modes'));
+
+// Mode 1 = the playable duel. Mode 2 = the demo/attract loop. 3 is still a
+// placeholder — it zooms the camera and nothing else, exactly as before.
+const MODES = {
+  1: () => startMatch({ botPreset: 'steady' }),
+  2: () => startDemo(),
+  3: null,
+};
 document.querySelectorAll('.modebox').forEach((box) => {
   box.addEventListener('click', () => {
-    uiEl('modes').classList.add('hidden');
-    uiEl('backBtn').classList.remove('hidden');
-    targetDist = ZOOM_DIST;                        // zoom into the real arena
+    const run = MODES[box.dataset.mode];
+    if (run) return run();
+    showScreen(null);
+    targetDist = ZOOM_DIST;
   });
 });
-uiEl('backBtn').addEventListener('click', () => {
-  uiEl('backBtn').classList.add('hidden');
-  uiEl('landing').classList.remove('hidden');
-  targetDist = HOME_DIST;                          // pull back out to full size
-});
+
+uiEl('backBtn').addEventListener('click', quitMatch);
+hudRoot.addEventListener('plumbline:replay', () => startMatch(MODES[1]));
 
 frame();
