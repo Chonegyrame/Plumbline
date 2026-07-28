@@ -37,7 +37,18 @@ each wrote to file as it went (the hard rule from the 07-23 recovery), self-vali
 returned per-file borderline-id flags for Gustav's verification pass.
 
 **Tooling added:** `tools/validate-gk.mjs` (JSON/count/id/tier/format/accept-range checks + binary
-true-false balance + MC answer_index distribution) and `tools/fix-gk.mjs` (one-off cleanup).
+true-false balance + MC answer_index distribution), `tools/fix-gk.mjs` (one-off cleanup),
+`tools/build-gk-review.mjs` + the generated `tools/review-gk.html` (see review tool below).
+
+**Review tool built + shipped (Gustav's request): `tools/review-gk.html`.** Self-contained —
+all 800 questions embedded, no server, just double-click. Navigate ←/→; Accept (A) / Decline (D)
+/ clear (S); optional per-question reject note; renders all three types incl. `multiple_choice`
+with the correct option marked, plus category/tier/tags/why/source_note. **Decisions autosave to
+localStorage so you can close it and resume where you left off** (a "first undecided" button jumps
+back to the stall point). Export/Import decisions as JSON for durability across machines/clears.
+Filter by decision state or category. Regenerate after any question edit with
+`node tools/build-gk-review.mjs`. NOT YET DONE: an apply-back script that writes the exported
+decisions (status + note) into the source `content/questions/gk/*.json` — offered, build on request.
 
 **Cleanup already applied (via fix-gk.mjs, re-validated ✅):**
 - 5 fermi temperature questions had answer ≤ 0 (negative °C / zero) — invalid for log-scale
@@ -57,10 +68,24 @@ splice programmatically) so the ~600 non-binary questions are never at risk. Awa
 with a real `source_note` naming where to check. NONE is ranked-legal until Gustav's source pass.
 GK content is NOT yet wired into `arena/game/questions.js` (it's a separate mode; wire after review).
 
-**Immediate options next:** (a) run the binary rebalance; (b) build a GK-aware review page
-(current `tools/review.html` renders neither `multiple_choice` nor the `category` field);
-(c) commit/push the batch (strongly recommended — 800 questions unbacked; the 07-23 lesson was
-that ungenerated-to-file content gets lost).
+**Committed + pushed to origin/main (backup done):**
+- `1412d2f` — the 800 GK questions + brief + validate/fix tools
+- `ed269bf` — the review page + build script
+Desktop and GitHub are in sync at `ed269bf`.
+
+**IMMEDIATE NEXT STEP for the GK thread — one OPEN DECISION for Gustav:**
+1. **Binary true/false rebalance** — STILL PENDING his go-ahead. 76–96% "true" in 7 files is
+   exploitable on a ranked ladder. Fix = rewrite ~half the true claims to false, kept real/checkable,
+   done SURGICALLY (agents return only the flipped binaries by id → splice programmatically → the
+   ~600 non-binary questions never at risk → re-run validate-gk.mjs). He was asked; not yet answered.
+2. Then Gustav reviews the 800 via `review-gk.html` (on his own time — "en annan dag").
+3. Build the apply-back script once he has decisions to apply.
+4. Source-verify the ones he approves (`verified:true`) before any ranked use — still owed for ALL 800.
+
+Bigger-picture next steps (unchanged from the 07-25 game thread, still valid): the reveal moment
+(parked till Gustav says go), sound port from `prototype/duel.html`, then share card → Supabase
+async duel. And eventually: wire GK into a mode + add the `multiple_choice` format to the engine
+(`arena/game/` scoring + hud) and to `tools/review.html`.
 
 ## ⇒ START HERE (next session pick-up)
 
