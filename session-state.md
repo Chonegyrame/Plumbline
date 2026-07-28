@@ -1,8 +1,66 @@
 # Session State
 
-Last updated: 2026-07-25 (**IT IS A PLAYABLE GAME** — the engine exists, mode box 1 runs a real
-8-round duel against a bot in the real arena, verified in Chrome. See "Session log — 2026-07-25".)
-Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
+Last updated: 2026-07-29 (**GK CONTENT RUN — 800 General-Knowledge questions generated** across
+all 8 sub-genres, schema-validated. One known issue left: binary answers skew ~true. See
+"Session log — 2026-07-29". The 2026-07-25 "IT IS A PLAYABLE GAME" state below is unchanged.)
+Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21;
+synced to origin/main f0081f0 = the laptop's game-engine + Raise work, pulled 2026-07-28)
+
+## Session log — 2026-07-29 — GK CONTENT RUN (800 questions)
+
+Gustav's call: the real bottleneck is content, not more engine features. "Fixa frågor till alla
+GK-subgenrer, minst 100 per, men de kan inte vara tråkiga." Generated **800 General-Knowledge
+questions**, 100 for each of the 8 sub-genres from `arena/game/categories.js` (earth, life,
+science, space, history, society, culture, sport). Files: `content/questions/gk/<cat>.json`.
+
+**Answer-type decision this session (the design thread before generation).** GK does NOT use naked
+multiple choice. Three types, all reusing the two existing scorers so they drive arena knockback:
+1. `fermi` = "closest numeric wins" (the workhorse, ~50%) — engine-playable now.
+2. `binary` + confidence (~25%) — engine-playable now.
+3. `multiple_choice` + confidence (~25%, new `type`) — for genuinely categorical facts (who/which/
+   where) that turn boring as a number. **Engine does NOT consume this type yet** — needs a small
+   format addition in `arena/game/` + `tools/review.html` before MC is playable/reviewable.
+   Rationale walked through with Gustav: MC-with-single-pick-confidence is the SAME binary Brier
+   (outcome = did your pick hit), a proper scoring rule, arena-compatible. Its only cost vs binary
+   is luck-variance (the pick has a 1/4 lucky baseline; binary's honest 50% sits on the Brier
+   break-even so the coin flip can't move your score). So MC is fine for casual GK, noisier for
+   ranked. Naked MC (flat right/wrong, guessing floor) stays barred.
+
+**Standard used:** `content/GK-EDITORIAL-BRIEF.md` (new) — the "what makes a fun vs boring GK
+question" research, made operational (inspiration: På spåret / 0-100 / QI). It is to GK what the
+derivation rule is to the reasoning ladder. Key bans: naked date recall, memorise-or-nothing
+obscurity as tier 1, cultural (US/Western) bias, template fatigue, time-drift.
+
+**Constraints hit:** 70 tier-1 / 30 tier-2 (no tier-3) exact in every file. Format mix ≈50/25/25
+(culture skews 43/19/38, allowed). Global-by-default enforced. 8 parallel general-purpose agents,
+each wrote to file as it went (the hard rule from the 07-23 recovery), self-validated, and
+returned per-file borderline-id flags for Gustav's verification pass.
+
+**Tooling added:** `tools/validate-gk.mjs` (JSON/count/id/tier/format/accept-range checks + binary
+true-false balance + MC answer_index distribution) and `tools/fix-gk.mjs` (one-off cleanup).
+
+**Cleanup already applied (via fix-gk.mjs, re-validated ✅):**
+- 5 fermi temperature questions had answer ≤ 0 (negative °C / zero) — invalid for log-scale
+  scoring. Reframed 4 as "how many degrees BELOW zero" (positive, stays an estimation question)
+  and swapped the water-freezing gimme to boiling point. ids: gk-earth-029, gk-science-017/018,
+  gk-space-023/042.
+- MC `answer_index` was clustered (science 25/0/0/0, society 24/…) — rebalanced to ~7/6/6/6 per
+  file by reordering options (question unchanged; options are a set).
+
+**KNOWN ISSUE STILL OPEN — binary true/false skew.** Binaries are 76–96% "true" in 7 of 8 files
+(only culture is balanced at 58%). Exploitable: answer "true" high-confidence = free points on a
+ranked ladder. NOT YET FIXED — it needs content rewrite (flip ~half the true claims to false,
+keeping them real/checkable) and should be done SURGICALLY (return only the flipped binaries by id,
+splice programmatically) so the ~600 non-binary questions are never at risk. Awaiting Gustav's go.
+
+**Fairness status:** every one of the 800 is `verified:false` / `status:"draft"` / `source_url:null`
+with a real `source_note` naming where to check. NONE is ranked-legal until Gustav's source pass.
+GK content is NOT yet wired into `arena/game/questions.js` (it's a separate mode; wire after review).
+
+**Immediate options next:** (a) run the binary rebalance; (b) build a GK-aware review page
+(current `tools/review.html` renders neither `multiple_choice` nor the `category` field);
+(c) commit/push the batch (strongly recommended — 800 questions unbacked; the 07-23 lesson was
+that ungenerated-to-file content gets lost).
 
 ## ⇒ START HERE (next session pick-up)
 

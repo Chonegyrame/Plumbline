@@ -1,0 +1,2045 @@
+[
+  {
+    "id": "gk-culture-001",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Western music, an octave is divided into how many equal semitones (half-steps)?",
+    "unit": "semitones",
+    "answer": 12,
+    "accept_range": [
+      12,
+      12
+    ],
+    "reasoning": "Twelve semitones fill an octave - the black and white keys of a piano from one C to the next. It is why there are 12 major keys and why guitars have 12 frets before the pattern repeats. The 'seven notes' of do-re-mi are just the white keys of that 12.",
+    "source_note": "Any music theory text; the chromatic scale has 12 pitches per octave.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-002",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Michael Jackson's 'Thriller' is the best-selling album of all time. Roughly how many million copies has it sold worldwide?",
+    "unit": "million copies",
+    "answer": 70,
+    "accept_range": [
+      45,
+      90
+    ],
+    "reasoning": "Estimates cluster around 66-70 million, with some inflated claims of 100 million. Either way it sits atop the all-time list - a 1982 record that has outsold every album released in the streaming era.",
+    "source_note": "Guinness World Records lists Thriller as best-selling album; sales estimates 66-70 million.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-003",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Hip-hop culture is generally said to have been born at a Bronx block party thrown by DJ Kool Herc. In which year?",
+    "unit": "year",
+    "answer": 1973,
+    "accept_range": [
+      1970,
+      1976
+    ],
+    "reasoning": "On 11 August 1973, Herc extended the drum 'breaks' of funk records so dancers could keep going - the birth of breakbeat DJing, and the conventional birthday of a genre that became the biggest in the world.",
+    "source_note": "Widely dated to Herc's 11 August 1973 party at 1520 Sedgwick Avenue, the Bronx.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-004",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Beatles hold the record for most number-one singles on the US Billboard Hot 100. How many did they have?",
+    "unit": "number-one hits",
+    "answer": 20,
+    "accept_range": [
+      17,
+      23
+    ],
+    "reasoning": "Twenty US chart-toppers, more than any other act. Mariah Carey is second. Remarkable for a band that existed for barely a decade.",
+    "source_note": "Billboard Hot 100 records; The Beatles have 20 number-one singles.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-005",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The best-selling album of all time is Michael Jackson's 'Thriller'.",
+    "answer_bool": true,
+    "reasoning": "True. Released in 1982, it still leads the all-time list decades later, ahead of the Eagles' greatest hits and AC/DC's 'Back in Black'.",
+    "source_note": "Guinness World Records.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-006",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: A standard LP album vinyl record spins at 45 revolutions per minute.",
+    "answer_bool": false,
+    "reasoning": "False. LP albums spin at 33 and a third rpm. It is the 7-inch singles that spin at 45 - which is why people call them '45s'.",
+    "source_note": "Standard vinyl formats: LP = 33 1/3 rpm, single = 45 rpm.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-007",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which globally popular music genre originated in Jamaica in the late 1960s?",
+    "options": [
+      "Reggae",
+      "Calypso",
+      "Highlife",
+      "Soca"
+    ],
+    "answer_index": 0,
+    "reasoning": "Reggae grew out of Jamaican ska and rocksteady and went worldwide through Bob Marley. Calypso and Soca are from Trinidad; Highlife is West African.",
+    "source_note": "Reggae history; origins in 1960s Jamaica.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-008",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The mournful 'Fado' music tradition, marked by longing and 'saudade', is native to which country?",
+    "options": [
+      "Greece",
+      "Portugal",
+      "Italy",
+      "Spain"
+    ],
+    "answer_index": 1,
+    "reasoning": "Fado is the soul-music of Portugal, sung in Lisbon taverns since the 1800s. UNESCO named it Intangible Cultural Heritage in 2011.",
+    "source_note": "UNESCO Intangible Cultural Heritage; Fado, Portugal.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ]
+  },
+  {
+    "id": "gk-culture-009",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "How many keys does a standard full-size piano have?",
+    "unit": "keys",
+    "answer": 88,
+    "accept_range": [
+      85,
+      90
+    ],
+    "reasoning": "88 keys - 52 white and 36 black - spanning just over seven octaves. The range was standardised by Steinway in the 1880s and covers almost the entire range used by an orchestra.",
+    "source_note": "Standard modern piano keyboard = 88 keys.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-010",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "How many strings does a standard acoustic or classical guitar have?",
+    "unit": "strings",
+    "answer": 6,
+    "accept_range": [
+      6,
+      6
+    ],
+    "reasoning": "Six strings, tuned E-A-D-G-B-E. Twelve-string guitars exist for a fuller sound, and bass guitars usually have four, but six is the everyday standard.",
+    "source_note": "Standard guitar = 6 strings.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-011",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "How many strings does a standard violin have?",
+    "unit": "strings",
+    "answer": 4,
+    "accept_range": [
+      4,
+      4
+    ],
+    "reasoning": "Four strings, tuned in fifths G-D-A-E. The same four-string layout holds for the viola, cello and double bass - the whole string family shares it.",
+    "source_note": "Standard violin = 4 strings.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-012",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "A modern concert (pedal) harp has roughly how many strings?",
+    "unit": "strings",
+    "answer": 47,
+    "accept_range": [
+      40,
+      50
+    ],
+    "reasoning": "About 47 strings covering six and a half octaves, played with seven pedals that raise each note's pitch. It is one of the largest and heaviest instruments in the orchestra.",
+    "source_note": "Standard concert grand harp = 47 strings.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-013",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "A full symphony orchestra performing a large Romantic work has roughly how many musicians on stage?",
+    "unit": "musicians",
+    "answer": 90,
+    "accept_range": [
+      60,
+      110
+    ],
+    "reasoning": "Around 80-100 players: strings dominate (about 60), plus woodwind, brass and percussion. Mahler and Wagner pushed it past 100; a chamber orchestra can be as small as 15.",
+    "source_note": "Typical full symphony orchestra = 80-100 musicians.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-014",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The djembe, a rope-tuned goblet drum played with bare hands, originates from South America.",
+    "answer_bool": false,
+    "reasoning": "False. The djembe comes from West Africa, tied to the Mali Empire (roughly modern Mali, Guinea and Ivory Coast). Its name is said to come from a saying meaning 'everyone gather together in peace'.",
+    "source_note": "Djembe origins: West Africa / Mali Empire.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-015",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The sitar, a long-necked plucked string instrument popularised globally by Ravi Shankar, is central to the classical music of which country?",
+    "options": [
+      "Egypt",
+      "Japan",
+      "India",
+      "Mexico"
+    ],
+    "answer_index": 2,
+    "reasoning": "The sitar anchors North Indian (Hindustani) classical music. George Harrison's sitar lessons brought it into 1960s Western pop.",
+    "source_note": "Sitar; Indian classical (Hindustani) music.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ]
+  },
+  {
+    "id": "gk-culture-016",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The highest-grossing film of all time worldwide has taken roughly how many billion US dollars at the box office?",
+    "unit": "billion USD",
+    "answer": 2.9,
+    "accept_range": [
+      2.2,
+      3.5
+    ],
+    "reasoning": "James Cameron's 'Avatar' (2009) leads with about 2.9 billion dollars, boosted by a re-release. 'Avengers: Endgame' and 'Titanic' trail close behind - Cameron directed two of the top three.",
+    "source_note": "Box Office Mojo all-time worldwide grosses; Avatar ~2.9bn.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-017",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "India's film industry is the most prolific on Earth. Roughly how many feature films does it release each year?",
+    "unit": "films per year",
+    "answer": 1800,
+    "accept_range": [
+      1200,
+      2500
+    ],
+    "reasoning": "Around 1,500-2,000 films a year across many languages - not just Hindi 'Bollywood' but Tamil, Telugu and more. That is well ahead of Nollywood and Hollywood by count.",
+    "source_note": "India film output ~1,500-2,000 features/year (various industry bodies).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-018",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "In which year was the very first Academy Awards (Oscars) ceremony held?",
+    "unit": "year",
+    "answer": 1929,
+    "accept_range": [
+      1927,
+      1931
+    ],
+    "reasoning": "The first Oscars were handed out on 16 May 1929 at a private Hollywood dinner - the whole ceremony lasted about 15 minutes. 'Wings', a silent film, won Best Picture.",
+    "source_note": "First Academy Awards ceremony: 16 May 1929.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-019",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "'Titanic' (1997) tied the record for most Academy Awards won by a single film. How many Oscars did it win?",
+    "unit": "Oscars",
+    "answer": 11,
+    "accept_range": [
+      10,
+      11
+    ],
+    "reasoning": "Eleven wins - tying 'Ben-Hur' (1959) and later 'The Lord of the Rings: The Return of the King' (2003). All three share the record.",
+    "source_note": "Academy Awards records; Titanic won 11 Oscars.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-020",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Nigeria's 'Nollywood' produces fewer films per year than Hollywood.",
+    "answer_bool": false,
+    "reasoning": "False. Nollywood out-produces Hollywood by volume, releasing well over a thousand films a year, making Nigeria the world's second-largest film industry by output after India.",
+    "source_note": "UNESCO / industry data; Nollywood is 2nd by film volume.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-021",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: 'Parasite' was the first non-English-language film to win the Academy Award for Best Picture.",
+    "answer_bool": true,
+    "reasoning": "True. Bong Joon-ho's Korean film 'Parasite' took Best Picture in 2020 - the first in a foreign language to do so in over 90 years of the award.",
+    "source_note": "92nd Academy Awards (2020); Parasite, South Korea.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-022",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The film industry nicknamed 'Bollywood' is based in which country?",
+    "options": [
+      "Nigeria",
+      "China",
+      "United States",
+      "India"
+    ],
+    "answer_index": 3,
+    "reasoning": "Bollywood is the Hindi-language industry centred in Mumbai (formerly Bombay - hence the name). It is only one part of India's vast, multilingual cinema.",
+    "source_note": "Bollywood = Hindi cinema, Mumbai, India.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-023",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The booming film industry known as 'Nollywood' belongs to which country?",
+    "options": [
+      "Nigeria",
+      "Kenya",
+      "Ghana",
+      "South Africa"
+    ],
+    "answer_index": 0,
+    "reasoning": "Nollywood is Nigeria's industry, famous for fast, low-budget, direct-to-video storytelling that spread across Africa and its diaspora.",
+    "source_note": "Nollywood = Nigeria.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-024",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which acclaimed Japanese director made the 1954 epic 'Seven Samurai', later remade in Hollywood as 'The Magnificent Seven'?",
+    "options": [
+      "Yasujiro Ozu",
+      "Akira Kurosawa",
+      "Hayao Miyazaki",
+      "Takeshi Kitano"
+    ],
+    "answer_index": 1,
+    "reasoning": "Akira Kurosawa's 'Seven Samurai' reshaped action cinema worldwide; its 'assemble a team' structure echoes through countless later films.",
+    "source_note": "Akira Kurosawa, Seven Samurai (1954).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ]
+  },
+  {
+    "id": "gk-culture-025",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "'Don Quixote' by Cervantes is often called the best-selling novel of all time, with estimated sales of roughly how many million copies?",
+    "unit": "million copies",
+    "answer": 500,
+    "accept_range": [
+      300,
+      600
+    ],
+    "reasoning": "Around 500 million copies since 1605 - helped by four centuries in print and translation into over 140 languages. It is frequently called the first modern novel.",
+    "source_note": "Don Quixote frequently cited as best-selling novel, ~500 million.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-026",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "William Shakespeare is credited with coining or first recording roughly how many words still used in English?",
+    "unit": "words",
+    "answer": 1700,
+    "accept_range": [
+      1000,
+      2500
+    ],
+    "reasoning": "Estimates run to around 1,700 words and countless phrases - 'eyeball', 'lonely', 'swagger', 'break the ice'. He shaped everyday English more than any other single writer.",
+    "source_note": "Oxford English Dictionary attributions; ~1,700 words credited to Shakespeare.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-027",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "'The Tale of Genji', often called the world's first novel, was written in Japan in approximately which year?",
+    "unit": "year",
+    "answer": 1010,
+    "accept_range": [
+      950,
+      1100
+    ],
+    "reasoning": "Around the year 1000-1021, by noblewoman Murasaki Shikibu at the Heian court - centuries before the European novel. A woman wrote the book many call the first true novel.",
+    "source_note": "The Tale of Genji, Murasaki Shikibu, early 11th century.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-028",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Sanskrit epic 'Mahabharata', one of the longest poems ever written, contains roughly how many verses (shlokas)?",
+    "unit": "verses",
+    "answer": 100000,
+    "accept_range": [
+      70000,
+      200000
+    ],
+    "reasoning": "About 100,000 verses - roughly ten times the combined length of Homer's Iliad and Odyssey. It contains the Bhagavad Gita and is a foundational text of Hindu culture.",
+    "source_note": "Mahabharata ~100,000 shlokas.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-029",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The best-selling single book of all time is generally considered to be the Bible.",
+    "answer_bool": true,
+    "reasoning": "True. With billions of copies distributed over centuries and translations into more languages than any other book, the Bible tops every estimate, ahead of the Quran and Quotations of Chairman Mao.",
+    "source_note": "Guinness World Records; best-selling book = the Bible.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-030",
+    "type": "binary",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "True or false: The 'Epic of Gilgamesh' was written before Homer's 'Iliad'.",
+    "answer_bool": true,
+    "reasoning": "True, by a wide margin. Gilgamesh comes from Mesopotamia around 2100-1200 BC; the Iliad is roughly 8th century BC. Gilgamesh is the oldest surviving great work of literature and even contains a great-flood story.",
+    "source_note": "Epic of Gilgamesh (c. 2100-1200 BC) predates the Iliad (c. 8th c. BC).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-031",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Who wrote the landmark magical-realist novel 'One Hundred Years of Solitude'?",
+    "options": [
+      "Jorge Luis Borges",
+      "Pablo Neruda",
+      "Gabriel Garcia Marquez",
+      "Mario Vargas Llosa"
+    ],
+    "answer_index": 2,
+    "reasoning": "Colombia's Gabriel Garcia Marquez wrote it in 1967; it became the defining novel of Latin American magical realism and won him the Nobel Prize.",
+    "source_note": "Gabriel Garcia Marquez, One Hundred Years of Solitude (1967).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-032",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The novel 'Things Fall Apart', the most widely read work of modern African literature, was written by which Nigerian author?",
+    "options": [
+      "Wole Soyinka",
+      "Ben Okri",
+      "Chimamanda Ngozi Adichie",
+      "Chinua Achebe"
+    ],
+    "answer_index": 3,
+    "reasoning": "Chinua Achebe published it in 1958, telling the story of colonialism from an African viewpoint. It has sold over 20 million copies and been translated into some 60 languages.",
+    "source_note": "Chinua Achebe, Things Fall Apart (1958).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-033",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "'The Tale of Genji', often described as the world's first novel, was written in which country?",
+    "options": [
+      "Japan",
+      "China",
+      "India",
+      "Korea"
+    ],
+    "answer_index": 0,
+    "reasoning": "It was written in Japan around 1000 AD by the court lady Murasaki Shikibu - a psychologically rich narrative predating the European novel by centuries.",
+    "source_note": "The Tale of Genji, Japan, Heian period.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ]
+  },
+  {
+    "id": "gk-culture-034",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The 'Mona Lisa' is famously small in person. Roughly how tall is the painting, in centimetres?",
+    "unit": "cm",
+    "answer": 77,
+    "accept_range": [
+      60,
+      95
+    ],
+    "reasoning": "Only about 77 cm by 53 cm - smaller than many posters of it. Visitors who fight through the Louvre crowds are often surprised by how modest the real thing is.",
+    "source_note": "Louvre; Mona Lisa 77 x 53 cm.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-035",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Pablo Picasso was astonishingly prolific. Roughly how many artworks did he create over his lifetime?",
+    "unit": "artworks",
+    "answer": 50000,
+    "accept_range": [
+      20000,
+      80000
+    ],
+    "reasoning": "Around 50,000 works - paintings, drawings, sculptures, ceramics, prints - across a 75-year career. That is roughly two finished pieces every day of his adult life.",
+    "source_note": "Estimates of Picasso's total output ~50,000 works.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-036",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Vincent van Gogh, now among the most valuable painters ever, sold roughly how many paintings during his own lifetime?",
+    "unit": "paintings",
+    "answer": 1,
+    "accept_range": [
+      0,
+      4
+    ],
+    "reasoning": "Famously about one - 'The Red Vineyard'. He died in poverty in 1890; today single works sell for tens of millions. A brutal gap between recognition and life.",
+    "source_note": "Van Gogh sold very few (commonly cited as one) paintings while alive.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-037",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Michelangelo painted the ceiling of the Sistine Chapel - lying on his back on scaffolding - over roughly how many years?",
+    "unit": "years",
+    "answer": 4,
+    "accept_range": [
+      3,
+      5
+    ],
+    "reasoning": "About four years, from 1508 to 1512, covering some 500 square metres with over 300 figures. He complained bitterly about the discomfort in a poem to a friend.",
+    "source_note": "Sistine Chapel ceiling painted 1508-1512.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-038",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The Terracotta Army, thousands of life-sized clay soldiers guarding an emperor's tomb, was discovered in Japan.",
+    "answer_bool": false,
+    "reasoning": "False. It was found in China, near Xi'an, in 1974 by farmers digging a well. The roughly 8,000 figures guard the tomb of China's first emperor, Qin Shi Huang - and each face is different.",
+    "source_note": "Terracotta Army, Xi'an, China; discovered 1974.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-039",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Who painted the 'Mona Lisa'?",
+    "options": [
+      "Michelangelo",
+      "Leonardo da Vinci",
+      "Raphael",
+      "Sandro Botticelli"
+    ],
+    "answer_index": 1,
+    "reasoning": "Leonardo da Vinci, around 1503-1519. He carried it with him for years, never quite declaring it finished; it became the world's most famous painting after a 1911 theft made headlines.",
+    "source_note": "Leonardo da Vinci, Mona Lisa.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-040",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which surrealist artist painted 'The Persistence of Memory', famous for its melting clocks?",
+    "options": [
+      "Rene Magritte",
+      "Joan Miro",
+      "Salvador Dali",
+      "Pablo Picasso"
+    ],
+    "answer_index": 2,
+    "reasoning": "Salvador Dali, 1931. The drooping watches suggest the softness of time in dreams - Dali claimed they were inspired by melting Camembert cheese.",
+    "source_note": "Salvador Dali, The Persistence of Memory (1931).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-041",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "'The Great Wave off Kanagawa', one of the most reproduced images in art, is a woodblock print from which country's ukiyo-e tradition?",
+    "options": [
+      "China",
+      "Korea",
+      "Thailand",
+      "Japan"
+    ],
+    "answer_index": 3,
+    "reasoning": "Japan - printed by Hokusai around 1831. Ukiyo-e woodblock prints later inspired Van Gogh, Monet and the whole Impressionist movement.",
+    "source_note": "Hokusai, The Great Wave; Japanese ukiyo-e.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ]
+  },
+  {
+    "id": "gk-culture-042",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Roughly how many distinct living languages are spoken in the world today?",
+    "unit": "languages",
+    "answer": 7000,
+    "accept_range": [
+      6000,
+      8000
+    ],
+    "reasoning": "About 7,000 - but they are unevenly spread: nearly half the world speaks one of just a handful, while hundreds of languages have only a few elderly speakers left and are vanishing.",
+    "source_note": "Ethnologue; ~7,000 living languages.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-043",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Khmer alphabet of Cambodia is often cited as the world's longest alphabet. Roughly how many letters does it have?",
+    "unit": "letters",
+    "answer": 74,
+    "accept_range": [
+      60,
+      90
+    ],
+    "reasoning": "About 74 characters, more than any other alphabet, earning it a Guinness record. For comparison English has 26 and Hawaiian has just 13.",
+    "source_note": "Guinness World Records; Khmer script ~74 letters.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-044",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Hawaiian alphabet is one of the shortest in the world. How many letters does it have?",
+    "unit": "letters",
+    "answer": 13,
+    "accept_range": [
+      12,
+      15
+    ],
+    "reasoning": "Just 13 - five vowels, seven consonants, plus the glottal-stop 'okina. It is why so many Hawaiian words look like long strings of vowels, like the state fish, humuhumunukunukuapua'a.",
+    "source_note": "Hawaiian alphabet = 13 letters.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-045",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Mandarin Chinese has more native speakers than any other language. Roughly how many million people speak it as a first language?",
+    "unit": "million speakers",
+    "answer": 940,
+    "accept_range": [
+      800,
+      1100
+    ],
+    "reasoning": "Roughly 900-940 million native speakers - far ahead of Spanish and English by first-language count. English only leads if you count second-language speakers too.",
+    "source_note": "Ethnologue; Mandarin ~920-940 million native speakers.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-046",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The Cyrillic alphabet is used to write Russian.",
+    "answer_bool": true,
+    "reasoning": "True. Cyrillic, developed from Greek by followers of Saints Cyril and Methodius, is used for Russian and many other Slavic and Central Asian languages.",
+    "source_note": "Russian is written in Cyrillic script.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-047",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Arabic is written and read from right to left.",
+    "answer_bool": true,
+    "reasoning": "True. Arabic, like Hebrew and Persian, runs right to left - though its numerals are written left to right, so mixed text switches direction mid-line.",
+    "source_note": "Arabic script direction: right-to-left.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-048",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which language has the most native (first-language) speakers in the world?",
+    "options": [
+      "Mandarin Chinese",
+      "English",
+      "Spanish",
+      "Hindi"
+    ],
+    "answer_index": 0,
+    "reasoning": "Mandarin Chinese, by first-language count. English tops the list only when second-language speakers are included, thanks to its role as a global lingua franca.",
+    "source_note": "Ethnologue; Mandarin has most native speakers.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-049",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Esperanto, created in the 1880s by L. L. Zamenhof, is best described as what?",
+    "options": [
+      "An ancient dead language",
+      "A constructed international auxiliary language",
+      "A sign language",
+      "A dialect of Latin"
+    ],
+    "answer_index": 1,
+    "reasoning": "It is the most successful invented language, designed to be easy to learn and politically neutral so speakers of different tongues could meet on equal ground. Perhaps two million people speak some Esperanto.",
+    "source_note": "Esperanto = constructed international auxiliary language.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "gk-culture-050",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Greek mythology, how many principal gods make up the classic 'Olympians' who dwell on Mount Olympus?",
+    "unit": "gods",
+    "answer": 12,
+    "accept_range": [
+      12,
+      12
+    ],
+    "reasoning": "Twelve Olympians - Zeus, Hera, Poseidon, Athena, Apollo and the rest - though ancient sources sometimes swap who makes the list (Hestia or Dionysus). The number twelve stayed fixed.",
+    "source_note": "Greek mythology; the Twelve Olympians.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-051",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: In Roman mythology, Jupiter is the equivalent of the Greek god Zeus.",
+    "answer_bool": true,
+    "reasoning": "True. The Romans mapped their gods onto the Greek pantheon: Jupiter is Zeus, Neptune is Poseidon, Venus is Aphrodite. It is why the planets carry Roman god names.",
+    "source_note": "Roman-Greek deity equivalences; Jupiter = Zeus.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-052",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Greek mythology, who is the king of the gods and ruler of Mount Olympus?",
+    "options": [
+      "Poseidon",
+      "Apollo",
+      "Zeus",
+      "Hades"
+    ],
+    "answer_index": 2,
+    "reasoning": "Zeus, god of sky and thunder. His brothers Poseidon and Hades drew the sea and the underworld; Zeus took the sky and the throne.",
+    "source_note": "Greek mythology; Zeus, king of the gods.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-053",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Norse mythology, which hammer-wielding god is associated with thunder?",
+    "options": [
+      "Odin",
+      "Loki",
+      "Freyr",
+      "Thor"
+    ],
+    "answer_index": 3,
+    "reasoning": "Thor, whose hammer Mjolnir makes the thunder. His name survives in 'Thursday' - Thor's day - across the Germanic languages.",
+    "source_note": "Norse mythology; Thor, god of thunder.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-054",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "In ancient Egyptian mythology, which jackal-headed god presides over mummification and the dead?",
+    "options": [
+      "Anubis",
+      "Ra",
+      "Horus",
+      "Osiris"
+    ],
+    "answer_index": 0,
+    "reasoning": "Anubis, the jackal-headed guardian of the dead, weighed each heart against a feather to judge the soul. Jackals prowled Egyptian cemeteries, which likely shaped the image.",
+    "source_note": "Egyptian mythology; Anubis.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-055",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Hindu mythology, which elephant-headed deity is worshipped as the 'remover of obstacles'?",
+    "options": [
+      "Hanuman",
+      "Ganesha",
+      "Shiva",
+      "Vishnu"
+    ],
+    "answer_index": 1,
+    "reasoning": "Ganesha, invoked at the start of new ventures and journeys. His broken tusk and mouse companion are part of a rich body of stories about how he got his elephant head.",
+    "source_note": "Hindu mythology; Ganesha.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-056",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "In Japanese Shinto mythology, Amaterasu is the goddess of what?",
+    "options": [
+      "The sea",
+      "The moon",
+      "The sun",
+      "War"
+    ],
+    "answer_index": 2,
+    "reasoning": "Amaterasu is the sun goddess, mythical ancestor of Japan's imperial line - which is partly why Japan is called the Land of the Rising Sun. A famous myth has her hiding in a cave, plunging the world into darkness.",
+    "source_note": "Shinto mythology; Amaterasu, sun goddess.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ]
+  },
+  {
+    "id": "gk-culture-057",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Kumbh Mela in India is the largest human gathering on Earth. At its peak, roughly how many million pilgrims attend on a single main day?",
+    "unit": "million people",
+    "answer": 100,
+    "accept_range": [
+      30,
+      250
+    ],
+    "reasoning": "Tens of millions gather to bathe at sacred river confluences - on the biggest days the crowd can be estimated in the tens to over a hundred million, visible from space.",
+    "source_note": "Kumbh Mela; peak single-day crowds estimated in the tens of millions.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-058",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Munich's Oktoberfest, the world's largest folk festival, draws roughly how many million visitors each year?",
+    "unit": "million visitors",
+    "answer": 6,
+    "accept_range": [
+      5,
+      8
+    ],
+    "reasoning": "About 6 million over its two-plus weeks, drinking some 7 million litres of beer. It began in 1810 as a royal wedding celebration and never stopped.",
+    "source_note": "Oktoberfest attendance ~6 million/year.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-059",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Oktoberfest, the world's largest beer festival, is held in Berlin.",
+    "answer_bool": false,
+    "reasoning": "False. It is held in Munich, in Bavaria, not Berlin. It has run there since 1810 and mostly falls in late September despite the name.",
+    "source_note": "Oktoberfest is held in Munich.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-060",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Diwali, the festival of lights celebrated with lamps and fireworks, is most associated with which country and its religions?",
+    "options": [
+      "Brazil",
+      "Egypt",
+      "China",
+      "India"
+    ],
+    "answer_index": 3,
+    "reasoning": "India - central to Hinduism, and also marked by Sikhs, Jains and some Buddhists. Rows of oil lamps celebrate light triumphing over darkness.",
+    "source_note": "Diwali; India, Hindu/Sikh/Jain traditions.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-061",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The 'Day of the Dead' (Dia de los Muertos), when families honour the deceased with marigolds and sugar skulls, is a famous tradition of which country?",
+    "options": [
+      "Mexico",
+      "Spain",
+      "Peru",
+      "Argentina"
+    ],
+    "answer_index": 0,
+    "reasoning": "Mexico - a joyful, colourful remembrance rather than a mournful one, recognised by UNESCO as Intangible Cultural Heritage.",
+    "source_note": "Dia de los Muertos; Mexico.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-062",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The world-famous Carnival with samba parades and elaborate floats is held in Rio de Janeiro, in which country?",
+    "options": [
+      "Portugal",
+      "Brazil",
+      "Cuba",
+      "Colombia"
+    ],
+    "answer_index": 1,
+    "reasoning": "Brazil. The Rio Carnival is the biggest carnival on Earth, drawing millions to the streets before the Christian season of Lent.",
+    "source_note": "Rio Carnival; Brazil.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-063",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Holi, the exuberant 'festival of colours' where crowds throw coloured powders, originates from which country?",
+    "options": [
+      "Morocco",
+      "Thailand",
+      "India",
+      "Mexico"
+    ],
+    "answer_index": 2,
+    "reasoning": "India - a Hindu spring festival celebrating good over evil and the arrival of spring, now enjoyed worldwide as a riot of colour.",
+    "source_note": "Holi; India, Hindu spring festival.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ]
+  },
+  {
+    "id": "gk-culture-064",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Great Pyramid of Giza held the title of tallest human-made structure on Earth for roughly how many years?",
+    "unit": "years",
+    "answer": 3800,
+    "accept_range": [
+      3000,
+      4500
+    ],
+    "reasoning": "About 3,800 years - from around 2560 BC until a medieval European cathedral finally surpassed it. No single structure has held the record remotely as long.",
+    "source_note": "Great Pyramid was tallest structure until ~14th-century cathedrals (~3,800 years).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-065",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Counting all the walls built by successive dynasties, the Great Wall of China stretches for a total of roughly how many thousand kilometres? (answer in km)",
+    "unit": "km",
+    "answer": 21000,
+    "accept_range": [
+      8000,
+      25000
+    ],
+    "reasoning": "A 2012 survey put the total of all sections at about 21,000 km. The single best-known Ming-dynasty wall is around 8,850 km. Despite the myth, it is not visible to the naked eye from space.",
+    "source_note": "Chinese state survey (2012); Great Wall total ~21,196 km.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-066",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "How tall is the Eiffel Tower in Paris, to the tip?",
+    "unit": "metres",
+    "answer": 330,
+    "accept_range": [
+      300,
+      340
+    ],
+    "reasoning": "About 330 m including its antennas (the iron structure alone is roughly 300 m). Built for the 1889 World's Fair, it was meant to be temporary and was nearly torn down.",
+    "source_note": "Eiffel Tower height ~330 m to tip.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-067",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Burj Khalifa in Dubai, the world's tallest building, stands roughly how many metres tall?",
+    "unit": "metres",
+    "answer": 828,
+    "accept_range": [
+      790,
+      850
+    ],
+    "reasoning": "About 828 m - more than twice the Eiffel Tower and over 160 floors. Completed in 2010, it has held the world-tallest crown ever since.",
+    "source_note": "Burj Khalifa height = 828 m.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-068",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Borobudur, the largest Buddhist temple in the world, is located in India.",
+    "answer_bool": false,
+    "reasoning": "False. Borobudur is in Indonesia, on the island of Java. Built around 800 AD, this vast stepped stone monument is a UNESCO World Heritage Site.",
+    "source_note": "Borobudur; Java, Indonesia.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-069",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Taj Mahal, a white-marble mausoleum built by an emperor for his late wife, is located in which country?",
+    "options": [
+      "Iran",
+      "Turkey",
+      "Pakistan",
+      "India"
+    ],
+    "answer_index": 3,
+    "reasoning": "India, at Agra. Emperor Shah Jahan built it in the 1600s in memory of Mumtaz Mahal; it is considered the jewel of Mughal architecture.",
+    "source_note": "Taj Mahal; Agra, India.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-070",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Which feature most characterises the medieval Gothic architectural style seen in cathedrals like Notre-Dame?",
+    "options": [
+      "Pointed arches",
+      "Rounded domes",
+      "Minarets",
+      "Pagoda roofs"
+    ],
+    "answer_index": 0,
+    "reasoning": "Pointed arches, along with ribbed vaults and flying buttresses, let Gothic builders raise thinner, taller walls pierced by huge stained-glass windows - flooding cathedrals with light.",
+    "source_note": "Gothic architecture; pointed arches, ribbed vaults, flying buttresses.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-071",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Angkor Wat, the largest religious monument in the world, is located in which country?",
+    "options": [
+      "Thailand",
+      "Cambodia",
+      "Myanmar",
+      "Sri Lanka"
+    ],
+    "answer_index": 1,
+    "reasoning": "Cambodia. Built in the 12th century as a Hindu temple and later Buddhist, it is so central to national identity that it appears on the Cambodian flag.",
+    "source_note": "Angkor Wat; Cambodia.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "gk-culture-072",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Classical ballet is built on a set of basic positions of the feet. How many are there?",
+    "unit": "positions",
+    "answer": 5,
+    "accept_range": [
+      5,
+      5
+    ],
+    "reasoning": "Five basic foot positions, codified in France in the 1600s and still the foundation every dancer learns first. Ballet's vocabulary is French for that reason.",
+    "source_note": "Classical ballet; five basic foot positions.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ]
+  },
+  {
+    "id": "gk-culture-073",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Ballet as a formal art form first emerged in the Italian Renaissance courts before developing further in France.",
+    "answer_bool": true,
+    "reasoning": "True. It began as spectacle in 15th-century Italian courts, then flourished under France's Louis XIV - himself a keen dancer - who founded the first ballet academy. Hence the French terminology.",
+    "source_note": "Ballet origins: Italian Renaissance courts, then France.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ]
+  },
+  {
+    "id": "gk-culture-074",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The passionate partner dance known as the Tango originated in the Rio de la Plata region of which country (and neighbouring Uruguay)?",
+    "options": [
+      "Spain",
+      "Brazil",
+      "Argentina",
+      "Mexico"
+    ],
+    "answer_index": 2,
+    "reasoning": "Argentina, in the working-class neighbourhoods of Buenos Aires in the late 1800s, shared with Uruguay across the river. UNESCO lists tango as heritage of both nations.",
+    "source_note": "Tango; Rio de la Plata, Argentina/Uruguay.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ]
+  },
+  {
+    "id": "gk-culture-075",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Flamenco, with its foot-stamping, hand-clapping and guitar, is a traditional art form of which country?",
+    "options": [
+      "Italy",
+      "Portugal",
+      "Mexico",
+      "Spain"
+    ],
+    "answer_index": 3,
+    "reasoning": "Spain, specifically the southern region of Andalusia, with deep roots in Roma (Gitano) culture. UNESCO named it Intangible Cultural Heritage in 2010.",
+    "source_note": "Flamenco; Andalusia, Spain.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ]
+  },
+  {
+    "id": "gk-culture-076",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Bharatanatyam, one of the oldest classical dance forms with precise poses and expressive eyes, originates from which country?",
+    "options": [
+      "India",
+      "Indonesia",
+      "Cambodia",
+      "Nepal"
+    ],
+    "answer_index": 0,
+    "reasoning": "India, from the temples of Tamil Nadu in the south. It is one of several classical Indian dance styles, each with distinct regional roots.",
+    "source_note": "Bharatanatyam; Tamil Nadu, India.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ]
+  },
+  {
+    "id": "gk-culture-077",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Haka, a fierce ceremonial group dance made globally famous by a rugby team, is performed by which people?",
+    "options": [
+      "Aboriginal Australians",
+      "Maori of New Zealand",
+      "Native Hawaiians",
+      "Fijians"
+    ],
+    "answer_index": 1,
+    "reasoning": "The Maori of New Zealand. The All Blacks rugby team perform a haka before matches, turning a traditional challenge into an internationally recognised ritual.",
+    "source_note": "Haka; Maori, New Zealand.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ]
+  },
+  {
+    "id": "gk-culture-078",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Roughly how many plays did William Shakespeare write?",
+    "unit": "plays",
+    "answer": 38,
+    "accept_range": [
+      35,
+      40
+    ],
+    "reasoning": "About 38 - comedies, histories and tragedies - plus 154 sonnets. Scholars debate a few collaborations, which is why the exact count shifts between 37 and 39.",
+    "source_note": "Shakespeare authored roughly 37-39 plays.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ]
+  },
+  {
+    "id": "gk-culture-079",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Opera as an art form was born in which country around which year? (give the year)",
+    "unit": "year",
+    "answer": 1600,
+    "accept_range": [
+      1580,
+      1650
+    ],
+    "reasoning": "Opera emerged in Italy around 1600, invented by a group of Florentine intellectuals trying to revive ancient Greek drama by setting it to continuous music. Monteverdi's 'Orfeo' (1607) is an early landmark.",
+    "source_note": "Opera originated in Italy c. 1600 (Florentine Camerata).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ]
+  },
+  {
+    "id": "gk-culture-080",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: In Shakespeare's time, all female roles on the English stage were performed by women.",
+    "answer_bool": false,
+    "reasoning": "False. Women were barred from the public stage in Elizabethan England, so boys and young men played female roles like Juliet and Lady Macbeth. Actresses appeared in England only from the 1660s.",
+    "source_note": "Elizabethan theatre; female roles played by boys/men.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ]
+  },
+  {
+    "id": "gk-culture-081",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Kabuki, a classical theatre known for dramatic makeup, stylised movement and all-male casts, comes from which country?",
+    "options": [
+      "China",
+      "Korea",
+      "Japan",
+      "Thailand"
+    ],
+    "answer_index": 2,
+    "reasoning": "Japan, dating to the early 1600s. Ironically it was founded by a woman, but women were later banned and men took every role, as in kabuki today.",
+    "source_note": "Kabuki; Japan.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ]
+  },
+  {
+    "id": "gk-culture-082",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Peking Opera, blending song, mime, acrobatics and vividly painted faces, is a traditional performing art of which country?",
+    "options": [
+      "Vietnam",
+      "Mongolia",
+      "Japan",
+      "China"
+    ],
+    "answer_index": 3,
+    "reasoning": "China - it rose to prominence in Beijing in the 1800s. The colours of a performer's painted face signal their character: red for loyalty, white for cunning.",
+    "source_note": "Peking (Beijing) Opera; China.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ]
+  },
+  {
+    "id": "gk-culture-083",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Ancient Greek theatre is traditionally divided into tragedy and which other main genre?",
+    "options": [
+      "Comedy",
+      "Opera",
+      "Ballet",
+      "Mime"
+    ],
+    "answer_index": 0,
+    "reasoning": "Comedy. The two masks of drama - one weeping, one laughing - come straight from these Greek origins, where playwrights competed at religious festivals honouring Dionysus.",
+    "source_note": "Greek drama; tragedy and comedy.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ]
+  },
+  {
+    "id": "gk-culture-084",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "'Minecraft', the best-selling video game of all time, has sold roughly how many million copies?",
+    "unit": "million copies",
+    "answer": 300,
+    "accept_range": [
+      200,
+      350
+    ],
+    "reasoning": "Over 300 million copies - far ahead of any other game. Created by Swede Markus 'Notch' Persson, it was later bought by Microsoft for 2.5 billion dollars.",
+    "source_note": "Minecraft, best-selling video game, 300+ million copies.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-085",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The record-breaking South Korean pop group BTS has how many members?",
+    "unit": "members",
+    "answer": 7,
+    "accept_range": [
+      7,
+      7
+    ],
+    "reasoning": "Seven. BTS became the first K-pop act to top the US Billboard 200 and to be nominated for major Grammy awards, carrying Korean pop to a truly global audience.",
+    "source_note": "BTS has 7 members.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-086",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Pokemon, now the highest-grossing media franchise in the world, launched with its first video games in roughly which year?",
+    "unit": "year",
+    "answer": 1996,
+    "accept_range": [
+      1994,
+      1998
+    ],
+    "reasoning": "1996, in Japan. From a pair of Game Boy games it grew into the top-grossing franchise ever - ahead of Star Wars and Mickey Mouse - across games, cards, anime and toys.",
+    "source_note": "Pokemon first games released 1996 (Japan).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-087",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Psy's 'Gangnam Style' was the first YouTube video to reach one billion views.",
+    "answer_bool": true,
+    "reasoning": "True. The 2012 South Korean hit crossed a billion views that December - a milestone no one had hit before - helping prove pop could go global without being in English.",
+    "source_note": "Gangnam Style; first YouTube video to 1 billion views (2012).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-088",
+    "type": "binary",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "True or false: The 'telenovela', a hugely popular serialized TV drama format, is especially associated with Latin America.",
+    "answer_bool": true,
+    "reasoning": "True. Telenovelas - limited-run melodramas that end after a set number of episodes - are a powerhouse of Mexican, Brazilian and Colombian TV, exported and dubbed around the world.",
+    "source_note": "Telenovela format; Latin America.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-089",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The globally beloved Pokemon franchise originated in which country?",
+    "options": [
+      "United States",
+      "Japan",
+      "South Korea",
+      "China"
+    ],
+    "answer_index": 1,
+    "reasoning": "Japan. Designer Satoshi Tajiri's childhood love of collecting insects inspired the idea of catching and collecting creatures.",
+    "source_note": "Pokemon; Japan.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-090",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The animation style known worldwide as 'anime' is native to which country?",
+    "options": [
+      "South Korea",
+      "China",
+      "Japan",
+      "United States"
+    ],
+    "answer_index": 2,
+    "reasoning": "Japan. From Studio Ghibli films to long-running series, anime became one of Japan's biggest cultural exports, with a distinctive visual language recognised everywhere.",
+    "source_note": "Anime; Japan.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ]
+  },
+  {
+    "id": "gk-culture-091",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Louvre in Paris is the world's most-visited museum. Roughly how many million people visit it each year?",
+    "unit": "million visitors",
+    "answer": 9,
+    "accept_range": [
+      6,
+      11
+    ],
+    "reasoning": "Around 9 million a year - many just to glimpse the Mona Lisa. It is so large that seeing every artwork for 30 seconds would take days.",
+    "source_note": "Louvre annual visitors ~9 million (pre-2020 peaks near 10M).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ]
+  },
+  {
+    "id": "gk-culture-092",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The British Museum in London holds roughly how many million objects in its total collection?",
+    "unit": "million objects",
+    "answer": 8,
+    "accept_range": [
+      6,
+      10
+    ],
+    "reasoning": "About 8 million objects spanning two million years of human history - though only a small fraction are on display at any time. Its holdings, like the Elgin Marbles, are a constant source of repatriation debate.",
+    "source_note": "British Museum collection ~8 million objects.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ]
+  },
+  {
+    "id": "gk-culture-093",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Russia's State Hermitage Museum in St Petersburg, one of the largest in the world, holds roughly how many million items?",
+    "unit": "million items",
+    "answer": 3,
+    "accept_range": [
+      2,
+      4
+    ],
+    "reasoning": "About 3 million items. It is so vast that it is said you would walk many kilometres and spend years to see everything. It grew from the private collection of Empress Catherine the Great.",
+    "source_note": "State Hermitage Museum ~3 million items.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ]
+  },
+  {
+    "id": "gk-culture-094",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Rosetta Stone, held in the British Museum, was the key to deciphering which ancient writing system?",
+    "options": [
+      "Sumerian cuneiform",
+      "Mayan glyphs",
+      "Chinese oracle bones",
+      "Egyptian hieroglyphs"
+    ],
+    "answer_index": 3,
+    "reasoning": "Egyptian hieroglyphs. Because the stone repeats the same decree in hieroglyphs, Demotic and Greek, scholars used the known Greek to crack the long-lost hieroglyphic script.",
+    "source_note": "Rosetta Stone; deciphering Egyptian hieroglyphs.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ]
+  },
+  {
+    "id": "gk-culture-095",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In which museum is the 'Mona Lisa' displayed?",
+    "options": [
+      "The Louvre",
+      "The Prado",
+      "The Uffizi",
+      "The Metropolitan Museum"
+    ],
+    "answer_index": 0,
+    "reasoning": "The Louvre in Paris, where it sits behind bulletproof glass. Its fame exploded after it was stolen in 1911 - the empty wall drew huge crowds before it was recovered.",
+    "source_note": "Mona Lisa; Louvre, Paris.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ]
+  },
+  {
+    "id": "gk-culture-096",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "An Academy Award 'Oscar' statuette stands roughly how many centimetres tall?",
+    "unit": "cm",
+    "answer": 34,
+    "accept_range": [
+      28,
+      40
+    ],
+    "reasoning": "About 34 cm (13.5 inches) and weighing nearly 4 kg, gold-plated bronze. During WWII metal shortages, Oscars were briefly made of painted plaster.",
+    "source_note": "Oscar statuette height ~34 cm (13.5 in).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ]
+  },
+  {
+    "id": "gk-culture-097",
+    "type": "fermi",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In which year were the very first Nobel Prizes awarded?",
+    "unit": "year",
+    "answer": 1901,
+    "accept_range": [
+      1899,
+      1905
+    ],
+    "reasoning": "1901, five years after Alfred Nobel's death funded them from his dynamite fortune. He reportedly created the prizes after an obituary mistakenly branded him a 'merchant of death'.",
+    "source_note": "First Nobel Prizes awarded 1901.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ]
+  },
+  {
+    "id": "gk-culture-098",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The 'Palme d'Or' is the top prize at the Venice Film Festival.",
+    "answer_bool": false,
+    "reasoning": "False. The Palme d'Or (Golden Palm) is the top prize at the Cannes Film Festival in France. Venice's top award is the Golden Lion.",
+    "source_note": "Palme d'Or is awarded at Cannes; Venice awards the Golden Lion.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ]
+  },
+  {
+    "id": "gk-culture-099",
+    "type": "binary",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "True or false: The term 'EGOT' refers to winning an Emmy, a Grammy, an Oscar and a Tony.",
+    "answer_bool": true,
+    "reasoning": "True - the grand slam of American show business, spanning television, music, film and theatre. Very few people have ever achieved all four.",
+    "source_note": "EGOT = Emmy, Grammy, Oscar, Tony.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ]
+  },
+  {
+    "id": "gk-culture-100",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Nobel Prize in Literature is chosen and awarded by an academy based in which country?",
+    "options": [
+      "Norway",
+      "Sweden",
+      "France",
+      "United Kingdom"
+    ],
+    "answer_index": 1,
+    "reasoning": "Sweden - the Swedish Academy in Stockholm selects it. Interestingly the Nobel Peace Prize is the odd one out, awarded in Norway by a Norwegian committee.",
+    "source_note": "Nobel Prize in Literature; Swedish Academy, Sweden.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ]
+  }
+]

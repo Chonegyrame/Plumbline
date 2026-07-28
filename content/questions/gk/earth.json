@@ -1,0 +1,2167 @@
+[
+  {
+    "id": "gk-earth-001",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Everyone knows Everest is the tallest mountain. But how tall is its summit above sea level, in metres?",
+    "unit": "metres",
+    "answer": 8849,
+    "accept_range": [
+      8500,
+      9100
+    ],
+    "reasoning": "8,849 m as of the 2020 joint China-Nepal resurvey. That is nearly the cruising altitude of a jetliner — climbers in the 'death zone' above 8,000 m breathe a third of the oxygen you're breathing now.",
+    "source_note": "Nepal/China 2020 joint survey; Wikipedia: Mount Everest",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "asia",
+      "superlative-magnitude"
+    ]
+  },
+  {
+    "id": "gk-earth-002",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The shore of the Dead Sea is the lowest exposed land on Earth. How far below sea level is it, in metres?",
+    "unit": "metres below sea level",
+    "answer": 430,
+    "accept_range": [
+      350,
+      500
+    ],
+    "reasoning": "About 430 m below sea level and still dropping roughly a metre a year as the sea shrinks. You could stack the Eiffel Tower plus most of another one before reaching sea level.",
+    "source_note": "Wikipedia: Dead Sea (elevation ~-430 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "middle-east",
+      "extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-003",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Mariana Trench is the deepest point in the ocean. If you dropped Everest into it, the peak would still be underwater. How deep is the Challenger Deep, in metres?",
+    "unit": "metres",
+    "answer": 10935,
+    "accept_range": [
+      10500,
+      11200
+    ],
+    "reasoning": "About 10,935 m — deeper than Everest is tall. The pressure down there is over 1,000 times atmospheric, like balancing an elephant on your thumbnail.",
+    "source_note": "Wikipedia: Challenger Deep / Mariana Trench",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "pacific",
+      "extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-004",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Nile is one of the longest rivers on Earth. Roughly how long is it, in kilometres?",
+    "unit": "kilometres",
+    "answer": 6650,
+    "accept_range": [
+      5500,
+      7500
+    ],
+    "reasoning": "About 6,650 km, running through 11 countries. It's long enough to stretch from London to Beijing — and the Amazon is neck-and-neck with it for the world title.",
+    "source_note": "Wikipedia: Nile (~6,650 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rivers",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-005",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Brazil shares a land border with almost every country in South America. How many countries does it border?",
+    "unit": "countries",
+    "answer": 10,
+    "accept_range": [
+      8,
+      12
+    ],
+    "reasoning": "Ten — every South American country except Ecuador and Chile. Brazil is so big it touches nearly the whole continent while still leaving two neighbours out.",
+    "source_note": "CIA World Factbook: Brazil (borders 10 countries)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-006",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Sahara is the world's largest hot desert. Its area, in millions of square kilometres, is roughly?",
+    "unit": "million km²",
+    "answer": 9.2,
+    "accept_range": [
+      7,
+      11
+    ],
+    "reasoning": "About 9.2 million km² — almost exactly the size of the United States or China. It's not endless dunes though: only about a quarter is sand, the rest is rock and gravel.",
+    "source_note": "Wikipedia: Sahara (~9.2 million km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-007",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Russia is so wide that a single work call can span breakfast and bedtime. How many time zones does it officially cover?",
+    "unit": "time zones",
+    "answer": 11,
+    "accept_range": [
+      9,
+      12
+    ],
+    "reasoning": "Eleven. When it's Monday morning in Kaliningrad it's already late evening in Kamchatka. Despite China being nearly as wide, it insists on a single time zone.",
+    "source_note": "Wikipedia: Time in Russia (11 zones)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "time-zones",
+      "europe",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-008",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Venezuela's Angel Falls is the world's tallest uninterrupted waterfall. How high does the water drop, in metres?",
+    "unit": "metres",
+    "answer": 979,
+    "accept_range": [
+      800,
+      1100
+    ],
+    "reasoning": "979 m — so tall that in the dry season much of the water evaporates into mist before it ever reaches the ground.",
+    "source_note": "Wikipedia: Angel Falls (979 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "waterfalls",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-009",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "What percentage of Earth's surface is covered by water?",
+    "unit": "percent",
+    "answer": 71,
+    "accept_range": [
+      65,
+      76
+    ],
+    "reasoning": "About 71%. From certain angles in space Earth shows almost nothing but ocean — the Pacific alone covers a third of the planet. 'Earth' is arguably a misnomer.",
+    "source_note": "NOAA / USGS: ~71% of Earth's surface is water",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-010",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Africa has more sovereign countries than any other continent. How many are there?",
+    "unit": "countries",
+    "answer": 54,
+    "accept_range": [
+      48,
+      58
+    ],
+    "reasoning": "54 UN-recognised states — more than a quarter of the entire world's countries packed onto one continent.",
+    "source_note": "UN / African Union: 54 recognised states",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-011",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Australia's Great Barrier Reef is the largest living structure on the planet. How long is it, in kilometres?",
+    "unit": "kilometres",
+    "answer": 2300,
+    "accept_range": [
+      1800,
+      2800
+    ],
+    "reasoning": "About 2,300 km — the only living thing visible from space. It's made of billions of tiny coral polyps, each smaller than your fingernail.",
+    "source_note": "Wikipedia: Great Barrier Reef (~2,300 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "natural-landmarks",
+      "oceania"
+    ]
+  },
+  {
+    "id": "gk-earth-012",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Caspian Sea is the largest enclosed body of water on Earth — technically the world's biggest lake. Its area, in thousands of square kilometres, is roughly?",
+    "unit": "thousand km²",
+    "answer": 371,
+    "accept_range": [
+      300,
+      440
+    ],
+    "reasoning": "About 371,000 km² — larger than Germany. It's bordered by five countries who still argue over whether to legally call it a 'sea' or a 'lake', because the answer changes who owns the oil beneath it.",
+    "source_note": "Wikipedia: Caspian Sea (~371,000 km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-013",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Lake Baikal in Siberia holds more water than any other lake. How deep is it at its deepest, in metres?",
+    "unit": "metres",
+    "answer": 1642,
+    "accept_range": [
+      1300,
+      1900
+    ],
+    "reasoning": "1,642 m — the deepest lake on Earth, and it holds about a fifth of all the unfrozen fresh water on the planet in a single lake.",
+    "source_note": "Wikipedia: Lake Baikal (1,642 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "asia",
+      "extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-014",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "How many member states does the United Nations currently have (as of 2024)?",
+    "unit": "member states",
+    "answer": 193,
+    "accept_range": [
+      185,
+      200
+    ],
+    "reasoning": "193. The number has crept up over decades as empires broke into new nations — South Sudan, joining in 2011, was the most recent.",
+    "source_note": "United Nations: 193 member states",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-015",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Vatican City is the smallest country in the world. What is its area, in square kilometres?",
+    "unit": "km²",
+    "answer": 0.49,
+    "accept_range": [
+      0.2,
+      1
+    ],
+    "reasoning": "About 0.49 km² — you could walk across the entire country in ten minutes. It's smaller than many city golf courses.",
+    "source_note": "Wikipedia: Vatican City (~0.49 km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "europe",
+      "extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-016",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "One country is famously long and thin — over 4,000 km top to bottom but on average under 200 km wide. Which is it?",
+    "options": [
+      "Chile",
+      "Vietnam",
+      "Norway",
+      "Italy"
+    ],
+    "answer_index": 0,
+    "reasoning": "Chile. It stretches through deserts, vineyards, glaciers and fjords, spanning as much latitude as from Norway to North Africa, yet you can often see both the Andes and the Pacific from the same spot.",
+    "source_note": "Wikipedia: Geography of Chile (~4,300 km N-S, ~180 km avg width)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-017",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Mount Kilimanjaro is the highest point in Africa — and you can walk up it without ropes. How tall is it, in metres?",
+    "unit": "metres",
+    "answer": 5895,
+    "accept_range": [
+      5500,
+      6200
+    ],
+    "reasoning": "5,895 m. It's a free-standing volcano rising straight out of the savanna, and despite sitting near the equator its summit is capped with shrinking glaciers.",
+    "source_note": "Wikipedia: Mount Kilimanjaro (5,895 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "volcanoes",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-018",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Asia holds most of humanity. What percentage of the world's people live there?",
+    "unit": "percent",
+    "answer": 59,
+    "accept_range": [
+      50,
+      66
+    ],
+    "reasoning": "About 59%. China and India alone account for more than a third of everyone alive — over 2.8 billion people between two countries.",
+    "source_note": "UN population data: Asia ~59% of world population",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "population",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-019",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The equator is a line, but it slices through solid land in surprisingly few countries. How many countries does the equator pass through?",
+    "unit": "countries",
+    "answer": 13,
+    "accept_range": [
+      10,
+      16
+    ],
+    "reasoning": "13 — including Ecuador (whose name literally means 'equator'), but also Indonesia, Brazil, Kenya and the Democratic Republic of the Congo. Much of the equator is open ocean.",
+    "source_note": "Wikipedia: Equator (crosses 13 countries)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "continental-extremes",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-020",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: more of the Earth's fresh water is frozen in Antarctica than exists in all the world's rivers and lakes combined.",
+    "answer_bool": true,
+    "reasoning": "True. Antarctica's ice sheet holds roughly 60-70% of all fresh water on the planet. If it melted entirely, global sea levels would rise by about 58 metres.",
+    "source_note": "British Antarctic Survey / NSIDC: ~60-70% of freshwater in Antarctic ice",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "climate-extremes",
+      "antarctica",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-021",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Panama Canal lets ships skip the entire trip around South America. How long is the canal itself, in kilometres?",
+    "unit": "kilometres",
+    "answer": 82,
+    "accept_range": [
+      60,
+      100
+    ],
+    "reasoning": "About 82 km. That short cut replaces a ~13,000 km voyage around Cape Horn. Ships are lifted 26 m up over the continental divide by locks, then lowered back down.",
+    "source_note": "Wikipedia: Panama Canal (~82 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "straits-canals",
+      "central-america"
+    ]
+  },
+  {
+    "id": "gk-earth-022",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "La Paz, Bolivia is often called the highest capital city in the world. Roughly how high does it sit, in metres above sea level?",
+    "unit": "metres",
+    "answer": 3640,
+    "accept_range": [
+      3000,
+      4200
+    ],
+    "reasoning": "Around 3,640 m — so high that visiting footballers complain they can't breathe. The air holds about a third less oxygen than at sea level.",
+    "source_note": "Wikipedia: La Paz (~3,640 m elevation)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "capitals-cities",
+      "south-america",
+      "extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-023",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "At its narrowest, the Bering Strait separates Russia and the USA by a surprisingly short gap. How wide is it at the narrowest, in kilometres?",
+    "unit": "kilometres",
+    "answer": 82,
+    "accept_range": [
+      60,
+      100
+    ],
+    "reasoning": "About 82 km strait-to-strait — but between the two Diomede Islands in the middle, Russia and the USA are less than 4 km apart. In winter you could almost walk across the ice between continents.",
+    "source_note": "Wikipedia: Bering Strait (~82 km wide)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "straits-canals",
+      "asia",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-024",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "How many countries are members of the European Union (as of 2024)?",
+    "unit": "countries",
+    "answer": 27,
+    "accept_range": [
+      23,
+      30
+    ],
+    "reasoning": "27, after the UK left in 2020. The bloc knits together nearly half a billion people using 24 official languages.",
+    "source_note": "European Union: 27 member states",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-025",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which mountain is the highest peak anywhere outside of Asia — the roof of both the Americas?",
+    "options": [
+      "Denali",
+      "Aconcagua",
+      "Kilimanjaro",
+      "Mont Blanc"
+    ],
+    "answer_index": 1,
+    "reasoning": "Aconcagua, 6,961 m, in the Argentine Andes. It's the tallest peak in the entire western and southern hemispheres, yet needs no technical climbing on its normal route.",
+    "source_note": "Wikipedia: Aconcagua (6,961 m, highest outside Asia)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "south-america",
+      "continental-extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-026",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Greenland looks enormous on most maps. Its actual area is roughly how many million square kilometres?",
+    "unit": "million km²",
+    "answer": 2.16,
+    "accept_range": [
+      1.5,
+      2.8
+    ],
+    "reasoning": "About 2.16 million km². On Mercator maps it looks as big as Africa, but Africa is actually 14 times larger — Greenland's near-polar position massively inflates it.",
+    "source_note": "Wikipedia: Greenland (~2.16 million km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-027",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Some countries have no coastline at all. Roughly how many landlocked countries are there in the world?",
+    "unit": "countries",
+    "answer": 44,
+    "accept_range": [
+      36,
+      52
+    ],
+    "reasoning": "About 44. Two of them — Liechtenstein and Uzbekistan — are 'doubly landlocked', meaning every neighbour is also landlocked, so you must cross at least two borders to reach the sea.",
+    "source_note": "Wikipedia: Landlocked country (44 countries)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-028",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The hottest air temperature reliably recorded on Earth was in Death Valley, California. What was it, in degrees Celsius?",
+    "unit": "degrees Celsius",
+    "answer": 56.7,
+    "accept_range": [
+      50,
+      60
+    ],
+    "reasoning": "56.7°C, recorded in 1913. That's hot enough to cook an egg on the ground — the valley floor sits below sea level, trapping heat like an oven.",
+    "source_note": "WMO / Wikipedia: highest recorded temperature (56.7°C, Death Valley)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "climate-extremes",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-029",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The coldest natural temperature ever recorded on Earth was in Antarctica. Roughly how many degrees below zero was it, in °C?",
+    "unit": "°C below zero",
+    "answer": 89.2,
+    "accept_range": [
+      80,
+      95
+    ],
+    "reasoning": "−89.2 °C at Vostok Station, Antarctica, in 1983 — about 89 degrees below zero. Cold enough that boiling water thrown into the air freezes before it lands.",
+    "source_note": "WMO / Wikipedia: lowest recorded temperature (Vostok -89.2°C)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "climate-extremes",
+      "antarctica"
+    ]
+  },
+  {
+    "id": "gk-earth-030",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: the great majority of the world's earthquakes strike around the rim of a single ocean.",
+    "answer_bool": true,
+    "reasoning": "True. About 90% of earthquakes and 75% of active volcanoes occur along the 'Ring of Fire' encircling the Pacific, where tectonic plates grind and dive beneath one another.",
+    "source_note": "USGS: Ring of Fire (~90% of earthquakes)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tectonics",
+      "pacific"
+    ]
+  },
+  {
+    "id": "gk-earth-031",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The border between Canada and the USA is the longest between any two countries. Roughly how long is it, in kilometres?",
+    "unit": "kilometres",
+    "answer": 8890,
+    "accept_range": [
+      7000,
+      10000
+    ],
+    "reasoning": "About 8,890 km, much of it a dead-straight line along the 49th parallel. It's the longest undefended international border on Earth.",
+    "source_note": "Wikipedia: Canada–United States border (~8,890 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-032",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Russia touches an astonishing number of neighbours. How many countries share a land border with it?",
+    "unit": "countries",
+    "answer": 14,
+    "accept_range": [
+      11,
+      16
+    ],
+    "reasoning": "Fourteen — tied with China for the most in the world, from Norway in the far northwest to North Korea in the far east.",
+    "source_note": "CIA World Factbook: Russia (14 land borders)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "europe",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-033",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Grand Canyon is one of the deepest gorges on Earth. Roughly how deep is it at its deepest, in metres?",
+    "unit": "metres",
+    "answer": 1857,
+    "accept_range": [
+      1400,
+      2200
+    ],
+    "reasoning": "About 1,857 m — over a mile straight down. The Colorado River took millions of years to carve it, exposing rock layers nearly two billion years old at the bottom.",
+    "source_note": "US National Park Service: Grand Canyon (~1,857 m deep)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "natural-landmarks",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-034",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Mount Fuji, Japan's iconic sacred peak, is a dormant volcano. How tall is it, in metres?",
+    "unit": "metres",
+    "answer": 3776,
+    "accept_range": [
+      3400,
+      4100
+    ],
+    "reasoning": "3,776 m. On clear days it's visible from Tokyo, 100 km away, and its near-perfect symmetrical cone has been painted and photographed for centuries.",
+    "source_note": "Wikipedia: Mount Fuji (3,776 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "volcanoes",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-035",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which is the most populous metropolitan area on Earth, home to more people than the whole of Canada?",
+    "options": [
+      "Delhi",
+      "São Paulo",
+      "Tokyo",
+      "Shanghai"
+    ],
+    "answer_index": 2,
+    "reasoning": "Greater Tokyo, with about 37 million people. Its train network moves the equivalent of a small country every single day, yet still runs famously on time.",
+    "source_note": "UN World Urbanization Prospects: Tokyo ~37 million (most populous)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "population",
+      "capitals-cities",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-036",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: the Great Wall of China is the only human-made structure visible to the naked eye from space.",
+    "answer_bool": false,
+    "reasoning": "False — a popular myth. The Wall is long (~21,000 km including all branches) but far too narrow to see unaided from orbit; astronauts confirm you can't pick it out. Many cities are actually easier to spot at night.",
+    "source_note": "NASA astronaut accounts; Wikipedia: Great Wall of China",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "natural-landmarks",
+      "asia",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-037",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "How long is the Earth's equator, all the way around, in kilometres?",
+    "unit": "kilometres",
+    "answer": 40075,
+    "accept_range": [
+      35000,
+      45000
+    ],
+    "reasoning": "About 40,075 km. This isn't a coincidence — the metre was originally defined so that the distance from the equator to the pole would be exactly 10,000 km.",
+    "source_note": "Wikipedia: Earth (equatorial circumference ~40,075 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "continental-extremes",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-038",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "How many countries make up the continent of South America?",
+    "unit": "countries",
+    "answer": 12,
+    "accept_range": [
+      10,
+      14
+    ],
+    "reasoning": "Twelve sovereign nations — plus French Guiana, which is technically part of France. Brazil alone covers nearly half the continent.",
+    "source_note": "Wikipedia: South America (12 sovereign states)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-039",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "How deep is the ocean on average — not its deepest trench, but the typical depth across the whole ocean floor, in metres?",
+    "unit": "metres",
+    "answer": 3700,
+    "accept_range": [
+      3000,
+      4500
+    ],
+    "reasoning": "About 3,700 m on average. The seafloor is mostly a vast dark abyssal plain — the shallow sunlit coasts we picture are a tiny fringe.",
+    "source_note": "NOAA: average ocean depth ~3,700 m",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-040",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Atacama Desert in Chile is the driest non-polar place on Earth. Some weather stations there have gone how many years without measurable rain?",
+    "unit": "years",
+    "answer": 50,
+    "accept_range": [
+      20,
+      100
+    ],
+    "reasoning": "Some spots have gone decades — parts of the Atacama have had no significant rain in recorded history. NASA uses it as a stand-in for Mars because the soil is so barren.",
+    "source_note": "Wikipedia: Atacama Desert (driest non-polar desert)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "climate-extremes",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-041",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Trans-Siberian Railway is the longest railway line in the world. Roughly how long is the route from Moscow to Vladivostok, in kilometres?",
+    "unit": "kilometres",
+    "answer": 9289,
+    "accept_range": [
+      7500,
+      10500
+    ],
+    "reasoning": "About 9,289 km, crossing 8 time zones and taking around a week non-stop. It's roughly the distance from London to Tokyo.",
+    "source_note": "Wikipedia: Trans-Siberian Railway (~9,289 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "natural-landmarks",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-042",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Suez Canal connects the Mediterranean to the Red Sea, saving ships a trip around Africa. How long is it, in kilometres?",
+    "unit": "kilometres",
+    "answer": 193,
+    "accept_range": [
+      150,
+      230
+    ],
+    "reasoning": "About 193 km. When one ship, the Ever Given, got stuck sideways in it in 2021, it blocked roughly 12% of global trade for six days.",
+    "source_note": "Wikipedia: Suez Canal (~193 km)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "straits-canals",
+      "africa",
+      "middle-east"
+    ]
+  },
+  {
+    "id": "gk-earth-043",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Dead Sea is famous for letting swimmers float effortlessly. Roughly what percentage salt is its water?",
+    "unit": "percent",
+    "answer": 34,
+    "accept_range": [
+      25,
+      40
+    ],
+    "reasoning": "About 34% salt — nearly ten times saltier than the ocean. It's so dense you bob like a cork, but so harsh that almost nothing lives in it, hence the name.",
+    "source_note": "Wikipedia: Dead Sea (~34% salinity)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "middle-east"
+    ]
+  },
+  {
+    "id": "gk-earth-044",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which is the highest mountain peak in all of North America?",
+    "options": [
+      "Mount Logan",
+      "Pico de Orizaba",
+      "Mount Rainier",
+      "Denali"
+    ],
+    "answer_index": 3,
+    "reasoning": "Denali in Alaska, 6,190 m. Measured base-to-summit from the surrounding lowlands it actually rises more vertical distance than Everest does from its high plateau.",
+    "source_note": "USGS 2015 survey: Denali (6,190 m, highest in North America)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "north-america",
+      "continental-extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-045",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: the Amazon River discharges more water into the ocean than the next several largest rivers on Earth combined.",
+    "answer_bool": true,
+    "reasoning": "True. The Amazon accounts for about a fifth of all river water reaching the sea — more than the Nile, Yangtze and Mississippi put together. Fresh water can be detected in the Atlantic over 100 km offshore.",
+    "source_note": "Wikipedia: Amazon River (~20% of global river discharge)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rivers",
+      "south-america",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-046",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Arctic Circle marks where the sun can stay up all night in summer. At what latitude does it sit, in degrees north?",
+    "unit": "degrees north",
+    "answer": 66.5,
+    "accept_range": [
+      60,
+      72
+    ],
+    "reasoning": "About 66.5°N. Anywhere north of it experiences at least one full day of 'midnight sun' in summer and one full day of darkness in winter.",
+    "source_note": "Wikipedia: Arctic Circle (~66.5°N)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "continental-extremes",
+      "arctic"
+    ]
+  },
+  {
+    "id": "gk-earth-047",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which country is the largest island nation on Earth, made up of roughly 17,000 islands?",
+    "options": [
+      "Indonesia",
+      "Philippines",
+      "Japan",
+      "Maldives"
+    ],
+    "answer_index": 0,
+    "reasoning": "Indonesia, with about 17,000 islands (only around 6,000 inhabited), sprawled across three time zones from the Indian Ocean to the Pacific.",
+    "source_note": "CIA World Factbook: Indonesia (~17,000 islands)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-048",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Iceland sits on a volcanic hotspot and rift. Roughly how many volcanic systems are considered active there?",
+    "unit": "volcanic systems",
+    "answer": 30,
+    "accept_range": [
+      15,
+      45
+    ],
+    "reasoning": "Around 30 active volcanic systems. Iceland straddles the Mid-Atlantic Ridge, where the North American and Eurasian plates are pulling apart — so the island is literally splitting in two.",
+    "source_note": "Icelandic Met Office / Wikipedia: Volcanism in Iceland",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "volcanoes",
+      "tectonics",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-049",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The 2004 Indian Ocean earthquake was so powerful it slightly affected the whole planet. Roughly what magnitude did it reach?",
+    "unit": "magnitude",
+    "answer": 9.1,
+    "accept_range": [
+      8.5,
+      9.5
+    ],
+    "reasoning": "About magnitude 9.1 — it released energy equivalent to thousands of atomic bombs, shifted the Earth's rotation enough to shorten the day by microseconds, and triggered the tsunami that killed over 220,000 people.",
+    "source_note": "USGS: 2004 Sumatra–Andaman earthquake (Mw ~9.1)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tectonics",
+      "asia",
+      "oceans"
+    ]
+  },
+  {
+    "id": "gk-earth-050",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Table Mountain forms the dramatic flat-topped backdrop to Cape Town, South Africa. Roughly how high is its plateau above the city, in metres?",
+    "unit": "metres",
+    "answer": 1085,
+    "accept_range": [
+      800,
+      1300
+    ],
+    "reasoning": "About 1,085 m. Its rocks are among the oldest exposed on Earth, and clouds pouring over the flat summit form the famous 'tablecloth'.",
+    "source_note": "Wikipedia: Table Mountain (~1,085 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "natural-landmarks",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-051",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Singapore is a tiny but mighty island nation. What is its total land area, in square kilometres?",
+    "unit": "km²",
+    "answer": 730,
+    "accept_range": [
+      500,
+      1000
+    ],
+    "reasoning": "About 730 km² — smaller than many single cities, yet home to nearly 6 million people. It has been steadily growing by reclaiming land from the sea.",
+    "source_note": "CIA World Factbook: Singapore (~730 km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "asia",
+      "islands"
+    ]
+  },
+  {
+    "id": "gk-earth-052",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "How many continents are there on Earth, by the most common convention?",
+    "unit": "continents",
+    "answer": 7,
+    "accept_range": [
+      5,
+      7
+    ],
+    "reasoning": "Seven, by the model taught in most English-speaking countries. But it's not universal: some countries teach six (merging the Americas, or Europe and Asia into 'Eurasia').",
+    "source_note": "Standard geographic convention (7 continents)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "continental-extremes",
+      "global"
+    ]
+  },
+  {
+    "id": "gk-earth-053",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which is the largest freshwater lake in the world by surface area?",
+    "options": [
+      "Lake Victoria",
+      "Lake Superior",
+      "Lake Baikal",
+      "Great Bear Lake"
+    ],
+    "answer_index": 1,
+    "reasoning": "Lake Superior, at about 82,000 km² — big enough to cover Austria. It holds enough water to flood both North and South America under about 30 cm.",
+    "source_note": "Wikipedia: Lake Superior (~82,100 km², largest freshwater lake by area)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-054",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: Mount Everest is still slowly growing taller each year.",
+    "answer_bool": true,
+    "reasoning": "True. The Indian plate is still ramming into Eurasia, crumpling the crust upward by about 4 mm a year — the Himalayas are a mountain range still under construction.",
+    "source_note": "Geological surveys: Himalayan uplift ~4 mm/yr",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tectonics",
+      "mountains",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-055",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: a single hectare of the Amazon rainforest can contain more tree species than exist in all of Europe.",
+    "answer_bool": true,
+    "reasoning": "True. The Amazon's biodiversity is staggering — one patch of forest can hold hundreds of tree species, exceeding the native tree diversity of the entire European continent. The Amazon holds roughly half the world's remaining tropical rainforest.",
+    "source_note": "WWF / ecological surveys: Amazon tree diversity",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "natural-landmarks",
+      "south-america",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-056",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The wettest inhabited place on Earth — Mawsynram in India — gets a staggering amount of rain. Roughly how many metres of rain fall there per year?",
+    "unit": "metres",
+    "answer": 11.9,
+    "accept_range": [
+      8,
+      16
+    ],
+    "reasoning": "Almost 12 metres of rain a year — enough to submerge a three-storey building. Monsoon clouds slam into the hills and dump their entire load in one place.",
+    "source_note": "Guinness World Records: Mawsynram (~11,872 mm/yr)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "climate-extremes",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-057",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Iguazu Falls on the Argentina–Brazil border is one of the widest waterfall systems on Earth. Roughly how many separate cascades make it up at peak flow?",
+    "unit": "cascades",
+    "answer": 275,
+    "accept_range": [
+      150,
+      400
+    ],
+    "reasoning": "Around 275 individual falls spread across nearly 3 km. On seeing them, US First Lady Eleanor Roosevelt reportedly said 'Poor Niagara'.",
+    "source_note": "Wikipedia: Iguazu Falls (~275 cascades)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "waterfalls",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-058",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which is the longest continental mountain range on Earth, running down one entire edge of a continent?",
+    "options": [
+      "The Himalayas",
+      "The Rockies",
+      "The Andes",
+      "The Great Dividing Range"
+    ],
+    "answer_index": 2,
+    "reasoning": "The Andes, about 7,000 km down the western edge of South America through seven countries. No mountain range on land comes close to that continuous length.",
+    "source_note": "Wikipedia: Andes (~7,000 km, longest continental range)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "south-america",
+      "continental-extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-059",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Pacific Ocean is the largest ocean. Roughly what percentage of the Earth's total surface does it cover on its own?",
+    "unit": "percent",
+    "answer": 30,
+    "accept_range": [
+      22,
+      38
+    ],
+    "reasoning": "About 30% — a single ocean covering nearly a third of the entire planet, and containing more water than all the land above sea level could ever displace.",
+    "source_note": "NOAA: Pacific Ocean ~30% of Earth's surface",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "pacific"
+    ]
+  },
+  {
+    "id": "gk-earth-060",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which country packs about 170 million people into an area smaller than many single US states, making it one of the most densely populated large nations?",
+    "options": [
+      "Philippines",
+      "Vietnam",
+      "Nigeria",
+      "Bangladesh"
+    ],
+    "answer_index": 3,
+    "reasoning": "Bangladesh. If the whole world lived at its density, all of humanity would fit inside a country roughly the size of Argentina.",
+    "source_note": "UN / World Bank: Bangladesh population ~170 million, very high density",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "population",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-061",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: most of the Sahara Desert is actually rocky plateau and gravel plain rather than the rolling sand dunes people picture.",
+    "answer_bool": true,
+    "reasoning": "True. Only about a quarter of the Sahara is sand dunes; the rest is bare rock, mountains and stony flats. The romantic image of endless dunes is the exception, not the rule.",
+    "source_note": "Wikipedia: Sahara (sand dunes ~25% of area)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-062",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Dead Sea is dropping fast as water is diverted from the Jordan River. Roughly how many metres does its surface fall each year?",
+    "unit": "metres per year",
+    "answer": 1,
+    "accept_range": [
+      0.5,
+      2
+    ],
+    "reasoning": "About a metre a year. The shoreline retreats visibly, leaving old resorts stranded far from the water and opening dangerous sinkholes in the drying ground.",
+    "source_note": "Wikipedia: Dead Sea (dropping ~1 m/yr)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "middle-east",
+      "climate-extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-063",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Greenland is the world's largest island, but almost no one lives there. Roughly what is its total population?",
+    "unit": "people",
+    "answer": 56000,
+    "accept_range": [
+      30000,
+      90000
+    ],
+    "reasoning": "Only about 56,000 people on the world's biggest island — because roughly 80% of it is buried under a permanent ice sheet up to 3 km thick.",
+    "source_note": "Statistics Greenland: population ~56,000",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "population",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-064",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Mediterranean's only natural opening to the ocean, the Strait of Gibraltar, is surprisingly narrow. How wide is it at its narrowest, in kilometres?",
+    "unit": "kilometres",
+    "answer": 14,
+    "accept_range": [
+      8,
+      22
+    ],
+    "reasoning": "Just 14 km — on a clear day you can see Africa from Europe across it. Around 5 million years ago this gap sealed shut and the entire Mediterranean nearly dried up.",
+    "source_note": "Wikipedia: Strait of Gibraltar (~14 km narrowest)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "straits-canals",
+      "oceans",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-065",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: Canada contains more lakes than the rest of the world's countries put together.",
+    "answer_bool": true,
+    "reasoning": "True. Canada has around 2 million lakes — more than all other countries combined. Glaciers gouged out the land during the last ice age, leaving it pockmarked with water.",
+    "source_note": "Natural Resources Canada: ~2 million lakes (more than rest of world combined)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "north-america",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-066",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Australia is famously flat and old. What is the height of its highest mountain, Mount Kosciuszko, in metres?",
+    "unit": "metres",
+    "answer": 2228,
+    "accept_range": [
+      1900,
+      2600
+    ],
+    "reasoning": "Just 2,228 m — the lowest 'highest peak' of any continent, and you can practically stroll to the top. Australia's landscape has been eroding down for hundreds of millions of years.",
+    "source_note": "Wikipedia: Mount Kosciuszko (2,228 m)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "oceania",
+      "continental-extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-067",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: nearly the entire population of Egypt lives on a thin strip of land along the Nile that makes up only a small fraction of the country.",
+    "answer_bool": true,
+    "reasoning": "True. About 95% of Egyptians live along the Nile and its delta; the rest of the country is desert. From space the inhabited strip shows up as a bright green ribbon through the sand.",
+    "source_note": "CIA World Factbook: Egypt (~95% along Nile)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "population",
+      "rivers",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-068",
+    "type": "fermi",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The Netherlands famously holds back the sea. Roughly what percentage of the country lies below sea level?",
+    "unit": "percent",
+    "answer": 26,
+    "accept_range": [
+      15,
+      40
+    ],
+    "reasoning": "About a quarter of the country sits below sea level, and around half is less than a metre above it. An elaborate system of dikes, dunes and pumps keeps the North Sea out.",
+    "source_note": "Wikipedia: Geography of the Netherlands (~26% below sea level)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "climate-extremes",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-069",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which is the highest mountain in the Alps and in western Europe?",
+    "options": [
+      "Mont Blanc",
+      "The Matterhorn",
+      "Zugspitze",
+      "Grossglockner"
+    ],
+    "answer_index": 0,
+    "reasoning": "Mont Blanc, about 4,808 m, on the France–Italy border. Its exact height changes by a few metres year to year as the ice cap on the summit grows and shrinks.",
+    "source_note": "Wikipedia: Mont Blanc (~4,808 m, highest in Alps/western Europe)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "europe",
+      "continental-extremes"
+    ]
+  },
+  {
+    "id": "gk-earth-070",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which is the longest river in Europe, draining into the Caspian Sea rather than any ocean?",
+    "options": [
+      "The Danube",
+      "The Volga",
+      "The Rhine",
+      "The Dnieper"
+    ],
+    "answer_index": 1,
+    "reasoning": "The Volga, about 3,530 km, entirely within Russia. Roughly half of Russia's population lives in its basin, and it empties into the landlocked Caspian.",
+    "source_note": "Wikipedia: Volga (~3,530 km, longest river in Europe)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rivers",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-071",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: Africa is large enough to fit the United States, China, India and most of Europe inside its borders at the same time.",
+    "answer_bool": true,
+    "reasoning": "True. Africa covers about 30 million km² — the USA, China, India, Japan and much of Europe combined would still fit. Standard world maps badly shrink it because of the Mercator projection.",
+    "source_note": "The True Size project / Wikipedia: Africa area (~30.3 million km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "africa",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-072",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: the point on Earth's surface farthest from the planet's centre is the summit of Mount Everest.",
+    "answer_bool": false,
+    "reasoning": "False. Because Earth bulges at the equator, the summit of Ecuador's Chimborazo — though far shorter above sea level — sticks out about 2 km farther from the planet's core than Everest does.",
+    "source_note": "Wikipedia: Chimborazo (farthest point from Earth's centre)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "south-america",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-073",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: the city of Istanbul sits on two different continents at once.",
+    "answer_bool": true,
+    "reasoning": "True. The Bosphorus strait splits Istanbul, so you can literally take a ferry from Europe to Asia in the same city in about 20 minutes.",
+    "source_note": "Wikipedia: Istanbul (spans Europe and Asia)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "capitals-cities",
+      "straits-canals",
+      "europe",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-074",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: Australia is wider than the Moon's diameter.",
+    "answer_bool": true,
+    "reasoning": "True. Australia spans about 4,000 km east to west; the Moon is only about 3,475 km across. A country is genuinely wider than an entire world.",
+    "source_note": "Wikipedia: Australia (~4,000 km wide) vs Moon (3,475 km diameter)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "oceania",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-075",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: Antarctica is technically the largest desert on Earth.",
+    "answer_bool": true,
+    "reasoning": "True. A desert is defined by lack of precipitation, not heat. Antarctica gets almost no rain or snowfall, making its ~14 million km² the biggest desert of all — bigger than the Sahara.",
+    "source_note": "Wikipedia: Desert (Antarctica is the largest, ~14 million km²)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "antarctica",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-076",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: almost the entire continent of South America lies to the east of Florida.",
+    "answer_bool": true,
+    "reasoning": "True, and it surprises almost everyone. Mental maps stack the Americas neatly, but South America is shoved well to the east — nearly all of it sits east of Miami's longitude.",
+    "source_note": "Longitude comparison: Miami ~80°W; the bulk of South America lies east of that meridian",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "continental-extremes",
+      "south-america",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-077",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: the Pacific Ocean is larger than all of the Earth's land area combined.",
+    "answer_bool": true,
+    "reasoning": "True. The Pacific covers about 165 million km²; all the land on Earth adds up to roughly 149 million km². One ocean outsizes every continent stacked together.",
+    "source_note": "NOAA: Pacific ~165 million km²; total land ~149 million km²",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "pacific",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-078",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: there is a country completely surrounded by a single other country — you cannot leave it without entering that one neighbour.",
+    "answer_bool": true,
+    "reasoning": "True — several exist. Lesotho is entirely enclosed by South Africa, and both San Marino and Vatican City are wholly surrounded by Italy.",
+    "source_note": "Wikipedia: Enclaved country (Lesotho, San Marino, Vatican City)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "africa",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-079",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: despite spanning roughly 5,000 km east to west, all of China officially uses a single time zone.",
+    "answer_bool": true,
+    "reasoning": "True. China runs entirely on Beijing time, so in the far western region of Xinjiang the sun can rise around 10am by the clock — locals often keep an unofficial second time to cope.",
+    "source_note": "Wikipedia: Time in China (single UTC+8 zone)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "time-zones",
+      "asia",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-080",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: measured from its base on the seafloor to its summit, Hawaii's Mauna Kea is taller than Mount Everest.",
+    "answer_bool": true,
+    "reasoning": "True. Mauna Kea rises about 10,200 m from the ocean floor to its peak — taller than Everest's 8,849 m — but most of it is underwater, so only ~4,200 m shows above the sea.",
+    "source_note": "USGS / Wikipedia: Mauna Kea (~10,200 m base-to-peak)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "volcanoes",
+      "oceania",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-081",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: the Sahara Desert was a green landscape of lakes and grassland within the last 10,000 years.",
+    "answer_bool": true,
+    "reasoning": "True. During the 'African Humid Period' around 6,000–10,000 years ago the Sahara was dotted with lakes, rivers and wildlife, and rock art there shows people swimming and herding cattle.",
+    "source_note": "Wikipedia: African humid period / Green Sahara",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "climate-extremes",
+      "africa",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-082",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: the Atlantic Ocean is slowly getting wider every year.",
+    "answer_bool": true,
+    "reasoning": "True. New crust forms along the Mid-Atlantic Ridge, spreading the seafloor and pushing the Americas and Europe/Africa apart by a few centimetres a year — about the rate your fingernails grow.",
+    "source_note": "USGS: seafloor spreading, Atlantic widening ~2-3 cm/yr",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tectonics",
+      "oceans"
+    ]
+  },
+  {
+    "id": "gk-earth-083",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: Reykjavik in Iceland is the world's northernmost national capital.",
+    "answer_bool": true,
+    "reasoning": "True. At about 64°N, Reykjavik is the northernmost capital of a sovereign state — so far north that in midsummer the sky barely darkens at all.",
+    "source_note": "Wikipedia: Reykjavik (northernmost capital, ~64°N)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "capitals-cities",
+      "continental-extremes",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-084",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: 'Point Nemo' in the Pacific is so far from any land that the nearest humans are often astronauts passing overhead on the space station.",
+    "answer_bool": true,
+    "reasoning": "True. Point Nemo is about 2,700 km from the nearest land, so when the ISS flies over at ~400 km up, its crew really are the closest people around.",
+    "source_note": "Wikipedia: Point Nemo (oceanic pole of inaccessibility)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "pacific",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-085",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: because it sits near the equator with hot ground, the Sahara Desert never experiences snow.",
+    "answer_bool": false,
+    "reasoning": "False. The Sahara occasionally gets snow — towns like Ain Sefra in Algeria have seen desert dunes dusted white, because clear desert nights can plunge below freezing even where days are scorching.",
+    "source_note": "News/meteorological records: snow in Ain Sefra, Algeria",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "climate-extremes",
+      "africa",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-086",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which country has three official capital cities, each holding a different branch of government?",
+    "options": [
+      "Switzerland",
+      "Bolivia",
+      "South Africa",
+      "Malaysia"
+    ],
+    "answer_index": 2,
+    "reasoning": "South Africa splits power across Pretoria (executive), Cape Town (legislative) and Bloemfontein (judicial) — a compromise baked in when the country was formed from separate territories.",
+    "source_note": "Wikipedia: South Africa (three capitals)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "capitals-cities",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-087",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which of these is the world's largest island (excluding continent-sized Australia)?",
+    "options": [
+      "Madagascar",
+      "Borneo",
+      "New Guinea",
+      "Greenland"
+    ],
+    "answer_index": 3,
+    "reasoning": "Greenland, at about 2.16 million km². It's more than three times the size of the runner-up, New Guinea — though roughly 80% of it lies buried under ice.",
+    "source_note": "Wikipedia: List of islands by area (Greenland largest)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-088",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which desert is generally considered the driest place on Earth outside the polar regions?",
+    "options": [
+      "Atacama",
+      "Sahara",
+      "Gobi",
+      "Kalahari"
+    ],
+    "answer_index": 0,
+    "reasoning": "The Atacama in Chile. Some weather stations there have never recorded rain, and its Mars-like terrain is used to test rovers before they're sent to the red planet.",
+    "source_note": "Wikipedia: Atacama Desert (driest non-polar desert)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-089",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Danube flows through more countries than any other river in the world. Which of these does it NOT pass through?",
+    "options": [
+      "Austria",
+      "Poland",
+      "Hungary",
+      "Romania"
+    ],
+    "answer_index": 1,
+    "reasoning": "Poland. The Danube touches 10 countries on its way to the Black Sea — including Austria, Hungary and Romania — but Poland isn't one of them; it's drained by the Vistula instead.",
+    "source_note": "Wikipedia: Danube (flows through/borders 10 countries)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rivers",
+      "europe"
+    ]
+  },
+  {
+    "id": "gk-earth-090",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which country has the longest total coastline in the world?",
+    "options": [
+      "Australia",
+      "Indonesia",
+      "Canada",
+      "Russia"
+    ],
+    "answer_index": 2,
+    "reasoning": "Canada, by a huge margin — over 200,000 km once you trace all its Arctic islands and inlets. That's more than five times the length of the equator.",
+    "source_note": "CIA World Factbook: Canada (longest coastline)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "oceans",
+      "north-america"
+    ]
+  },
+  {
+    "id": "gk-earth-091",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which of the world's five oceans is the smallest and shallowest?",
+    "options": [
+      "Southern Ocean",
+      "Indian Ocean",
+      "Atlantic Ocean",
+      "Arctic Ocean"
+    ],
+    "answer_index": 3,
+    "reasoning": "The Arctic Ocean — small enough that it's largely covered by sea ice, and shallow enough that its average depth is roughly a third of the Pacific's.",
+    "source_note": "NOAA / Wikipedia: Arctic Ocean (smallest, shallowest)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "arctic"
+    ]
+  },
+  {
+    "id": "gk-earth-092",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which country is home to more ancient pyramids than Egypt?",
+    "options": [
+      "Sudan",
+      "Mexico",
+      "Iraq",
+      "Peru"
+    ],
+    "answer_index": 0,
+    "reasoning": "Sudan. The Nubian kingdom of Kush built around 200-250 pyramids at sites like Meroë — steeper and smaller than Egypt's, but far more numerous.",
+    "source_note": "Wikipedia: Nubian pyramids (Sudan, ~200+ pyramids)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "natural-landmarks",
+      "africa",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-093",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The deepest lake in the world is found on which continent?",
+    "options": [
+      "North America",
+      "Asia",
+      "Africa",
+      "South America"
+    ],
+    "answer_index": 1,
+    "reasoning": "Asia — Lake Baikal in Siberia plunges to 1,642 m. It's also the oldest lake on Earth at around 25 million years, and holds a fifth of the planet's unfrozen fresh water.",
+    "source_note": "Wikipedia: Lake Baikal (deepest lake, Asia)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "asia"
+    ]
+  },
+  {
+    "id": "gk-earth-094",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which strait is the busy shipping gateway separating mainland Europe from Africa?",
+    "options": [
+      "Strait of Hormuz",
+      "Bering Strait",
+      "Strait of Gibraltar",
+      "Strait of Malacca"
+    ],
+    "answer_index": 2,
+    "reasoning": "The Strait of Gibraltar, just 14 km wide at its narrowest. Ships passing through it move between the Atlantic and the Mediterranean, with Spain on one side and Morocco on the other.",
+    "source_note": "Wikipedia: Strait of Gibraltar",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "straits-canals",
+      "europe",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-earth-095",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which country is made up of the most islands, with over a quarter of a million of them?",
+    "options": [
+      "Philippines",
+      "Japan",
+      "Norway",
+      "Sweden"
+    ],
+    "answer_index": 3,
+    "reasoning": "Sweden, with over 260,000 islands — most tiny and uninhabited, scattered across its Baltic archipelagos. Only a fraction of them have anyone living on them.",
+    "source_note": "Statistics Sweden: ~267,570 islands",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "europe",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-096",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which inhabited continent has no active volcanoes on its mainland?",
+    "options": [
+      "Australia",
+      "Europe",
+      "South America",
+      "Africa"
+    ],
+    "answer_index": 0,
+    "reasoning": "Australia — it sits in the stable middle of its tectonic plate, far from the boundaries where volcanoes form, and much of its interior is bone-dry desert.",
+    "source_note": "Geological consensus: Australian mainland has no active volcanoes",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "volcanoes",
+      "tectonics",
+      "oceania"
+    ]
+  },
+  {
+    "id": "gk-earth-097",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Counting its overseas territories around the globe, which country spans the most time zones?",
+    "options": [
+      "Russia",
+      "France",
+      "United States",
+      "United Kingdom"
+    ],
+    "answer_index": 1,
+    "reasoning": "France — its far-flung territories from the Pacific to the Caribbean to the Indian Ocean give it around 12 time zones, more than any other country. Russia has the most in one continuous stretch.",
+    "source_note": "Wikipedia: Time zones (France has most, ~12, incl. territories)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "time-zones",
+      "europe",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-098",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which of these countries is completely landlocked, with no coastline at all?",
+    "options": [
+      "Vietnam",
+      "Angola",
+      "Bolivia",
+      "Mozambique"
+    ],
+    "answer_index": 2,
+    "reasoning": "Bolivia. It lost its coast to Chile in a 19th-century war and still keeps a ceremonial navy that patrols Lake Titicaca and rivers, dreaming of the sea it no longer touches.",
+    "source_note": "CIA World Factbook: Bolivia (landlocked)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "countries-borders",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-earth-099",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Sargasso Sea is unusual because it is the only sea on Earth defined without which feature?",
+    "options": [
+      "Salt water",
+      "Marine life",
+      "Ocean currents",
+      "A coastline"
+    ],
+    "answer_index": 3,
+    "reasoning": "A coastline. The Sargasso Sea in the North Atlantic is bounded not by land but by ocean currents that circle it, making it the only sea with no shore at all.",
+    "source_note": "Wikipedia: Sargasso Sea (bounded by currents, no coastline)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "atlantic",
+      "no-way-really"
+    ]
+  },
+  {
+    "id": "gk-earth-100",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Mount Everest sits on the border between Nepal and which other country?",
+    "options": [
+      "China",
+      "India",
+      "Bhutan",
+      "Pakistan"
+    ],
+    "answer_index": 0,
+    "reasoning": "China — specifically the Tibet Autonomous Region. Climbers can approach the summit from the Nepalese south side or the Tibetan north side, and the exact border runs right over the peak.",
+    "source_note": "Wikipedia: Mount Everest (Nepal–China border)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "countries-borders",
+      "asia"
+    ]
+  }
+]

@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "gk-science-001",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Nothing in the universe travels faster than light. Roughly how fast does light move through empty space?",
+    "unit": "km/s",
+    "answer": 300000,
+    "accept_range": [
+      270000,
+      330000
+    ],
+    "reasoning": "About 300,000 km/s — fast enough to circle the Earth roughly 7.5 times in a single second. It is the cosmic speed limit that Einstein built relativity on.",
+    "source_note": "Defined value of c, 299,792 km/s; any physics reference or Wikipedia 'Speed of light'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-002",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The Sun is so far away that its light is already 'old' when it reaches us. About how long does sunlight take to travel to Earth?",
+    "unit": "minutes",
+    "answer": 8,
+    "accept_range": [
+      7,
+      9
+    ],
+    "reasoning": "About 8 minutes. If the Sun vanished right now, we would keep seeing it shine for another eight minutes before the sky went dark.",
+    "source_note": "Earth-Sun distance 1 AU / speed of light ≈ 8.3 minutes; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-003",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: in a rainbow, red always appears on the outer edge of the arc and violet on the inside.",
+    "answer_bool": true,
+    "reasoning": "True. Red light bends least as it leaves each raindrop, so it lands on the outside of the arc; violet bends most and sits inside. The order never changes.",
+    "source_note": "Optics of rainbow formation; standard physics text.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-004",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Visible light is a tiny slice of wavelengths. The violet end — the shortest we can see — sits at roughly how many nanometres?",
+    "unit": "nm",
+    "answer": 400,
+    "accept_range": [
+      380,
+      450
+    ],
+    "reasoning": "Around 400 nm. Below that is ultraviolet, which we can't see but which gives us sunburn. Red, at the other end, is nearly double the wavelength at ~700 nm.",
+    "source_note": "Visible spectrum ~380–700 nm; standard optics reference.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-005",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "A typical red laser pointer emits light at what wavelength?",
+    "unit": "nm",
+    "answer": 650,
+    "accept_range": [
+      600,
+      700
+    ],
+    "reasoning": "About 650 nm. Green laser pointers (~532 nm) look far brighter to the eye at the same power because our vision peaks in the green.",
+    "source_note": "Common red laser diodes 630–670 nm; manufacturer specs.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-006",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Count the seconds between a lightning flash and its thunder to gauge distance — because sound is slow. How fast does sound travel through air?",
+    "unit": "m/s",
+    "answer": 343,
+    "accept_range": [
+      300,
+      380
+    ],
+    "reasoning": "About 343 m/s at room temperature — roughly a million times slower than light, which is why the flash beats the bang.",
+    "source_note": "Speed of sound in air at 20°C ≈ 343 m/s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ]
+  },
+  {
+    "id": "gk-science-007",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Sound moves much faster through water than through air. About how fast does it travel underwater?",
+    "unit": "m/s",
+    "answer": 1480,
+    "accept_range": [
+      1300,
+      1600
+    ],
+    "reasoning": "Around 1,480 m/s — over four times its speed in air. Whales exploit this to communicate across entire ocean basins.",
+    "source_note": "Speed of sound in seawater ≈ 1,480–1,500 m/s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ]
+  },
+  {
+    "id": "gk-science-008",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: sound cannot travel through the vacuum of space.",
+    "answer_bool": true,
+    "reasoning": "True. Sound needs a medium — air, water, solids — for its vibrations to pass through. Space is nearly empty, so an explosion out there would be utterly silent.",
+    "source_note": "Sound requires a material medium; basic acoustics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ]
+  },
+  {
+    "id": "gk-science-009",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A sonic boom is the shockwave created when an object exceeds which speed?",
+    "options": [
+      "The speed of sound",
+      "The speed of light",
+      "The speed of the wind",
+      "Earth's rotation"
+    ],
+    "answer_index": 0,
+    "reasoning": "The speed of sound. When a jet outruns its own pressure waves they pile into a single shock, heard on the ground as a thunderclap-like boom.",
+    "source_note": "Aerodynamics of supersonic flight.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ]
+  },
+  {
+    "id": "gk-science-010",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Human hearing has an upper limit that dogs and bats sail past. What is the highest frequency a young human can typically hear?",
+    "unit": "Hz",
+    "answer": 20000,
+    "accept_range": [
+      16000,
+      22000
+    ],
+    "reasoning": "About 20,000 Hz — and it drops with age, so many adults can't hear the highest notes teenagers can. Bats echolocate far above this range.",
+    "source_note": "Human hearing range ~20 Hz–20 kHz.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ]
+  },
+  {
+    "id": "gk-science-011",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Drop something and it speeds up as it falls. What is Earth's acceleration due to gravity?",
+    "unit": "m/s²",
+    "answer": 9.8,
+    "accept_range": [
+      9,
+      10.5
+    ],
+    "reasoning": "About 9.8 m/s² — every second of falling adds nearly 10 metres per second to your speed. It's the same for a bowling ball or a pebble.",
+    "source_note": "Standard gravity g ≈ 9.81 m/s².",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-012",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: in a vacuum, a feather and a hammer dropped together hit the ground at exactly the same time.",
+    "answer_bool": true,
+    "reasoning": "True — and an astronaut famously proved it on the airless Moon. Without air resistance, gravity accelerates everything equally regardless of weight.",
+    "source_note": "Apollo 15 hammer-and-feather demonstration, 1971.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-013",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "A satellite in low Earth orbit isn't floating still — it's falling around the planet at enormous speed. Roughly how fast must it travel to stay in orbit?",
+    "unit": "km/s",
+    "answer": 7.8,
+    "accept_range": [
+      6,
+      9
+    ],
+    "reasoning": "About 7.8 km/s — near 28,000 km/h. Orbit is really just falling so fast sideways that you keep missing the ground.",
+    "source_note": "Low Earth orbit velocity ≈ 7.8 km/s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-014",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "A skydiver doesn't accelerate forever — air resistance caps their speed. What is the terminal velocity of a person falling belly-down?",
+    "unit": "km/h",
+    "answer": 200,
+    "accept_range": [
+      160,
+      240
+    ],
+    "reasoning": "About 200 km/h. Pull your limbs in like a diver and you can push well past 300 km/h — the world speed-skydiving record tops 500.",
+    "source_note": "Belly-to-earth terminal velocity ≈ 195 km/h.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-015",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: an object moving through empty space needs a continuous force pushing it to keep moving at constant speed.",
+    "answer_bool": false,
+    "reasoning": "False — this is the intuition Newton overturned. With no friction or air, an object keeps gliding forever with no force at all. Force changes motion; it doesn't maintain it.",
+    "source_note": "Newton's first law of motion (inertia).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-016",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "At sea level, at what temperature does water boil?",
+    "unit": "°C",
+    "answer": 100,
+    "accept_range": [
+      95,
+      105
+    ],
+    "reasoning": "100°C — but only at sea level. Lower the air pressure and water boils cooler, which is why high-altitude cooking takes longer.",
+    "source_note": "Boiling point of water at 1 atm = 100°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-017",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "At what temperature, in °C, does water boil at sea level?",
+    "unit": "°C",
+    "answer": 100,
+    "accept_range": [
+      95,
+      105
+    ],
+    "reasoning": "100 °C at sea level, by definition of the Celsius scale. Up a high mountain the thinner air lowers the pressure and water boils well below 100°.",
+    "source_note": "Freezing point of water = 0°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-018",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Absolute zero is the coldest temperature possible — the point where atoms stop jiggling. How many degrees below zero is it, in °C?",
+    "unit": "°C below zero",
+    "answer": 273,
+    "accept_range": [
+      268,
+      280
+    ],
+    "reasoning": "About 273 degrees below zero (−273.15 °C). You can approach it but never reach it; the coldest labs get within a billionth of a degree.",
+    "source_note": "Absolute zero = −273.15°C = 0 K.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-019",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Water boils at 100°C at sea level, but lower air pressure lowers the boiling point. At the summit of Mount Everest, water boils at roughly what temperature?",
+    "unit": "°C",
+    "answer": 70,
+    "accept_range": [
+      60,
+      80
+    ],
+    "reasoning": "About 70°C — so climbers can't make a proper cup of tea, and food takes far longer to cook because the boiling water simply isn't hot enough.",
+    "source_note": "Boiling point at Everest summit pressure ≈ 68–71°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-020",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Dry ice turns straight from solid to gas without ever becoming a liquid. What is this process called?",
+    "options": [
+      "Evaporation",
+      "Sublimation",
+      "Condensation",
+      "Melting"
+    ],
+    "answer_index": 1,
+    "reasoning": "Sublimation — solid straight to gas. It's why dry ice 'smokes' without leaving a puddle, and how frost can vanish on a cold dry morning.",
+    "source_note": "Phase transitions; standard chemistry.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-021",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The Sun's visible surface is blisteringly hot but far cooler than its core. What is the temperature of the Sun's surface?",
+    "unit": "°C",
+    "answer": 5500,
+    "accept_range": [
+      4800,
+      6200
+    ],
+    "reasoning": "About 5,500°C. Hot as that is, the core reaches around 15 million°C — hot enough to fuse hydrogen into helium.",
+    "source_note": "Solar photosphere ≈ 5,500°C (5,778 K); NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-022",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Everything around you is built from a limited set of chemical elements. How many are on the periodic table today?",
+    "unit": "elements",
+    "answer": 118,
+    "accept_range": [
+      112,
+      120
+    ],
+    "reasoning": "118 confirmed elements. The first 94 occur in nature; the rest are synthesised for fractions of a second in labs, the heaviest named only in recent years.",
+    "source_note": "IUPAC periodic table, 118 elements as of 2016.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-023",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "On the periodic table, which element carries the symbol 'Au'?",
+    "options": [
+      "Silver",
+      "Aluminium",
+      "Gold",
+      "Argon"
+    ],
+    "answer_index": 2,
+    "reasoning": "Gold — 'Au' comes from the Latin 'aurum', meaning 'shining dawn'. Many symbols trace back to Latin, which is why lead is Pb and iron is Fe.",
+    "source_note": "Element symbols; periodic table.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-024",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Which element is by far the most abundant in the universe?",
+    "options": [
+      "Oxygen",
+      "Carbon",
+      "Helium",
+      "Hydrogen"
+    ],
+    "answer_index": 3,
+    "reasoning": "Hydrogen — the simplest atom, making up about three-quarters of all ordinary matter. Stars are mostly hydrogen fuel, and it was the first element to form after the Big Bang.",
+    "source_note": "Cosmic elemental abundance; astrophysics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-025",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: diamond and the graphite in a pencil are both made of nothing but pure carbon.",
+    "answer_bool": true,
+    "reasoning": "True. Same element, wildly different arrangements — graphite's atoms form slippery sheets, diamond's a rigid 3D lattice. The hardest natural material and a writing smudge are chemical twins.",
+    "source_note": "Carbon allotropes; chemistry.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-026",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Tungsten has the highest melting point of any metal — it's what the filament in old light bulbs was made of. At roughly what temperature does it melt?",
+    "unit": "°C",
+    "answer": 3400,
+    "accept_range": [
+      2900,
+      3800
+    ],
+    "reasoning": "About 3,400°C. That extreme resilience is exactly why tungsten glowed white-hot in bulbs for decades without melting away.",
+    "source_note": "Melting point of tungsten = 3,422°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-027",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The air you breathe is mostly one gas — and it isn't oxygen. What percentage of the atmosphere is nitrogen?",
+    "unit": "%",
+    "answer": 78,
+    "accept_range": [
+      72,
+      82
+    ],
+    "reasoning": "About 78%. We inhale far more nitrogen than oxygen, but our bodies just breathe it back out — plants, not us, pull it from the air with bacterial help.",
+    "source_note": "Atmospheric composition; nitrogen ≈ 78%.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-028",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Oxygen keeps us alive, yet it's only the second most common gas in the air. What percentage of the atmosphere is oxygen?",
+    "unit": "%",
+    "answer": 21,
+    "accept_range": [
+      18,
+      24
+    ],
+    "reasoning": "About 21%. If it were much higher, wildfires would rage uncontrollably; much lower and we'd struggle to breathe. Life tuned this balance over billions of years.",
+    "source_note": "Atmospheric composition; oxygen ≈ 21%.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-029",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: mercury is the only metal that is liquid at ordinary room temperature.",
+    "answer_bool": true,
+    "reasoning": "True. Every other metal is solid on your desk; mercury flows like a silvery liquid, which is why it filled old thermometers before its toxicity retired it.",
+    "source_note": "Mercury is liquid at standard room temperature (~20–25°C).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ]
+  },
+  {
+    "id": "gk-science-030",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Baking soda mixed with vinegar erupts into fizz because the reaction releases which gas?",
+    "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Hydrogen",
+      "Helium"
+    ],
+    "answer_index": 0,
+    "reasoning": "Carbon dioxide — the same gas that makes bread rise and soda fizz. The 'volcano' is just CO2 gas escaping the liquid as fast as it forms.",
+    "source_note": "Acid-base reaction of sodium bicarbonate and acetic acid.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ]
+  },
+  {
+    "id": "gk-science-031",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: rust forms when iron reacts with oxygen and water.",
+    "answer_bool": true,
+    "reasoning": "True. Rust is iron oxide — the metal slowly returning to the ore it came from. Dry air alone barely rusts iron; it's the water that speeds the reaction.",
+    "source_note": "Oxidation of iron; chemistry.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ]
+  },
+  {
+    "id": "gk-science-032",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "On the pH scale, where 0 is strongly acidic and 14 strongly alkaline, what is the pH of pure water?",
+    "unit": "pH",
+    "answer": 7,
+    "accept_range": [
+      6.5,
+      7.5
+    ],
+    "reasoning": "Exactly 7 — the neutral midpoint. Your blood sits slightly alkaline near 7.4, while stomach acid plunges to around 1.5.",
+    "source_note": "Neutral pH of pure water at 25°C = 7.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ]
+  },
+  {
+    "id": "gk-science-033",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Which of these everyday substances is an acid?",
+    "options": [
+      "Baking soda",
+      "Vinegar",
+      "Ammonia",
+      "Soap"
+    ],
+    "answer_index": 1,
+    "reasoning": "Vinegar — it's dilute acetic acid, which is why it tastes sharp. The other three are alkaline (basic), the opposite end of the pH scale.",
+    "source_note": "Vinegar = acetic acid; pH chemistry.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ]
+  },
+  {
+    "id": "gk-science-034",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Seawater is famously salty. What percentage of its weight is actually dissolved salt?",
+    "unit": "%",
+    "answer": 3.5,
+    "accept_range": [
+      2,
+      5
+    ],
+    "reasoning": "About 3.5%. It sounds small, but the oceans hold enough salt to bury every continent under a layer roughly 150 metres deep.",
+    "source_note": "Average ocean salinity ≈ 3.5% (35 g/L).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ]
+  },
+  {
+    "id": "gk-science-035",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: glass is actually a very slow-moving liquid, which is why old cathedral windows are thicker at the bottom.",
+    "answer_bool": false,
+    "reasoning": "False — a stubborn myth. Glass is an amorphous solid and does not flow at room temperature. Medieval windows are uneven simply because glass was made unevenly back then.",
+    "source_note": "Glass is a solid; the 'flowing glass' claim is debunked.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ]
+  },
+  {
+    "id": "gk-science-036",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "On the Mohs hardness scale, which runs from 1 (talc) to 10, where does diamond sit?",
+    "unit": "(Mohs)",
+    "answer": 10,
+    "accept_range": [
+      9,
+      10
+    ],
+    "reasoning": "A perfect 10 — the top of the scale, the hardest natural material. Only another diamond can scratch it, which is why diamond-tipped tools cut almost anything.",
+    "source_note": "Diamond = 10 on the Mohs scale.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ]
+  },
+  {
+    "id": "gk-science-037",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Water was used to define the kilogram. What is the mass of one litre of water?",
+    "unit": "kg",
+    "answer": 1,
+    "accept_range": [
+      0.9,
+      1.1
+    ],
+    "reasoning": "Almost exactly 1 kg — that neat coincidence is by design. The metric system was deliberately built around water so units would line up cleanly.",
+    "source_note": "1 L of water ≈ 1 kg at 4°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ]
+  },
+  {
+    "id": "gk-science-038",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which metal is the single best conductor of electricity?",
+    "options": [
+      "Copper",
+      "Gold",
+      "Silver",
+      "Iron"
+    ],
+    "answer_index": 2,
+    "reasoning": "Silver — slightly better than copper. We wire homes with copper anyway because silver is far too expensive to string through every wall.",
+    "source_note": "Electrical conductivity: silver > copper > gold.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ]
+  },
+  {
+    "id": "gk-science-039",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: aluminium was once considered more precious than gold.",
+    "answer_bool": true,
+    "reasoning": "True. In the 1800s aluminium was fiendishly hard to purify — Napoleon III reserved aluminium cutlery for his most honoured guests. Cheap electricity-based smelting later made it dirt-common.",
+    "source_note": "19th-century aluminium value history; Hall–Héroult process.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ]
+  },
+  {
+    "id": "gk-science-040",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "An LED bulb sips a fraction of the power of an old incandescent. About how many watts does an LED use to match the brightness of a 60-watt incandescent?",
+    "unit": "W",
+    "answer": 9,
+    "accept_range": [
+      6,
+      13
+    ],
+    "reasoning": "Roughly 9 watts — over 80% less power for the same light. The old bulbs wasted most of their energy as heat rather than light.",
+    "source_note": "LED equivalent of 60 W incandescent ≈ 8–10 W.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy-power"
+    ]
+  },
+  {
+    "id": "gk-science-041",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Which of these is a renewable energy source?",
+    "options": [
+      "Coal",
+      "Natural gas",
+      "Crude oil",
+      "Solar"
+    ],
+    "answer_index": 3,
+    "reasoning": "Solar — the Sun keeps shining whether we harvest it or not. The other three are fossil fuels, finite deposits laid down over hundreds of millions of years.",
+    "source_note": "Renewable vs fossil energy sources.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy-power"
+    ]
+  },
+  {
+    "id": "gk-science-042",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: energy can never be created or destroyed, only converted from one form to another.",
+    "answer_bool": true,
+    "reasoning": "True — the law of conservation of energy, one of physics' bedrock rules. A falling ball trades height for speed for heat, but the total energy in the system stays fixed.",
+    "source_note": "First law of thermodynamics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy-power"
+    ]
+  },
+  {
+    "id": "gk-science-043",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "A resting human body constantly gives off heat like a dim light bulb. Roughly how many watts does a person at rest radiate?",
+    "unit": "W",
+    "answer": 100,
+    "accept_range": [
+      70,
+      130
+    ],
+    "reasoning": "About 100 watts. Pack a crowded room and all those bodies add up to serious heating — event venues literally plan their air-conditioning around it.",
+    "source_note": "Basal metabolic heat output ≈ 80–100 W.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy-power"
+    ]
+  },
+  {
+    "id": "gk-science-044",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "An old incandescent bulb is a terrible light and a decent heater. What percentage of its energy actually becomes visible light?",
+    "unit": "%",
+    "answer": 5,
+    "accept_range": [
+      2,
+      10
+    ],
+    "reasoning": "Only about 5% — the other 95% pours out as heat. Calling it a 'light bulb' rather than a 'heat bulb' was always a bit generous.",
+    "source_note": "Incandescent luminous efficiency ≈ 2–5%.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy-power"
+    ]
+  },
+  {
+    "id": "gk-science-045",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Plug an appliance into the wall in most of Europe and what mains voltage does it receive?",
+    "unit": "V",
+    "answer": 230,
+    "accept_range": [
+      215,
+      245
+    ],
+    "reasoning": "About 230 volts — roughly double North America's ~120 V. The higher voltage lets Europe use thinner wiring for the same power, but makes a shock more dangerous.",
+    "source_note": "Standard European mains supply = 230 V.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ]
+  },
+  {
+    "id": "gk-science-046",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A lightning bolt is astonishingly hot — hotter than the surface of the Sun. What temperature does a bolt reach?",
+    "unit": "°C",
+    "answer": 30000,
+    "accept_range": [
+      20000,
+      40000
+    ],
+    "reasoning": "Around 30,000°C — some five times hotter than the Sun's surface. That searing heat is what makes the air explode outward, and the shockwave is thunder.",
+    "source_note": "Lightning channel temperature ≈ 30,000°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ]
+  },
+  {
+    "id": "gk-science-047",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "When electricity flows through a copper wire, which particle is actually moving?",
+    "options": [
+      "Electrons",
+      "Protons",
+      "Neutrons",
+      "Photons"
+    ],
+    "answer_index": 0,
+    "reasoning": "Electrons — the tiny negative particles drifting through the metal. Oddly, they move slower than a snail; it's the electrical 'push' that races down the wire near light speed.",
+    "source_note": "Electric current = flow of electrons in a conductor.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ]
+  },
+  {
+    "id": "gk-science-048",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: a bird can perch safely on a high-voltage power line because it doesn't complete a circuit to the ground.",
+    "answer_bool": true,
+    "reasoning": "True. Electricity needs a path to somewhere at lower voltage. Both the bird's feet touch the same wire at the same voltage, so nothing flows through it. Touch a second wire and it's a very different story.",
+    "source_note": "Electrical circuits and potential difference.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ]
+  },
+  {
+    "id": "gk-science-049",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Who discovered electromagnetic induction — the principle that lets us generate electricity by moving a magnet?",
+    "options": [
+      "Thomas Edison",
+      "Michael Faraday",
+      "Alessandro Volta",
+      "Nikola Tesla"
+    ],
+    "answer_index": 1,
+    "reasoning": "Michael Faraday, in 1831. A self-taught bookbinder's apprentice, he uncovered the effect behind every power station generator on Earth.",
+    "source_note": "Faraday's law of induction, 1831.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ]
+  },
+  {
+    "id": "gk-science-050",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A single AA battery from the shop provides what voltage?",
+    "unit": "V",
+    "answer": 1.5,
+    "accept_range": [
+      1.2,
+      1.8
+    ],
+    "reasoning": "1.5 volts — the standard for AA, AAA, C and D cells alike; they differ in size and capacity, not voltage. Rechargeables run a touch lower at 1.2 V.",
+    "source_note": "Standard alkaline AA cell = 1.5 V.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ]
+  },
+  {
+    "id": "gk-science-051",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Computer memory is measured in bytes, which are built from smaller units. How many bits make up one byte?",
+    "unit": "bits",
+    "answer": 8,
+    "accept_range": [
+      7,
+      9
+    ],
+    "reasoning": "8 bits. Each bit is a single 0 or 1, so a byte has 2^8 = 256 possible values — just enough to encode every letter, digit and symbol in the original text standard.",
+    "source_note": "1 byte = 8 bits; computing standard.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-052",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "In a web address, what do the letters 'www' stand for?",
+    "options": [
+      "Wide World Web",
+      "Web World Wide",
+      "World Wide Web",
+      "World Web Wide"
+    ],
+    "answer_index": 2,
+    "reasoning": "World Wide Web — Tim Berners-Lee's name for the interlinked pages he invented in 1989. Ironically 'www' has three syllables per letter, making it longer to say than the phrase it shortens.",
+    "source_note": "WWW = World Wide Web.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-053",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: the world's first computer programmer is widely regarded to have been a woman.",
+    "answer_bool": true,
+    "reasoning": "True — Ada Lovelace, in the 1840s. She wrote an algorithm for a mechanical computer that was never even built, a full century before electronic computers existed.",
+    "source_note": "Ada Lovelace and Babbage's Analytical Engine.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-054",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Data storage climbs in steps. How many gigabytes are in one terabyte?",
+    "unit": "GB",
+    "answer": 1024,
+    "accept_range": [
+      1000,
+      1024
+    ],
+    "reasoning": "1,024 in the binary counting computers use (or 1,000 in round marketing numbers). Each step up — kilo, mega, giga, tera — multiplies by roughly a thousand.",
+    "source_note": "1 TB = 1,024 GB (binary) / 1,000 GB (decimal).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-055",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which of these is NOT a programming language?",
+    "options": [
+      "Python",
+      "Ruby",
+      "Swift",
+      "Django"
+    ],
+    "answer_index": 3,
+    "reasoning": "Django — it's a web framework built with Python, not a language itself. Python, Ruby and Swift are all genuine programming languages.",
+    "source_note": "Django is a Python web framework.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-056",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: 'Wi-Fi' is short for 'Wireless Fidelity'.",
+    "answer_bool": false,
+    "reasoning": "False. Wi-Fi is just a catchy brand name a marketing firm coined — it stands for nothing at all. The 'Wireless Fidelity' story was invented afterward to sound official.",
+    "source_note": "Wi-Fi Alliance branding history.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-057",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Email feels modern, but it's older than most people guess. In what year was the first networked email sent?",
+    "unit": "year",
+    "answer": 1971,
+    "accept_range": [
+      1965,
+      1977
+    ],
+    "reasoning": "1971 — Ray Tomlinson sent it, and he's the reason the @ symbol sits in every address. Email predates the web by nearly two decades.",
+    "source_note": "Ray Tomlinson's first network email, 1971.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-058",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "The internet's ancestor, ARPANET, sent its very first message in 1969 — and it crashed mid-word. They meant to type 'LOGIN'; how many letters got through before it died?",
+    "unit": "letters",
+    "answer": 2,
+    "accept_range": [
+      2,
+      3
+    ],
+    "reasoning": "Two — just 'LO'. The system crashed after the O, so the internet's first-ever transmission was, fittingly, 'Lo'.",
+    "source_note": "First ARPANET message, UCLA to Stanford, 1969.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-059",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The 'HTTP' at the start of a web address is a protocol mainly for doing what?",
+    "options": [
+      "Transferring web pages",
+      "Encrypting passwords",
+      "Storing files",
+      "Sending email"
+    ],
+    "answer_index": 0,
+    "reasoning": "Transferring web pages — it stands for HyperText Transfer Protocol. The 'S' in HTTPS adds a layer of encryption on top so nobody can snoop on what's sent.",
+    "source_note": "HTTP = HyperText Transfer Protocol.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-060",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: a computer 'bug' got its name from a real insect found inside an early machine.",
+    "answer_bool": true,
+    "reasoning": "True. In 1947 engineers found a moth stuck in the Harvard Mark II and taped it into the logbook as the 'first actual bug'. The term for glitches stuck ever since.",
+    "source_note": "Grace Hopper's moth, Harvard Mark II, 1947.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ]
+  },
+  {
+    "id": "gk-science-061",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The World Wide Web — the pages and links we browse — was invented in what year?",
+    "unit": "year",
+    "answer": 1989,
+    "accept_range": [
+      1984,
+      1993
+    ],
+    "reasoning": "1989 — Tim Berners-Lee proposed it at CERN, the same lab that runs the giant particle collider. He gave the web away for free, refusing to patent it.",
+    "source_note": "Berners-Lee's WWW proposal at CERN, 1989.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ]
+  },
+  {
+    "id": "gk-science-062",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Who received the 1876 patent widely credited with inventing the telephone?",
+    "options": [
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "Samuel Morse",
+      "Guglielmo Marconi"
+    ],
+    "answer_index": 1,
+    "reasoning": "Alexander Graham Bell — though a rival, Elisha Gray, filed a similar claim the very same day. The race to the patent office decided who history remembers.",
+    "source_note": "Bell's telephone patent, 1876.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ]
+  },
+  {
+    "id": "gk-science-063",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: paper, printing, gunpowder and the compass — the 'Four Great Inventions' — all originated in ancient China.",
+    "answer_bool": true,
+    "reasoning": "True. All four emerged in China centuries before reaching Europe, and each reshaped the world — printing spread knowledge, the compass opened the oceans, gunpowder ended the age of castles.",
+    "source_note": "China's Four Great Inventions.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ]
+  },
+  {
+    "id": "gk-science-064",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "The phonograph, an early motion-picture camera and a practical light bulb are all credited to which prolific inventor?",
+    "options": [
+      "Nikola Tesla",
+      "Alexander Graham Bell",
+      "Thomas Edison",
+      "James Watt"
+    ],
+    "answer_index": 2,
+    "reasoning": "Thomas Edison, who held over 1,000 patents. He didn't invent the light bulb from scratch so much as engineer the first version practical enough to sell.",
+    "source_note": "Edison's inventions and patents.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ]
+  },
+  {
+    "id": "gk-science-065",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Gutenberg's printing press with movable type triggered an information revolution in Europe. Around what year did he develop it?",
+    "unit": "year",
+    "answer": 1440,
+    "accept_range": [
+      1400,
+      1460
+    ],
+    "reasoning": "Around 1440. Within 50 years, printed books went from priceless rarities to something a town could own — arguably the biggest leap in spreading knowledge before the internet.",
+    "source_note": "Gutenberg's press, c. 1440.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ]
+  },
+  {
+    "id": "gk-science-066",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: the microwave oven was invented by accident when an engineer noticed a snack melting in his pocket.",
+    "answer_bool": true,
+    "reasoning": "True. In 1945 Percy Spencer, working on radar, found a chocolate bar had melted near a magnetron. He tried popcorn next — it popped — and the microwave oven was born.",
+    "source_note": "Percy Spencer and the accidental microwave, 1945.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ]
+  },
+  {
+    "id": "gk-science-067",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The SI unit of force is named after which scientist?",
+    "options": [
+      "James Joule",
+      "James Watt",
+      "Blaise Pascal",
+      "Isaac Newton"
+    ],
+    "answer_index": 3,
+    "reasoning": "Isaac Newton — one newton is roughly the downward force of a small apple in your hand, a fitting nod to the fruit of his gravity legend.",
+    "source_note": "SI unit of force: the newton (N).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ]
+  },
+  {
+    "id": "gk-science-068",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "How many centimetres are there in one metre?",
+    "unit": "cm",
+    "answer": 100,
+    "accept_range": [
+      98,
+      102
+    ],
+    "reasoning": "100 — the metric system runs entirely on tens and hundreds, which is exactly why it's so easy to convert compared with feet, yards and miles.",
+    "source_note": "1 metre = 100 centimetres.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ]
+  },
+  {
+    "id": "gk-science-069",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The unit 'hertz' measures what?",
+    "options": [
+      "Frequency",
+      "Force",
+      "Voltage",
+      "Temperature"
+    ],
+    "answer_index": 0,
+    "reasoning": "Frequency — cycles per second. A 100 Hz sound vibrates 100 times a second; a phone's screen at 120 Hz refreshes 120 times a second.",
+    "source_note": "Hertz (Hz) = cycles per second.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ]
+  },
+  {
+    "id": "gk-science-070",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "A nautical mile, used at sea and in the air, is longer than a land mile. How many metres is it?",
+    "unit": "m",
+    "answer": 1852,
+    "accept_range": [
+      1700,
+      2000
+    ],
+    "reasoning": "1,852 metres, versus about 1,609 for a land mile. It's no arbitrary number: one nautical mile is one minute of latitude along the Earth's surface.",
+    "source_note": "1 nautical mile = 1,852 m (defined).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ]
+  },
+  {
+    "id": "gk-science-071",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Scientists measure temperature in kelvin, which starts at absolute zero. What is 0°C in kelvin?",
+    "unit": "K",
+    "answer": 273,
+    "accept_range": [
+      271,
+      275
+    ],
+    "reasoning": "About 273 K. The kelvin scale has the same size degrees as Celsius but begins at the coldest possible temperature, so it never goes negative.",
+    "source_note": "0°C = 273.15 K.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ]
+  },
+  {
+    "id": "gk-science-072",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "'Horsepower' sounds quaint but has a precise value. About how many watts is one horsepower?",
+    "unit": "W",
+    "answer": 746,
+    "accept_range": [
+      650,
+      850
+    ],
+    "reasoning": "About 746 watts. James Watt coined the unit to sell steam engines, cannily comparing them to the horses they'd replace so buyers could picture the payoff.",
+    "source_note": "1 mechanical horsepower = 745.7 W.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ]
+  },
+  {
+    "id": "gk-science-073",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Who developed the theory of relativity and the equation E = mc²?",
+    "options": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Niels Bohr",
+      "Max Planck"
+    ],
+    "answer_index": 1,
+    "reasoning": "Albert Einstein, in 1905 and 1915. E = mc² revealed that a tiny bit of mass holds a colossal amount of energy — the principle behind both the Sun and nuclear power.",
+    "source_note": "Einstein's relativity, 1905/1915.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-074",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: the story that Isaac Newton was inspired to think about gravity by a falling apple is at least partly rooted in his own accounts.",
+    "answer_bool": true,
+    "reasoning": "True. Newton himself told the apple story late in life — though the popular version of it bonking him on the head was embellished later. There's even a descendant of the tree at his old home.",
+    "source_note": "Newton's apple anecdote, recorded by contemporaries.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-075",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Whose three laws describe the elliptical orbits of the planets around the Sun?",
+    "options": [
+      "Galileo Galilei",
+      "Nicolaus Copernicus",
+      "Johannes Kepler",
+      "Tycho Brahe"
+    ],
+    "answer_index": 2,
+    "reasoning": "Johannes Kepler. He cracked the orbits by poring over decades of painstaking naked-eye observations left by Tycho Brahe — the data his laws were built on.",
+    "source_note": "Kepler's laws of planetary motion, 1609–1619.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-076",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Marie Curie is the only person ever to win Nobel Prizes in which two different sciences?",
+    "options": [
+      "Chemistry and Medicine",
+      "Physics and Medicine",
+      "Chemistry and Biology",
+      "Physics and Chemistry"
+    ],
+    "answer_index": 3,
+    "reasoning": "Physics and Chemistry. Her research on radioactivity — a word she coined — eventually cost her life, as the dangers of radiation weren't yet understood.",
+    "source_note": "Marie Curie, Nobel Prizes 1903 (Physics) and 1911 (Chemistry).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-077",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: Charles Darwin coined the famous phrase 'survival of the fittest'.",
+    "answer_bool": false,
+    "reasoning": "False. Philosopher Herbert Spencer coined it; Darwin only adopted it later. Darwin's own term was 'natural selection', and 'fittest' meant best-suited to the environment, not strongest.",
+    "source_note": "'Survival of the fittest' coined by Herbert Spencer, 1864.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-078",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "The Large Hadron Collider smashes particles inside a giant underground ring on the French-Swiss border. How many kilometres around is that ring?",
+    "unit": "km",
+    "answer": 27,
+    "accept_range": [
+      20,
+      34
+    ],
+    "reasoning": "About 27 km — big enough to encircle a small city. Protons race around it near light speed, and in 2012 the collisions revealed the long-hunted Higgs boson.",
+    "source_note": "LHC circumference = 27 km; CERN.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-079",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which physicist is famous for a thought experiment about a cat that is both alive and dead at the same time?",
+    "options": [
+      "Erwin Schrödinger",
+      "Werner Heisenberg",
+      "Niels Bohr",
+      "Richard Feynman"
+    ],
+    "answer_index": 0,
+    "reasoning": "Erwin Schrödinger — and he meant it as a critique, to show how absurd quantum theory sounded when scaled up to a cat. The paradox became more famous than his point.",
+    "source_note": "Schrödinger's cat thought experiment, 1935.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-080",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: Galileo was put under house arrest for supporting the idea that the Earth orbits the Sun.",
+    "answer_bool": true,
+    "reasoning": "True. The Church convicted him of heresy in 1633 and confined him for life. He was formally pardoned only in 1992 — nearly 360 years later.",
+    "source_note": "Galileo's trial by the Roman Inquisition, 1633.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ]
+  },
+  {
+    "id": "gk-science-081",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The Eiffel Tower dominates the Paris skyline. Roughly how tall is it?",
+    "unit": "m",
+    "answer": 330,
+    "accept_range": [
+      280,
+      380
+    ],
+    "reasoning": "About 330 metres with its antennas. It was meant to stand only 20 years for a world's fair, but its usefulness as a radio mast saved it from demolition.",
+    "source_note": "Eiffel Tower height ≈ 330 m.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ]
+  },
+  {
+    "id": "gk-science-082",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "The Burj Khalifa in Dubai is the tallest building on Earth. About how tall is it?",
+    "unit": "m",
+    "answer": 828,
+    "accept_range": [
+      750,
+      900
+    ],
+    "reasoning": "About 828 metres — more than twice the Eiffel Tower. It's so tall that people on the upper floors can watch the sunset, take an elevator down, and watch it set again.",
+    "source_note": "Burj Khalifa height = 828 m.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ]
+  },
+  {
+    "id": "gk-science-083",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: the Great Wall of China is visible to the naked eye from the Moon.",
+    "answer_bool": false,
+    "reasoning": "False — a stubborn myth. The Wall is long but only a few metres wide, invisible from the Moon and barely visible even from low Earth orbit. Astronauts have confirmed you can't spot it.",
+    "source_note": "Debunked by astronauts; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ]
+  },
+  {
+    "id": "gk-science-084",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "What is the most widely used man-made building material on Earth by volume?",
+    "options": [
+      "Steel",
+      "Concrete",
+      "Wood",
+      "Brick"
+    ],
+    "answer_index": 1,
+    "reasoning": "Concrete — humanity pours so much of it that it's the second most-consumed substance on the planet after water. Its manufacture is also a major source of CO2.",
+    "source_note": "Concrete is the most used man-made material.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ]
+  },
+  {
+    "id": "gk-science-085",
+    "type": "fermi",
+    "category": "science",
+    "tier": 2,
+    "prompt": "The Channel Tunnel links England and France beneath the sea. About how long is it?",
+    "unit": "km",
+    "answer": 50,
+    "accept_range": [
+      40,
+      60
+    ],
+    "reasoning": "About 50 km, of which some 38 km run under the seabed — the longest undersea stretch of any tunnel in the world. Trains cross the whole thing in around 35 minutes.",
+    "source_note": "Channel Tunnel length ≈ 50.5 km.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ]
+  },
+  {
+    "id": "gk-science-086",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The Great Pyramids of Giza were built primarily to serve as what?",
+    "options": [
+      "Astronomical observatories",
+      "Grain stores",
+      "Tombs for pharaohs",
+      "Temples for daily worship"
+    ],
+    "answer_index": 2,
+    "reasoning": "Tombs for pharaohs. The Great Pyramid held its record as the tallest structure on Earth for nearly 3,800 years — no building beat it until the medieval cathedrals.",
+    "source_note": "Purpose of the Giza pyramids; Egyptology.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ]
+  },
+  {
+    "id": "gk-science-087",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Roll a wheel one full turn and it travels a set multiple of its own width. A circle's circumference is about how many times its diameter?",
+    "unit": "× diameter",
+    "answer": 3.14,
+    "accept_range": [
+      3,
+      3.3
+    ],
+    "reasoning": "About 3.14 — the number pi. It's the same for every circle in the universe, from a coin to a planet's orbit, and its digits run on forever without repeating.",
+    "source_note": "π ≈ 3.14159; circumference = π × diameter.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-088",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: there are more ways to shuffle a deck of 52 cards than there are atoms making up the entire Earth.",
+    "answer_bool": true,
+    "reasoning": "True, and it isn't close. The shuffles number about 8 followed by 67 zeros, while the Earth holds only about 10^50 atoms. Any well-shuffled deck has almost certainly never existed before in history.",
+    "source_note": "52! ≈ 8×10^67; atoms in Earth ≈ 1.3×10^50.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-089",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A 'googol' is a famously huge number that inspired the name of a certain search engine. It is 1 followed by how many zeros?",
+    "unit": "zeros",
+    "answer": 100,
+    "accept_range": [
+      95,
+      105
+    ],
+    "reasoning": "100 zeros. It's larger than the number of atoms in the observable universe. A nine-year-old coined the name, and Google's founders borrowed it (with a typo).",
+    "source_note": "Googol = 10^100.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-090",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: the number zero was used as a number by the ancient Greeks and Romans.",
+    "answer_bool": false,
+    "reasoning": "False. Neither had a real number zero — try doing arithmetic with Roman numerals. The concept of zero as a number came from India and reached Europe via the Arab world centuries later.",
+    "source_note": "History of zero; Indian mathematics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-091",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Add up the three inside corners of any flat triangle. What do they total, in degrees?",
+    "unit": "°",
+    "answer": 180,
+    "accept_range": [
+      176,
+      184
+    ],
+    "reasoning": "Always 180° — no matter the triangle's shape. It's one of geometry's most reliable rules, though it breaks on a curved surface like a globe.",
+    "source_note": "Sum of interior angles of a triangle = 180°.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-092",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A whole number greater than 1 that can be divided evenly only by 1 and itself is called what?",
+    "options": [
+      "An even number",
+      "A perfect number",
+      "A square number",
+      "A prime number"
+    ],
+    "answer_index": 3,
+    "reasoning": "A prime number — 2, 3, 5, 7, 11 and so on. There are infinitely many, and they're the 'atoms' of arithmetic: every other number is a product of primes.",
+    "source_note": "Definition of a prime number.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-093",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: if you place 1 grain of rice on a chessboard's first square and keep doubling on each of the 64 squares, the total exceeds the entire world's yearly rice harvest.",
+    "answer_bool": true,
+    "reasoning": "True, spectacularly. The last square alone needs more rice than exists — the grand total is about 18 quintillion grains, dwarfing a whole year's global crop. Doubling explodes faster than intuition allows.",
+    "source_note": "Wheat/rice and chessboard problem; 2^64−1 grains.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ]
+  },
+  {
+    "id": "gk-science-094",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Moonlight is really reflected sunlight making a quick hop to your eyes. About how long does light take to travel from the Moon to Earth?",
+    "unit": "seconds",
+    "answer": 1.3,
+    "accept_range": [
+      1,
+      2
+    ],
+    "reasoning": "About 1.3 seconds. It's the same lag astronauts had on the Moon-to-Earth radio calls — a slight but noticeable pause in every conversation.",
+    "source_note": "Earth-Moon distance / speed of light ≈ 1.28 s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-095",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: on Venus, a single day lasts longer than a whole year.",
+    "answer_bool": true,
+    "reasoning": "True. Venus spins so sluggishly that one rotation takes 243 Earth days, while it orbits the Sun in just 225. It also spins backwards, so on Venus the Sun rises in the west.",
+    "source_note": "Venus rotation period (243 days) > orbital period (225 days).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-096",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The International Space Station circles the Earth astonishingly fast. About how many times does it orbit the planet in a single day?",
+    "unit": "orbits",
+    "answer": 16,
+    "accept_range": [
+      14,
+      18
+    ],
+    "reasoning": "About 16 times a day — one full lap every 90 minutes. That means the crew watches roughly 16 sunrises and 16 sunsets in every 24 hours.",
+    "source_note": "ISS orbital period ≈ 92 minutes; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ]
+  },
+  {
+    "id": "gk-science-097",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which is the hottest planet in the Solar System?",
+    "options": [
+      "Venus",
+      "Mercury",
+      "Mars",
+      "Jupiter"
+    ],
+    "answer_index": 0,
+    "reasoning": "Venus, not Mercury — even though Mercury sits closer to the Sun. Venus's thick carbon-dioxide atmosphere traps heat so effectively that its surface bakes at around 465°C.",
+    "source_note": "Venus surface ≈ 465°C, hotter than Mercury.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  },
+  {
+    "id": "gk-science-098",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "You are mostly water. What percentage of an adult human body is water?",
+    "unit": "%",
+    "answer": 60,
+    "accept_range": [
+      50,
+      70
+    ],
+    "reasoning": "About 60%. Even your bones are roughly a third water, and your brain is closer to three-quarters — you're less a solid object than a very organised puddle.",
+    "source_note": "Adult human body water content ≈ 60%.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ]
+  },
+  {
+    "id": "gk-science-099",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: bees can see ultraviolet light that is completely invisible to human eyes.",
+    "answer_bool": true,
+    "reasoning": "True. Many flowers have UV patterns — hidden 'landing strips' guiding bees to nectar — that we simply cannot see. The bee's world is painted in colours we have no names for.",
+    "source_note": "Bee vision includes ultraviolet; entomology.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ]
+  },
+  {
+    "id": "gk-science-100",
+    "type": "fermi",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A healthy human body holds a remarkably steady internal temperature. What is normal body temperature in Celsius?",
+    "unit": "°C",
+    "answer": 37,
+    "accept_range": [
+      36,
+      38
+    ],
+    "reasoning": "About 37°C. Your body burns energy constantly to hold this set point; a swing of just a few degrees either way signals a fever or dangerous hypothermia.",
+    "source_note": "Normal human body temperature ≈ 37°C.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ]
+  }
+]
