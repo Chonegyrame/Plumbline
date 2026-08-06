@@ -184,6 +184,13 @@ well as it recalls. The defence is time, not cleverness.
 ## How to run
 
 - Game: `npm run dev --prefix arena` → http://localhost:5173 → Play → pick a mode.
+- **Tuning rig: http://localhost:5173/?dev** — camera sliders (answering + reveal
+  shots, live, persisted to localStorage, "copy values" emits paste-ready constants),
+  question-card style switcher, and **rehearse the reveal** (graze / solid / haymaker /
+  fatal) which runs the full charge → truth → gavel → impact chain on demand. Start a
+  match first, or the framing has nothing in it. Dynamically imported, so it is never
+  in a player's bundle. Delete `arena/dev-panel.js` and its import in `main.js` when the
+  numbers are settled.
 - Parser tests: `node tools/test-parse.mjs` (run after ANY touch of `arena/game/parse.js`).
 - GK question review: double-click `tools/review-gk.html` (self-contained; regenerate after
   content edits with `node tools/build-gk-review.mjs`).

@@ -1,5 +1,138 @@
 # Session State
 
+Last updated: 2026-08-06 (**THE CHARGE + THE TUNING RIG + 76 SCORING BUGS.** Everything
+through 2026-08-05 is now COMMITTED and pushed-ready. Reveal has an anticipation phase
+scaled to the blow. Camera is two shots. Real navbar. `?dev` tuning rig with camera
+sliders, card-style switcher and reveal rehearsal. 76 questions were silently asking for
+a rescaled answer — all fixed, validator guards all three phrasings. See
+"Session log — 2026-08-06" directly below.)
+Branch: main · HEAD `25f8e01` · working tree clean · **not yet pushed to origin**
+
+## ⇒ START HERE — 2026-08-06
+
+**Run it:** `npm run dev --prefix arena` → http://localhost:5173/**?dev** ← the `?dev` is
+the point. See CLAUDE.md "How to run" for the rig.
+
+### What Gustav needs to do next
+1. **Send screenshots + judge the charge.** Reload, start a match, press `fatal` in the
+   panel. Judge whether the anticipation lands. Then tune the REVEAL camera shot (still
+   at my defaults 7/25/−4.5 — he only dialled the answering shot). My read: it can come
+   in a lot, since it no longer has to serve the answering phase too.
+2. **The judge shadow is TOO SUBTLE — known, admitted, not yet fixed.** It's implemented
+   and firing, but the additive gather glow washes it out and it sits on already-bright
+   floor. Needs: darker, repositioned, and arriving BEFORE the glow rather than with it.
+   The crowd + gather carry the moment without it, so judge the idea first.
+3. **Card style: he left it on `b` — Court glass.** Never confirmed whether that's a
+   decision or where the radio happened to sit. ASK. If it's a decision, make it the
+   default and delete styles a/c.
+4. **Typography (#5) — needs his call**, blocked on nothing else. Verdict voice: a
+   high-contrast SERIF (recommended — every quiz game uses a friendly sans; a serif makes
+   a screenshot unmistakable, and the gavel/court theme argues for it) vs a heavy
+   geometric sans (safer, sportier). Instrument + human voices reuse the existing sans.
+5. **Health rails (#6) — parked by his call.** Numbers loud, bars quiet, the drain is the
+   event. Fold into the typography pass.
+6. **Character feel — parked.** He wants "rounded, animated, not just blobs" but has
+   never seen them at a readable size until today. Re-judge now.
+
+### Session log — 2026-08-06
+
+**Committed the whole 08-04/05 backlog first** (`dfcf9c3` content · `e75a9e2` engine +
+reveal · `79cd081` docs). It had been sitting uncommitted for two days.
+
+**THE CHARGE (`25f8e01`) — Gustav's design call, and the big one.**
+His insight: the reveal dumped everything at the gavel, so there was nothing to *wait*
+for. He proposed a "magician channelling spells" whose spell tier telegraphs the damage
+before you know who takes it. **The mechanic was right; the costume was rejected** — a
+wizard fights the court framing already built (truth column = evidence, gavel = sentence),
+and mixing genres is the "nobody chose anything" failure. He agreed and picked the
+in-theme version.
+- Information is now split in TIME: how big → then who. Since damage IS the gap between
+  answers, a big charge means "one of us nailed it and one of us didn't", felt by both
+  players simultaneously, neither knowing which they are.
+- Three instruments, **symmetric by construction** (leaning either way leaks the answer):
+  **the gather** (light drawn INTO the landing point, contracting as it brightens),
+  **the crowd** (stands fall to near-black, breathing speeds up — a crowd going quiet
+  beats a crowd going loud, and it was already modelled and idle), **the judge** (astral
+  judge-god seen ONLY as a floor shadow — the reveal camera looks down, so a figure big
+  enough to swing this gavel would sit above the frame forever).
+- **Elastic: ~0.2s graze → ~2.1s haymaker.** Deliberate. Ten-round matches can't afford
+  ceremony every round; the contrast is what makes a big one land. All `hud.js` BEAT
+  values now measure from the END of the charge.
+- **Staged answers**: yours lands ~560ms before theirs, so there's a real window where you
+  know your own error but not whether it won. Layout reserved via `visibility`.
+- ⚠ **Suspense has a shelf life.** Spectacular for ten matches, infuriating by the
+  hundredth. The near-zero floor for small gaps is the mitigation; a skip may be needed.
+
+**Camera: two shots, not one** (`07e6cf5`). One framing used to serve the whole round,
+framed wide so a fatal fly-off stayed on screen — every round paid in character
+legibility for a once-a-match moment. Now ANSWER (close, low) and REVEAL (wide, pulls
+back on the gather — the widening is the intake of breath). Gustav dialled the answering
+shot himself: **4.1 / 14.4 / −1.1**, baked in.
+**Correction worth keeping:** my first fix was "make the characters bigger". Gustav
+rejected it correctly — scaling a 1 m blob on a 50 m arena makes the stadium look like a
+paddling pool. It was always a camera problem.
+
+**The `?dev` tuning rig** (`07e6cf5`, `98e4fa4`) — `arena/dev-panel.js`, dynamically
+imported so it never enters a player's bundle. Camera sliders (live, no transition, so
+they track the pointer), card-style switcher, and **rehearse the reveal**. The rehearsal
+exists because the first version only MOVED the camera — judging a framing built to hold
+a gavel drop and a body flying off the rim, against an empty floor, is impossible. It
+drives the arena only, not the HUD.
+
+**76 SCORING BUGS — prompts that silently rescaled the answer.**
+Both found by *looking at the running game*, not by reading data. Worth remembering for
+the review pass: playing it finds what reading it doesn't.
+- Round 1 (`07e6cf5`, 16): "…its area, **in millions of** square kilometres?" with
+  `unit: "km²"` and an absolute answer.
+- Round 2 (`25f8e01`, 60 — ~7% of the bank): "**How many million tonnes** of crude steel…"
+  revealing as "1.9B tonnes". Different phrasing, my round-1 regex missed it entirely.
+- In every case `unit` and `answer` were CORRECT. The prompt was the liar. A player who
+  answers as written is 10⁶ out on a ladder scored in orders of magnitude.
+- `gk-culture-065` had `(answer in km)` bolted on by hand — hit once before, patched
+  once, never recognised as a pattern.
+- `validate-gk.mjs` now rejects all three phrasings. Its old check tested the `unit`
+  FIELD, which was necessary but not sufficient — that's why 76 got through.
+- Tools: `fix-scaled-prompts.mjs`, `fix-rescaling-prompts.mjs`.
+
+**Content: the derivation rule got two new teeth** (`1d87b14`, `2972851`, both in
+CLAUDE.md as "The two ways a question fakes the chain"):
+1. **The prompt states its own inputs** → arithmetic, not estimation. "It is not a maths
+   test" (Gustav). Purest case: **15 of history.json's 70 questions were ONE template** —
+   two dates in parentheses, subtract them. The history was inside the brackets. Fixed by
+   deleting the dates; accept_ranges widened ~±25-30% since you now recall from memory.
+2. **The chain runs through a unit nobody can picture** — Gustav's objection to my Sahara
+   fix, and he was right. A hectare is a definition you know or don't. **Precise test: a
+   unit only matters if it's an INPUT to the chain or the ANSWER's unit; if it cancels
+   it's harmless** (num-045 divides hectares by hectares). If load-bearing: drop it, or
+   define it inline in six words — `gk-earth-055` already did this correctly.
+- `tools/audit-givens.mjs` screens for prompts supplying their own inputs. **Measured
+  10.4%, NOT systemic** — I guessed "systemic" first and was wrong by 4×. Read the
+  buckets, never the count: model names ("747-400"), "4K", and inline unit definitions
+  all trip it.
+- **~45 genuinely arithmetic-only questions REMAIN** (77 at 2+ givens, minus ~15 false
+  positives and those fixed). Each needs a judgment call: strip the givens, or retire.
+
+**Also fixed:** ASCII units (`1dd5d89`) — `m^3`/`km^2` resolve to NOTHING in `parse.js`'s
+tables, so those questions had unit-tolerant input **silently switched off**. 38 fields
+normalised; `km³` added to the volume table (was never there); 44/44 parser cases.
+**Navbar** — `X Y Z W D` replaced with real raised 3D tiles. Labels are stand-ins; the
+SHAPE was the decision.
+
+### ⚠ STILL OPEN (nothing here is done)
+- **The raise offer can HANG the match.** `hud.js:239` — `raise_offered` calls
+  `clearRaiseTimer()` and installs Accept/Fold with **no replacement timer**. The declare
+  window auto-passes (`hud.js:223`); the offer never resolves itself. Don't click and the
+  match sits forever. Real defect, small fix, not yet done.
+- Judge shadow too subtle (above). Reveal camera untuned. Card style unconfirmed.
+  Typography undecided. Health rails parked. Character feel parked.
+- **~45 arithmetic-only questions**, and the bigger unmeasured risk: trivia-wearing-a-
+  lab-coat among the 711 zero-given questions. Not script-detectable; needs judgment.
+- **Nothing in the bank is `verified: true`.** None of it is ranked-legal.
+- Match length still 10.8 rounds avg — Gustav deferred, "always something I can tweak later".
+- Sound port from `prototype/duel.html` still queued.
+
+---
+
 Last updated: 2026-08-05 (**THE BINARY CUT + THE REVEAL MOMENT.** One answer format now:
 numeric closest-wins — all 583 binary/higher-lower/MC questions converted to fermi or
 retired (playable bank: 885, 100% fermi). Real mode-select UI (Rationality / GK /
