@@ -1,0 +1,8 @@
+{
+  "name": "plumbline",
+  "private": true,
+  "description": "Plumbline — repo-level scripts. The game itself lives in arena/.",
+  "scripts": {
+    "review": "node tools/review/server.mjs"
+  }
+}
