@@ -624,8 +624,9 @@ const SHOT_TGT = new THREE.Vector3(0, 3.5, 0);
 //            physically opens up for the verdict. The widening IS the drama.
 //
 // Both are live-tunable: run with ?dev and drag. See dev-panel.js.
-const ANSWER_POS = new THREE.Vector3(0, 5, 15.5);
-const ANSWER_TGT = new THREE.Vector3(0, -2.2, 0);
+// Answering shot: Gustav's values, dialled in the ?dev panel 2026-08-06.
+const ANSWER_POS = new THREE.Vector3(0, 4.1, 14.4);
+const ANSWER_TGT = new THREE.Vector3(0, -1.1, 0);
 
 // Framed to cover the FULL width of the floor — a fatal blow throws you past
 // the rim, and that has to happen on screen. The low target pushes the
@@ -1334,6 +1335,36 @@ const ArenaAPI = {
       shotPos.copy(s.pos); shotTgt.copy(s.tgt);
       camAnim = null;
       controls.enabled = false;
+    },
+
+    // Run the whole reveal — gather, pull-back, truth column, gavel, impact,
+    // launch — on demand, at whatever framing is currently dialled in. Moving
+    // the camera alone tells you nothing: the reveal shot exists to hold a
+    // gavel drop and a body thrown past the rim, so you have to SEE that
+    // happen to judge it. Beats mirror hud.js BEAT so the rehearsal matches
+    // the real thing.
+    rehearse(kind) {
+      const DAMAGE = { graze: 260, solid: 1300, haymaker: 2900, fatal: 3000 };
+      const damage = DAMAGE[kind] == null ? 1300 : DAMAGE[kind];
+      const fatal = kind === 'fatal';
+
+      // always start from a clean, repeatable pose
+      seatBlob(youBlob); seatBlob(oppBlob);
+      youBlob.x = -HOME_X; oppBlob.x = HOME_X;
+      heldCells.length = 0;
+      runners = [];
+      gavelAnim = null; gavel.visible = false;
+      trauma = 0;
+
+      const cells = fatal ? 14 : Math.max(1, Math.round((damage / 3000) * 8));
+      const r = { damage };
+      const d = { loser: 'opp', you: { cells: 0 }, opp: { cells }, fatal };
+
+      cutToShot(ANSWER_POS, ANSWER_TGT, 0.25);
+      setTimeout(() => ArenaAPI.playGather(), 260);
+      setTimeout(() => ArenaAPI.playReveal(r, () => {}), 520);
+      setTimeout(() => ArenaAPI.playVerdict(r, () => ArenaAPI.playDamage(d)), 1970);
+      if (fatal) setTimeout(() => { seatBlob(oppBlob); oppBlob.x = HOME_X; }, 6200);
     },
   },
 };

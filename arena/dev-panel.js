@@ -98,6 +98,17 @@ export function mountDevPanel(arena) {
     });
   });
 
+  root.querySelectorAll('.dp-rehearse button').forEach((b) => {
+    b.addEventListener('click', () => {
+      // A rehearsal always plays into the reveal shot, so switch the sliders to
+      // it — otherwise you tune the answering framing while watching the wide one.
+      live = 'reveal';
+      root.querySelectorAll('.dp-tab').forEach((x) => x.classList.toggle('on', x.dataset.shot === 'reveal'));
+      syncInputs();
+      dev.rehearse(b.dataset.hit);
+    });
+  });
+
   root.querySelector('#dpCopy').addEventListener('click', () => {
     const f = (v) => Number(v.toFixed(1));
     const s = dev.shots;
@@ -150,6 +161,16 @@ function shell() {
       <p class="dp-hint">pick a shot, drag, watch the arena. start a match so the
         blobs are seated — the framing only makes sense with them in it.</p>
       <div id="dpCam"></div>
+      <h4>rehearse the reveal</h4>
+      <p class="dp-hint">runs the real sequence — gather, pull-back, truth
+        column, gavel, impact — at the framing above. impact scales everything,
+        so judge the wide shot on a FATAL: that is the one it has to hold.</p>
+      <div class="dp-rehearse">
+        <button data-hit="graze">graze</button>
+        <button data-hit="solid">solid</button>
+        <button data-hit="haymaker">haymaker</button>
+        <button data-hit="fatal" class="fatal">fatal</button>
+      </div>
       <h4>question card</h4>
       <div id="dpStyles"></div>
       <div class="dp-foot">
@@ -196,6 +217,13 @@ function injectStyles() {
   .dp-style span{display:block}
   .dp-style b{display:block;font-size:11.5px;font-weight:600;color:#e9e4f5}
   .dp-style i{display:block;font-style:normal;font-size:10px;color:#8b83a6;line-height:1.3;margin-top:1px}
+  .dp-rehearse{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .dp-rehearse button{padding:6px 4px;border-radius:6px;cursor:pointer;font-size:11px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#c9c2df;
+    transition:background .15s,border-color .15s,color .15s}
+  .dp-rehearse button:hover{background:rgba(232,182,76,.16);border-color:rgba(232,182,76,.5);color:#f5e9c9}
+  .dp-rehearse button.fatal{border-color:rgba(226,92,92,.45);color:#f0b4b4}
+  .dp-rehearse button.fatal:hover{background:rgba(226,92,92,.2);border-color:rgba(226,92,92,.75);color:#ffd9d9}
   .dp-foot{display:flex;gap:6px;margin-top:10px}
   .dp-foot button{flex:1;padding:6px;border-radius:6px;cursor:pointer;font-size:11px;
     background:#e8b64c;border:0;color:#241a08;font-weight:600}
