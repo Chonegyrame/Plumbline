@@ -1,0 +1,896 @@
+[
+  {
+    "id": "gk-culture-005",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The best-selling album of all time is Michael Jackson's 'Thriller'.",
+    "answer_bool": true,
+    "reasoning": "True. Released in 1982, it still leads the all-time list decades later, ahead of the Eagles' greatest hits and AC/DC's 'Back in Black'.",
+    "source_note": "Guinness World Records.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ],
+    "retired_reason": "Duplicate of fermi gk-culture-002 (Thriller 70M copies)."
+  },
+  {
+    "id": "gk-culture-008",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The mournful 'Fado' music tradition, marked by longing and 'saudade', is native to which country?",
+    "options": [
+      "Greece",
+      "Portugal",
+      "Italy",
+      "Spain"
+    ],
+    "answer_index": 1,
+    "reasoning": "Fado is the soul-music of Portugal, sung in Lisbon taverns since the 1800s. UNESCO named it Intangible Cultural Heritage in 2011.",
+    "source_note": "UNESCO Intangible Cultural Heritage; Fado, Portugal.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "music"
+    ],
+    "retired_reason": "Which-country categorical (Fado/Portugal); no numeric core."
+  },
+  {
+    "id": "gk-culture-014",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The djembe, a rope-tuned goblet drum played with bare hands, originates from South America.",
+    "answer_bool": false,
+    "reasoning": "False. The djembe comes from West Africa, tied to the Mali Empire (roughly modern Mali, Guinea and Ivory Coast). Its name is said to come from a saying meaning 'everyone gather together in peace'.",
+    "source_note": "Djembe origins: West Africa / Mali Empire.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ],
+    "retired_reason": "Categorical instrument-origin fact; no numeric core."
+  },
+  {
+    "id": "gk-culture-015",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The sitar, a long-necked plucked string instrument popularised globally by Ravi Shankar, is central to the classical music of which country?",
+    "options": [
+      "Egypt",
+      "Japan",
+      "India",
+      "Mexico"
+    ],
+    "answer_index": 2,
+    "reasoning": "The sitar anchors North Indian (Hindustani) classical music. George Harrison's sitar lessons brought it into 1960s Western pop.",
+    "source_note": "Sitar; Indian classical (Hindustani) music.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "instruments"
+    ],
+    "retired_reason": "Which-country categorical (sitar/India); no numeric core."
+  },
+  {
+    "id": "gk-culture-020",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Nigeria's 'Nollywood' produces fewer films per year than Hollywood.",
+    "answer_bool": false,
+    "reasoning": "False. Nollywood out-produces Hollywood by volume, releasing well over a thousand films a year, making Nigeria the world's second-largest film industry by output after India.",
+    "source_note": "UNESCO / industry data; Nollywood is 2nd by film volume.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ],
+    "retired_reason": "Nollywood output counts clash with fermi gk-culture-017 (India 1800/yr) across methodologies; dispute risk."
+  },
+  {
+    "id": "gk-culture-021",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: 'Parasite' was the first non-English-language film to win the Academy Award for Best Picture.",
+    "answer_bool": true,
+    "reasoning": "True. Bong Joon-ho's Korean film 'Parasite' took Best Picture in 2020 - the first in a foreign language to do so in over 90 years of the award.",
+    "source_note": "92nd Academy Awards (2020); Parasite, South Korea.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ],
+    "retired_reason": "First-film-to-win fact; naked recency, no interesting numeric core."
+  },
+  {
+    "id": "gk-culture-022",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The film industry nicknamed 'Bollywood' is based in which country?",
+    "options": [
+      "Nigeria",
+      "China",
+      "United States",
+      "India"
+    ],
+    "answer_index": 3,
+    "reasoning": "Bollywood is the Hindi-language industry centred in Mumbai (formerly Bombay - hence the name). It is only one part of India's vast, multilingual cinema.",
+    "source_note": "Bollywood = Hindi cinema, Mumbai, India.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ],
+    "retired_reason": "Which-country categorical; India film output already fermi gk-culture-017."
+  },
+  {
+    "id": "gk-culture-023",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The booming film industry known as 'Nollywood' belongs to which country?",
+    "options": [
+      "Nigeria",
+      "Kenya",
+      "Ghana",
+      "South Africa"
+    ],
+    "answer_index": 0,
+    "reasoning": "Nollywood is Nigeria's industry, famous for fast, low-budget, direct-to-video storytelling that spread across Africa and its diaspora.",
+    "source_note": "Nollywood = Nigeria.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ],
+    "retired_reason": "Which-country categorical (Nollywood/Nigeria); see also retired gk-culture-020."
+  },
+  {
+    "id": "gk-culture-024",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which acclaimed Japanese director made the 1954 epic 'Seven Samurai', later remade in Hollywood as 'The Magnificent Seven'?",
+    "options": [
+      "Yasujiro Ozu",
+      "Akira Kurosawa",
+      "Hayao Miyazaki",
+      "Takeshi Kitano"
+    ],
+    "answer_index": 1,
+    "reasoning": "Akira Kurosawa's 'Seven Samurai' reshaped action cinema worldwide; its 'assemble a team' structure echoes through countless later films.",
+    "source_note": "Akira Kurosawa, Seven Samurai (1954).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "film"
+    ],
+    "retired_reason": "Who-question (Kurosawa); no numeric core."
+  },
+  {
+    "id": "gk-culture-033",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "'The Tale of Genji', often described as the world's first novel, was written in which country?",
+    "options": [
+      "Japan",
+      "China",
+      "India",
+      "Korea"
+    ],
+    "answer_index": 0,
+    "reasoning": "It was written in Japan around 1000 AD by the court lady Murasaki Shikibu - a psychologically rich narrative predating the European novel by centuries.",
+    "source_note": "The Tale of Genji, Japan, Heian period.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "literature"
+    ],
+    "retired_reason": "Which-country categorical; Genji date already fermi gk-culture-027."
+  },
+  {
+    "id": "gk-culture-039",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Who painted the 'Mona Lisa'?",
+    "options": [
+      "Michelangelo",
+      "Leonardo da Vinci",
+      "Raphael",
+      "Sandro Botticelli"
+    ],
+    "answer_index": 1,
+    "reasoning": "Leonardo da Vinci, around 1503-1519. He carried it with him for years, never quite declaring it finished; it became the world's most famous painting after a 1911 theft made headlines.",
+    "source_note": "Leonardo da Vinci, Mona Lisa.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ],
+    "retired_reason": "Who-painted question; Mona Lisa size already fermi gk-culture-034."
+  },
+  {
+    "id": "gk-culture-040",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which surrealist artist painted 'The Persistence of Memory', famous for its melting clocks?",
+    "options": [
+      "Rene Magritte",
+      "Joan Miro",
+      "Salvador Dali",
+      "Pablo Picasso"
+    ],
+    "answer_index": 2,
+    "reasoning": "Salvador Dali, 1931. The drooping watches suggest the softness of time in dreams - Dali claimed they were inspired by melting Camembert cheese.",
+    "source_note": "Salvador Dali, The Persistence of Memory (1931).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "art"
+    ],
+    "retired_reason": "Who-painted question; no numeric core."
+  },
+  {
+    "id": "gk-culture-046",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The Cyrillic alphabet is used to write Russian.",
+    "answer_bool": true,
+    "reasoning": "True. Cyrillic, developed from Greek by followers of Saints Cyril and Methodius, is used for Russian and many other Slavic and Central Asian languages.",
+    "source_note": "Russian is written in Cyrillic script.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ],
+    "retired_reason": "Categorical script fact; no numeric core."
+  },
+  {
+    "id": "gk-culture-047",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Arabic is written and read from right to left.",
+    "answer_bool": true,
+    "reasoning": "True. Arabic, like Hebrew and Persian, runs right to left - though its numerals are written left to right, so mixed text switches direction mid-line.",
+    "source_note": "Arabic script direction: right-to-left.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ],
+    "retired_reason": "Categorical script-direction fact; no numeric core."
+  },
+  {
+    "id": "gk-culture-048",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Which language has the most native (first-language) speakers in the world?",
+    "options": [
+      "Mandarin Chinese",
+      "English",
+      "Spanish",
+      "Hindi"
+    ],
+    "answer_index": 0,
+    "reasoning": "Mandarin Chinese, by first-language count. English tops the list only when second-language speakers are included, thanks to its role as a global lingua franca.",
+    "source_note": "Ethnologue; Mandarin has most native speakers.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "language"
+    ],
+    "retired_reason": "Duplicate of fermi gk-culture-045 (Mandarin 940M natives)."
+  },
+  {
+    "id": "gk-culture-051",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: In Roman mythology, Jupiter is the equivalent of the Greek god Zeus.",
+    "answer_bool": true,
+    "reasoning": "True. The Romans mapped their gods onto the Greek pantheon: Jupiter is Zeus, Neptune is Poseidon, Venus is Aphrodite. It is why the planets carry Roman god names.",
+    "source_note": "Roman-Greek deity equivalences; Jupiter = Zeus.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ],
+    "retired_reason": "Categorical mythology equivalence; no numeric core."
+  },
+  {
+    "id": "gk-culture-052",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Greek mythology, who is the king of the gods and ruler of Mount Olympus?",
+    "options": [
+      "Poseidon",
+      "Apollo",
+      "Zeus",
+      "Hades"
+    ],
+    "answer_index": 2,
+    "reasoning": "Zeus, god of sky and thunder. His brothers Poseidon and Hades drew the sea and the underworld; Zeus took the sky and the throne.",
+    "source_note": "Greek mythology; Zeus, king of the gods.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ],
+    "retired_reason": "Which-god categorical; Olympian count already fermi gk-culture-050."
+  },
+  {
+    "id": "gk-culture-053",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Norse mythology, which hammer-wielding god is associated with thunder?",
+    "options": [
+      "Odin",
+      "Loki",
+      "Freyr",
+      "Thor"
+    ],
+    "answer_index": 3,
+    "reasoning": "Thor, whose hammer Mjolnir makes the thunder. His name survives in 'Thursday' - Thor's day - across the Germanic languages.",
+    "source_note": "Norse mythology; Thor, god of thunder.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ],
+    "retired_reason": "Which-god categorical; no numeric core."
+  },
+  {
+    "id": "gk-culture-054",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "In ancient Egyptian mythology, which jackal-headed god presides over mummification and the dead?",
+    "options": [
+      "Anubis",
+      "Ra",
+      "Horus",
+      "Osiris"
+    ],
+    "answer_index": 0,
+    "reasoning": "Anubis, the jackal-headed guardian of the dead, weighed each heart against a feather to judge the soul. Jackals prowled Egyptian cemeteries, which likely shaped the image.",
+    "source_note": "Egyptian mythology; Anubis.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ],
+    "retired_reason": "Which-god categorical; no numeric core."
+  },
+  {
+    "id": "gk-culture-055",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In Hindu mythology, which elephant-headed deity is worshipped as the 'remover of obstacles'?",
+    "options": [
+      "Hanuman",
+      "Ganesha",
+      "Shiva",
+      "Vishnu"
+    ],
+    "answer_index": 1,
+    "reasoning": "Ganesha, invoked at the start of new ventures and journeys. His broken tusk and mouse companion are part of a rich body of stories about how he got his elephant head.",
+    "source_note": "Hindu mythology; Ganesha.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ],
+    "retired_reason": "Which-deity categorical; no numeric core."
+  },
+  {
+    "id": "gk-culture-056",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "In Japanese Shinto mythology, Amaterasu is the goddess of what?",
+    "options": [
+      "The sea",
+      "The moon",
+      "The sun",
+      "War"
+    ],
+    "answer_index": 2,
+    "reasoning": "Amaterasu is the sun goddess, mythical ancestor of Japan's imperial line - which is partly why Japan is called the Land of the Rising Sun. A famous myth has her hiding in a cave, plunging the world into darkness.",
+    "source_note": "Shinto mythology; Amaterasu, sun goddess.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mythology"
+    ],
+    "retired_reason": "Goddess-of-what categorical; no numeric core."
+  },
+  {
+    "id": "gk-culture-060",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Diwali, the festival of lights celebrated with lamps and fireworks, is most associated with which country and its religions?",
+    "options": [
+      "Brazil",
+      "Egypt",
+      "China",
+      "India"
+    ],
+    "answer_index": 3,
+    "reasoning": "India - central to Hinduism, and also marked by Sikhs, Jains and some Buddhists. Rows of oil lamps celebrate light triumphing over darkness.",
+    "source_note": "Diwali; India, Hindu/Sikh/Jain traditions.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ],
+    "retired_reason": "Which-country categorical (Diwali/India); no numeric core."
+  },
+  {
+    "id": "gk-culture-061",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The 'Day of the Dead' (Dia de los Muertos), when families honour the deceased with marigolds and sugar skulls, is a famous tradition of which country?",
+    "options": [
+      "Mexico",
+      "Spain",
+      "Peru",
+      "Argentina"
+    ],
+    "answer_index": 0,
+    "reasoning": "Mexico - a joyful, colourful remembrance rather than a mournful one, recognised by UNESCO as Intangible Cultural Heritage.",
+    "source_note": "Dia de los Muertos; Mexico.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ],
+    "retired_reason": "Which-country categorical (Dia de los Muertos/Mexico); no numeric core."
+  },
+  {
+    "id": "gk-culture-063",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Holi, the exuberant 'festival of colours' where crowds throw coloured powders, originates from which country?",
+    "options": [
+      "Morocco",
+      "Thailand",
+      "India",
+      "Mexico"
+    ],
+    "answer_index": 2,
+    "reasoning": "India - a Hindu spring festival celebrating good over evil and the arrival of spring, now enjoyed worldwide as a riot of colour.",
+    "source_note": "Holi; India, Hindu spring festival.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "festivals"
+    ],
+    "retired_reason": "Which-country categorical (Holi/India); no numeric core."
+  },
+  {
+    "id": "gk-culture-069",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Taj Mahal, a white-marble mausoleum built by an emperor for his late wife, is located in which country?",
+    "options": [
+      "Iran",
+      "Turkey",
+      "Pakistan",
+      "India"
+    ],
+    "answer_index": 3,
+    "reasoning": "India, at Agra. Emperor Shah Jahan built it in the 1600s in memory of Mumtaz Mahal; it is considered the jewel of Mughal architecture.",
+    "source_note": "Taj Mahal; Agra, India.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ],
+    "retired_reason": "Which-country categorical; Taj Mahal numbers covered in history file (037, 092)."
+  },
+  {
+    "id": "gk-culture-070",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Which feature most characterises the medieval Gothic architectural style seen in cathedrals like Notre-Dame?",
+    "options": [
+      "Pointed arches",
+      "Rounded domes",
+      "Minarets",
+      "Pagoda roofs"
+    ],
+    "answer_index": 0,
+    "reasoning": "Pointed arches, along with ribbed vaults and flying buttresses, let Gothic builders raise thinner, taller walls pierced by huge stained-glass windows - flooding cathedrals with light.",
+    "source_note": "Gothic architecture; pointed arches, ribbed vaults, flying buttresses.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "architecture"
+    ],
+    "retired_reason": "Which-feature categorical (Gothic arches); no numeric core."
+  },
+  {
+    "id": "gk-culture-073",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: Ballet as a formal art form first emerged in the Italian Renaissance courts before developing further in France.",
+    "answer_bool": true,
+    "reasoning": "True. It began as spectacle in 15th-century Italian courts, then flourished under France's Louis XIV - himself a keen dancer - who founded the first ballet academy. Hence the French terminology.",
+    "source_note": "Ballet origins: Italian Renaissance courts, then France.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ],
+    "retired_reason": "Categorical origin fact; no numeric core."
+  },
+  {
+    "id": "gk-culture-074",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The passionate partner dance known as the Tango originated in the Rio de la Plata region of which country (and neighbouring Uruguay)?",
+    "options": [
+      "Spain",
+      "Brazil",
+      "Argentina",
+      "Mexico"
+    ],
+    "answer_index": 2,
+    "reasoning": "Argentina, in the working-class neighbourhoods of Buenos Aires in the late 1800s, shared with Uruguay across the river. UNESCO lists tango as heritage of both nations.",
+    "source_note": "Tango; Rio de la Plata, Argentina/Uruguay.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ],
+    "retired_reason": "Which-country categorical (tango/Argentina); no numeric core."
+  },
+  {
+    "id": "gk-culture-075",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Flamenco, with its foot-stamping, hand-clapping and guitar, is a traditional art form of which country?",
+    "options": [
+      "Italy",
+      "Portugal",
+      "Mexico",
+      "Spain"
+    ],
+    "answer_index": 3,
+    "reasoning": "Spain, specifically the southern region of Andalusia, with deep roots in Roma (Gitano) culture. UNESCO named it Intangible Cultural Heritage in 2010.",
+    "source_note": "Flamenco; Andalusia, Spain.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ],
+    "retired_reason": "Which-country categorical (flamenco/Spain); no numeric core."
+  },
+  {
+    "id": "gk-culture-076",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Bharatanatyam, one of the oldest classical dance forms with precise poses and expressive eyes, originates from which country?",
+    "options": [
+      "India",
+      "Indonesia",
+      "Cambodia",
+      "Nepal"
+    ],
+    "answer_index": 0,
+    "reasoning": "India, from the temples of Tamil Nadu in the south. It is one of several classical Indian dance styles, each with distinct regional roots.",
+    "source_note": "Bharatanatyam; Tamil Nadu, India.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ],
+    "retired_reason": "Which-country categorical (Bharatanatyam/India); no numeric core."
+  },
+  {
+    "id": "gk-culture-077",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "The Haka, a fierce ceremonial group dance made globally famous by a rugby team, is performed by which people?",
+    "options": [
+      "Aboriginal Australians",
+      "Maori of New Zealand",
+      "Native Hawaiians",
+      "Fijians"
+    ],
+    "answer_index": 1,
+    "reasoning": "The Maori of New Zealand. The All Blacks rugby team perform a haka before matches, turning a traditional challenge into an internationally recognised ritual.",
+    "source_note": "Haka; Maori, New Zealand.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "dance"
+    ],
+    "retired_reason": "Which-people categorical (Haka/Maori); no numeric core."
+  },
+  {
+    "id": "gk-culture-080",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: In Shakespeare's time, all female roles on the English stage were performed by women.",
+    "answer_bool": false,
+    "reasoning": "False. Women were barred from the public stage in Elizabethan England, so boys and young men played female roles like Juliet and Lady Macbeth. Actresses appeared in England only from the 1660s.",
+    "source_note": "Elizabethan theatre; female roles played by boys/men.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ],
+    "retired_reason": "Categorical theatre-history practice; no clean numeric core."
+  },
+  {
+    "id": "gk-culture-081",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Kabuki, a classical theatre known for dramatic makeup, stylised movement and all-male casts, comes from which country?",
+    "options": [
+      "China",
+      "Korea",
+      "Japan",
+      "Thailand"
+    ],
+    "answer_index": 2,
+    "reasoning": "Japan, dating to the early 1600s. Ironically it was founded by a woman, but women were later banned and men took every role, as in kabuki today.",
+    "source_note": "Kabuki; Japan.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ],
+    "retired_reason": "Which-country categorical (Kabuki/Japan); no numeric core."
+  },
+  {
+    "id": "gk-culture-082",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "Peking Opera, blending song, mime, acrobatics and vividly painted faces, is a traditional performing art of which country?",
+    "options": [
+      "Vietnam",
+      "Mongolia",
+      "Japan",
+      "China"
+    ],
+    "answer_index": 3,
+    "reasoning": "China - it rose to prominence in Beijing in the 1800s. The colours of a performer's painted face signal their character: red for loyalty, white for cunning.",
+    "source_note": "Peking (Beijing) Opera; China.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ],
+    "retired_reason": "Which-country categorical (Peking Opera/China); no numeric core."
+  },
+  {
+    "id": "gk-culture-083",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "Ancient Greek theatre is traditionally divided into tragedy and which other main genre?",
+    "options": [
+      "Comedy",
+      "Opera",
+      "Ballet",
+      "Mime"
+    ],
+    "answer_index": 0,
+    "reasoning": "Comedy. The two masks of drama - one weeping, one laughing - come straight from these Greek origins, where playwrights competed at religious festivals honouring Dionysus.",
+    "source_note": "Greek drama; tragedy and comedy.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "theatre"
+    ],
+    "retired_reason": "Which-genre categorical (tragedy/comedy); no numeric core."
+  },
+  {
+    "id": "gk-culture-088",
+    "type": "binary",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "True or false: The 'telenovela', a hugely popular serialized TV drama format, is especially associated with Latin America.",
+    "answer_bool": true,
+    "reasoning": "True. Telenovelas - limited-run melodramas that end after a set number of episodes - are a powerhouse of Mexican, Brazilian and Colombian TV, exported and dubbed around the world.",
+    "source_note": "Telenovela format; Latin America.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ],
+    "retired_reason": "Categorical format-region association; no numeric core."
+  },
+  {
+    "id": "gk-culture-090",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The animation style known worldwide as 'anime' is native to which country?",
+    "options": [
+      "South Korea",
+      "China",
+      "Japan",
+      "United States"
+    ],
+    "answer_index": 2,
+    "reasoning": "Japan. From Studio Ghibli films to long-running series, anime became one of Japan's biggest cultural exports, with a distinctive visual language recognised everywhere.",
+    "source_note": "Anime; Japan.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pop-culture"
+    ],
+    "retired_reason": "Which-country categorical (anime/Japan); no defensible numeric core."
+  },
+  {
+    "id": "gk-culture-094",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Rosetta Stone, held in the British Museum, was the key to deciphering which ancient writing system?",
+    "options": [
+      "Sumerian cuneiform",
+      "Mayan glyphs",
+      "Chinese oracle bones",
+      "Egyptian hieroglyphs"
+    ],
+    "answer_index": 3,
+    "reasoning": "Egyptian hieroglyphs. Because the stone repeats the same decree in hieroglyphs, Demotic and Greek, scholars used the known Greek to crack the long-lost hieroglyphic script.",
+    "source_note": "Rosetta Stone; deciphering Egyptian hieroglyphs.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ],
+    "retired_reason": "Which-script categorical (Rosetta Stone); no numeric core."
+  },
+  {
+    "id": "gk-culture-095",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "In which museum is the 'Mona Lisa' displayed?",
+    "options": [
+      "The Louvre",
+      "The Prado",
+      "The Uffizi",
+      "The Metropolitan Museum"
+    ],
+    "answer_index": 0,
+    "reasoning": "The Louvre in Paris, where it sits behind bulletproof glass. Its fame exploded after it was stolen in 1911 - the empty wall drew huge crowds before it was recovered.",
+    "source_note": "Mona Lisa; Louvre, Paris.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "museums"
+    ],
+    "retired_reason": "Which-museum categorical; Louvre visitors already fermi gk-culture-091."
+  },
+  {
+    "id": "gk-culture-098",
+    "type": "binary",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "True or false: The 'Palme d'Or' is the top prize at the Venice Film Festival.",
+    "answer_bool": false,
+    "reasoning": "False. The Palme d'Or (Golden Palm) is the top prize at the Cannes Film Festival in France. Venice's top award is the Golden Lion.",
+    "source_note": "Palme d'Or is awarded at Cannes; Venice awards the Golden Lion.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ],
+    "retired_reason": "Which-festival-awards-what categorical; no numeric core."
+  },
+  {
+    "id": "gk-culture-099",
+    "type": "binary",
+    "category": "culture",
+    "tier": 2,
+    "prompt": "True or false: The term 'EGOT' refers to winning an Emmy, a Grammy, an Oscar and a Tony.",
+    "answer_bool": true,
+    "reasoning": "True - the grand slam of American show business, spanning television, music, film and theatre. Very few people have ever achieved all four.",
+    "source_note": "EGOT = Emmy, Grammy, Oscar, Tony.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ],
+    "retired_reason": "Acronym definition, US-centric; EGOT-winner count drifts with time."
+  },
+  {
+    "id": "gk-culture-100",
+    "type": "multiple_choice",
+    "category": "culture",
+    "tier": 1,
+    "prompt": "The Nobel Prize in Literature is chosen and awarded by an academy based in which country?",
+    "options": [
+      "Norway",
+      "Sweden",
+      "France",
+      "United Kingdom"
+    ],
+    "answer_index": 1,
+    "reasoning": "Sweden - the Swedish Academy in Stockholm selects it. Interestingly the Nobel Peace Prize is the odd one out, awarded in Norway by a Norwegian committee.",
+    "source_note": "Nobel Prize in Literature; Swedish Academy, Sweden.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "awards"
+    ],
+    "retired_reason": "Which-country categorical; Nobel year already fermi gk-culture-097."
+  }
+]

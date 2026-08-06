@@ -1,0 +1,37 @@
+[
+  {
+    "id": "binary-001",
+    "type": "binary",
+    "tier": 1,
+    "prompt": "Are there more stars in the observable universe than there are grains of sand on all of Earth's beaches?",
+    "answer_bool": true,
+    "reasoning": "Sand grains on Earth's beaches are estimated at ~7.5 × 10¹⁸. Stars in the observable universe are estimated at 10²² to 10²⁴. Stars win by roughly a factor of a thousand or more. Both numbers are estimates, but they are not close enough for the uncertainty to matter.",
+    "source_note": "Sand estimate from University of Hawaii (Gleick); star count from Hubble/ESA deep-field extrapolations.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronomy",
+      "comparison"
+    ],
+    "retired_reason": "Both terms - stars in the observable universe and grains of sand on Earth's beaches - are memorize-or-nothing magnitudes of exactly the kind the derivation rule rejects."
+  },
+  {
+    "id": "binary-008",
+    "type": "binary",
+    "tier": 2,
+    "prompt": "Is the surface area of an adult human's lungs larger than a singles tennis court?",
+    "answer_bool": false,
+    "reasoning": "The 'lungs are the size of a tennis court' line is one of the most repeated claims in biology, but careful morphometric measurement puts adult lung surface area at ~70 m². A singles tennis court is 23.77 × 8.23 = ~196 m². The lungs are closer to a third of a court.",
+    "source_note": "CONTESTED — older sources cite 100–140 m², newer morphometry ~70 m². Must be resolved with a cited measurement before ranked use, or rejected.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "biology",
+      "myth-busting",
+      "review-carefully"
+    ],
+    "retired_reason": "Lung surface area is a memorized morphometric figure with no common-knowledge chain, and the published value is contested (70 vs 100-140 m²), so it fails both the derivation rule and the fairness gate."
+  }
+]

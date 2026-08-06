@@ -5,11 +5,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "As of 2024, roughly how many people live on Earth?",
-    "unit": "billion people",
-    "answer": 8.1,
+    "unit": "people",
+    "answer": 8100000000,
     "accept_range": [
-      7.8,
-      8.4
+      7800000000,
+      8400000000
     ],
     "reasoning": "We crossed 8 billion in November 2022. It took all of human history to reach 1 billion (around 1804), then barely 12 years to add the most recent billion — growth that is now slowing sharply.",
     "source_note": "UN World Population Prospects 2024",
@@ -23,19 +23,18 @@
   },
   {
     "id": "gk-society-002",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Which currency is used in more of the world's trades and reserves than any other?",
-    "options": [
-      "US dollar",
-      "Euro",
-      "Japanese yen",
-      "Chinese yuan"
+    "prompt": "Central banks around the world hold reserves to back their currencies. Roughly what percentage of those official reserves are held in US dollars?",
+    "unit": "percent",
+    "answer": 58,
+    "accept_range": [
+      40,
+      75
     ],
-    "answer_index": 0,
-    "reasoning": "The dollar sits on one side of roughly 90% of all foreign-exchange trades and makes up about 58% of global reserves — a dominance that far outlasts the size of the US economy itself.",
-    "source_note": "BIS Triennial Survey; IMF COFER reserves data",
+    "reasoning": "About 58%. The dollar's share dwarfs the US's roughly one-quarter share of the world economy — a dominance built on trust, habit and the lack of a full-scale rival. The euro, at around 20%, is a distant second.",
+    "source_note": "IMF COFER data: USD ~58-59% of allocated reserves (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -45,43 +44,19 @@
     ]
   },
   {
-    "id": "gk-society-003",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "As of 2023, which country has the largest economy measured by nominal GDP?",
-    "options": [
-      "China",
-      "United States",
-      "Japan",
-      "Germany"
-    ],
-    "answer_index": 1,
-    "reasoning": "At around $27 trillion the US is still #1 by market exchange rates. Measured by purchasing power, though, China already edged ahead years ago — the answer flips depending on how you count.",
-    "source_note": "IMF World Economic Outlook / World Bank",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "economy",
-      "gdp"
-    ]
-  },
-  {
     "id": "gk-society-004",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Which country manufactures more goods, by value, than any other?",
-    "options": [
-      "United States",
-      "Germany",
-      "China",
-      "Japan"
+    "prompt": "China is the world's factory. Roughly what percentage of the entire world's manufacturing output comes from China?",
+    "unit": "percent",
+    "answer": 30,
+    "accept_range": [
+      20,
+      45
     ],
-    "answer_index": 2,
-    "reasoning": "China accounts for roughly 30% of global manufacturing output — more than the US, Japan and Germany combined. It became the world's top manufacturer around 2010.",
-    "source_note": "UN Statistics Division / World Bank manufacturing value added",
+    "reasoning": "About 30% — more than the United States, Japan and Germany combined. China only became the world's top manufacturer around 2010; the speed of that rise is the real story.",
+    "source_note": "UN Statistics Division / UNIDO manufacturing value added: China ~30%.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -95,11 +70,11 @@
     "category": "society",
     "tier": 2,
     "prompt": "Roughly how many cars (passenger vehicles) are on the world's roads today?",
-    "unit": "million cars",
-    "answer": 1450,
+    "unit": "cars",
+    "answer": 1450000000,
     "accept_range": [
-      1200,
-      1600
+      1200000000,
+      1600000000
     ],
     "reasoning": "About 1.4–1.5 billion, plus another few hundred million trucks and buses. That's roughly one car for every 5–6 people alive — and the total is still climbing fastest in Asia.",
     "source_note": "OICA global vehicle fleet estimates",
@@ -117,11 +92,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "The Tokyo metropolitan area is the most populous on Earth. Roughly how many people live in it?",
-    "unit": "million people",
-    "answer": 37,
+    "unit": "people",
+    "answer": 37000000,
     "accept_range": [
-      33,
-      41
+      33000000,
+      41000000
     ],
     "reasoning": "About 37 million — more than the entire population of Canada, packed into one urban region. Delhi is catching up fast and may overtake it within a couple of decades.",
     "source_note": "UN World Urbanization Prospects",
@@ -160,11 +135,11 @@
     "category": "society",
     "tier": 2,
     "prompt": "As of 2020, how many people live outside the country where they were born?",
-    "unit": "million people",
-    "answer": 281,
+    "unit": "people",
+    "answer": 281000000,
     "accept_range": [
-      230,
-      320
+      230000000,
+      320000000
     ],
     "reasoning": "About 281 million international migrants. If they all lived in one country it would be the fourth most populous on Earth, behind India, China and the US.",
     "source_note": "UN DESA / IOM World Migration Report 2022",
@@ -181,11 +156,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "Roughly how many people make up the world's total labour force (everyone working or looking for work)?",
-    "unit": "billion people",
-    "answer": 3.5,
+    "unit": "people",
+    "answer": 3500000000,
     "accept_range": [
-      3,
-      4
+      3000000000,
+      4000000000
     ],
     "reasoning": "About 3.5 billion — a little under half of humanity. The rest are children, students, retirees, carers and others outside the paid workforce.",
     "source_note": "International Labour Organization (ILO)",
@@ -199,19 +174,18 @@
   },
   {
     "id": "gk-society-010",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "By sheer weight, which crop does the world produce more of than any other?",
-    "options": [
-      "Wheat",
-      "Rice",
-      "Maize",
-      "Sugarcane"
+    "prompt": "By sheer weight, sugarcane is the most-harvested crop on Earth. Roughly how many billion tonnes are cut each year?",
+    "unit": "tonnes",
+    "answer": 1900000000,
+    "accept_range": [
+      1200000000,
+      2600000000
     ],
-    "answer_index": 3,
-    "reasoning": "Sugarcane tops 1.9 billion tonnes a year — heavier than the entire wheat and rice harvests. It's mostly water and fibre, so tonnage overstates how much food it provides.",
-    "source_note": "FAO crop production statistics",
+    "reasoning": "About 1.9 billion tonnes — heavier than the world's entire wheat and rice harvests combined. The catch: cane is mostly water and fibre, so its tonnage flatters how much food it really provides.",
+    "source_note": "FAO crop production statistics: sugarcane ~1.9 billion tonnes/year.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -220,64 +194,19 @@
     ]
   },
   {
-    "id": "gk-society-011",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which country consumes the most energy in total?",
-    "options": [
-      "China",
-      "United States",
-      "India",
-      "Russia"
-    ],
-    "answer_index": 0,
-    "reasoning": "China overtook the US around 2009 and now uses roughly a quarter of the world's energy. Per person, though, the average American still burns far more than the average Chinese citizen.",
-    "source_note": "IEA / Energy Institute Statistical Review",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "energy"
-    ]
-  },
-  {
-    "id": "gk-society-012",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which country exports more goods, by value, than any other?",
-    "options": [
-      "United States",
-      "China",
-      "Germany",
-      "Japan"
-    ],
-    "answer_index": 1,
-    "reasoning": "China exports over $3 trillion of goods a year, the world's factory floor. Germany long held the 'export champion' title before China overtook it in 2009.",
-    "source_note": "WTO World Trade Statistics",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "trade"
-    ]
-  },
-  {
     "id": "gk-society-013",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Which social platform has the most monthly active users?",
-    "options": [
-      "YouTube",
-      "Instagram",
-      "Facebook",
-      "TikTok"
+    "prompt": "Facebook is still the largest social platform on Earth. As of 2024, roughly how many billion people use it every month?",
+    "unit": "people",
+    "answer": 3000000000,
+    "accept_range": [
+      2000000000,
+      4000000000
     ],
-    "answer_index": 2,
-    "reasoning": "Facebook still leads with roughly 3 billion monthly users, despite feeling 'old'. Its parent Meta also owns two of the others on this list.",
-    "source_note": "Company reports / DataReportal Digital 2024",
+    "reasoning": "About 3 billion monthly users — nearly four in ten humans, on a platform many now call 'old'. Its parent Meta also owns Instagram and WhatsApp, stacking most of the podium.",
+    "source_note": "Meta company reports / DataReportal Digital 2024: ~3.0-3.1 billion MAU.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -288,19 +217,18 @@
   },
   {
     "id": "gk-society-014",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Which of these countries has the highest life expectancy?",
-    "options": [
-      "United States",
-      "Russia",
-      "India",
-      "Japan"
+    "prompt": "Japan has the highest life expectancy of any major country. How many years can a baby born there expect to live?",
+    "unit": "years",
+    "answer": 84,
+    "accept_range": [
+      80,
+      90
     ],
-    "answer_index": 3,
-    "reasoning": "Japan sits near the top at around 84 years, helped by diet and universal healthcare. The US, despite far higher spending, lags several years behind.",
-    "source_note": "WHO / UN life expectancy data",
+    "reasoning": "About 84 years — roughly a decade above the world average of 73, helped by diet and universal healthcare. The US, despite spending far more per person on health, lags several years behind.",
+    "source_note": "WHO / UN data: Japan life expectancy ~84 years.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -314,11 +242,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "India is now the world's most populous country. Roughly how many people live there (2023)?",
-    "unit": "billion people",
-    "answer": 1.43,
+    "unit": "people",
+    "answer": 1430000000,
     "accept_range": [
-      1.35,
-      1.5
+      1350000000,
+      1500000000
     ],
     "reasoning": "About 1.43 billion — India overtook China in 2023. One in six humans is Indian, yet its land area is only about a third of China's.",
     "source_note": "UN World Population Prospects 2024",
@@ -331,42 +259,19 @@
     ]
   },
   {
-    "id": "gk-society-016",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which of these European countries does NOT use the euro?",
-    "options": [
-      "Switzerland",
-      "Germany",
-      "France",
-      "Spain"
-    ],
-    "answer_index": 0,
-    "reasoning": "Switzerland keeps its own franc and isn't even in the EU. It sits surrounded by euro users but has repeatedly voted to stay outside.",
-    "source_note": "European Central Bank; Swiss National Bank",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "currencies"
-    ]
-  },
-  {
     "id": "gk-society-017",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Which of these countries has the highest GDP per person?",
-    "options": [
-      "United States",
-      "Luxembourg",
-      "Norway",
-      "Switzerland"
+    "prompt": "Luxembourg has the world's highest GDP per person. Roughly how many US dollars of economic output per resident per year (2023)?",
+    "unit": "USD",
+    "answer": 130000,
+    "accept_range": [
+      80000,
+      200000
     ],
-    "answer_index": 1,
-    "reasoning": "Tiny Luxembourg tops $130,000 per head, inflated by cross-border commuters who work there but aren't counted as residents. It punches absurdly above its size.",
-    "source_note": "IMF / World Bank GDP per capita",
+    "reasoning": "About $130,000 per head — several times the rich-country norm. The figure is inflated by a quirk: cross-border commuters produce output in Luxembourg but aren't counted as residents.",
+    "source_note": "IMF / World Bank GDP per capita: Luxembourg ~$130,000 (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -381,11 +286,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "Roughly how many new cars are manufactured worldwide each year?",
-    "unit": "million cars",
-    "answer": 85,
+    "unit": "cars",
+    "answer": 85000000,
     "accept_range": [
-      70,
-      95
+      70000000,
+      95000000
     ],
     "reasoning": "Around 85 million cars a year, plus millions of trucks and buses — that's more than 2 vehicles rolling off assembly lines every single second.",
     "source_note": "OICA world motor vehicle production",
@@ -507,19 +412,18 @@
   },
   {
     "id": "gk-society-024",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Which country drinks the most coffee per person?",
-    "options": [
-      "Italy",
-      "Brazil",
-      "Finland",
-      "United States"
+    "prompt": "Finland drinks more coffee per person than any other country. Roughly how many kilograms of coffee does the average Finn get through in a year?",
+    "unit": "kilograms",
+    "answer": 12,
+    "accept_range": [
+      7,
+      18
     ],
-    "answer_index": 2,
-    "reasoning": "Finland — around 12 kg of coffee per person a year, roughly double Italy. The Nordic countries dominate the top of this list; long dark winters may help.",
-    "source_note": "ICO (International Coffee Organization)",
+    "reasoning": "About 12 kg — roughly double Italy, the country everyone guesses. The Nordics own the top of this list; long dark winters and strong workplace coffee-break culture (Finland's is protected in labour agreements) may explain it.",
+    "source_note": "International Coffee Organization per-capita consumption: Finland ~12 kg/year.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -529,19 +433,18 @@
   },
   {
     "id": "gk-society-025",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "As of 2023, which country produces the most crude oil?",
-    "options": [
-      "Saudi Arabia",
-      "Russia",
-      "China",
-      "United States"
+    "prompt": "As of 2023, the United States is the world's largest crude-oil producer. Roughly how many million barrels does it pump per day?",
+    "unit": "barrels per day",
+    "answer": 13000000,
+    "accept_range": [
+      8000000,
+      20000000
     ],
-    "answer_index": 3,
-    "reasoning": "The US — the shale boom pushed it past Saudi Arabia and Russia to become the world's top producer, a reversal few would have predicted in 2005.",
-    "source_note": "US EIA / IEA production data",
+    "reasoning": "About 13 million barrels a day — the shale boom pushed the US past Saudi Arabia and Russia, a reversal almost nobody predicted in 2005 when 'peak oil' headlines assumed permanent American decline.",
+    "source_note": "US EIA: US crude production ~12.9 million b/d (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -551,47 +454,24 @@
   },
   {
     "id": "gk-society-026",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Which is the world's busiest container port?",
-    "options": [
-      "Shanghai",
-      "Singapore",
-      "Rotterdam",
-      "Los Angeles"
+    "prompt": "Shanghai is the world's busiest container port. Roughly how many million containers (TEU) does it handle in a year?",
+    "unit": "TEU",
+    "answer": 47000000,
+    "accept_range": [
+      30000000,
+      65000000
     ],
-    "answer_index": 0,
-    "reasoning": "Shanghai handles over 47 million containers a year — more than the entire United States. Seven of the world's ten busiest ports are in China.",
-    "source_note": "Lloyd's List / World Shipping Council",
+    "reasoning": "About 47 million TEU — more than every port in the United States combined. Seven of the world's ten busiest container ports are in China.",
+    "source_note": "Lloyd's List / World Shipping Council: Shanghai ~47-49 million TEU.",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "trade",
       "shipping"
-    ]
-  },
-  {
-    "id": "gk-society-027",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which country has the most internet users in absolute terms?",
-    "options": [
-      "India",
-      "China",
-      "United States",
-      "Indonesia"
-    ],
-    "answer_index": 1,
-    "reasoning": "China, with over a billion users — more than the US and Indonesia combined. Sheer population makes it #1 even though its share online trails richer nations.",
-    "source_note": "ITU / DataReportal Digital 2024",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "internet"
     ]
   },
   {
@@ -639,19 +519,18 @@
   },
   {
     "id": "gk-society-030",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "What is the currency of Brazil?",
-    "options": [
-      "Peso",
-      "Bolívar",
-      "Real",
-      "Sol"
+    "prompt": "Brazil introduced its current currency, the real, in 1994 to kill hyperinflation. At its early-1990s peak, roughly what percent per YEAR was Brazilian inflation?",
+    "unit": "percent per year",
+    "answer": 2500,
+    "accept_range": [
+      800,
+      6000
     ],
-    "answer_index": 2,
-    "reasoning": "The Brazilian real, introduced in 1994 to end hyperinflation so severe that prices were sometimes re-tagged twice a day. The plan worked and the real stuck.",
-    "source_note": "Banco Central do Brasil",
+    "reasoning": "Around 2,500% a year — prices were sometimes re-tagged twice a day, and salaries were worthless within weeks. The Plano Real worked, which is why the real has survived three decades.",
+    "source_note": "Brazil 1993 inflation ~2,477%/year. Banco Central do Brasil; Wikipedia 'Plano Real'.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -660,38 +539,16 @@
     ]
   },
   {
-    "id": "gk-society-031",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 2,
-    "prompt": "Which continent now has the largest total economy (combined GDP)?",
-    "options": [
-      "North America",
-      "Europe",
-      "Africa",
-      "Asia"
-    ],
-    "answer_index": 3,
-    "reasoning": "Asia — powered by China, Japan and India, it overtook the Americas and Europe. The economic centre of gravity has swung sharply east over one generation.",
-    "source_note": "IMF World Economic Outlook (regional aggregates)",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "economy"
-    ]
-  },
-  {
     "id": "gk-society-032",
     "type": "fermi",
     "category": "society",
     "tier": 1,
     "prompt": "Roughly how many smartphones are sold worldwide each year?",
-    "unit": "million phones",
-    "answer": 1200,
+    "unit": "phones",
+    "answer": 1200000000,
     "accept_range": [
-      1000,
-      1400
+      1000000000,
+      1400000000
     ],
     "reasoning": "Around 1.2 billion a year — more than one new phone for every seven people on Earth annually. The market is now so saturated that most sales are replacements.",
     "source_note": "IDC / Counterpoint smartphone shipments",
@@ -709,11 +566,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "In 2019, before the pandemic, roughly how many passenger journeys did the world's airlines carry?",
-    "unit": "billion passengers",
-    "answer": 4.5,
+    "unit": "passengers",
+    "answer": 4500000000,
     "accept_range": [
-      3.8,
-      5
+      3800000000,
+      5000000000
     ],
     "reasoning": "About 4.5 billion — a number close to the entire human population, though of course frequent flyers are counted many times over. Air travel has since recovered past that peak.",
     "source_note": "ICAO / IATA air transport statistics",
@@ -747,38 +604,16 @@
     ]
   },
   {
-    "id": "gk-society-035",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which language has the most speakers in total (native plus second-language)?",
-    "options": [
-      "English",
-      "Mandarin Chinese",
-      "Spanish",
-      "Hindi"
-    ],
-    "answer_index": 0,
-    "reasoning": "English — about 1.5 billion total speakers. Mandarin has more native speakers, but English wins overall because so many learn it as a second language worldwide.",
-    "source_note": "Ethnologue (SIL International)",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "languages"
-    ]
-  },
-  {
     "id": "gk-society-036",
     "type": "fermi",
     "category": "society",
     "tier": 1,
     "prompt": "The United States hosts more immigrants than any other country. Roughly how many foreign-born residents live there?",
-    "unit": "million people",
-    "answer": 50,
+    "unit": "people",
+    "answer": 50000000,
     "accept_range": [
-      40,
-      60
+      40000000,
+      60000000
     ],
     "reasoning": "About 50 million — around 1 in 6 US residents was born abroad, and roughly 1 in every 5 international migrants on Earth lives in the United States.",
     "source_note": "UN DESA international migrant stock",
@@ -859,11 +694,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "Roughly how many shipping containers (measured in TEU, or 20-foot equivalent units) pass through the world's ports each year?",
-    "unit": "million TEU",
-    "answer": 850,
+    "unit": "TEU",
+    "answer": 850000000,
     "accept_range": [
-      650,
-      950
+      650000000,
+      950000000
     ],
     "reasoning": "Over 800 million TEU a year. Nearly everything around you spent time inside one of these steel boxes — the humble container quietly rewired the entire global economy.",
     "source_note": "UNCTAD Review of Maritime Transport",
@@ -941,38 +776,16 @@
     ]
   },
   {
-    "id": "gk-society-044",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 2,
-    "prompt": "Which country was the first in the world to make Bitcoin legal tender?",
-    "options": [
-      "Venezuela",
-      "El Salvador",
-      "Panama",
-      "Nigeria"
-    ],
-    "answer_index": 1,
-    "reasoning": "El Salvador, in 2021 — a genuine world first. The rollout was rocky, but it turned a small Central American nation into an unlikely global crypto experiment.",
-    "source_note": "Government of El Salvador; contemporary reporting",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "currencies"
-    ]
-  },
-  {
     "id": "gk-society-045",
     "type": "fermi",
     "category": "society",
     "tier": 2,
     "prompt": "As of 2023, what is the total size of the entire world economy (global GDP)?",
-    "unit": "trillion USD",
-    "answer": 105,
+    "unit": "USD",
+    "answer": 105000000000000,
     "accept_range": [
-      90,
-      120
+      90000000000000,
+      120000000000000
     ],
     "reasoning": "Around $105 trillion a year. Divided evenly among 8 billion people that's roughly $13,000 each — but the actual distribution is wildly uneven.",
     "source_note": "IMF / World Bank world GDP",
@@ -1049,38 +862,16 @@
     ]
   },
   {
-    "id": "gk-society-049",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which language has the most native (first-language) speakers?",
-    "options": [
-      "Spanish",
-      "English",
-      "Mandarin Chinese",
-      "Hindi"
-    ],
-    "answer_index": 2,
-    "reasoning": "Mandarin Chinese, with roughly 940 million native speakers. Spanish comes second — and, surprisingly, has more native speakers than English does.",
-    "source_note": "Ethnologue (SIL International)",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "languages"
-    ]
-  },
-  {
     "id": "gk-society-050",
     "type": "fermi",
     "category": "society",
     "tier": 2,
     "prompt": "Each year, roughly how much money do migrants send home to their families worldwide (remittances)?",
-    "unit": "billion USD",
-    "answer": 700,
+    "unit": "USD",
+    "answer": 700000000000,
     "accept_range": [
-      500,
-      900
+      500000000000,
+      900000000000
     ],
     "reasoning": "Over $650 billion a year — several times larger than all the world's government foreign aid combined. For many countries it's the single biggest source of foreign income.",
     "source_note": "World Bank / KNOMAD remittances data",
@@ -1120,11 +911,11 @@
     "category": "society",
     "tier": 2,
     "prompt": "At any given moment, roughly how many chickens are alive on Earth?",
-    "unit": "billion chickens",
-    "answer": 25,
+    "unit": "chickens",
+    "answer": 25000000000,
     "accept_range": [
-      18,
-      35
+      18000000000,
+      35000000000
     ],
     "reasoning": "Around 25 billion — about three chickens for every human. They are by far the most numerous bird on the planet, and future geologists may mark our era by chicken bones.",
     "source_note": "FAO livestock statistics",
@@ -1183,11 +974,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "Roughly how many people in the world own or use a mobile phone?",
-    "unit": "billion people",
-    "answer": 5.6,
+    "unit": "people",
+    "answer": 5600000000,
     "accept_range": [
-      5,
-      6.2
+      5000000000,
+      6200000000
     ],
     "reasoning": "Around 5.6 billion unique users — meaning more people have a phone than have reliable access to safe sanitation. The mobile phone spread faster than any technology in history.",
     "source_note": "GSMA Mobile Economy report",
@@ -1201,13 +992,18 @@
   },
   {
     "id": "gk-society-056",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: global average life expectancy has more than doubled since the year 1900.",
-    "answer_bool": true,
-    "reasoning": "True. It went from roughly 32 years to about 73 — driven mostly by crushing infant and child mortality, not by old people living dramatically longer.",
-    "source_note": "Our World in Data / WHO historical life expectancy",
+    "prompt": "Global average life expectancy today is about 73 years. Back in 1900, roughly how many years was it?",
+    "unit": "years",
+    "answer": 32,
+    "accept_range": [
+      25,
+      42
+    ],
+    "reasoning": "Just ~32 years — it has more than doubled since. The gain came mostly from crushing infant and child mortality, not from old people living dramatically longer: surviving childhood was the hard part.",
+    "source_note": "Our World in Data / WHO historical estimates: global life expectancy ~32 in 1900.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1285,11 +1081,11 @@
     "category": "society",
     "tier": 2,
     "prompt": "Roughly how many tonnes of plastic does the world produce each year?",
-    "unit": "million tonnes",
-    "answer": 400,
+    "unit": "tonnes",
+    "answer": 400000000,
     "accept_range": [
-      300,
-      500
+      300000000,
+      500000000
     ],
     "reasoning": "Around 400 million tonnes a year — roughly the combined weight of every human alive. More than half of all plastic ever made was produced in just the last two decades.",
     "source_note": "OECD Global Plastics Outlook",
@@ -1345,19 +1141,18 @@
   },
   {
     "id": "gk-society-063",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Which country has the most distinct languages spoken within its borders?",
-    "options": [
-      "India",
-      "Nigeria",
-      "Indonesia",
-      "Papua New Guinea"
+    "prompt": "Papua New Guinea, home to under 12 million people, is the most linguistically diverse country on Earth. Roughly how many distinct living languages are spoken there?",
+    "unit": "languages",
+    "answer": 840,
+    "accept_range": [
+      500,
+      1100
     ],
-    "answer_index": 3,
-    "reasoning": "Papua New Guinea, with over 800 living languages — more than 10% of all the world's languages, in a country of under 12 million people. Rugged terrain kept communities linguistically isolated for millennia.",
-    "source_note": "Ethnologue (SIL International)",
+    "reasoning": "About 840 — more than one in ten of all the world's languages, in one country. Rugged mountain terrain kept valley communities isolated for millennia, so languages kept splitting instead of merging.",
+    "source_note": "Ethnologue (SIL International): ~839 living languages in Papua New Guinea.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1366,30 +1161,19 @@
     ]
   },
   {
-    "id": "gk-society-064",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: more people migrate within their own country than move across international borders.",
-    "answer_bool": true,
-    "reasoning": "True, by a wide margin. Hundreds of millions have moved from countryside to city inside their own nation — internal migration dwarfs the flow across borders that dominates the headlines.",
-    "source_note": "UNDP / IOM migration reports",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "migration"
-    ]
-  },
-  {
     "id": "gk-society-065",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "True or false: women make up nearly half (about 48–50%) of the world's paid labour force.",
-    "answer_bool": false,
-    "reasoning": "False. Women are only about 39–40% of the global paid workforce. Much of women's work — caregiving, subsistence farming, housework — is unpaid and uncounted in these figures.",
-    "source_note": "ILO labour force statistics",
+    "prompt": "Women make up roughly what percentage of the world's PAID labour force?",
+    "unit": "percent",
+    "answer": 40,
+    "accept_range": [
+      30,
+      50
+    ],
+    "reasoning": "Only about 40% — not the near-half many expect. Vast amounts of women's work (caregiving, subsistence farming, housework) is unpaid, so it never enters the statistics at all.",
+    "source_note": "ILO labour force statistics: women ~39-40% of global paid workforce.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1404,11 +1188,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "Roughly how many cups of coffee does the world drink every single day?",
-    "unit": "billion cups",
-    "answer": 2.25,
+    "unit": "cups",
+    "answer": 2250000000,
     "accept_range": [
-      1.5,
-      3
+      1500000000,
+      3000000000
     ],
     "reasoning": "Over 2 billion cups a day. Coffee is one of the most traded commodities on Earth, and the livelihoods of some 125 million people depend on growing it.",
     "source_note": "ICO (International Coffee Organization)",
@@ -1425,11 +1209,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "As of the early 2020s, roughly how many people still live without any access to electricity?",
-    "unit": "million people",
-    "answer": 750,
+    "unit": "people",
+    "answer": 750000000,
     "accept_range": [
-      600,
-      900
+      600000000,
+      900000000
     ],
     "reasoning": "About 750 million — most of them in sub-Saharan Africa. That's roughly one in ten humans who have never flipped a light switch that reliably works.",
     "source_note": "IEA / World Bank energy access",
@@ -1446,11 +1230,11 @@
     "category": "society",
     "tier": 1,
     "prompt": "What is the total yearly value of all goods traded between countries (world merchandise trade)?",
-    "unit": "trillion USD",
-    "answer": 25,
+    "unit": "USD",
+    "answer": 25000000000000,
     "accept_range": [
-      18,
-      32
+      18000000000000,
+      32000000000000
     ],
     "reasoning": "Around $25 trillion a year in goods, plus trillions more in services. That's nearly a quarter of the entire world economy crossing borders as physical stuff.",
     "source_note": "WTO World Trade Statistical Review",
@@ -1485,40 +1269,23 @@
   },
   {
     "id": "gk-society-070",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "True or false: worldwide, more people now die from chronic conditions (like heart disease and cancer) than from infectious diseases.",
-    "answer_bool": true,
-    "reasoning": "True. Non-communicable diseases now cause around three-quarters of all deaths globally. As we conquered infections and lived longer, the diseases of age and lifestyle took over.",
-    "source_note": "WHO Global Health Estimates",
+    "prompt": "Chronic conditions like heart disease and cancer — not infections — now cause roughly what percentage of all deaths worldwide?",
+    "unit": "percent",
+    "answer": 74,
+    "accept_range": [
+      55,
+      85
+    ],
+    "reasoning": "About 74%. For most of history infectious disease was the great killer; as vaccines and sanitation beat it back and lifespans stretched, the diseases of age and lifestyle took over.",
+    "source_note": "WHO Global Health Estimates: NCDs ~74% of global deaths.",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "health"
-    ]
-  },
-  {
-    "id": "gk-society-071",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which continent is home to the most people?",
-    "options": [
-      "Asia",
-      "Africa",
-      "Europe",
-      "South America"
-    ],
-    "answer_index": 0,
-    "reasoning": "Asia, with about 60% of humanity — roughly 4.8 billion people. China and India alone account for more than a third of everyone alive.",
-    "source_note": "UN World Population Prospects 2024",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "population"
     ]
   },
   {
@@ -1565,13 +1332,18 @@
   },
   {
     "id": "gk-society-074",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: the world manufactures more bicycles each year than cars.",
-    "answer_bool": true,
-    "reasoning": "True — well over 100 million bicycles a year versus around 85 million cars. The humble bike remains the most-produced vehicle on the planet.",
-    "source_note": "World Bicycle Relief / industry production data",
+    "prompt": "The world's most-produced vehicle is not the car. Roughly how many million bicycles are manufactured worldwide each year?",
+    "unit": "bicycles",
+    "answer": 110000000,
+    "accept_range": [
+      70000000,
+      160000000
+    ],
+    "reasoning": "Well over 100 million — comfortably beating the ~85 million cars built a year. The humble bike has outsold the car every single year since the automobile was invented.",
+    "source_note": "World Bicycle Relief / industry production data: 100+ million bicycles/year.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1581,59 +1353,19 @@
     ]
   },
   {
-    "id": "gk-society-075",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 2,
-    "prompt": "Which country has the longest railway network in the world?",
-    "options": [
-      "China",
-      "United States",
-      "Russia",
-      "India"
-    ],
-    "answer_index": 1,
-    "reasoning": "The United States, with roughly 250,000 km of track — but almost all of it is freight. Americans ship goods by rail while most passengers drive or fly; other nations do the reverse.",
-    "source_note": "CIA World Factbook; UIC railway statistics",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "transport",
-      "rail"
-    ]
-  },
-  {
-    "id": "gk-society-076",
-    "type": "multiple_choice",
-    "category": "society",
-    "tier": 1,
-    "prompt": "Which city has the largest metropolitan population in the world?",
-    "options": [
-      "Delhi",
-      "Shanghai",
-      "Tokyo",
-      "São Paulo"
-    ],
-    "answer_index": 2,
-    "reasoning": "Tokyo, at around 37 million. Remarkably, it manages this scale with famously clean, punctual transport — a reminder that huge doesn't have to mean chaotic.",
-    "source_note": "UN World Urbanization Prospects",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "cities"
-    ]
-  },
-  {
     "id": "gk-society-077",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: more people speak Spanish as their native language than speak English as their native language.",
-    "answer_bool": true,
-    "reasoning": "True. Around 485 million people grow up speaking Spanish, versus roughly 380 million native English speakers. English only pulls ahead once you count second-language learners.",
-    "source_note": "Ethnologue (SIL International)",
+    "prompt": "Roughly how many million people speak Spanish as their NATIVE language?",
+    "unit": "people",
+    "answer": 485000000,
+    "accept_range": [
+      350000000,
+      650000000
+    ],
+    "reasoning": "About 485 million — more than English, whose ~380 million natives it comfortably beats. English only takes the lead once you add second-language speakers; by mother tongue, Spanish is the bigger language.",
+    "source_note": "Ethnologue (SIL International): ~485 million native Spanish speakers.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1643,13 +1375,18 @@
   },
   {
     "id": "gk-society-078",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: the money migrants send home each year is far larger than all the world's government foreign aid combined.",
-    "answer_bool": true,
-    "reasoning": "True. Remittances top $650 billion a year, roughly three times global official aid. Ordinary migrants, one transfer at a time, out-give every government development budget on Earth.",
-    "source_note": "World Bank / OECD ODA figures",
+    "prompt": "Migrants send home over $650 billion a year. For comparison: all the world's governments combined give roughly how many billion US dollars in official foreign aid annually?",
+    "unit": "USD",
+    "answer": 220000000000,
+    "accept_range": [
+      120000000000,
+      350000000000
+    ],
+    "reasoning": "About $220 billion — roughly a third of what migrants send home in remittances. Ordinary workers wiring money to family out-give every government development budget on Earth combined, three times over.",
+    "source_note": "OECD: official development assistance ~$224 billion (2023); World Bank remittance data.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1659,47 +1396,19 @@
     ]
   },
   {
-    "id": "gk-society-079",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: the service sector employs more of the world's workers than either farming or manufacturing.",
-    "answer_bool": true,
-    "reasoning": "True. Around half of all workers are now in services — shops, transport, care, offices. Agriculture, once humanity's default job, has slipped into second place.",
-    "source_note": "ILO employment by sector",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "labour",
-      "work"
-    ]
-  },
-  {
-    "id": "gk-society-080",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: worldwide, people drink more tea than coffee.",
-    "answer_bool": true,
-    "reasoning": "True. Tea is the most consumed drink on Earth after plain water — powered by enormous demand across Asia, the Middle East and the UK. Coffee, despite its buzz, comes second.",
-    "source_note": "FAO beverage consumption data",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "food"
-    ]
-  },
-  {
     "id": "gk-society-081",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: coal is still the single biggest source of the world's electricity.",
-    "answer_bool": true,
-    "reasoning": "True. Coal still generates over a third of global electricity, more than any other single source — a stubborn fact that keeps climate targets so hard to hit.",
-    "source_note": "IEA / Ember Global Electricity Review",
+    "prompt": "Coal is still the single largest source of electricity worldwide. Roughly what percentage of global electricity does it generate?",
+    "unit": "percent",
+    "answer": 35,
+    "accept_range": [
+      25,
+      48
+    ],
+    "reasoning": "About 35% — more than any other single source, decades after its obituary was first written. This stubborn fact, driven by cheap coal plants across Asia, is a big reason climate targets keep slipping.",
+    "source_note": "IEA / Ember Global Electricity Review: coal ~35% of generation.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1709,13 +1418,18 @@
   },
   {
     "id": "gk-society-082",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: around 80–90% of world trade by volume is carried by ships.",
-    "answer_bool": true,
-    "reasoning": "True. The ocean is the world's cheapest highway, so the overwhelming majority of goods travel by sea. The phone or clothes near you almost certainly crossed water in a steel box.",
-    "source_note": "UNCTAD Review of Maritime Transport",
+    "prompt": "Roughly what percentage of world trade, measured by volume, is carried by ships?",
+    "unit": "percent",
+    "answer": 80,
+    "accept_range": [
+      60,
+      95
+    ],
+    "reasoning": "Around 80%. The ocean is the world's cheapest highway — moving a tonne by sea costs a fraction of any alternative — so nearly everything physical you own probably crossed water in a steel box.",
+    "source_note": "UNCTAD Review of Maritime Transport: ~80% of trade by volume by sea.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1725,31 +1439,19 @@
     ]
   },
   {
-    "id": "gk-society-083",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: there are more active mobile phone connections in the world than there are people.",
-    "answer_bool": true,
-    "reasoning": "True — around 8–9 billion connections versus 8 billion people. Many of us carry two SIMs, or have phones for work and home, pushing connections past the human headcount.",
-    "source_note": "GSMA Intelligence",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "communication",
-      "internet"
-    ]
-  },
-  {
     "id": "gk-society-084",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: more than half of all the people on Earth live in Asia.",
-    "answer_bool": true,
-    "reasoning": "True — about 60%. If Asia were a single country its population would be nearly 4.8 billion, and the other five inhabited continents together still wouldn't match it.",
-    "source_note": "UN World Population Prospects 2024",
+    "prompt": "Roughly what percentage of all the people on Earth live in Asia?",
+    "unit": "percent",
+    "answer": 59,
+    "accept_range": [
+      45,
+      75
+    ],
+    "reasoning": "About 59% — nearly six in ten humans. China and India alone hold more than a third of everyone alive; the other five inhabited continents combined can't match Asia's total.",
+    "source_note": "UN World Population Prospects 2024: Asia ~4.8 billion of ~8.1 billion.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1779,31 +1481,19 @@
     ]
   },
   {
-    "id": "gk-society-086",
-    "type": "binary",
-    "category": "society",
-    "tier": 2,
-    "prompt": "True or false: measured by purchasing power (PPP), China's economy is already larger than the United States'.",
-    "answer_bool": true,
-    "reasoning": "True — China overtook the US on a PPP basis around 2016. Because things are cheaper there, each yuan stretches further, so adjusted output already exceeds America's.",
-    "source_note": "IMF World Economic Outlook (PPP GDP)",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "economy",
-      "gdp"
-    ]
-  },
-  {
     "id": "gk-society-087",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "True or false: three countries — China, South Korea and Japan — build the overwhelming majority of the world's ships.",
-    "answer_bool": true,
-    "reasoning": "True — together they build over 90% of the world's ships by tonnage. Shipbuilding, once dominated by Britain and Europe, has almost entirely relocated to East Asia.",
-    "source_note": "UNCTAD / Clarksons shipbuilding data",
+    "prompt": "Just three countries — China, South Korea and Japan — build roughly what percentage of the world's new ships (by tonnage)?",
+    "unit": "percent",
+    "answer": 93,
+    "accept_range": [
+      70,
+      99
+    ],
+    "reasoning": "Over 90%. Shipbuilding, once the pride of Britain and Europe, has almost completely relocated to East Asian mega-yards — the rest of the world combined now builds less than a tenth of global tonnage.",
+    "source_note": "UNCTAD / Clarksons shipbuilding data: CN+KR+JP ~93% by tonnage.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1814,19 +1504,18 @@
   },
   {
     "id": "gk-society-088",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Which airport handles the most passengers per year?",
-    "options": [
-      "Dubai",
-      "Tokyo Haneda",
-      "London Heathrow",
-      "Atlanta"
+    "prompt": "The world's busiest airport is Atlanta in the US — a giant connecting hub. Roughly how many million passengers pass through it in a year?",
+    "unit": "passengers",
+    "answer": 105000000,
+    "accept_range": [
+      70000000,
+      140000000
     ],
-    "answer_index": 3,
-    "reasoning": "Atlanta (Hartsfield-Jackson) — often over 100 million passengers a year. It's a giant connecting hub: many travellers never leave the terminal, simply changing planes there.",
-    "source_note": "Airports Council International (ACI)",
+    "reasoning": "About 105 million — more than the population of Germany, through one airport. Many never leave the terminal: Atlanta's crown comes from being the great American transfer point, not a tourist magnet.",
+    "source_note": "Airports Council International: Atlanta ~104.7 million passengers (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1837,19 +1526,18 @@
   },
   {
     "id": "gk-society-089",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Which is the most populous city (metropolitan area) in South America?",
-    "options": [
-      "São Paulo",
-      "Buenos Aires",
-      "Rio de Janeiro",
-      "Lima"
+    "prompt": "São Paulo is the largest metropolitan area in the entire Southern Hemisphere. Roughly how many million people live there?",
+    "unit": "people",
+    "answer": 22000000,
+    "accept_range": [
+      15000000,
+      30000000
     ],
-    "answer_index": 0,
-    "reasoning": "São Paulo, at around 22 million — the biggest city in the entire Southern Hemisphere. It's a financial powerhouse, not the beach-and-carnival image many hold of Brazil.",
-    "source_note": "UN World Urbanization Prospects",
+    "reasoning": "Around 22 million — a financial megacity far from the beach-and-carnival image of Brazil. It out-populates Buenos Aires, Rio and Lima, and every city in Africa and Oceania too.",
+    "source_note": "UN World Urbanization Prospects: São Paulo metro ~22 million.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1858,46 +1546,19 @@
     ]
   },
   {
-    "id": "gk-society-090",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: roughly half of the world's languages are at risk of dying out.",
-    "answer_bool": true,
-    "reasoning": "True. Around half of the world's ~7,000 languages could vanish this century as younger generations switch to dominant tongues. A language is thought to disappear roughly every two weeks.",
-    "source_note": "UNESCO Atlas of the World's Languages in Danger",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "languages"
-    ]
-  },
-  {
-    "id": "gk-society-091",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: there are more chickens on Earth than any other bird species.",
-    "answer_bool": true,
-    "reasoning": "True, and it isn't close — around 25 billion chickens at any moment, vastly outnumbering all wild birds combined. The domestic chicken is a genuine planetary phenomenon.",
-    "source_note": "FAO livestock statistics",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "food"
-    ]
-  },
-  {
     "id": "gk-society-092",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: more people in the world have access to a mobile phone than to a working toilet.",
-    "answer_bool": true,
-    "reasoning": "True — a widely cited development statistic. Cheap phones spread faster than sanitation infrastructure, so billions can call a friend more easily than they can safely flush.",
-    "source_note": "UN / WHO-UNICEF sanitation data; GSMA",
+    "prompt": "Cheap phones spread faster than plumbing. Roughly how many billion people worldwide still lack safely managed sanitation (a toilet whose waste is safely treated)?",
+    "unit": "people",
+    "answer": 3500000000,
+    "accept_range": [
+      2000000000,
+      5000000000
+    ],
+    "reasoning": "About 3.5 billion — nearly half of humanity, and far more than the number without a mobile phone. Sanitation infrastructure is slow, expensive civil engineering; a phone just needs a mast and a SIM.",
+    "source_note": "WHO/UNICEF Joint Monitoring Programme (2022): ~3.5 billion without safely managed sanitation.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1908,13 +1569,18 @@
   },
   {
     "id": "gk-society-093",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: Nigeria is projected to become one of the three most populous countries in the world by 2050.",
-    "answer_bool": true,
-    "reasoning": "True. Nigeria could pass 375 million by 2050, overtaking the US to rank third behind India and China. Africa's population boom is quietly reshaping the century's demographics.",
-    "source_note": "UN World Population Prospects 2024",
+    "prompt": "Nigeria is Africa's most populous country and one of the fastest-growing on Earth. Roughly how many million people live there (2023)?",
+    "unit": "people",
+    "answer": 223000000,
+    "accept_range": [
+      150000000,
+      300000000
+    ],
+    "reasoning": "About 223 million — and the UN projects it could pass 375 million by 2050, overtaking the US for third place worldwide. Africa's population boom is quietly reshaping this century's demographics.",
+    "source_note": "UN World Population Prospects 2024: Nigeria ~223 million (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1946,13 +1612,18 @@
   },
   {
     "id": "gk-society-095",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: India has overtaken the United Kingdom to become the world's fifth-largest economy.",
-    "answer_bool": true,
-    "reasoning": "True — India passed its former colonial ruler around 2022. It is now closing on Germany and Japan, and could rank third in the world within a decade or two.",
-    "source_note": "IMF World Economic Outlook",
+    "prompt": "India overtook the UK around 2022 to become the world's fifth-largest economy. Roughly how many trillion US dollars is India's annual GDP (2023)?",
+    "unit": "USD",
+    "answer": 3500000000000,
+    "accept_range": [
+      2200000000000,
+      5000000000000
+    ],
+    "reasoning": "About $3.5 trillion — past its former colonial ruler, and closing on Japan and Germany. On current trajectories India ranks third in the world within a decade or two.",
+    "source_note": "IMF World Economic Outlook: India GDP ~$3.5 trillion (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1963,13 +1634,18 @@
   },
   {
     "id": "gk-society-096",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: China has built more high-speed railway than the rest of the world put together.",
-    "answer_bool": true,
-    "reasoning": "True. In under two decades China laid over 40,000 km of high-speed line — more than every other country combined. In 2005 it had essentially none.",
-    "source_note": "International Union of Railways (UIC); China State Railway",
+    "prompt": "In 2005 China had essentially no high-speed rail. Roughly how many kilometres of high-speed line does it have today (as of 2024)?",
+    "unit": "kilometres",
+    "answer": 45000,
+    "accept_range": [
+      25000,
+      65000
+    ],
+    "reasoning": "About 45,000 km — more than the rest of the world combined, built in under two decades. Laid end to end it would circle the planet, with track to spare.",
+    "source_note": "International Union of Railways / China State Railway: ~45,000-47,000 km (2024).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1979,64 +1655,19 @@
     ]
   },
   {
-    "id": "gk-society-097",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: for the first time in human history, more than half of humanity now lives in towns and cities.",
-    "answer_bool": true,
-    "reasoning": "True — we crossed the 50% urban mark around 2007. For all of prior history most people were rural; we are now, and will remain, a mostly city-dwelling species.",
-    "source_note": "UN World Urbanization Prospects",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "cities",
-      "urbanisation"
-    ]
-  },
-  {
-    "id": "gk-society-098",
-    "type": "binary",
-    "category": "society",
-    "tier": 2,
-    "prompt": "True or false: China's population has started to shrink, having peaked around 2022.",
-    "answer_bool": true,
-    "reasoning": "True. After decades of the one-child policy, China's population began falling in 2022–2023 and India took over as most populous. A shrinking, aging China is one of the century's biggest shifts.",
-    "source_note": "China National Bureau of Statistics; UN WPP 2024",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "population",
-      "demographics"
-    ]
-  },
-  {
-    "id": "gk-society-099",
-    "type": "binary",
-    "category": "society",
-    "tier": 1,
-    "prompt": "True or false: there are more than a billion bicycles in the world.",
-    "answer_bool": true,
-    "reasoning": "True — estimates run to around a billion or more. In some countries, like the Netherlands, there are more bicycles than people. It remains humanity's most numerous vehicle.",
-    "source_note": "World Bicycle Relief; industry estimates",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "transport"
-    ]
-  },
-  {
     "id": "gk-society-100",
-    "type": "binary",
+    "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "True or false: more people live in the Tokyo metropolitan area than in the whole of Australia.",
-    "answer_bool": true,
-    "reasoning": "True, and not narrowly — Tokyo's ~37 million dwarfs Australia's ~26 million. One city region holds far more people than an entire continent-sized country.",
-    "source_note": "UN World Urbanization Prospects; UN WPP",
+    "prompt": "Australia is the size of a continent. Roughly how many million people live in the whole country?",
+    "unit": "people",
+    "answer": 26000000,
+    "accept_range": [
+      18000000,
+      36000000
+    ],
+    "reasoning": "Only about 26 million — fewer than the Tokyo metropolitan area's ~37 million. Almost everyone hugs the coasts; the vast interior holds a population density close to zero.",
+    "source_note": "UN / Australian Bureau of Statistics: ~26.5 million (2023).",
     "source_url": null,
     "verified": false,
     "status": "draft",

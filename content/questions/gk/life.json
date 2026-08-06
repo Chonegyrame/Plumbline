@@ -407,11 +407,11 @@
     "category": "life",
     "tier": 2,
     "prompt": "Roughly how many neurons (nerve cells) are in the human brain?",
-    "unit": "billion",
-    "answer": 86,
+    "unit": "neurons",
+    "answer": 86000000000,
     "accept_range": [
-      70,
-      100
+      70000000000,
+      100000000000
     ],
     "reasoning": "The human brain holds about 86 billion neurons, each wired to thousands of others — more connections than there are stars in the Milky Way.",
     "source_note": "Herculano-Houzel neuron-count studies; Wikipedia 'Human brain'",
@@ -894,11 +894,11 @@
     "category": "life",
     "tier": 1,
     "prompt": "An asteroid impact wiped out the non-bird dinosaurs. Roughly how many years ago did that happen?",
-    "unit": "million years ago",
-    "answer": 66,
+    "unit": "years ago",
+    "answer": 66000000,
     "accept_range": [
-      63,
-      68
+      63000000,
+      68000000
     ],
     "reasoning": "The dinosaurs died out about 66 million years ago. Humans have only been around for a couple of hundred thousand — we missed them by a vast margin.",
     "source_note": "Wikipedia 'Cretaceous–Paleogene extinction event'; geological consensus",
@@ -957,11 +957,11 @@
     "category": "life",
     "tier": 2,
     "prompt": "Roughly how many cells make up the human body?",
-    "unit": "trillion",
-    "answer": 37,
+    "unit": "cells",
+    "answer": 37000000000000,
     "accept_range": [
-      30,
-      40
+      30000000000000,
+      40000000000000
     ],
     "reasoning": "The body is built from roughly 37 trillion cells. You also carry about as many bacterial cells — you are, by count, nearly half not-you.",
     "source_note": "Bianconi et al. cell-count estimate (2013); Wikipedia 'Human body'",
@@ -1058,12 +1058,17 @@
   },
   {
     "id": "gk-life-051",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: a blue whale's tongue alone can weigh as much as an adult elephant.",
-    "answer_bool": true,
-    "reasoning": "True. A blue whale's tongue weighs around 2.7 tonnes — comparable to an elephant. Its mouth can hold nearly 90 tonnes of water and food.",
+    "prompt": "A blue whale's tongue alone is a heavyweight — an elephant could stand on it and be outweighed. Roughly how much does that tongue weigh?",
+    "unit": "kg",
+    "answer": 2700,
+    "accept_range": [
+      1500,
+      4500
+    ],
+    "reasoning": "About 2.7 tonnes — the mass of an adult elephant, in one muscle. Its mouth can take on nearly 90 tonnes of water and krill in a single gulp, then squeeze it back out through baleen.",
     "source_note": "WWF; Wikipedia 'Blue whale'",
     "source_url": null,
     "verified": false,
@@ -1074,13 +1079,18 @@
   },
   {
     "id": "gk-life-052",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: bats are the only mammals capable of true, powered flight.",
-    "answer_bool": true,
-    "reasoning": "True. Bats are the only mammals that truly fly. 'Flying' squirrels and colugos only glide — they cannot generate lift with flapping wings.",
-    "source_note": "Wikipedia 'Bat'; mammalogy references",
+    "prompt": "Bats are the only mammals capable of true powered flight — and there are far more kinds of them than people expect. Roughly what percentage of all mammal species are bats?",
+    "unit": "%",
+    "answer": 20,
+    "accept_range": [
+      12,
+      30
+    ],
+    "reasoning": "About 20% — roughly 1,400 of the world's ~6,500 mammal species are bats. Rodents take the top slot, bats a clear second; every 'flying' squirrel and colugo is only gliding.",
+    "source_note": "Bat Conservation International; Wikipedia 'Bat' (~1,400 of ~6,500 mammal species)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1090,13 +1100,18 @@
   },
   {
     "id": "gk-life-053",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: despite its towering neck, a giraffe has the same number of neck vertebrae as a human — seven.",
-    "answer_bool": true,
-    "reasoning": "True. Almost all mammals, from mice to giraffes, have exactly seven neck vertebrae. In a giraffe each one is simply enormous.",
-    "source_note": "Wikipedia 'Giraffe'; comparative anatomy",
+    "prompt": "A giraffe's neck contains exactly seven vertebrae — the same as yours, just enormous. How long is that neck, in metres?",
+    "unit": "m",
+    "answer": 2,
+    "accept_range": [
+      1.5,
+      2.6
+    ],
+    "reasoning": "About 2 m, built from seven bones each up to 25 cm long. That neck needs a 11 kg heart and special valves to push blood uphill to the brain without blacking out when the giraffe lowers its head to drink.",
+    "source_note": "Wikipedia 'Giraffe'; comparative anatomy references",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1106,29 +1121,18 @@
   },
   {
     "id": "gk-life-054",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: hippos kill more people in Africa each year than lions do.",
-    "answer_bool": true,
-    "reasoning": "True. Hippos are highly aggressive and territorial, killing an estimated 500 people a year — far more than lions, despite eating only plants.",
-    "source_note": "BBC Earth; various wildlife-safety sources",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "mammals"
-    ]
-  },
-  {
-    "id": "gk-life-055",
-    "type": "binary",
-    "category": "life",
-    "tier": 1,
-    "prompt": "True or false: underneath their white fur, polar bears actually have black skin.",
-    "answer_bool": true,
-    "reasoning": "True. Polar bear skin is black, which helps absorb heat, and their fur is not white but transparent and hollow, scattering light to appear white.",
-    "source_note": "Polar Bears International; San Diego Zoo",
+    "prompt": "Africa's deadliest large animal isn't the lion or the crocodile — it's the hippo. Roughly how many people are estimated to be killed by hippos each year?",
+    "unit": "people per year",
+    "answer": 500,
+    "accept_range": [
+      150,
+      3000
+    ],
+    "reasoning": "Commonly estimated around 500 a year — more than lions, and from an animal that eats only grass. Hippos are ferociously territorial in water, can outrun a human on land, and treat boats as intruders.",
+    "source_note": "BBC Earth; wildlife-safety estimates (figures are rough)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1138,13 +1142,18 @@
   },
   {
     "id": "gk-life-056",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: a kangaroo is physically unable to walk backwards.",
-    "answer_bool": true,
-    "reasoning": "True. Kangaroos cannot easily move backwards because of their large feet and thick tail — a reason a kangaroo and emu appear on Australia's coat of arms, symbols of always moving forward.",
-    "source_note": "Australian Government; Wikipedia 'Kangaroo'",
+    "prompt": "A kangaroo can't walk backwards, but forwards it covers ground in enormous bounds. How many metres can a red kangaroo clear in a single hop?",
+    "unit": "m",
+    "answer": 9,
+    "accept_range": [
+      5,
+      13
+    ],
+    "reasoning": "Up to about 9 m in one hop, and 3 m straight up. Hopping is oddly efficient: the tendons work like springs, so a bounding kangaroo uses less energy at speed than a running animal of the same size.",
+    "source_note": "Australian Museum; Wikipedia 'Red kangaroo'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1154,12 +1163,17 @@
   },
   {
     "id": "gk-life-057",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: flamingos are born grey and get their pink colour from the food they eat.",
-    "answer_bool": true,
-    "reasoning": "True. Flamingo chicks are grey. Pigments called carotenoids in the algae and shrimp they eat turn their feathers pink — you are what you eat.",
+    "prompt": "Flamingo chicks hatch out grey and only turn pink from the carotenoids in the shrimp and algae they eat. Roughly how many years does it take for a flamingo to reach full pink?",
+    "unit": "years",
+    "answer": 2,
+    "accept_range": [
+      1,
+      4
+    ],
+    "reasoning": "About two to three years. Keep a flamingo off shrimp and algae and it fades back to white — which is why zoos supplement their feed. Parents even feed chicks a pink 'crop milk', temporarily going pale themselves.",
     "source_note": "Audubon Society; Wikipedia 'Flamingo'",
     "source_url": null,
     "verified": false,
@@ -1170,12 +1184,17 @@
   },
   {
     "id": "gk-life-058",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: an ostrich's eye is bigger than its brain.",
-    "answer_bool": true,
-    "reasoning": "True. An ostrich's eye is about 5 cm across — the largest of any land animal — and larger than its walnut-sized brain.",
+    "prompt": "An ostrich's eye is famously bigger than its brain — the largest eye of any land animal. How wide is it, in centimetres?",
+    "unit": "cm",
+    "answer": 5,
+    "accept_range": [
+      3,
+      7
+    ],
+    "reasoning": "About 5 cm across, roughly a golf ball, sitting either side of a walnut-sized brain. It gives the ostrich sharp vision over open savanna — spotting a lion at 3 km matters more than deep thought.",
     "source_note": "San Diego Zoo; Wikipedia 'Ostrich'",
     "source_url": null,
     "verified": false,
@@ -1185,30 +1204,19 @@
     ]
   },
   {
-    "id": "gk-life-059",
-    "type": "binary",
-    "category": "life",
-    "tier": 1,
-    "prompt": "True or false: snakes 'smell' the air using their flicking forked tongue.",
-    "answer_bool": true,
-    "reasoning": "True. A snake's tongue collects scent particles and delivers them to the Jacobson's organ in the roof of the mouth. The fork lets it sense direction — smell in stereo.",
-    "source_note": "Wikipedia 'Snake'; San Diego Zoo",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "reptiles-amphibians"
-    ]
-  },
-  {
     "id": "gk-life-060",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: the axolotl can regrow entire lost limbs, and even parts of its heart and brain.",
-    "answer_bool": true,
-    "reasoning": "True. The axolotl, a Mexican salamander, can regenerate limbs, jaws, spinal cord and even bits of its heart and brain — one reason it is a star of regeneration research.",
-    "source_note": "Wikipedia 'Axolotl'; regenerative-biology research",
+    "prompt": "The axolotl can regrow an entire lost leg — bone, muscle, nerves and all — with no scar. Roughly how many weeks does that take?",
+    "unit": "weeks",
+    "answer": 6,
+    "accept_range": [
+      3,
+      14
+    ],
+    "reasoning": "Around six weeks for a young axolotl. Cells at the stump rewind into a stem-cell-like blob called a blastema and rebuild the limb from scratch — which is why this Mexican salamander is a superstar of regeneration research.",
+    "source_note": "Regenerative-biology research (axolotl limb regeneration); Wikipedia 'Axolotl'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1218,12 +1226,17 @@
   },
   {
     "id": "gk-life-061",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: in seahorses it is the male, not the female, that carries the eggs and gives birth.",
-    "answer_bool": true,
-    "reasoning": "True. The female deposits eggs into the male's pouch; he fertilises, carries and then births hundreds of tiny seahorses — the only true male pregnancy in the animal kingdom.",
+    "prompt": "In seahorses it's the male that gets pregnant, carrying eggs in a pouch and then giving birth. Roughly how many young does one male release in a single birth?",
+    "unit": "young",
+    "answer": 300,
+    "accept_range": [
+      80,
+      1500
+    ],
+    "reasoning": "Typically a few hundred, and up to a couple of thousand in the biggest species — expelled in bursts like a puff of smoke. Fewer than one in a hundred survives to adulthood, which is why the number has to be so large.",
     "source_note": "Wikipedia 'Seahorse'; marine-biology references",
     "source_url": null,
     "verified": false,
@@ -1233,46 +1246,19 @@
     ]
   },
   {
-    "id": "gk-life-062",
-    "type": "binary",
-    "category": "life",
-    "tier": 2,
-    "prompt": "True or false: lobsters and octopuses have blue blood.",
-    "answer_bool": true,
-    "reasoning": "True. Their blood uses copper-based hemocyanin to carry oxygen, which turns blue — unlike our iron-based, red haemoglobin.",
-    "source_note": "Wikipedia 'Hemocyanin'; marine-biology references",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "marine"
-    ]
-  },
-  {
-    "id": "gk-life-063",
-    "type": "binary",
-    "category": "life",
-    "tier": 1,
-    "prompt": "True or false: clownfish are all born male, and a dominant one can later change into a female.",
-    "answer_bool": true,
-    "reasoning": "True. Clownfish live in groups where the largest becomes the single female. If she dies, the top male changes sex to replace her — a real 'Finding Nemo' twist.",
-    "source_note": "Wikipedia 'Clownfish'; marine-biology references",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "marine"
-    ]
-  },
-  {
     "id": "gk-life-064",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: there is a jellyfish that can revert to an earlier life stage, effectively escaping death by old age.",
-    "answer_bool": true,
-    "reasoning": "True. Turritopsis dohrnii, the 'immortal jellyfish', can transform its adult cells back into a juvenile polyp and start over, potentially cheating ageing indefinitely.",
-    "source_note": "Wikipedia 'Turritopsis dohrnii'; Smithsonian",
+    "prompt": "Turritopsis dohrnii, the 'immortal jellyfish', can rewind its adult body back into a juvenile polyp and start life again. How wide is the adult, in millimetres?",
+    "unit": "mm",
+    "answer": 4.5,
+    "accept_range": [
+      2,
+      12
+    ],
+    "reasoning": "About 4.5 mm — smaller than your little fingernail. The animal that may have beaten death is a speck you would never notice in a bucket of seawater. Predators still eat it; it only escapes ageing.",
+    "source_note": "Smithsonian Ocean; Wikipedia 'Turritopsis dohrnii'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1282,61 +1268,39 @@
   },
   {
     "id": "gk-life-065",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: mosquitoes kill more humans each year than any other animal on Earth.",
-    "answer_bool": true,
-    "reasoning": "True. By spreading malaria and other diseases, mosquitoes are linked to hundreds of thousands of human deaths a year — deadlier to us than sharks, snakes and lions combined.",
-    "source_note": "World Health Organization; Gates Foundation",
+    "prompt": "The deadliest animal to humans isn't a shark or a snake — it's the mosquito, through the diseases it carries. Roughly how many human deaths a year is it linked to?",
+    "unit": "deaths per year",
+    "answer": 600000,
+    "accept_range": [
+      250000,
+      1200000
+    ],
+    "reasoning": "Several hundred thousand, dominated by malaria. Sharks kill around ten people a year. If you anchored low, you were probably thinking of the bite itself rather than the parasites riding along in it.",
+    "source_note": "World Health Organization malaria/vector-borne disease statistics",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "insects"
-    ]
-  },
-  {
-    "id": "gk-life-066",
-    "type": "binary",
-    "category": "life",
-    "tier": 2,
-    "prompt": "True or false: gram for gram, spider silk is stronger than steel.",
-    "answer_bool": true,
-    "reasoning": "True. By weight, spider dragline silk has a higher tensile strength than steel and is tougher than Kevlar — while remaining stretchy and light.",
-    "source_note": "Wikipedia 'Spider silk'; materials-science research",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "insects"
-    ]
-  },
-  {
-    "id": "gk-life-067",
-    "type": "binary",
-    "category": "life",
-    "tier": 1,
-    "prompt": "True or false: botanically speaking, a banana is a berry but a strawberry is not.",
-    "answer_bool": true,
-    "reasoning": "True. A berry comes from a single flower with one ovary — bananas qualify, strawberries don't. The strawberry's 'seeds' on the outside are actually its true fruits.",
-    "source_note": "Wikipedia 'Berry (botany)'; botanical classification",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "plants-trees"
     ]
   },
   {
     "id": "gk-life-068",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: the Amazon rainforest produces about 20% of the world's oxygen.",
-    "answer_bool": false,
-    "reasoning": "False — a popular myth. The Amazon consumes nearly as much oxygen as it makes through respiration and decay, so its net contribution is close to zero. Most of Earth's oxygen comes from ocean phytoplankton.",
-    "source_note": "National Geographic; Yadvinder Malhi (Oxford) analyses",
+    "prompt": "The Amazon does NOT produce 20% of the world's oxygen — it burns nearly as much as it makes. Roughly what percentage of Earth's oxygen production comes from ocean plankton instead?",
+    "unit": "%",
+    "answer": 50,
+    "accept_range": [
+      40,
+      80
+    ],
+    "reasoning": "At least half, by most estimates. Rainforests respire and decay almost as fast as they photosynthesise, so their net contribution is close to zero. The planet's real lungs are microscopic and floating in the sea.",
+    "source_note": "NOAA; National Geographic; Yadvinder Malhi (Oxford) analyses",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1345,62 +1309,19 @@
     ]
   },
   {
-    "id": "gk-life-069",
-    "type": "binary",
-    "category": "life",
-    "tier": 1,
-    "prompt": "True or false: peanuts are not true nuts — they are legumes, more closely related to peas and beans.",
-    "answer_bool": true,
-    "reasoning": "True. Peanuts grow underground in pods, like peas and beans, making them legumes. Many 'nuts' like almonds and cashews aren't true nuts either.",
-    "source_note": "Wikipedia 'Peanut'; botanical classification",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "food-crops"
-    ]
-  },
-  {
-    "id": "gk-life-070",
-    "type": "binary",
-    "category": "life",
-    "tier": 2,
-    "prompt": "True or false: the male platypus has a venomous spur on its hind legs.",
-    "answer_bool": true,
-    "reasoning": "True. Male platypuses have a spur on each hind leg that delivers venom strong enough to cause excruciating pain in humans — one of very few venomous mammals.",
-    "source_note": "Australian Museum; Wikipedia 'Platypus'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "venom-defence"
-    ]
-  },
-  {
-    "id": "gk-life-071",
-    "type": "binary",
-    "category": "life",
-    "tier": 1,
-    "prompt": "True or false: the slow loris is the world's only venomous primate.",
-    "answer_bool": true,
-    "reasoning": "True. The slow loris licks a gland on its arm to mix a toxin with its saliva, giving it a venomous bite — unique among primates and our own close relatives.",
-    "source_note": "Wikipedia 'Slow loris'; primatology research",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "venom-defence"
-    ]
-  },
-  {
     "id": "gk-life-072",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: more time separated Stegosaurus from Tyrannosaurus rex than separates T. rex from us today.",
-    "answer_bool": true,
-    "reasoning": "True. Stegosaurus lived around 150 million years ago and T. rex around 66 million — an 84-million-year gap. T. rex is 'only' 66 million years from us. The dinosaur era was mind-bendingly long.",
-    "source_note": "Wikipedia 'Stegosaurus', 'Tyrannosaurus'; palaeontology timeline",
+    "prompt": "Stegosaurus and Tyrannosaurus rex never met — they are separated by a gulf of time bigger than the one separating us from T. rex. How many million years apart did they live?",
+    "unit": "years",
+    "answer": 84000000,
+    "accept_range": [
+      55000000,
+      115000000
+    ],
+    "reasoning": "About 84 million years, versus the 66 million between T. rex and you. We are closer in time to T. rex than T. rex was to Stegosaurus. 'The age of dinosaurs' compresses 165 million years into one mental picture.",
+    "source_note": "Wikipedia 'Stegosaurus' (~150 Ma), 'Tyrannosaurus' (~66 Ma)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1410,13 +1331,18 @@
   },
   {
     "id": "gk-life-073",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "True or false: woolly mammoths were still alive when the Great Pyramid of Giza was being built.",
-    "answer_bool": true,
-    "reasoning": "True. A small population of woolly mammoths survived on Wrangel Island in the Arctic until about 4,000 years ago — after the pyramids were already standing.",
-    "source_note": "Wikipedia 'Woolly mammoth'; Wrangel Island dating studies",
+    "prompt": "The last woolly mammoths held out on Wrangel Island in the Arctic long after the species vanished elsewhere — the pyramids of Giza were already standing. How many years ago did they finally die out?",
+    "unit": "years ago",
+    "answer": 4000,
+    "accept_range": [
+      2500,
+      7000
+    ],
+    "reasoning": "About 4,000 years ago. A dwindling herd of a few hundred outlived the Egyptian Old Kingdom, inbreeding on an island the size of a small county. Mammoths and pyramid builders overlapped by roughly 500 years.",
+    "source_note": "Wrangel Island radiocarbon dating studies; Wikipedia 'Woolly mammoth'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1426,13 +1352,18 @@
   },
   {
     "id": "gk-life-074",
-    "type": "binary",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "True or false: the skin is the largest organ of the human body.",
-    "answer_bool": true,
-    "reasoning": "True. Spread out, an adult's skin covers about 2 square metres and weighs several kilos — the body's biggest organ, and a barrier constantly renewing itself.",
-    "source_note": "National Institutes of Health; standard anatomy",
+    "prompt": "Skin is the body's largest organ — and if you peeled an adult's off and laid it flat it would cover a surprising amount of floor. How many square metres?",
+    "unit": "m²",
+    "answer": 2,
+    "accept_range": [
+      1.3,
+      2.8
+    ],
+    "reasoning": "About 2 m² and 4-5 kg. Estimate it as a cylinder: roughly 1.7 m tall and about 1 m around, and you land close. You shed and rebuild the outer layer roughly every month, losing millions of cells a day.",
+    "source_note": "National Institutes of Health; standard anatomy references",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1441,36 +1372,19 @@
     ]
   },
   {
-    "id": "gk-life-075",
-    "type": "binary",
-    "category": "life",
-    "tier": 2,
-    "prompt": "True or false: Antarctica is technically the largest desert on Earth.",
-    "answer_bool": true,
-    "reasoning": "True. A desert is defined by how little precipitation it gets, not by heat. Antarctica is vast, frozen and extremely dry, making it the largest desert — bigger than the Sahara.",
-    "source_note": "National Geographic; British Antarctic Survey",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "ecosystems"
-    ]
-  },
-  {
     "id": "gk-life-076",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "An octopus has an unusual circulatory system. How many hearts does it have?",
-    "options": [
-      "3",
-      "2",
-      "4",
-      "5"
+    "prompt": "An octopus has three hearts and a brain that isn't all in its head — much of its nervous system sits in the arms. Roughly what percentage of its neurons are in the arms rather than the central brain?",
+    "unit": "%",
+    "answer": 65,
+    "accept_range": [
+      50,
+      80
     ],
-    "answer_index": 0,
-    "reasoning": "An octopus has three hearts: two pump blood through the gills and one to the rest of the body. The main heart even stops beating when it swims, which is why they prefer to crawl.",
-    "source_note": "Smithsonian Ocean; Wikipedia 'Octopus'",
+    "reasoning": "About two-thirds. A severed octopus arm will still reach, grab and pass food toward where a mouth would be — the arms improvise locally and report back. Its three hearts, meanwhile, stop the main one when it swims, which is why it prefers to crawl.",
+    "source_note": "Smithsonian Ocean; octopus neuroscience research (~350 million neurons, ~2/3 in arms)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1479,42 +1393,19 @@
     ]
   },
   {
-    "id": "gk-life-077",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Three of these animals are mammals. Which one is NOT?",
-    "options": [
-      "Dolphin",
-      "Penguin",
-      "Bat",
-      "Platypus"
-    ],
-    "answer_index": 1,
-    "reasoning": "Penguins are birds. Dolphins and bats are mammals, and the platypus is an egg-laying mammal — one of the few that surprises people.",
-    "source_note": "Standard zoology; Wikipedia",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "mammals"
-    ]
-  },
-  {
     "id": "gk-life-078",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "Which of these birds is flightless?",
-    "options": [
-      "Puffin",
-      "Swift",
-      "Kiwi",
-      "Robin"
+    "prompt": "The flightless kiwi lays an egg so large it crowds out the mother's own organs. The egg is roughly what percentage of the female kiwi's body weight?",
+    "unit": "%",
+    "answer": 20,
+    "accept_range": [
+      10,
+      30
     ],
-    "answer_index": 2,
-    "reasoning": "The kiwi of New Zealand is flightless, with tiny hidden wings and hair-like feathers. It also lays one of the largest eggs relative to body size of any bird.",
-    "source_note": "Wikipedia 'Kiwi (bird)'; New Zealand Department of Conservation",
+    "reasoning": "About 20% — proportionally like a human giving birth to a four-year-old. The female can barely eat in the final days because the egg leaves no room for a stomach, and the chick hatches fully feathered, ready to walk out.",
+    "source_note": "New Zealand Department of Conservation; Wikipedia 'Kiwi (bird)'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1523,85 +1414,18 @@
     ]
   },
   {
-    "id": "gk-life-079",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 2,
-    "prompt": "Which small creature is the strongest animal relative to its body weight, able to pull over 1,000 times its own weight?",
-    "options": [
-      "Leafcutter ant",
-      "Rhinoceros beetle",
-      "Bullet ant",
-      "Dung beetle"
-    ],
-    "answer_index": 3,
-    "reasoning": "The horned dung beetle can pull about 1,140 times its own body weight — like a person dragging six double-decker buses. It happens while wrestling rivals over dung balls.",
-    "source_note": "Proceedings of the Royal Society B (Knell & Simmons); Guinness World Records",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "insects"
-    ]
-  },
-  {
-    "id": "gk-life-080",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "A coral reef looks like colourful rock or plants, but what is coral itself?",
-    "options": [
-      "An animal",
-      "A plant",
-      "A mineral",
-      "A fungus"
-    ],
-    "answer_index": 0,
-    "reasoning": "Coral is an animal — colonies of tiny polyps related to jellyfish. They build stony skeletons and host algae that give them both colour and food.",
-    "source_note": "NOAA; Wikipedia 'Coral'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "marine"
-    ]
-  },
-  {
-    "id": "gk-life-081",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 2,
-    "prompt": "Measured by the toxicity of its venom, which is the most venomous snake in the world?",
-    "options": [
-      "King cobra",
-      "Inland taipan",
-      "Black mamba",
-      "Indian cobra"
-    ],
-    "answer_index": 1,
-    "reasoning": "The inland taipan of Australia has the most toxic venom of any snake — one bite holds enough to kill many adults. Luckily it is shy and rarely encountered.",
-    "source_note": "Australian Museum; Wikipedia 'Inland taipan'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "venom-defence"
-    ]
-  },
-  {
     "id": "gk-life-082",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "What is the smallest bone in the human body?",
-    "options": [
-      "The tailbone",
-      "A fingertip bone",
-      "The stapes, in the ear",
-      "The kneecap"
+    "prompt": "The stapes, deep in the middle ear, is the smallest bone in the human body. How many millimetres long is it?",
+    "unit": "mm",
+    "answer": 3,
+    "accept_range": [
+      1.5,
+      6
     ],
-    "answer_index": 2,
-    "reasoning": "The stapes, a stirrup-shaped bone deep in the middle ear, is only about 3 mm long — smaller than a grain of rice — and helps transmit sound vibrations.",
+    "reasoning": "About 3 mm — smaller than a grain of rice, and shaped like a stirrup. It is the last link in a chain of three tiny bones that amplify eardrum vibrations roughly twentyfold before they reach the inner ear.",
     "source_note": "Gray's Anatomy; Wikipedia 'Stapes'",
     "source_url": null,
     "verified": false,
@@ -1611,64 +1435,19 @@
     ]
   },
   {
-    "id": "gk-life-083",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "How many chromosomes are there in a typical human cell?",
-    "options": [
-      "23",
-      "44",
-      "64",
-      "46"
-    ],
-    "answer_index": 3,
-    "reasoning": "Humans have 46 chromosomes — 23 pairs. You inherit one of each pair from each parent. (A potato has 48; number of chromosomes says nothing about complexity.)",
-    "source_note": "National Human Genome Research Institute; standard genetics",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "human-body"
-    ]
-  },
-  {
-    "id": "gk-life-084",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Vanilla flavouring comes from the seed pod of which kind of plant?",
-    "options": [
-      "An orchid",
-      "A cactus",
-      "A fern",
-      "A palm"
-    ],
-    "answer_index": 0,
-    "reasoning": "Vanilla comes from the pods of a climbing orchid. Most orchid species must be hand-pollinated for vanilla, which is why real vanilla is the second-most expensive spice after saffron.",
-    "source_note": "Kew Gardens; Wikipedia 'Vanilla'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "food-crops"
-    ]
-  },
-  {
     "id": "gk-life-085",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "By total weight harvested, which crop is grown in the largest quantity in the world?",
-    "options": [
-      "Wheat",
-      "Sugarcane",
-      "Rice",
-      "Maize (corn)"
+    "prompt": "By sheer weight harvested, sugarcane is the world's biggest crop — ahead of wheat, rice and maize. Roughly how many billion tonnes are cut each year?",
+    "unit": "tonnes",
+    "answer": 1900000000,
+    "accept_range": [
+      1000000000,
+      3000000000
     ],
-    "answer_index": 1,
-    "reasoning": "Sugarcane leads by weight, with well over a billion tonnes a year — more than wheat and rice — much of it going to sugar and, in places like Brazil, ethanol fuel.",
-    "source_note": "FAO (Food and Agriculture Organization) production statistics",
+    "reasoning": "Around 1.9 billion tonnes a year, mostly from Brazil and India. It wins partly by cheating: cane is harvested wet and heavy, and much of that mass is water and fibre destined for sugar or Brazilian ethanol fuel.",
+    "source_note": "FAO production statistics (sugarcane ~1.9 billion tonnes/yr)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1678,63 +1457,39 @@
   },
   {
     "id": "gk-life-086",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "Which of these animals sees colour with by far the most types of colour receptor in its eyes?",
-    "options": [
-      "Human",
-      "Eagle",
-      "Mantis shrimp",
-      "Dog"
+    "prompt": "Humans see colour with three types of receptor. The mantis shrimp, a punchy reef crustacean, has far more. How many types of colour receptor does it have?",
+    "unit": "receptor types",
+    "answer": 16,
+    "accept_range": [
+      8,
+      22
     ],
-    "answer_index": 2,
-    "reasoning": "The mantis shrimp has up to 16 types of colour receptor, compared with our three. It also throws one of the fastest punches in nature, fast enough to boil water briefly.",
-    "source_note": "Wikipedia 'Mantis shrimp'; vision research (Marshall lab)",
+    "reasoning": "Up to 16 — though research suggests it discriminates colours worse than we do, using the extra channels as a fast hardware shortcut rather than for richer vision. It also throws a punch that accelerates like a bullet and briefly boils the water.",
+    "source_note": "Wikipedia 'Mantis shrimp'; Marshall lab vision research",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "animal-senses"
-    ]
-  },
-  {
-    "id": "gk-life-087",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "What is the collective name for a group of lions?",
-    "options": [
-      "A pack",
-      "A herd",
-      "A troop",
-      "A pride"
-    ],
-    "answer_index": 3,
-    "reasoning": "A group of lions is a pride — the only truly social big cat. A pack is wolves, a herd is grazers, and a troop is monkeys.",
-    "source_note": "Wikipedia 'Lion'; standard usage",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "mammals"
     ]
   },
   {
     "id": "gk-life-088",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "Which sense is a dog's strongest — up to 100,000 times sharper than a human's?",
-    "options": [
-      "Smell",
-      "Sight",
-      "Hearing",
-      "Taste"
+    "prompt": "A dog's nose leaves ours far behind — it can smell in stereo, one nostril at a time. Roughly how many million scent receptors does a dog have?",
+    "unit": "receptors",
+    "answer": 300000000,
+    "accept_range": [
+      120000000,
+      600000000
     ],
-    "answer_index": 0,
-    "reasoning": "A dog's sense of smell is tens of thousands of times more sensitive than ours, with about 300 million scent receptors versus our 6 million. They can smell in stereo, one nostril at a time.",
-    "source_note": "Wikipedia 'Dog'; canine-olfaction research",
+    "reasoning": "About 300 million, against roughly 6 million in a human nose — plus a far bigger share of brain devoted to processing them. That is how a trained dog picks a single suitcase out of a hold, or detects illness on someone's breath.",
+    "source_note": "Canine-olfaction research; Wikipedia 'Dog' (~300 million olfactory receptors)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1743,42 +1498,19 @@
     ]
   },
   {
-    "id": "gk-life-089",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Which part of a cell is known as the 'powerhouse', producing most of its energy?",
-    "options": [
-      "Nucleus",
-      "Mitochondrion",
-      "Ribosome",
-      "Golgi apparatus"
-    ],
-    "answer_index": 1,
-    "reasoning": "Mitochondria generate most of a cell's energy. Curiously, they have their own DNA and are thought to be descended from ancient free-living bacteria a cell swallowed billions of years ago.",
-    "source_note": "Standard cell biology; Wikipedia 'Mitochondrion'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "microbiology"
-    ]
-  },
-  {
     "id": "gk-life-090",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "Modern birds are the living descendants of which group of animals?",
-    "options": [
-      "Pterosaurs",
-      "Marine reptiles",
-      "Dinosaurs",
-      "Early mammals"
+    "prompt": "Birds are living dinosaurs — the theropod line never fully died out. Roughly how many bird species are alive today?",
+    "unit": "species",
+    "answer": 11000,
+    "accept_range": [
+      6000,
+      18000
     ],
-    "answer_index": 2,
-    "reasoning": "Birds evolved from small feathered theropod dinosaurs — so the sparrow at your window is a living dinosaur. The dinosaurs never fully died out.",
-    "source_note": "Wikipedia 'Origin of birds'; palaeontology consensus",
+    "reasoning": "Around 11,000 — more than there are mammal species, by a factor of nearly two. The asteroid killed the big dinosaurs and left the small feathered ones, which then radiated into everything from hummingbirds to ostriches.",
+    "source_note": "BirdLife International / IOC World Bird List (~11,000 species)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1787,42 +1519,19 @@
     ]
   },
   {
-    "id": "gk-life-091",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Which of these is botanically a fruit, even though we treat it as a vegetable?",
-    "options": [
-      "Carrot",
-      "Potato",
-      "Lettuce",
-      "Tomato"
-    ],
-    "answer_index": 3,
-    "reasoning": "A tomato develops from a flower and contains seeds, making it a fruit. Cucumbers, peppers and pumpkins are fruits too — a carrot is a root and lettuce is a leaf.",
-    "source_note": "Botanical classification; Wikipedia 'Fruit'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "food-crops"
-    ]
-  },
-  {
     "id": "gk-life-092",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "Which is the largest animal known ever to have lived on Earth — bigger than any dinosaur?",
-    "options": [
-      "Blue whale",
-      "Argentinosaurus",
-      "African elephant",
-      "Megalodon"
+    "prompt": "The blue whale is the largest animal known to have ever lived — heavier than any dinosaur, because water carries the weight. How many tonnes does a big one weigh?",
+    "unit": "tonnes",
+    "answer": 150,
+    "accept_range": [
+      90,
+      220
     ],
-    "answer_index": 0,
-    "reasoning": "The blue whale, at up to 30 m and 150 tonnes, is the largest animal ever known — heavier than the biggest dinosaurs, thanks to water supporting its enormous body.",
-    "source_note": "Wikipedia 'Blue whale'; WWF",
+    "reasoning": "About 150 tonnes and up to 30 m long — roughly 25 African elephants. On land, bone and muscle cap you out around 80 tonnes; buoyancy removes that ceiling entirely, which is why the record-holder is a swimmer.",
+    "source_note": "WWF; Wikipedia 'Blue whale'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1831,42 +1540,19 @@
     ]
   },
   {
-    "id": "gk-life-093",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "The largest wingspan of any living bird belongs to which of these?",
-    "options": [
-      "Bald eagle",
-      "Wandering albatross",
-      "Andean condor",
-      "Marabou stork"
-    ],
-    "answer_index": 1,
-    "reasoning": "The wandering albatross has the widest wingspan of any living bird — around 3.4 m — letting it glide over open ocean for hours, even days, barely flapping.",
-    "source_note": "Guinness World Records; Wikipedia 'Wandering albatross'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "birds"
-    ]
-  },
-  {
     "id": "gk-life-094",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "Tropical rainforests hold over half of all land species. Roughly what fraction of Earth's land surface do they cover?",
-    "options": [
-      "About 1%",
-      "About 20%",
-      "About 6%",
-      "About 40%"
+    "prompt": "Tropical rainforests hold over half of all land species on Earth. What percentage of the planet's land surface do they actually cover?",
+    "unit": "%",
+    "answer": 6,
+    "accept_range": [
+      3,
+      11
     ],
-    "answer_index": 2,
-    "reasoning": "Rainforests cover only about 6% of Earth's land yet hold more than half of all plant and animal species — an astonishing concentration of life.",
-    "source_note": "National Geographic; Smithsonian",
+    "reasoning": "Only about 6%. More than half of all land plants and animals are crammed onto a sliver of the map — which is exactly why clearing a small area does outsized damage to global biodiversity.",
+    "source_note": "National Geographic; Smithsonian tropical forest data",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1876,19 +1562,18 @@
   },
   {
     "id": "gk-life-095",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "For many turtles and crocodiles, what determines whether an egg hatches male or female?",
-    "options": [
-      "Genetics only",
-      "The size of the egg",
-      "The season",
-      "The temperature of the egg"
+    "prompt": "For many turtles and crocodiles, the nest's temperature — not genetics — decides whether a hatchling is male or female. Above roughly what temperature, in °C, do sea turtle eggs mostly produce females?",
+    "unit": "°C",
+    "answer": 30,
+    "accept_range": [
+      27,
+      33
     ],
-    "answer_index": 3,
-    "reasoning": "In many reptiles the incubation temperature decides sex — warmer or cooler nests produce more males or females. Climate change is a real threat to their sex ratios.",
-    "source_note": "Wikipedia 'Temperature-dependent sex determination'; herpetology research",
+    "reasoning": "Around 30 °C: 'hot chicks, cool dudes', as the field mnemonic goes, and just a couple of degrees swings a whole nest. Warming beaches have already pushed some green turtle rookeries to over 99% female hatchlings.",
+    "source_note": "NOAA Fisheries; Wikipedia 'Temperature-dependent sex determination'",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1897,108 +1582,19 @@
     ]
   },
   {
-    "id": "gk-life-096",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Which animal makes the longest migration on Earth, travelling roughly pole to pole every year?",
-    "options": [
-      "Arctic tern",
-      "Humpback whale",
-      "Monarch butterfly",
-      "Caribou"
-    ],
-    "answer_index": 0,
-    "reasoning": "The Arctic tern migrates between the Arctic and Antarctic each year, chasing summer at both ends — the longest migration of any animal and more daylight than any creature alive.",
-    "source_note": "Wikipedia 'Arctic tern'; tracking studies",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "migration"
-    ]
-  },
-  {
-    "id": "gk-life-097",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Which of these creatures lived most recently in Earth's history?",
-    "options": [
-      "Stegosaurus",
-      "Woolly mammoth",
-      "Trilobite",
-      "Tyrannosaurus rex"
-    ],
-    "answer_index": 1,
-    "reasoning": "Woolly mammoths survived until about 4,000 years ago. Trilobites vanished around 250 million years ago, before the dinosaurs — Stegosaurus and T. rex — even appeared.",
-    "source_note": "Wikipedia palaeontology timelines",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "prehistoric"
-    ]
-  },
-  {
-    "id": "gk-life-098",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "How many legs does a spider have — the feature that separates it from insects?",
-    "options": [
-      "6",
-      "10",
-      "8",
-      "12"
-    ],
-    "answer_index": 2,
-    "reasoning": "Spiders have eight legs and two body segments, marking them as arachnids. Insects have six legs and three body segments — so a spider is not an insect.",
-    "source_note": "Standard zoology; Wikipedia 'Spider'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "insects"
-    ]
-  },
-  {
-    "id": "gk-life-099",
-    "type": "multiple_choice",
-    "category": "life",
-    "tier": 1,
-    "prompt": "Along with the echidna, which is the only mammal that lays eggs instead of giving birth to live young?",
-    "options": [
-      "Opossum",
-      "Sloth",
-      "Aardvark",
-      "Platypus"
-    ],
-    "answer_index": 3,
-    "reasoning": "The platypus is a monotreme — an egg-laying mammal. It also has a duck-like bill that senses electricity, and the males are venomous. It baffled the first scientists who saw one.",
-    "source_note": "Australian Museum; Wikipedia 'Monotreme'",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "mammals"
-    ]
-  },
-  {
     "id": "gk-life-100",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "The potato is now grown worldwide, but where was it first domesticated?",
-    "options": [
-      "Peru and the Andes",
-      "Ireland",
-      "Italy",
-      "China"
+    "prompt": "The potato was domesticated in the Andes thousands of years before it reached Europe, and Andean farmers still grow a staggering variety of them. Roughly how many potato varieties are cultivated there?",
+    "unit": "varieties",
+    "answer": 4000,
+    "accept_range": [
+      1500,
+      9000
     ],
-    "answer_index": 0,
-    "reasoning": "Potatoes were first domesticated in the Andes of South America thousands of years ago. They only reached Europe in the 1500s, long after they fed the Inca.",
-    "source_note": "International Potato Center; Wikipedia 'Potato'",
+    "reasoning": "About 4,000 — in every colour from blue to near-black, each suited to a different altitude and frost risk. Europe imported only a handful, and that narrow genetic base is exactly what made the Irish blight so catastrophic.",
+    "source_note": "International Potato Center (CIP); Wikipedia 'Potato'",
     "source_url": null,
     "verified": false,
     "status": "draft",

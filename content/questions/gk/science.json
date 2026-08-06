@@ -43,13 +43,18 @@
   },
   {
     "id": "gk-science-003",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: in a rainbow, red always appears on the outer edge of the arc and violet on the inside.",
-    "answer_bool": true,
-    "reasoning": "True. Red light bends least as it leaves each raindrop, so it lands on the outside of the arc; violet bends most and sits inside. The order never changes.",
-    "source_note": "Optics of rainbow formation; standard physics text.",
+    "prompt": "Every rainbow on Earth appears at exactly the same angle — the reason you can never walk up to one. Measured from the point directly opposite the Sun, what is that angle, in degrees?",
+    "unit": "°",
+    "answer": 42,
+    "accept_range": [
+      33,
+      52
+    ],
+    "reasoning": "About 42°, fixed by how light refracts inside a raindrop. Red bends least and lands on the outside of the arc, violet most and sits inside. The rainbow isn't in a place — it's an angle, so it moves as you do.",
+    "source_note": "Optics of rainbow formation (~42° for the primary bow); standard physics text.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -142,44 +147,6 @@
     ]
   },
   {
-    "id": "gk-science-008",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: sound cannot travel through the vacuum of space.",
-    "answer_bool": true,
-    "reasoning": "True. Sound needs a medium — air, water, solids — for its vibrations to pass through. Space is nearly empty, so an explosion out there would be utterly silent.",
-    "source_note": "Sound requires a material medium; basic acoustics.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "sound"
-    ]
-  },
-  {
-    "id": "gk-science-009",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "A sonic boom is the shockwave created when an object exceeds which speed?",
-    "options": [
-      "The speed of sound",
-      "The speed of light",
-      "The speed of the wind",
-      "Earth's rotation"
-    ],
-    "answer_index": 0,
-    "reasoning": "The speed of sound. When a jet outruns its own pressure waves they pile into a single shock, heard on the ground as a thunderclap-like boom.",
-    "source_note": "Aerodynamics of supersonic flight.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "sound"
-    ]
-  },
-  {
     "id": "gk-science-010",
     "type": "fermi",
     "category": "science",
@@ -223,13 +190,18 @@
   },
   {
     "id": "gk-science-012",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: in a vacuum, a feather and a hammer dropped together hit the ground at exactly the same time.",
-    "answer_bool": true,
-    "reasoning": "True — and an astronaut famously proved it on the airless Moon. Without air resistance, gravity accelerates everything equally regardless of weight.",
-    "source_note": "Apollo 15 hammer-and-feather demonstration, 1971.",
+    "prompt": "Apollo 15 famously dropped a hammer and a feather on the Moon and they landed together. How strong is gravity on the lunar surface, in m/s²?",
+    "unit": "m/s²",
+    "answer": 1.6,
+    "accept_range": [
+      0.9,
+      2.6
+    ],
+    "reasoning": "About 1.6 m/s² — roughly a sixth of Earth's 9.8. That's why astronauts bunny-hopped: with the same muscles and a sixth of the pull, walking normally is harder than bouncing.",
+    "source_note": "Lunar surface gravity ≈ 1.62 m/s²; NASA.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -272,22 +244,6 @@
     ],
     "reasoning": "About 200 km/h. Pull your limbs in like a diver and you can push well past 300 km/h — the world speed-skydiving record tops 500.",
     "source_note": "Belly-to-earth terminal velocity ≈ 195 km/h.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "forces-motion"
-    ]
-  },
-  {
-    "id": "gk-science-015",
-    "type": "binary",
-    "category": "science",
-    "tier": 2,
-    "prompt": "True or false: an object moving through empty space needs a continuous force pushing it to keep moving at constant speed.",
-    "answer_bool": false,
-    "reasoning": "False — this is the intuition Newton overturned. With no friction or air, an object keeps gliding forever with no force at all. Force changes motion; it doesn't maintain it.",
-    "source_note": "Newton's first law of motion (inertia).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -380,28 +336,6 @@
     ]
   },
   {
-    "id": "gk-science-020",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "Dry ice turns straight from solid to gas without ever becoming a liquid. What is this process called?",
-    "options": [
-      "Evaporation",
-      "Sublimation",
-      "Condensation",
-      "Melting"
-    ],
-    "answer_index": 1,
-    "reasoning": "Sublimation — solid straight to gas. It's why dry ice 'smokes' without leaving a puddle, and how frost can vanish on a cold dry morning.",
-    "source_note": "Phase transitions; standard chemistry.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "temperature-states"
-    ]
-  },
-  {
     "id": "gk-science-021",
     "type": "fermi",
     "category": "science",
@@ -444,42 +378,19 @@
     ]
   },
   {
-    "id": "gk-science-023",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "On the periodic table, which element carries the symbol 'Au'?",
-    "options": [
-      "Silver",
-      "Aluminium",
-      "Gold",
-      "Argon"
-    ],
-    "answer_index": 2,
-    "reasoning": "Gold — 'Au' comes from the Latin 'aurum', meaning 'shining dawn'. Many symbols trace back to Latin, which is why lead is Pb and iron is Fe.",
-    "source_note": "Element symbols; periodic table.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "periodic-table"
-    ]
-  },
-  {
     "id": "gk-science-024",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "Which element is by far the most abundant in the universe?",
-    "options": [
-      "Oxygen",
-      "Carbon",
-      "Helium",
-      "Hydrogen"
+    "prompt": "One element utterly dominates the ordinary matter in the universe — stars are mostly made of it. What percentage of ordinary matter, by mass, is hydrogen?",
+    "unit": "%",
+    "answer": 74,
+    "accept_range": [
+      58,
+      88
     ],
-    "answer_index": 3,
-    "reasoning": "Hydrogen — the simplest atom, making up about three-quarters of all ordinary matter. Stars are mostly hydrogen fuel, and it was the first element to form after the Big Bang.",
-    "source_note": "Cosmic elemental abundance; astrophysics.",
+    "reasoning": "About 74%, with helium taking most of the remaining quarter. Everything else — carbon, oxygen, iron, you — is a rounding error forged later inside stars. The hydrogen itself dates to the first minutes after the Big Bang.",
+    "source_note": "Cosmic elemental abundance (H ~74% by mass); astrophysics references.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -489,13 +400,18 @@
   },
   {
     "id": "gk-science-025",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: diamond and the graphite in a pencil are both made of nothing but pure carbon.",
-    "answer_bool": true,
-    "reasoning": "True. Same element, wildly different arrangements — graphite's atoms form slippery sheets, diamond's a rigid 3D lattice. The hardest natural material and a writing smudge are chemical twins.",
-    "source_note": "Carbon allotropes; chemistry.",
+    "prompt": "Diamond and pencil graphite are the same element, rearranged under crushing pressure. How many kilometres below the surface do natural diamonds form?",
+    "unit": "km",
+    "answer": 150,
+    "accept_range": [
+      80,
+      280
+    ],
+    "reasoning": "Around 150 km down, in the mantle, at roughly 1,000 °C and 5 gigapascals. Volcanic eruptions fire them to the surface in hours — slow them down and they'd revert to graphite on the way up.",
+    "source_note": "Geology of diamond formation (~150-200 km depth); USGS / GIA.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -568,13 +484,18 @@
   },
   {
     "id": "gk-science-029",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "True or false: mercury is the only metal that is liquid at ordinary room temperature.",
-    "answer_bool": true,
-    "reasoning": "True. Every other metal is solid on your desk; mercury flows like a silvery liquid, which is why it filled old thermometers before its toxicity retired it.",
-    "source_note": "Mercury is liquid at standard room temperature (~20–25°C).",
+    "prompt": "Mercury is the only metal that's liquid on your desk — but it does freeze. How many degrees below zero, in °C, do you have to go?",
+    "unit": "°C below zero",
+    "answer": 39,
+    "accept_range": [
+      18,
+      65
+    ],
+    "reasoning": "About 39 below (−38.8 °C). Every other metal is solid at room temperature; gallium is the near-miss, melting at 30 °C — it liquefies in your hand. Mercury's toxicity is what finally retired it from thermometers.",
+    "source_note": "Melting point of mercury = −38.83 °C.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -583,36 +504,19 @@
     ]
   },
   {
-    "id": "gk-science-030",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "Baking soda mixed with vinegar erupts into fizz because the reaction releases which gas?",
-    "options": [
-      "Carbon dioxide",
-      "Oxygen",
-      "Hydrogen",
-      "Helium"
-    ],
-    "answer_index": 0,
-    "reasoning": "Carbon dioxide — the same gas that makes bread rise and soda fizz. The 'volcano' is just CO2 gas escaping the liquid as fast as it forms.",
-    "source_note": "Acid-base reaction of sodium bicarbonate and acetic acid.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "chemical-reactions"
-    ]
-  },
-  {
     "id": "gk-science-031",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: rust forms when iron reacts with oxygen and water.",
-    "answer_bool": true,
-    "reasoning": "True. Rust is iron oxide — the metal slowly returning to the ore it came from. Dry air alone barely rusts iron; it's the water that speeds the reaction.",
-    "source_note": "Oxidation of iron; chemistry.",
+    "prompt": "Rust is iron quietly returning to the ore it came from, and it eats infrastructure worldwide. Roughly what percentage of global GDP does corrosion cost each year?",
+    "unit": "%",
+    "answer": 3.4,
+    "accept_range": [
+      1.5,
+      6
+    ],
+    "reasoning": "About 3.4% — some 2.5 trillion dollars a year in bridges, pipes, ships and cars. Roughly a quarter to a third of that is avoidable with better coatings and design. Dry air barely rusts iron; it's the water that does the damage.",
+    "source_note": "NACE International IMPACT study (global cost of corrosion ~3.4% of GDP)",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -642,28 +546,6 @@
     ]
   },
   {
-    "id": "gk-science-033",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "Which of these everyday substances is an acid?",
-    "options": [
-      "Baking soda",
-      "Vinegar",
-      "Ammonia",
-      "Soap"
-    ],
-    "answer_index": 1,
-    "reasoning": "Vinegar — it's dilute acetic acid, which is why it tastes sharp. The other three are alkaline (basic), the opposite end of the pH scale.",
-    "source_note": "Vinegar = acetic acid; pH chemistry.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "chemical-reactions"
-    ]
-  },
-  {
     "id": "gk-science-034",
     "type": "fermi",
     "category": "science",
@@ -682,22 +564,6 @@
     "status": "draft",
     "tags": [
       "chemical-reactions"
-    ]
-  },
-  {
-    "id": "gk-science-035",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: glass is actually a very slow-moving liquid, which is why old cathedral windows are thicker at the bottom.",
-    "answer_bool": false,
-    "reasoning": "False — a stubborn myth. Glass is an amorphous solid and does not flow at room temperature. Medieval windows are uneven simply because glass was made unevenly back then.",
-    "source_note": "Glass is a solid; the 'flowing glass' claim is debunked.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "materials"
     ]
   },
   {
@@ -743,36 +609,19 @@
     ]
   },
   {
-    "id": "gk-science-038",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 2,
-    "prompt": "Which metal is the single best conductor of electricity?",
-    "options": [
-      "Copper",
-      "Gold",
-      "Silver",
-      "Iron"
-    ],
-    "answer_index": 2,
-    "reasoning": "Silver — slightly better than copper. We wire homes with copper anyway because silver is far too expensive to string through every wall.",
-    "source_note": "Electrical conductivity: silver > copper > gold.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "materials"
-    ]
-  },
-  {
     "id": "gk-science-039",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "True or false: aluminium was once considered more precious than gold.",
-    "answer_bool": true,
-    "reasoning": "True. In the 1800s aluminium was fiendishly hard to purify — Napoleon III reserved aluminium cutlery for his most honoured guests. Cheap electricity-based smelting later made it dirt-common.",
-    "source_note": "19th-century aluminium value history; Hall–Héroult process.",
+    "prompt": "Aluminium was once more precious than gold — Napoleon III served his best guests with aluminium cutlery. How many years ago did electric smelting make it cheap?",
+    "unit": "years ago",
+    "answer": 140,
+    "accept_range": [
+      80,
+      210
+    ],
+    "reasoning": "About 140 years — the Hall-Héroult process arrived in 1886. Aluminium is one of the commonest elements in the crust but clings to oxygen ferociously, so it stayed rare until cheap electricity could rip it loose. The price fell by a factor of hundreds in a decade.",
+    "source_note": "Hall-Héroult process, 1886; 19th-century aluminium price history.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -803,35 +652,18 @@
   },
   {
     "id": "gk-science-041",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "Which of these is a renewable energy source?",
-    "options": [
-      "Coal",
-      "Natural gas",
-      "Crude oil",
-      "Solar"
+    "prompt": "Renewables have been scaling fast worldwide. As of 2023, roughly what percentage of the world's electricity came from renewable sources, including hydro?",
+    "unit": "%",
+    "answer": 30,
+    "accept_range": [
+      17,
+      45
     ],
-    "answer_index": 3,
-    "reasoning": "Solar — the Sun keeps shining whether we harvest it or not. The other three are fossil fuels, finite deposits laid down over hundreds of millions of years.",
-    "source_note": "Renewable vs fossil energy sources.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "energy-power"
-    ]
-  },
-  {
-    "id": "gk-science-042",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: energy can never be created or destroyed, only converted from one form to another.",
-    "answer_bool": true,
-    "reasoning": "True — the law of conservation of energy, one of physics' bedrock rules. A falling ball trades height for speed for heat, but the total energy in the system stays fixed.",
-    "source_note": "First law of thermodynamics.",
+    "reasoning": "About 30%, with hydropower still the single biggest slice and solar growing fastest. Note the scope: this is electricity, not all energy — counting transport and heating, the renewable share drops to the low teens.",
+    "source_note": "IEA / Ember Global Electricity Review 2023 (~30% renewable electricity).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -925,57 +757,18 @@
   },
   {
     "id": "gk-science-047",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "When electricity flows through a copper wire, which particle is actually moving?",
-    "options": [
-      "Electrons",
-      "Protons",
-      "Neutrons",
-      "Photons"
+    "prompt": "Flip a switch and the light comes on instantly — but the electrons themselves crawl. Roughly how many millimetres per second does an electron drift along a household wire?",
+    "unit": "mm/s",
+    "answer": 0.1,
+    "accept_range": [
+      0.02,
+      1
     ],
-    "answer_index": 0,
-    "reasoning": "Electrons — the tiny negative particles drifting through the metal. Oddly, they move slower than a snail; it's the electrical 'push' that races down the wire near light speed.",
-    "source_note": "Electric current = flow of electrons in a conductor.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "electricity-magnetism"
-    ]
-  },
-  {
-    "id": "gk-science-048",
-    "type": "binary",
-    "category": "science",
-    "tier": 2,
-    "prompt": "True or false: a bird can perch safely on a high-voltage power line because it doesn't complete a circuit to the ground.",
-    "answer_bool": true,
-    "reasoning": "True. Electricity needs a path to somewhere at lower voltage. Both the bird's feet touch the same wire at the same voltage, so nothing flows through it. Touch a second wire and it's a very different story.",
-    "source_note": "Electrical circuits and potential difference.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "electricity-magnetism"
-    ]
-  },
-  {
-    "id": "gk-science-049",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 2,
-    "prompt": "Who discovered electromagnetic induction — the principle that lets us generate electricity by moving a magnet?",
-    "options": [
-      "Thomas Edison",
-      "Michael Faraday",
-      "Alessandro Volta",
-      "Nikola Tesla"
-    ],
-    "answer_index": 1,
-    "reasoning": "Michael Faraday, in 1831. A self-taught bookbinder's apprentice, he uncovered the effect behind every power station generator on Earth.",
-    "source_note": "Faraday's law of induction, 1831.",
+    "reasoning": "Around a tenth of a millimetre a second — slower than an ant. The light is instant because the electric field propagates near light speed, nudging electrons already sitting all along the wire. Nothing has to travel from the switch to the bulb.",
+    "source_note": "Electron drift velocity in copper for typical household currents (~0.1 mm/s).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1026,36 +819,19 @@
     ]
   },
   {
-    "id": "gk-science-052",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "In a web address, what do the letters 'www' stand for?",
-    "options": [
-      "Wide World Web",
-      "Web World Wide",
-      "World Wide Web",
-      "World Web Wide"
-    ],
-    "answer_index": 2,
-    "reasoning": "World Wide Web — Tim Berners-Lee's name for the interlinked pages he invented in 1989. Ironically 'www' has three syllables per letter, making it longer to say than the phrase it shortens.",
-    "source_note": "WWW = World Wide Web.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "computing-internet"
-    ]
-  },
-  {
     "id": "gk-science-053",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: the world's first computer programmer is widely regarded to have been a woman.",
-    "answer_bool": true,
-    "reasoning": "True — Ada Lovelace, in the 1840s. She wrote an algorithm for a mechanical computer that was never even built, a full century before electronic computers existed.",
-    "source_note": "Ada Lovelace and Babbage's Analytical Engine.",
+    "prompt": "Ada Lovelace wrote the first computer algorithm — for a mechanical engine that was never built. How many years passed before a working electronic computer finally ran one?",
+    "unit": "years",
+    "answer": 100,
+    "accept_range": [
+      65,
+      135
+    ],
+    "reasoning": "About a century: she published in 1843, and the first general-purpose electronic computers ran in the mid-1940s. She also saw further than her contemporaries, predicting machines could compose music — not merely crunch numbers.",
+    "source_note": "Lovelace's notes on Babbage's Analytical Engine, 1843; ENIAC, 1945.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1085,36 +861,19 @@
     ]
   },
   {
-    "id": "gk-science-055",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 2,
-    "prompt": "Which of these is NOT a programming language?",
-    "options": [
-      "Python",
-      "Ruby",
-      "Swift",
-      "Django"
-    ],
-    "answer_index": 3,
-    "reasoning": "Django — it's a web framework built with Python, not a language itself. Python, Ruby and Swift are all genuine programming languages.",
-    "source_note": "Django is a Python web framework.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "computing-internet"
-    ]
-  },
-  {
     "id": "gk-science-056",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "True or false: 'Wi-Fi' is short for 'Wireless Fidelity'.",
-    "answer_bool": false,
-    "reasoning": "False. Wi-Fi is just a catchy brand name a marketing firm coined — it stands for nothing at all. The 'Wireless Fidelity' story was invented afterward to sound official.",
-    "source_note": "Wi-Fi Alliance branding history.",
+    "prompt": "'Wi-Fi' is a made-up brand name that stands for nothing at all — but the radio band behind it is very real. What frequency, in gigahertz, does classic Wi-Fi broadcast on?",
+    "unit": "GHz",
+    "answer": 2.4,
+    "accept_range": [
+      1.2,
+      4.5
+    ],
+    "reasoning": "2.4 GHz — the same crowded band your microwave, baby monitor and Bluetooth headphones use, which is exactly why walls and appliances wreck your signal. The 'Wireless Fidelity' backronym was invented after the fact to make the name sound official.",
+    "source_note": "Wi-Fi 2.4 GHz ISM band; Wi-Fi Alliance branding history.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1165,44 +924,6 @@
     ]
   },
   {
-    "id": "gk-science-059",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "The 'HTTP' at the start of a web address is a protocol mainly for doing what?",
-    "options": [
-      "Transferring web pages",
-      "Encrypting passwords",
-      "Storing files",
-      "Sending email"
-    ],
-    "answer_index": 0,
-    "reasoning": "Transferring web pages — it stands for HyperText Transfer Protocol. The 'S' in HTTPS adds a layer of encryption on top so nobody can snoop on what's sent.",
-    "source_note": "HTTP = HyperText Transfer Protocol.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "computing-internet"
-    ]
-  },
-  {
-    "id": "gk-science-060",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: a computer 'bug' got its name from a real insect found inside an early machine.",
-    "answer_bool": true,
-    "reasoning": "True. In 1947 engineers found a moth stuck in the Harvard Mark II and taped it into the logbook as the 'first actual bug'. The term for glitches stuck ever since.",
-    "source_note": "Grace Hopper's moth, Harvard Mark II, 1947.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "computing-internet"
-    ]
-  },
-  {
     "id": "gk-science-061",
     "type": "fermi",
     "category": "science",
@@ -1224,36 +945,19 @@
     ]
   },
   {
-    "id": "gk-science-062",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "Who received the 1876 patent widely credited with inventing the telephone?",
-    "options": [
-      "Thomas Edison",
-      "Alexander Graham Bell",
-      "Samuel Morse",
-      "Guglielmo Marconi"
-    ],
-    "answer_index": 1,
-    "reasoning": "Alexander Graham Bell — though a rival, Elisha Gray, filed a similar claim the very same day. The race to the patent office decided who history remembers.",
-    "source_note": "Bell's telephone patent, 1876.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "famous-inventions"
-    ]
-  },
-  {
     "id": "gk-science-063",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: paper, printing, gunpowder and the compass — the 'Four Great Inventions' — all originated in ancient China.",
-    "answer_bool": true,
-    "reasoning": "True. All four emerged in China centuries before reaching Europe, and each reshaped the world — printing spread knowledge, the compass opened the oceans, gunpowder ended the age of castles.",
-    "source_note": "China's Four Great Inventions.",
+    "prompt": "Movable-type printing was in use in China long before Gutenberg built his press in Europe. By how many years did China get there first?",
+    "unit": "years",
+    "answer": 400,
+    "accept_range": [
+      200,
+      700
+    ],
+    "reasoning": "About 400 — Bi Sheng was setting ceramic type around 1040, Gutenberg around 1440. Chinese script needs thousands of characters, so movable type never displaced woodblock printing there the way it did in alphabet-using Europe.",
+    "source_note": "Bi Sheng's movable type, c. 1040; Gutenberg's press, c. 1440.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1263,19 +967,18 @@
   },
   {
     "id": "gk-science-064",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "The phonograph, an early motion-picture camera and a practical light bulb are all credited to which prolific inventor?",
-    "options": [
-      "Nikola Tesla",
-      "Alexander Graham Bell",
-      "Thomas Edison",
-      "James Watt"
+    "prompt": "Thomas Edison ran what was effectively the first industrial research lab, and patented relentlessly. How many US patents did he hold?",
+    "unit": "patents",
+    "answer": 1093,
+    "accept_range": [
+      450,
+      2200
     ],
-    "answer_index": 2,
-    "reasoning": "Thomas Edison, who held over 1,000 patents. He didn't invent the light bulb from scratch so much as engineer the first version practical enough to sell.",
-    "source_note": "Edison's inventions and patents.",
+    "reasoning": "1,093 — a record that stood for decades. His real invention was the invention factory at Menlo Park: teams of engineers grinding through thousands of filament materials so one of them would work. He bought or improved as often as he originated.",
+    "source_note": "US Patent Office records: Edison held 1,093 US patents.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1306,40 +1009,23 @@
   },
   {
     "id": "gk-science-066",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: the microwave oven was invented by accident when an engineer noticed a snack melting in his pocket.",
-    "answer_bool": true,
-    "reasoning": "True. In 1945 Percy Spencer, working on radar, found a chocolate bar had melted near a magnetron. He tried popcorn next — it popped — and the microwave oven was born.",
-    "source_note": "Percy Spencer and the accidental microwave, 1945.",
+    "prompt": "The microwave oven was discovered by accident when a radar engineer's chocolate bar melted in his pocket. The first commercial model, the 1947 Radarange, was a beast — how much did it weigh, in kg?",
+    "unit": "kg",
+    "answer": 340,
+    "accept_range": [
+      120,
+      800
+    ],
+    "reasoning": "About 340 kg and nearly 1.8 m tall — water-cooled, and priced like a car. Percy Spencer's next test after the chocolate was popcorn; it popped, and then an egg exploded in a colleague's face. Kitchen-sized models took another twenty years.",
+    "source_note": "Raytheon Radarange, 1947 (~340 kg); Percy Spencer's accidental discovery, 1945.",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "famous-inventions"
-    ]
-  },
-  {
-    "id": "gk-science-067",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "The SI unit of force is named after which scientist?",
-    "options": [
-      "James Joule",
-      "James Watt",
-      "Blaise Pascal",
-      "Isaac Newton"
-    ],
-    "answer_index": 3,
-    "reasoning": "Isaac Newton — one newton is roughly the downward force of a small apple in your hand, a fitting nod to the fruit of his gravity legend.",
-    "source_note": "SI unit of force: the newton (N).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "units-measurement"
     ]
   },
   {
@@ -1356,28 +1042,6 @@
     ],
     "reasoning": "100 — the metric system runs entirely on tens and hundreds, which is exactly why it's so easy to convert compared with feet, yards and miles.",
     "source_note": "1 metre = 100 centimetres.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "units-measurement"
-    ]
-  },
-  {
-    "id": "gk-science-069",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "The unit 'hertz' measures what?",
-    "options": [
-      "Frequency",
-      "Force",
-      "Voltage",
-      "Temperature"
-    ],
-    "answer_index": 0,
-    "reasoning": "Frequency — cycles per second. A 100 Hz sound vibrates 100 times a second; a phone's screen at 120 Hz refreshes 120 times a second.",
-    "source_note": "Hertz (Hz) = cycles per second.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1450,57 +1114,18 @@
   },
   {
     "id": "gk-science-073",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "Who developed the theory of relativity and the equation E = mc²?",
-    "options": [
-      "Isaac Newton",
-      "Albert Einstein",
-      "Niels Bohr",
-      "Max Planck"
+    "prompt": "E = mc² says a sliver of mass holds a colossal amount of energy. Converted entirely to energy, one gram of matter would release the equivalent of roughly how many tonnes of TNT?",
+    "unit": "tonnes of TNT",
+    "answer": 21000,
+    "accept_range": [
+      6000,
+      70000
     ],
-    "answer_index": 1,
-    "reasoning": "Albert Einstein, in 1905 and 1915. E = mc² revealed that a tiny bit of mass holds a colossal amount of energy — the principle behind both the Sun and nuclear power.",
-    "source_note": "Einstein's relativity, 1905/1915.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "scientists-experiments"
-    ]
-  },
-  {
-    "id": "gk-science-074",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: the story that Isaac Newton was inspired to think about gravity by a falling apple is at least partly rooted in his own accounts.",
-    "answer_bool": true,
-    "reasoning": "True. Newton himself told the apple story late in life — though the popular version of it bonking him on the head was embellished later. There's even a descendant of the tree at his old home.",
-    "source_note": "Newton's apple anecdote, recorded by contemporaries.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "scientists-experiments"
-    ]
-  },
-  {
-    "id": "gk-science-075",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 2,
-    "prompt": "Whose three laws describe the elliptical orbits of the planets around the Sun?",
-    "options": [
-      "Galileo Galilei",
-      "Nicolaus Copernicus",
-      "Johannes Kepler",
-      "Tycho Brahe"
-    ],
-    "answer_index": 2,
-    "reasoning": "Johannes Kepler. He cracked the orbits by poring over decades of painstaking naked-eye observations left by Tycho Brahe — the data his laws were built on.",
-    "source_note": "Kepler's laws of planetary motion, 1609–1619.",
+    "reasoning": "About 21,000 tonnes — bigger than the Hiroshima bomb, from a paperclip's worth of matter. Multiply by c² (9×10^16) and even a gram becomes 9×10^13 joules. Real bombs convert well under 1% of their mass, which is why they need kilograms of fuel.",
+    "source_note": "E = mc²: 1 g → 9×10^13 J ÷ 4.184×10^9 J per tonne TNT ≈ 21.5 kt.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1510,35 +1135,18 @@
   },
   {
     "id": "gk-science-076",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "Marie Curie is the only person ever to win Nobel Prizes in which two different sciences?",
-    "options": [
-      "Chemistry and Medicine",
-      "Physics and Medicine",
-      "Chemistry and Biology",
-      "Physics and Chemistry"
+    "prompt": "Marie Curie's notebooks are still so radioactive they're kept in lead-lined boxes and handled with protective gear. What is the half-life of the radium she worked with, in years?",
+    "unit": "years",
+    "answer": 1600,
+    "accept_range": [
+      600,
+      4000
     ],
-    "answer_index": 3,
-    "reasoning": "Physics and Chemistry. Her research on radioactivity — a word she coined — eventually cost her life, as the dangers of radiation weren't yet understood.",
-    "source_note": "Marie Curie, Nobel Prizes 1903 (Physics) and 1911 (Chemistry).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "scientists-experiments"
-    ]
-  },
-  {
-    "id": "gk-science-077",
-    "type": "binary",
-    "category": "science",
-    "tier": 2,
-    "prompt": "True or false: Charles Darwin coined the famous phrase 'survival of the fittest'.",
-    "answer_bool": false,
-    "reasoning": "False. Philosopher Herbert Spencer coined it; Darwin only adopted it later. Darwin's own term was 'natural selection', and 'fittest' meant best-suited to the environment, not strongest.",
-    "source_note": "'Survival of the fittest' coined by Herbert Spencer, 1864.",
+    "reasoning": "About 1,600 years for radium-226 — so those notebooks stay dangerous for millennia. She coined the word 'radioactivity', won Nobels in two different sciences (still unmatched), and carried test tubes of the stuff in her pockets, glowing faintly blue.",
+    "source_note": "Radium-226 half-life = 1,600 years; Curie Nobel Prizes 1903 and 1911.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1568,36 +1176,19 @@
     ]
   },
   {
-    "id": "gk-science-079",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 2,
-    "prompt": "Which physicist is famous for a thought experiment about a cat that is both alive and dead at the same time?",
-    "options": [
-      "Erwin Schrödinger",
-      "Werner Heisenberg",
-      "Niels Bohr",
-      "Richard Feynman"
-    ],
-    "answer_index": 0,
-    "reasoning": "Erwin Schrödinger — and he meant it as a critique, to show how absurd quantum theory sounded when scaled up to a cat. The paradox became more famous than his point.",
-    "source_note": "Schrödinger's cat thought experiment, 1935.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "scientists-experiments"
-    ]
-  },
-  {
     "id": "gk-science-080",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "True or false: Galileo was put under house arrest for supporting the idea that the Earth orbits the Sun.",
-    "answer_bool": true,
-    "reasoning": "True. The Church convicted him of heresy in 1633 and confined him for life. He was formally pardoned only in 1992 — nearly 360 years later.",
-    "source_note": "Galileo's trial by the Roman Inquisition, 1633.",
+    "prompt": "Galileo was convicted of heresy for saying the Earth orbits the Sun, and the Church only formally admitted it had erred much later. How many years did that take?",
+    "unit": "years",
+    "answer": 359,
+    "accept_range": [
+      220,
+      480
+    ],
+    "reasoning": "359 years: convicted in 1633, cleared by the Vatican in 1992. He spent his last nine years under house arrest, going blind, and still wrote his best book on motion during it.",
+    "source_note": "Galileo's trial by the Roman Inquisition (1633); Vatican rehabilitation (1992).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1648,36 +1239,19 @@
     ]
   },
   {
-    "id": "gk-science-083",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: the Great Wall of China is visible to the naked eye from the Moon.",
-    "answer_bool": false,
-    "reasoning": "False — a stubborn myth. The Wall is long but only a few metres wide, invisible from the Moon and barely visible even from low Earth orbit. Astronauts have confirmed you can't spot it.",
-    "source_note": "Debunked by astronauts; NASA.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "engineering-structures"
-    ]
-  },
-  {
     "id": "gk-science-084",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "What is the most widely used man-made building material on Earth by volume?",
-    "options": [
-      "Steel",
-      "Concrete",
-      "Wood",
-      "Brick"
+    "prompt": "Concrete is the most-used human-made material on Earth — second only to water among substances we consume. Roughly how many tonnes of it are poured per person on the planet each year?",
+    "unit": "tonnes per person",
+    "answer": 4,
+    "accept_range": [
+      1,
+      10
     ],
-    "answer_index": 1,
-    "reasoning": "Concrete — humanity pours so much of it that it's the second most-consumed substance on the planet after water. Its manufacture is also a major source of CO2.",
-    "source_note": "Concrete is the most used man-made material.",
+    "reasoning": "About 4 tonnes each, every year — some 30 billion tonnes worldwide. China poured more of it in three recent years than the USA did in the entire 20th century. Making the cement releases CO2 twice over: from the fuel, and from the limestone itself.",
+    "source_note": "Global concrete production ~30 billion tonnes/yr (GCCA / Chatham House) ÷ world population.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1708,19 +1282,18 @@
   },
   {
     "id": "gk-science-086",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "science",
     "tier": 1,
-    "prompt": "The Great Pyramids of Giza were built primarily to serve as what?",
-    "options": [
-      "Astronomical observatories",
-      "Grain stores",
-      "Tombs for pharaohs",
-      "Temples for daily worship"
+    "prompt": "The Great Pyramid of Giza held the record as the tallest structure on Earth for an absurdly long time. How many years did it keep the title?",
+    "unit": "years",
+    "answer": 3800,
+    "accept_range": [
+      2000,
+      5500
     ],
-    "answer_index": 2,
-    "reasoning": "Tombs for pharaohs. The Great Pyramid held its record as the tallest structure on Earth for nearly 3,800 years — no building beat it until the medieval cathedrals.",
-    "source_note": "Purpose of the Giza pyramids; Egyptology.",
+    "reasoning": "About 3,800 years — until a medieval European cathedral spire finally beat it around 1311. Nothing humans built for nearly four millennia went higher than something finished with copper tools and ramps.",
+    "source_note": "Great Pyramid (c. 2560 BCE, ~146 m) vs Lincoln Cathedral spire (c. 1311).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1742,22 +1315,6 @@
     ],
     "reasoning": "About 3.14 — the number pi. It's the same for every circle in the universe, from a coin to a planet's orbit, and its digits run on forever without repeating.",
     "source_note": "π ≈ 3.14159; circumference = π × diameter.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "math-curiosities"
-    ]
-  },
-  {
-    "id": "gk-science-088",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: there are more ways to shuffle a deck of 52 cards than there are atoms making up the entire Earth.",
-    "answer_bool": true,
-    "reasoning": "True, and it isn't close. The shuffles number about 8 followed by 67 zeros, while the Earth holds only about 10^50 atoms. Any well-shuffled deck has almost certainly never existed before in history.",
-    "source_note": "52! ≈ 8×10^67; atoms in Earth ≈ 1.3×10^50.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1788,13 +1345,18 @@
   },
   {
     "id": "gk-science-090",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "True or false: the number zero was used as a number by the ancient Greeks and Romans.",
-    "answer_bool": false,
-    "reasoning": "False. Neither had a real number zero — try doing arithmetic with Roman numerals. The concept of zero as a number came from India and reached Europe via the Arab world centuries later.",
-    "source_note": "History of zero; Indian mathematics.",
+    "prompt": "Neither the Greeks nor the Romans had a number zero — try arithmetic with Roman numerals. How many years ago was zero first set down as a number in its own right, in India?",
+    "unit": "years ago",
+    "answer": 1400,
+    "accept_range": [
+      800,
+      2400
+    ],
+    "reasoning": "About 1,400 years: Brahmagupta wrote the rules for calculating with zero in 628 CE (and an older manuscript may push the symbol earlier still). It reached Europe via the Arab world centuries later, and merchants resisted it — some cities banned the new numerals as too easy to forge.",
+    "source_note": "Brahmagupta's Brahmasphutasiddhanta, 628 CE; history of zero.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1824,36 +1386,19 @@
     ]
   },
   {
-    "id": "gk-science-092",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 1,
-    "prompt": "A whole number greater than 1 that can be divided evenly only by 1 and itself is called what?",
-    "options": [
-      "An even number",
-      "A perfect number",
-      "A square number",
-      "A prime number"
-    ],
-    "answer_index": 3,
-    "reasoning": "A prime number — 2, 3, 5, 7, 11 and so on. There are infinitely many, and they're the 'atoms' of arithmetic: every other number is a product of primes.",
-    "source_note": "Definition of a prime number.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "math-curiosities"
-    ]
-  },
-  {
     "id": "gk-science-093",
-    "type": "binary",
+    "type": "fermi",
     "category": "science",
     "tier": 2,
-    "prompt": "True or false: if you place 1 grain of rice on a chessboard's first square and keep doubling on each of the 64 squares, the total exceeds the entire world's yearly rice harvest.",
-    "answer_bool": true,
-    "reasoning": "True, spectacularly. The last square alone needs more rice than exists — the grand total is about 18 quintillion grains, dwarfing a whole year's global crop. Doubling explodes faster than intuition allows.",
-    "source_note": "Wheat/rice and chessboard problem; 2^64−1 grains.",
+    "prompt": "Put one grain of rice on a chessboard's first square and double it on each of the 64 squares. The final pile is worth roughly how many years of the entire world's rice harvest?",
+    "unit": "years",
+    "answer": 900,
+    "accept_range": [
+      250,
+      3500
+    ],
+    "reasoning": "Around 900 years' worth — about 460 billion tonnes against a global harvest near 520 million tonnes a year. Doubling stays boring for thirty squares and then detonates: the second half of the board holds essentially all of it. Almost everyone anchors far too low.",
+    "source_note": "2^64−1 ≈ 1.8×10^19 grains × ~25 mg; FAO world rice production ~520 Mt/yr.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1883,22 +1428,6 @@
     ]
   },
   {
-    "id": "gk-science-095",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: on Venus, a single day lasts longer than a whole year.",
-    "answer_bool": true,
-    "reasoning": "True. Venus spins so sluggishly that one rotation takes 243 Earth days, while it orbits the Sun in just 225. It also spins backwards, so on Venus the Sun rises in the west.",
-    "source_note": "Venus rotation period (243 days) > orbital period (225 days).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "forces-motion"
-    ]
-  },
-  {
     "id": "gk-science-096",
     "type": "fermi",
     "category": "science",
@@ -1920,28 +1449,6 @@
     ]
   },
   {
-    "id": "gk-science-097",
-    "type": "multiple_choice",
-    "category": "science",
-    "tier": 2,
-    "prompt": "Which is the hottest planet in the Solar System?",
-    "options": [
-      "Venus",
-      "Mercury",
-      "Mars",
-      "Jupiter"
-    ],
-    "answer_index": 0,
-    "reasoning": "Venus, not Mercury — even though Mercury sits closer to the Sun. Venus's thick carbon-dioxide atmosphere traps heat so effectively that its surface bakes at around 465°C.",
-    "source_note": "Venus surface ≈ 465°C, hotter than Mercury.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "temperature-states"
-    ]
-  },
-  {
     "id": "gk-science-098",
     "type": "fermi",
     "category": "science",
@@ -1960,22 +1467,6 @@
     "status": "draft",
     "tags": [
       "chemical-reactions"
-    ]
-  },
-  {
-    "id": "gk-science-099",
-    "type": "binary",
-    "category": "science",
-    "tier": 1,
-    "prompt": "True or false: bees can see ultraviolet light that is completely invisible to human eyes.",
-    "answer_bool": true,
-    "reasoning": "True. Many flowers have UV patterns — hidden 'landing strips' guiding bees to nectar — that we simply cannot see. The bee's world is painted in colours we have no names for.",
-    "source_note": "Bee vision includes ultraviolet; entomology.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "light-optics"
     ]
   },
   {

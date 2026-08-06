@@ -1,0 +1,455 @@
+[
+  {
+    "id": "gk-society-003",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "As of 2023, which country has the largest economy measured by nominal GDP?",
+    "options": [
+      "China",
+      "United States",
+      "Japan",
+      "Germany"
+    ],
+    "answer_index": 1,
+    "reasoning": "At around $27 trillion the US is still #1 by market exchange rates. Measured by purchasing power, though, China already edged ahead years ago — the answer flips depending on how you count.",
+    "source_note": "IMF World Economic Outlook / World Bank",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "economy",
+      "gdp"
+    ],
+    "retired_reason": "Which-country categorical; US size derivable from fermi gk-society-045 x 059."
+  },
+  {
+    "id": "gk-society-011",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which country consumes the most energy in total?",
+    "options": [
+      "China",
+      "United States",
+      "India",
+      "Russia"
+    ],
+    "answer_index": 0,
+    "reasoning": "China overtook the US around 2009 and now uses roughly a quarter of the world's energy. Per person, though, the average American still burns far more than the average Chinese citizen.",
+    "source_note": "IEA / Energy Institute Statistical Review",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy"
+    ],
+    "retired_reason": "China share-of-world template already covered (steel 046, manufacturing 004); avoiding clones."
+  },
+  {
+    "id": "gk-society-012",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which country exports more goods, by value, than any other?",
+    "options": [
+      "United States",
+      "China",
+      "Germany",
+      "Japan"
+    ],
+    "answer_index": 1,
+    "reasoning": "China exports over $3 trillion of goods a year, the world's factory floor. Germany long held the 'export champion' title before China overtook it in 2009.",
+    "source_note": "WTO World Trade Statistics",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade"
+    ],
+    "retired_reason": "Another China-superlative; world trade total already fermi gk-society-068."
+  },
+  {
+    "id": "gk-society-016",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which of these European countries does NOT use the euro?",
+    "options": [
+      "Switzerland",
+      "Germany",
+      "France",
+      "Spain"
+    ],
+    "answer_index": 0,
+    "reasoning": "Switzerland keeps its own franc and isn't even in the EU. It sits surrounded by euro users but has repeatedly voted to stay outside.",
+    "source_note": "European Central Bank; Swiss National Bank",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "currencies"
+    ],
+    "retired_reason": "Which-country-not-euro categorical; euro count already fermi gk-society-072."
+  },
+  {
+    "id": "gk-society-027",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which country has the most internet users in absolute terms?",
+    "options": [
+      "India",
+      "China",
+      "United States",
+      "Indonesia"
+    ],
+    "answer_index": 1,
+    "reasoning": "China, with over a billion users — more than the US and Indonesia combined. Sheer population makes it #1 even though its share online trails richer nations.",
+    "source_note": "ITU / DataReportal Digital 2024",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "internet"
+    ],
+    "retired_reason": "China internet-user count is flat (population-driven); no surprise once converted."
+  },
+  {
+    "id": "gk-society-031",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 2,
+    "prompt": "Which continent now has the largest total economy (combined GDP)?",
+    "options": [
+      "North America",
+      "Europe",
+      "Africa",
+      "Asia"
+    ],
+    "answer_index": 3,
+    "reasoning": "Asia — powered by China, Japan and India, it overtook the Americas and Europe. The economic centre of gravity has swung sharply east over one generation.",
+    "source_note": "IMF World Economic Outlook (regional aggregates)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "economy"
+    ],
+    "retired_reason": "Continent GDP share ambiguous (PPP vs nominal changes the story); no clean number."
+  },
+  {
+    "id": "gk-society-035",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which language has the most speakers in total (native plus second-language)?",
+    "options": [
+      "English",
+      "Mandarin Chinese",
+      "Spanish",
+      "Hindi"
+    ],
+    "answer_index": 0,
+    "reasoning": "English — about 1.5 billion total speakers. Mandarin has more native speakers, but English wins overall because so many learn it as a second language worldwide.",
+    "source_note": "Ethnologue (SIL International)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "languages"
+    ],
+    "retired_reason": "Total-English-speakers fact already covered by fermi gk-society-021 (20% of world)."
+  },
+  {
+    "id": "gk-society-044",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 2,
+    "prompt": "Which country was the first in the world to make Bitcoin legal tender?",
+    "options": [
+      "Venezuela",
+      "El Salvador",
+      "Panama",
+      "Nigeria"
+    ],
+    "answer_index": 1,
+    "reasoning": "El Salvador, in 2021 — a genuine world first. The rollout was rocky, but it turned a small Central American nation into an unlikely global crypto experiment.",
+    "source_note": "Government of El Salvador; contemporary reporting",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "currencies"
+    ],
+    "retired_reason": "First-country categorical + naked recency; no interesting numeric core."
+  },
+  {
+    "id": "gk-society-049",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which language has the most native (first-language) speakers?",
+    "options": [
+      "Spanish",
+      "English",
+      "Mandarin Chinese",
+      "Hindi"
+    ],
+    "answer_index": 2,
+    "reasoning": "Mandarin Chinese, with roughly 940 million native speakers. Spanish comes second — and, surprisingly, has more native speakers than English does.",
+    "source_note": "Ethnologue (SIL International)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "languages"
+    ],
+    "retired_reason": "Native-speaker-count template given to gk-society-077 (Spanish, the more surprising fact)."
+  },
+  {
+    "id": "gk-society-064",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: more people migrate within their own country than move across international borders.",
+    "answer_bool": true,
+    "reasoning": "True, by a wide margin. Hundreds of millions have moved from countryside to city inside their own nation — internal migration dwarfs the flow across borders that dominates the headlines.",
+    "source_note": "UNDP / IOM migration reports",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "migration"
+    ],
+    "retired_reason": "Internal-migrant count has no crisp defensible figure; international already fermi gk-society-008."
+  },
+  {
+    "id": "gk-society-071",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which continent is home to the most people?",
+    "options": [
+      "Asia",
+      "Africa",
+      "Europe",
+      "South America"
+    ],
+    "answer_index": 0,
+    "reasoning": "Asia, with about 60% of humanity — roughly 4.8 billion people. China and India alone account for more than a third of everyone alive.",
+    "source_note": "UN World Population Prospects 2024",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "population"
+    ],
+    "retired_reason": "Asia population share converted via gk-society-084 instead; duplicate core."
+  },
+  {
+    "id": "gk-society-075",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 2,
+    "prompt": "Which country has the longest railway network in the world?",
+    "options": [
+      "China",
+      "United States",
+      "Russia",
+      "India"
+    ],
+    "answer_index": 1,
+    "reasoning": "The United States, with roughly 250,000 km of track — but almost all of it is freight. Americans ship goods by rail while most passengers drive or fly; other nations do the reverse.",
+    "source_note": "CIA World Factbook; UIC railway statistics",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "transport",
+      "rail"
+    ],
+    "retired_reason": "Km-of-rail-network template given to gk-society-096 (China HSR, the better story)."
+  },
+  {
+    "id": "gk-society-076",
+    "type": "multiple_choice",
+    "category": "society",
+    "tier": 1,
+    "prompt": "Which city has the largest metropolitan population in the world?",
+    "options": [
+      "Delhi",
+      "Shanghai",
+      "Tokyo",
+      "São Paulo"
+    ],
+    "answer_index": 2,
+    "reasoning": "Tokyo, at around 37 million. Remarkably, it manages this scale with famously clean, punctual transport — a reminder that huge doesn't have to mean chaotic.",
+    "source_note": "UN World Urbanization Prospects",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cities"
+    ],
+    "retired_reason": "Duplicate of fermi gk-society-006 (Tokyo 37M)."
+  },
+  {
+    "id": "gk-society-079",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: the service sector employs more of the world's workers than either farming or manufacturing.",
+    "answer_bool": true,
+    "reasoning": "True. Around half of all workers are now in services — shops, transport, care, offices. Agriculture, once humanity's default job, has slipped into second place.",
+    "source_note": "ILO employment by sector",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "labour",
+      "work"
+    ],
+    "retired_reason": "Sandwiched between fermi gk-society-051 (agri 26%) and 073 (services 65% GDP); adds little."
+  },
+  {
+    "id": "gk-society-080",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: worldwide, people drink more tea than coffee.",
+    "answer_bool": true,
+    "reasoning": "True. Tea is the most consumed drink on Earth after plain water — powered by enormous demand across Asia, the Middle East and the UK. Coffee, despite its buzz, comes second.",
+    "source_note": "FAO beverage consumption data",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food"
+    ],
+    "retired_reason": "Tea-vs-coffee volumes poorly sourced; coffee cups already fermi gk-society-066."
+  },
+  {
+    "id": "gk-society-083",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: there are more active mobile phone connections in the world than there are people.",
+    "answer_bool": true,
+    "reasoning": "True — around 8–9 billion connections versus 8 billion people. Many of us carry two SIMs, or have phones for work and home, pushing connections past the human headcount.",
+    "source_note": "GSMA Intelligence",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "communication",
+      "internet"
+    ],
+    "retired_reason": "Connections-vs-users ambiguity next to fermi gk-society-055 (5.6B users) invites disputes."
+  },
+  {
+    "id": "gk-society-086",
+    "type": "binary",
+    "category": "society",
+    "tier": 2,
+    "prompt": "True or false: measured by purchasing power (PPP), China's economy is already larger than the United States'.",
+    "answer_bool": true,
+    "reasoning": "True — China overtook the US on a PPP basis around 2016. Because things are cheaper there, each yuan stretches further, so adjusted output already exceeds America's.",
+    "source_note": "IMF World Economic Outlook (PPP GDP)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "economy",
+      "gdp"
+    ],
+    "retired_reason": "PPP-vs-nominal subtlety too ambiguous for a casual numeric question."
+  },
+  {
+    "id": "gk-society-090",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: roughly half of the world's languages are at risk of dying out.",
+    "answer_bool": true,
+    "reasoning": "True. Around half of the world's ~7,000 languages could vanish this century as younger generations switch to dominant tongues. A language is thought to disappear roughly every two weeks.",
+    "source_note": "UNESCO Atlas of the World's Languages in Danger",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "languages"
+    ],
+    "retired_reason": "Language sub-theme saturated (007, 021, 063, 077); % at risk is fuzzy anyway."
+  },
+  {
+    "id": "gk-society-091",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: there are more chickens on Earth than any other bird species.",
+    "answer_bool": true,
+    "reasoning": "True, and it isn't close — around 25 billion chickens at any moment, vastly outnumbering all wild birds combined. The domestic chicken is a genuine planetary phenomenon.",
+    "source_note": "FAO livestock statistics",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food"
+    ],
+    "retired_reason": "Duplicate of fermi gk-society-052 (25B chickens)."
+  },
+  {
+    "id": "gk-society-097",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: for the first time in human history, more than half of humanity now lives in towns and cities.",
+    "answer_bool": true,
+    "reasoning": "True — we crossed the 50% urban mark around 2007. For all of prior history most people were rural; we are now, and will remain, a mostly city-dwelling species.",
+    "source_note": "UN World Urbanization Prospects",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cities",
+      "urbanisation"
+    ],
+    "retired_reason": "Duplicate of fermi gk-society-020 (57% urban)."
+  },
+  {
+    "id": "gk-society-098",
+    "type": "binary",
+    "category": "society",
+    "tier": 2,
+    "prompt": "True or false: China's population has started to shrink, having peaked around 2022.",
+    "answer_bool": true,
+    "reasoning": "True. After decades of the one-child policy, China's population began falling in 2022–2023 and India took over as most populous. A shrinking, aging China is one of the century's biggest shifts.",
+    "source_note": "China National Bureau of Statistics; UN WPP 2024",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "population",
+      "demographics"
+    ],
+    "retired_reason": "The surprise (shrinking) doesn't survive conversion; annual decline figure is niche."
+  },
+  {
+    "id": "gk-society-099",
+    "type": "binary",
+    "category": "society",
+    "tier": 1,
+    "prompt": "True or false: there are more than a billion bicycles in the world.",
+    "answer_bool": true,
+    "reasoning": "True — estimates run to around a billion or more. In some countries, like the Netherlands, there are more bicycles than people. It remains humanity's most numerous vehicle.",
+    "source_note": "World Bicycle Relief; industry estimates",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "transport"
+    ],
+    "retired_reason": "Bicycle sub-theme covered by converted gk-society-074 (annual production vs cars)."
+  }
+]

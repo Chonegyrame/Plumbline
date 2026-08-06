@@ -1,0 +1,421 @@
+[
+  {
+    "id": "gk-space-051",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: Venus is the hottest planet in the solar system, even though Mercury orbits closer to the Sun.",
+    "answer_bool": true,
+    "reasoning": "True. Venus wins because of its thick carbon-dioxide atmosphere, which traps heat in a runaway greenhouse effect. Its surface sits around 465 °C — hotter than Mercury's day side despite being nearly twice as far from the Sun.",
+    "source_note": "Venus mean surface temperature 464 °C vs Mercury peak ~430 °C; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "planets"
+    ],
+    "retired_reason": "Duplicate: Venus surface temperature is already fermi gk-space-018."
+  },
+  {
+    "id": "gk-space-052",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: On Venus, a single day lasts longer than a whole year.",
+    "answer_bool": true,
+    "reasoning": "True. Venus takes about 243 Earth days to spin once but only about 225 Earth days to orbit the Sun — so its day is genuinely longer than its year. It also spins backwards compared with most planets.",
+    "source_note": "Venus rotation 243 days, orbit 225 days; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venus"
+    ],
+    "retired_reason": "Duplicate: Venus rotation period is already fermi gk-space-048."
+  },
+  {
+    "id": "gk-space-055",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: In the vacuum of space, an explosion would make no sound.",
+    "answer_bool": true,
+    "reasoning": "True. Sound needs a medium like air or water to travel through, and space is very nearly empty. No matter how violent, an explosion in space is completely silent — which is why the movies get it wrong.",
+    "source_note": "Sound requires a material medium; vacuum of space.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cosmology"
+    ],
+    "retired_reason": "Conceptual (sound needs a medium); no magnitude to estimate."
+  },
+  {
+    "id": "gk-space-056",
+    "type": "binary",
+    "category": "space",
+    "tier": 2,
+    "prompt": "True or false: The Sun is actually white, and only looks yellow from the ground because of Earth's atmosphere.",
+    "answer_bool": true,
+    "reasoning": "True. The Sun emits light across all visible colours, which combine to white — as astronauts see it in space. Our atmosphere scatters blue light away, tinting the Sun (and everything else) slightly yellow to our eyes.",
+    "source_note": "Solar spectrum peaks in visible light, integrates to white; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ],
+    "retired_reason": "Colour-perception fact; a peak-wavelength conversion would be obscure and clashes with the nm questions in science.json."
+  },
+  {
+    "id": "gk-space-057",
+    "type": "binary",
+    "category": "space",
+    "tier": 2,
+    "prompt": "True or false: Averaged over many years, Mercury is the planet that spends the most time closest to Earth — closer on average than Venus.",
+    "answer_bool": true,
+    "reasoning": "True, and it surprises almost everyone. Because Venus swings far around to the other side of the Sun, the planet that is on average nearest to Earth over time is actually Mercury. By that measure Mercury is even the closest planet to every other planet.",
+    "source_note": "2019 Physics Today analysis of average interplanetary distance.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mercury"
+    ],
+    "retired_reason": "The fun is the counterintuitive identity (Mercury, not Venus); the underlying average distances (1.04 vs 1.14 AU) are far too close to score as an estimate."
+  },
+  {
+    "id": "gk-space-064",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: The Great Wall of China is the only human-made object visible from space with the naked eye.",
+    "answer_bool": false,
+    "reasoning": "False — it's a famous myth. The Great Wall is long but very narrow, and astronauts report it's essentially impossible to pick out unaided from orbit. City lights at night and airport runways are actually easier to see.",
+    "source_note": "Debunked by astronaut observations; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ],
+    "retired_reason": "Duplicate: Great Wall visibility/length is handled by the converted gk-earth-036."
+  },
+  {
+    "id": "gk-space-066",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: The first animal to orbit the Earth was a dog.",
+    "answer_bool": true,
+    "reasoning": "True. Laika, a stray from the streets of Moscow, orbited Earth aboard the Soviet Sputnik 2 in 1957 — becoming the first living creature to circle the planet, well before any human did.",
+    "source_note": "Laika aboard Sputnik 2, 1957; USSR.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "spaceflight"
+    ],
+    "retired_reason": "Laika as first orbital animal is categorical; the year gap is trivially derivable from fermi gk-space-035 and -036."
+  },
+  {
+    "id": "gk-space-070",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: Mars looks red because its surface is essentially covered in rust.",
+    "answer_bool": true,
+    "reasoning": "True. The Martian soil is rich in iron, and that iron has oxidised — literally rusted — giving the whole planet its reddish tint. Mars is red for the same chemical reason an old iron gate turns orange.",
+    "source_note": "Iron oxide gives Mars its colour; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mars"
+    ],
+    "retired_reason": "Why-Mars-is-red is a categorical chemistry fact; iron-oxide percentages are obscure and unfair."
+  },
+  {
+    "id": "gk-space-072",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: There are more stars in the observable universe than there are grains of sand on all the beaches on Earth.",
+    "answer_bool": true,
+    "reasoning": "True, by a huge margin. Estimates put the sand grains at around 10^19 and the stars at 10^22 or more — so there are at least a thousand stars for every single grain of sand on every beach on Earth.",
+    "source_note": "Star estimate ~10^22-24 vs sand ~10^19; NASA/ESA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "galaxies"
+    ],
+    "retired_reason": "Duplicate: star counts are already covered by fermi gk-space-026 and gk-space-050."
+  },
+  {
+    "id": "gk-space-073",
+    "type": "binary",
+    "category": "space",
+    "tier": 2,
+    "prompt": "True or false: China was the first country to land a spacecraft on the far side of the Moon.",
+    "answer_bool": true,
+    "reasoning": "True. China's Chang'e 4 made the first-ever soft landing on the Moon's far side in 2019. It's technically tricky because the far side never faces Earth, so a relay satellite was needed just to communicate with the lander.",
+    "source_note": "Chang'e 4 far-side landing, January 2019; CNSA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china",
+      "spaceflight"
+    ],
+    "retired_reason": "Which-country-landed-first categorical; the only numbers available are a drifting 'years ago' or a degenerate count of two missions."
+  },
+  {
+    "id": "gk-space-074",
+    "type": "binary",
+    "category": "space",
+    "tier": 1,
+    "prompt": "True or false: The Hubble Space Telescope orbits the Earth, not the Sun.",
+    "answer_bool": true,
+    "reasoning": "True. Hubble circles the Earth at about 540 km up, which is why astronauts on Space Shuttle missions could reach it to make repairs. Its successor, the James Webb telescope, is the one that orbits far out near the Sun.",
+    "source_note": "Hubble in low Earth orbit ~540 km; NASA/ESA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "telescopes"
+    ],
+    "retired_reason": "Which-orbit categorical; a Hubble-altitude conversion would nearly duplicate the ISS altitude question gk-space-006."
+  },
+  {
+    "id": "gk-space-076",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Which is the largest planet in the solar system?",
+    "options": [
+      "Jupiter",
+      "Saturn",
+      "Neptune",
+      "Earth"
+    ],
+    "answer_index": 0,
+    "reasoning": "Jupiter — so big that all the other planets combined wouldn't equal it, and over 1,300 Earths would fit inside. Saturn is second largest, but a distant runner-up.",
+    "source_note": "Jupiter is the largest planet; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter"
+    ],
+    "retired_reason": "Which-is-largest categorical; an 'Earths inside Jupiter' conversion repeats the Earths-as-unit template of gk-space-002, -020, -037, -038."
+  },
+  {
+    "id": "gk-space-077",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Which planet orbits closest to the Sun?",
+    "options": [
+      "Venus",
+      "Mercury",
+      "Mars",
+      "Earth"
+    ],
+    "answer_index": 1,
+    "reasoning": "Mercury. Yet it isn't the hottest planet — that title goes to Venus, whose thick atmosphere traps heat far more effectively than Mercury's bare, airless surface can.",
+    "source_note": "Mercury is the innermost planet; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mercury"
+    ],
+    "retired_reason": "Order-of-the-planets recall; Mercury magnitudes already covered by fermi gk-space-016 and -017."
+  },
+  {
+    "id": "gk-space-078",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "What was the name of the first artificial satellite ever launched into orbit?",
+    "options": [
+      "Explorer 1",
+      "Vostok 1",
+      "Sputnik 1",
+      "Luna 1"
+    ],
+    "answer_index": 2,
+    "reasoning": "Sputnik 1, launched by the Soviet Union in 1957. A beeping metal sphere the size of a beach ball, it shocked the world and kicked off the Space Race. Explorer 1 was America's answer, launched months later.",
+    "source_note": "Sputnik 1, 1957; USSR.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "spaceflight"
+    ],
+    "retired_reason": "Duplicate: Sputnik 1 is already fermi gk-space-035."
+  },
+  {
+    "id": "gk-space-079",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Who became the first human to travel into space?",
+    "options": [
+      "Neil Armstrong",
+      "Alan Shepard",
+      "John Glenn",
+      "Yuri Gagarin"
+    ],
+    "answer_index": 3,
+    "reasoning": "Soviet cosmonaut Yuri Gagarin, who orbited the Earth once in 1961. Alan Shepard flew weeks later as the first American, but Gagarin got there first and became a global icon overnight.",
+    "source_note": "Gagarin, Vostok 1, April 1961; USSR.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronauts"
+    ],
+    "retired_reason": "Duplicate: Gagarin's flight is already fermi gk-space-036."
+  },
+  {
+    "id": "gk-space-081",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 2,
+    "prompt": "As of 2024, which planet has the most known moons?",
+    "options": [
+      "Jupiter",
+      "Saturn",
+      "Uranus",
+      "Neptune"
+    ],
+    "answer_index": 1,
+    "reasoning": "Saturn, with around 146 confirmed moons — it overtook Jupiter in 2023 when dozens of tiny new moonlets were confirmed. The two gas giants have been trading the record back and forth as surveys improve.",
+    "source_note": "Saturn leads moon count as of 2024; IAU/NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "saturn",
+      "moons"
+    ],
+    "retired_reason": "Duplicate: Saturn's moon count is already fermi gk-space-021."
+  },
+  {
+    "id": "gk-space-082",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Which is the closest star to our Sun?",
+    "options": [
+      "Sirius",
+      "Barnard's Star",
+      "Proxima Centauri",
+      "Alpha Centauri A"
+    ],
+    "answer_index": 2,
+    "reasoning": "Proxima Centauri, a faint red dwarf about 4.2 light-years away — part of the Alpha Centauri system. It's too dim to see with the naked eye, despite being our nearest stellar neighbour. Sirius is the brightest star in our sky but much farther off.",
+    "source_note": "Proxima Centauri, 4.24 light-years; ESA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars"
+    ],
+    "retired_reason": "Duplicate: Proxima Centauri's distance is already fermi gk-space-024."
+  },
+  {
+    "id": "gk-space-084",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Which planet is tipped so far over that it essentially spins on its side?",
+    "options": [
+      "Uranus",
+      "Saturn",
+      "Neptune",
+      "Venus"
+    ],
+    "answer_index": 0,
+    "reasoning": "Uranus, tilted about 98 degrees — likely knocked over by a giant ancient impact. It rolls around the Sun on its side, giving each pole 42 years of daylight followed by 42 years of night.",
+    "source_note": "Uranus axial tilt 97.8°; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "uranus"
+    ],
+    "retired_reason": "Duplicate of the converted gk-space-071 (Uranus axial tilt)."
+  },
+  {
+    "id": "gk-space-091",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "What type of star is our Sun?",
+    "options": [
+      "A red giant",
+      "A white dwarf",
+      "A blue supergiant",
+      "A yellow dwarf (G-type)"
+    ],
+    "answer_index": 3,
+    "reasoning": "A yellow dwarf, technically a G-type main-sequence star. It's a fairly ordinary, middle-aged star — not the biggest or brightest by a long way. Someday it will run out of fuel, balloon into a red giant, then end as a white dwarf.",
+    "source_note": "Sun is a G-type main-sequence star; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ],
+    "retired_reason": "Stellar-classification recall (G-type yellow dwarf); categorical with no magnitude."
+  },
+  {
+    "id": "gk-space-098",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Which mission first landed humans on the Moon?",
+    "options": [
+      "Apollo 13",
+      "Gemini 4",
+      "Apollo 11",
+      "Luna 2"
+    ],
+    "answer_index": 2,
+    "reasoning": "Apollo 11, in July 1969, when Neil Armstrong and Buzz Aldrin walked on the Moon. Apollo 13 famously never landed after an explosion crippled it, and Luna 2 was a Soviet probe — the first object to reach the Moon, but uncrewed.",
+    "source_note": "Apollo 11 first crewed Moon landing, 1969; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ],
+    "retired_reason": "Which-mission-landed-first categorical; Apollo magnitudes already covered by fermi gk-space-011 and -012."
+  },
+  {
+    "id": "gk-space-100",
+    "type": "multiple_choice",
+    "category": "space",
+    "tier": 2,
+    "prompt": "What will our Sun eventually become at the very end of its life?",
+    "options": [
+      "A white dwarf",
+      "A black hole",
+      "A neutron star",
+      "A supernova"
+    ],
+    "answer_index": 0,
+    "reasoning": "A white dwarf — a dim, Earth-sized ember of its former self. The Sun isn't massive enough to explode as a supernova or collapse into a neutron star or black hole; it will simply swell into a red giant, shed its outer layers, and slowly fade.",
+    "source_note": "The Sun's endpoint is a white dwarf; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars"
+    ],
+    "retired_reason": "Categorical stellar endpoint; the Sun's remaining lifetime is already fermi gk-space-030 and a white-dwarf-size conversion would be obscure."
+  }
+]

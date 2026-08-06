@@ -1,0 +1,597 @@
+[
+  {
+    "id": "gk-science-008",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: sound cannot travel through the vacuum of space.",
+    "answer_bool": true,
+    "reasoning": "True. Sound needs a medium — air, water, solids — for its vibrations to pass through. Space is nearly empty, so an explosion out there would be utterly silent.",
+    "source_note": "Sound requires a material medium; basic acoustics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ],
+    "retired_reason": "Conceptual physics fact (sound needs a medium); nothing to estimate."
+  },
+  {
+    "id": "gk-science-009",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A sonic boom is the shockwave created when an object exceeds which speed?",
+    "options": [
+      "The speed of sound",
+      "The speed of light",
+      "The speed of the wind",
+      "Earth's rotation"
+    ],
+    "answer_index": 0,
+    "reasoning": "The speed of sound. When a jet outruns its own pressure waves they pile into a single shock, heard on the ground as a thunderclap-like boom.",
+    "source_note": "Aerodynamics of supersonic flight.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sound"
+    ],
+    "retired_reason": "Definitional (sonic boom = exceeding the speed of sound), and the speed itself is already fermi gk-science-006."
+  },
+  {
+    "id": "gk-science-015",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: an object moving through empty space needs a continuous force pushing it to keep moving at constant speed.",
+    "answer_bool": false,
+    "reasoning": "False — this is the intuition Newton overturned. With no friction or air, an object keeps gliding forever with no force at all. Force changes motion; it doesn't maintain it.",
+    "source_note": "Newton's first law of motion (inertia).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ],
+    "retired_reason": "Newton's first law as a concept — no magnitude, purely conceptual."
+  },
+  {
+    "id": "gk-science-020",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Dry ice turns straight from solid to gas without ever becoming a liquid. What is this process called?",
+    "options": [
+      "Evaporation",
+      "Sublimation",
+      "Condensation",
+      "Melting"
+    ],
+    "answer_index": 1,
+    "reasoning": "Sublimation — solid straight to gas. It's why dry ice 'smokes' without leaving a puddle, and how frost can vanish on a cold dry morning.",
+    "source_note": "Phase transitions; standard chemistry.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ],
+    "retired_reason": "Vocabulary question (sublimation); a dry-ice temperature would be the third 'degrees below zero' item alongside gk-science-018 and -029."
+  },
+  {
+    "id": "gk-science-023",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "On the periodic table, which element carries the symbol 'Au'?",
+    "options": [
+      "Silver",
+      "Aluminium",
+      "Gold",
+      "Argon"
+    ],
+    "answer_index": 2,
+    "reasoning": "Gold — 'Au' comes from the Latin 'aurum', meaning 'shining dawn'. Many symbols trace back to Latin, which is why lead is Pb and iron is Fe.",
+    "source_note": "Element symbols; periodic table.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "periodic-table"
+    ],
+    "retired_reason": "Element-symbol recall; memorise-or-nothing with no magnitude."
+  },
+  {
+    "id": "gk-science-030",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Baking soda mixed with vinegar erupts into fizz because the reaction releases which gas?",
+    "options": [
+      "Carbon dioxide",
+      "Oxygen",
+      "Hydrogen",
+      "Helium"
+    ],
+    "answer_index": 0,
+    "reasoning": "Carbon dioxide — the same gas that makes bread rise and soda fizz. The 'volcano' is just CO2 gas escaping the liquid as fast as it forms.",
+    "source_note": "Acid-base reaction of sodium bicarbonate and acetic acid.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ],
+    "retired_reason": "Which-gas categorical; no interesting number in the baking-soda reaction itself."
+  },
+  {
+    "id": "gk-science-033",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Which of these everyday substances is an acid?",
+    "options": [
+      "Baking soda",
+      "Vinegar",
+      "Ammonia",
+      "Soap"
+    ],
+    "answer_index": 1,
+    "reasoning": "Vinegar — it's dilute acetic acid, which is why it tastes sharp. The other three are alkaline (basic), the opposite end of the pH scale.",
+    "source_note": "Vinegar = acetic acid; pH chemistry.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chemical-reactions"
+    ],
+    "retired_reason": "Which-is-an-acid categorical; a pH conversion would duplicate fermi gk-science-032."
+  },
+  {
+    "id": "gk-science-035",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: glass is actually a very slow-moving liquid, which is why old cathedral windows are thicker at the bottom.",
+    "answer_bool": false,
+    "reasoning": "False — a stubborn myth. Glass is an amorphous solid and does not flow at room temperature. Medieval windows are uneven simply because glass was made unevenly back then.",
+    "source_note": "Glass is a solid; the 'flowing glass' claim is debunked.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ],
+    "retired_reason": "Myth-buster shaped ('glass flows'); the payoff is the debunk, and no numeric core survives conversion."
+  },
+  {
+    "id": "gk-science-038",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which metal is the single best conductor of electricity?",
+    "options": [
+      "Copper",
+      "Gold",
+      "Silver",
+      "Iron"
+    ],
+    "answer_index": 2,
+    "reasoning": "Silver — slightly better than copper. We wire homes with copper anyway because silver is far too expensive to string through every wall.",
+    "source_note": "Electrical conductivity: silver > copper > gold.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "materials"
+    ],
+    "retired_reason": "Which-metal-conducts-best categorical; conductivity figures are unfair to estimate and price comparisons drift."
+  },
+  {
+    "id": "gk-science-042",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: energy can never be created or destroyed, only converted from one form to another.",
+    "answer_bool": true,
+    "reasoning": "True — the law of conservation of energy, one of physics' bedrock rules. A falling ball trades height for speed for heat, but the total energy in the system stays fixed.",
+    "source_note": "First law of thermodynamics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "energy-power"
+    ],
+    "retired_reason": "Conservation of energy is a principle, not a magnitude."
+  },
+  {
+    "id": "gk-science-048",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: a bird can perch safely on a high-voltage power line because it doesn't complete a circuit to the ground.",
+    "answer_bool": true,
+    "reasoning": "True. Electricity needs a path to somewhere at lower voltage. Both the bird's feet touch the same wire at the same voltage, so nothing flows through it. Touch a second wire and it's a very different story.",
+    "source_note": "Electrical circuits and potential difference.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ],
+    "retired_reason": "Conceptual circuits explanation; transmission-line voltages vary by country, so a numeric version would be ambiguous-scope."
+  },
+  {
+    "id": "gk-science-049",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Who discovered electromagnetic induction — the principle that lets us generate electricity by moving a magnet?",
+    "options": [
+      "Thomas Edison",
+      "Michael Faraday",
+      "Alessandro Volta",
+      "Nikola Tesla"
+    ],
+    "answer_index": 1,
+    "reasoning": "Michael Faraday, in 1831. A self-taught bookbinder's apprentice, he uncovered the effect behind every power station generator on Earth.",
+    "source_note": "Faraday's law of induction, 1831.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "electricity-magnetism"
+    ],
+    "retired_reason": "Who-discovered-induction; a 'years ago' conversion would be one of several duration questions already in this file."
+  },
+  {
+    "id": "gk-science-052",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "In a web address, what do the letters 'www' stand for?",
+    "options": [
+      "Wide World Web",
+      "Web World Wide",
+      "World Wide Web",
+      "World Web Wide"
+    ],
+    "answer_index": 2,
+    "reasoning": "World Wide Web — Tim Berners-Lee's name for the interlinked pages he invented in 1989. Ironically 'www' has three syllables per letter, making it longer to say than the phrase it shortens.",
+    "source_note": "WWW = World Wide Web.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ],
+    "retired_reason": "Acronym recall (www); trivial, no magnitude."
+  },
+  {
+    "id": "gk-science-055",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which of these is NOT a programming language?",
+    "options": [
+      "Python",
+      "Ruby",
+      "Swift",
+      "Django"
+    ],
+    "answer_index": 3,
+    "reasoning": "Django — it's a web framework built with Python, not a language itself. Python, Ruby and Swift are all genuine programming languages.",
+    "source_note": "Django is a Python web framework.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ],
+    "retired_reason": "Odd-one-out for developer-insider knowledge; categorical and poorly suited to a general audience."
+  },
+  {
+    "id": "gk-science-059",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The 'HTTP' at the start of a web address is a protocol mainly for doing what?",
+    "options": [
+      "Transferring web pages",
+      "Encrypting passwords",
+      "Storing files",
+      "Sending email"
+    ],
+    "answer_index": 0,
+    "reasoning": "Transferring web pages — it stands for HyperText Transfer Protocol. The 'S' in HTTPS adds a layer of encryption on top so nobody can snoop on what's sent.",
+    "source_note": "HTTP = HyperText Transfer Protocol.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ],
+    "retired_reason": "Acronym/protocol-purpose recall; categorical."
+  },
+  {
+    "id": "gk-science-060",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: a computer 'bug' got its name from a real insect found inside an early machine.",
+    "answer_bool": true,
+    "reasoning": "True. In 1947 engineers found a moth stuck in the Harvard Mark II and taped it into the logbook as the 'first actual bug'. The term for glitches stuck ever since.",
+    "source_note": "Grace Hopper's moth, Harvard Mark II, 1947.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "computing-internet"
+    ],
+    "retired_reason": "Origin story of the word 'bug'; no numeric core beyond a naked date."
+  },
+  {
+    "id": "gk-science-062",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "Who received the 1876 patent widely credited with inventing the telephone?",
+    "options": [
+      "Thomas Edison",
+      "Alexander Graham Bell",
+      "Samuel Morse",
+      "Guglielmo Marconi"
+    ],
+    "answer_index": 1,
+    "reasoning": "Alexander Graham Bell — though a rival, Elisha Gray, filed a similar claim the very same day. The race to the patent office decided who history remembers.",
+    "source_note": "Bell's telephone patent, 1876.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "famous-inventions"
+    ],
+    "retired_reason": "Who-patented-the-telephone; categorical attribution."
+  },
+  {
+    "id": "gk-science-067",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The SI unit of force is named after which scientist?",
+    "options": [
+      "James Joule",
+      "James Watt",
+      "Blaise Pascal",
+      "Isaac Newton"
+    ],
+    "answer_index": 3,
+    "reasoning": "Isaac Newton — one newton is roughly the downward force of a small apple in your hand, a fitting nod to the fruit of his gravity legend.",
+    "source_note": "SI unit of force: the newton (N).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ],
+    "retired_reason": "Unit-naming recall; converting to newtons-per-kilogram would duplicate gravity fermi gk-science-011."
+  },
+  {
+    "id": "gk-science-069",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "The unit 'hertz' measures what?",
+    "options": [
+      "Frequency",
+      "Force",
+      "Voltage",
+      "Temperature"
+    ],
+    "answer_index": 0,
+    "reasoning": "Frequency — cycles per second. A 100 Hz sound vibrates 100 times a second; a phone's screen at 120 Hz refreshes 120 times a second.",
+    "source_note": "Hertz (Hz) = cycles per second.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "units-measurement"
+    ],
+    "retired_reason": "What-does-hertz-measure definitional; frequency magnitudes are already covered by fermi gk-science-010."
+  },
+  {
+    "id": "gk-science-074",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: the story that Isaac Newton was inspired to think about gravity by a falling apple is at least partly rooted in his own accounts.",
+    "answer_bool": true,
+    "reasoning": "True. Newton himself told the apple story late in life — though the popular version of it bonking him on the head was embellished later. There's even a descendant of the tree at his old home.",
+    "source_note": "Newton's apple anecdote, recorded by contemporaries.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ],
+    "retired_reason": "Newton's apple anecdote — attribution/anecdote, no magnitude."
+  },
+  {
+    "id": "gk-science-075",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Whose three laws describe the elliptical orbits of the planets around the Sun?",
+    "options": [
+      "Galileo Galilei",
+      "Nicolaus Copernicus",
+      "Johannes Kepler",
+      "Tycho Brahe"
+    ],
+    "answer_index": 2,
+    "reasoning": "Johannes Kepler. He cracked the orbits by poring over decades of painstaking naked-eye observations left by Tycho Brahe — the data his laws were built on.",
+    "source_note": "Kepler's laws of planetary motion, 1609–1619.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ],
+    "retired_reason": "Who-formulated-the-laws attribution; categorical."
+  },
+  {
+    "id": "gk-science-077",
+    "type": "binary",
+    "category": "science",
+    "tier": 2,
+    "prompt": "True or false: Charles Darwin coined the famous phrase 'survival of the fittest'.",
+    "answer_bool": false,
+    "reasoning": "False. Philosopher Herbert Spencer coined it; Darwin only adopted it later. Darwin's own term was 'natural selection', and 'fittest' meant best-suited to the environment, not strongest.",
+    "source_note": "'Survival of the fittest' coined by Herbert Spencer, 1864.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ],
+    "retired_reason": "Attribution question (who coined 'survival of the fittest'); categorical."
+  },
+  {
+    "id": "gk-science-079",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which physicist is famous for a thought experiment about a cat that is both alive and dead at the same time?",
+    "options": [
+      "Erwin Schrödinger",
+      "Werner Heisenberg",
+      "Niels Bohr",
+      "Richard Feynman"
+    ],
+    "answer_index": 0,
+    "reasoning": "Erwin Schrödinger — and he meant it as a critique, to show how absurd quantum theory sounded when scaled up to a cat. The paradox became more famous than his point.",
+    "source_note": "Schrödinger's cat thought experiment, 1935.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scientists-experiments"
+    ],
+    "retired_reason": "Who-invented-the-thought-experiment attribution; categorical."
+  },
+  {
+    "id": "gk-science-083",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: the Great Wall of China is visible to the naked eye from the Moon.",
+    "answer_bool": false,
+    "reasoning": "False — a stubborn myth. The Wall is long but only a few metres wide, invisible from the Moon and barely visible even from low Earth orbit. Astronauts have confirmed you can't spot it.",
+    "source_note": "Debunked by astronauts; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "engineering-structures"
+    ],
+    "retired_reason": "Duplicate: Great Wall visibility/length is handled by the converted gk-earth-036."
+  },
+  {
+    "id": "gk-science-088",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: there are more ways to shuffle a deck of 52 cards than there are atoms making up the entire Earth.",
+    "answer_bool": true,
+    "reasoning": "True, and it isn't close. The shuffles number about 8 followed by 67 zeros, while the Earth holds only about 10^50 atoms. Any well-shuffled deck has almost certainly never existed before in history.",
+    "source_note": "52! ≈ 8×10^67; atoms in Earth ≈ 1.3×10^50.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ],
+    "retired_reason": "Would duplicate the 'one followed by how many zeros' template already used by fermi gk-science-089 (googol)."
+  },
+  {
+    "id": "gk-science-092",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 1,
+    "prompt": "A whole number greater than 1 that can be divided evenly only by 1 and itself is called what?",
+    "options": [
+      "An even number",
+      "A perfect number",
+      "A square number",
+      "A prime number"
+    ],
+    "answer_index": 3,
+    "reasoning": "A prime number — 2, 3, 5, 7, 11 and so on. There are infinitely many, and they're the 'atoms' of arithmetic: every other number is a product of primes.",
+    "source_note": "Definition of a prime number.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "math-curiosities"
+    ],
+    "retired_reason": "Definition of a prime number; definitional with no magnitude."
+  },
+  {
+    "id": "gk-science-095",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: on Venus, a single day lasts longer than a whole year.",
+    "answer_bool": true,
+    "reasoning": "True. Venus spins so sluggishly that one rotation takes 243 Earth days, while it orbits the Sun in just 225. It also spins backwards, so on Venus the Sun rises in the west.",
+    "source_note": "Venus rotation period (243 days) > orbital period (225 days).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "forces-motion"
+    ],
+    "retired_reason": "Duplicate: Venus rotation period is already a fermi question in space.json (gk-space-051)."
+  },
+  {
+    "id": "gk-science-097",
+    "type": "multiple_choice",
+    "category": "science",
+    "tier": 2,
+    "prompt": "Which is the hottest planet in the Solar System?",
+    "options": [
+      "Venus",
+      "Mercury",
+      "Mars",
+      "Jupiter"
+    ],
+    "answer_index": 0,
+    "reasoning": "Venus, not Mercury — even though Mercury sits closer to the Sun. Venus's thick carbon-dioxide atmosphere traps heat so effectively that its surface bakes at around 465°C.",
+    "source_note": "Venus surface ≈ 465°C, hotter than Mercury.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temperature-states"
+    ],
+    "retired_reason": "Duplicate: Venus surface temperature is already a fermi question in space.json (gk-space-018)."
+  },
+  {
+    "id": "gk-science-099",
+    "type": "binary",
+    "category": "science",
+    "tier": 1,
+    "prompt": "True or false: bees can see ultraviolet light that is completely invisible to human eyes.",
+    "answer_bool": true,
+    "reasoning": "True. Many flowers have UV patterns — hidden 'landing strips' guiding bees to nectar — that we simply cannot see. The bee's world is painted in colours we have no names for.",
+    "source_note": "Bee vision includes ultraviolet; entomology.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "light-optics"
+    ],
+    "retired_reason": "Bee UV vision is categorical; a wavelength conversion would be the third nm question in this file (gk-science-004, -005)."
+  }
+]

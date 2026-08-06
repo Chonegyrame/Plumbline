@@ -1099,12 +1099,17 @@
   },
   {
     "id": "gk-sport-051",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "True or false: the modern Olympic Games have been held every four years without interruption since 1896.",
-    "answer_bool": false,
-    "reasoning": "False. The Games were cancelled outright three times by the two World Wars - in 1916, 1940 and 1944 - and the Tokyo Games were postponed a year to 2021. Only war and pandemic have ever stopped them.",
+    "prompt": "Since 1896, how many times have the modern Olympic Games been cancelled outright?",
+    "unit": "times",
+    "answer": 3,
+    "accept_range": [
+      2,
+      4
+    ],
+    "reasoning": "Three times — 1916, 1940 and 1944, all to the World Wars. Nothing else has ever stopped them entirely; even the pandemic only managed to postpone Tokyo 2020 by a year.",
     "source_note": "IOC history: Games cancelled 1916, 1940, 1944; Tokyo 2020 postponed to 2021.",
     "source_url": null,
     "verified": false,
@@ -1115,31 +1120,19 @@
     ]
   },
   {
-    "id": "gk-sport-052",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: a game of chess can be won in as few as two moves by each player.",
-    "answer_bool": true,
-    "reasoning": "True. It's called 'Fool's Mate' - if White plays two careless pawn moves, Black can deliver checkmate with the queen on move two. It is the fastest possible checkmate in chess.",
-    "source_note": "Chess: Fool's Mate is checkmate in two moves (1.f3 e5 2.g4 Qh4#).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "chess",
-      "board-games"
-    ]
-  },
-  {
     "id": "gk-sport-053",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "True or false: a cricket Test match can last up to five full days and still finish with no winner.",
-    "answer_bool": true,
-    "reasoning": "True. Test matches run up to five days and can still end in a draw if the game isn't finished in time - a uniquely cricket outcome where days of play produce no result at all.",
-    "source_note": "ICC Test cricket: up to five days' play; a draw is a valid result.",
+    "prompt": "A cricket Test match — which can still end in a draw — is scheduled to last up to how many days?",
+    "unit": "days",
+    "answer": 5,
+    "accept_range": [
+      4,
+      6
+    ],
+    "reasoning": "Five full days, and if the game isn't finished in time it's simply a draw: a uniquely cricket outcome where a working week of play can produce no winner at all.",
+    "source_note": "ICC Test cricket playing conditions: up to five days; a draw is a valid result.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1149,48 +1142,19 @@
     ]
   },
   {
-    "id": "gk-sport-054",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: the marathon's exact distance of 42.195 km was set in ancient Greece.",
-    "answer_bool": false,
-    "reasoning": "False. The ancient legend inspired the race, but the precise 42.195 km distance was only fixed at the 1908 London Olympics - lengthened so the course could finish in front of the royal box. The Greeks had nothing to do with the exact figure.",
-    "source_note": "World Athletics: marathon distance standardised after the 1908 London Olympics.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "athletics",
-      "records"
-    ]
-  },
-  {
-    "id": "gk-sport-055",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: in tennis, the term 'love' means a score of zero.",
-    "answer_bool": true,
-    "reasoning": "True. 'Love' means zero points. One popular theory is that it comes from the French 'l'oeuf' (the egg), a nod to the egg-shaped zero - though the origin is disputed.",
-    "source_note": "ITF/tennis convention: 'love' denotes a score of zero.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "tennis",
-      "rules"
-    ]
-  },
-  {
     "id": "gk-sport-056",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "True or false: golf has been played on the surface of the Moon.",
-    "answer_bool": true,
-    "reasoning": "True. On Apollo 14 in 1971, astronaut Alan Shepard smuggled a club head and hit two golf balls on the Moon. In the low gravity and vacuum, he claimed one went sailing 'miles and miles'.",
-    "source_note": "NASA: Alan Shepard hit golf balls on the Moon during Apollo 14 (1971).",
+    "prompt": "On Apollo 14 in 1971, astronaut Alan Shepard hit a golf ball on the Moon and joked it flew 'miles and miles'. Modern analysis of mission photos shows it actually travelled roughly how many metres?",
+    "unit": "metres",
+    "answer": 36,
+    "accept_range": [
+      15,
+      80
+    ],
+    "reasoning": "Only about 36 metres — a modest chip shot, even in one-sixth gravity, because he swung one-handed in a rigid pressure suit. The 'miles and miles' line was pure golfer's bravado.",
+    "source_note": "2021 imaging analysis (USGA/Andy Saunders): Shepard's second ball travelled ~36 m (40 yards).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1200,31 +1164,19 @@
     ]
   },
   {
-    "id": "gk-sport-057",
-    "type": "binary",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "True or false: despite its name, the Tour de France has often started outside France and passed through other countries.",
-    "answer_bool": true,
-    "reasoning": "True. The 'Grand Depart' is regularly held abroad - in places like Yorkshire, Copenhagen and the Netherlands - and stages routinely cross into Belgium, Spain, Italy and beyond. The race is French by home, not by borders.",
-    "source_note": "Tour de France history: numerous foreign Grand Departs and cross-border stages.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "cycling",
-      "records"
-    ]
-  },
-  {
     "id": "gk-sport-058",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "True or false: no country from outside Europe or South America has ever won the men's FIFA World Cup.",
-    "answer_bool": true,
-    "reasoning": "True. Every men's World Cup has been won by a European or South American nation. No team from Africa, Asia, North America or Oceania has ever lifted the trophy - a striking concentration for a truly global game.",
-    "source_note": "FIFA World Cup: all winners have been European or South American nations.",
+    "prompt": "Football's men's World Cup has been played more than 20 times — yet remarkably few nations have ever won it. How many different countries have lifted the trophy?",
+    "unit": "countries",
+    "answer": 8,
+    "accept_range": [
+      6,
+      10
+    ],
+    "reasoning": "Just 8 — Brazil, Germany, Italy, Argentina, France, Uruguay, England and Spain. Every single one is European or South American; no team from Africa, Asia, North America or Oceania has ever won it.",
+    "source_note": "FIFA World Cup winners list: 8 nations through the 2022 tournament.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1235,13 +1187,18 @@
   },
   {
     "id": "gk-sport-059",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "True or false: basketball has had a three-point line ever since the game was invented in 1891.",
-    "answer_bool": false,
-    "reasoning": "False. Basketball existed for almost 90 years without one. The NBA only adopted the three-point line in 1979 - so all those early decades of the sport were played with every basket worth the same two points.",
-    "source_note": "NBA history: three-point line adopted for the 1979-80 season.",
+    "prompt": "Basketball was invented in 1891, but the NBA only introduced the three-point line much later. How many years did the sport's top league go without one?",
+    "unit": "years",
+    "answer": 88,
+    "accept_range": [
+      70,
+      105
+    ],
+    "reasoning": "88 years — the line only arrived for the 1979-80 NBA season, borrowed from the upstart ABA. For nearly nine decades every basket was worth the same, which makes today's three-point-obsessed game a very recent invention.",
+    "source_note": "Basketball invented 1891 (Naismith); NBA adopted the three-point line in 1979.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1251,31 +1208,19 @@
     ]
   },
   {
-    "id": "gk-sport-060",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: athletes in the ancient Greek Olympic Games competed completely naked.",
-    "answer_bool": true,
-    "reasoning": "True. Competitors in ancient Olympia performed nude - the word 'gymnasium' comes from the Greek 'gymnos', meaning naked. Athletic nudity was a point of cultural pride, not embarrassment.",
-    "source_note": "Ancient Olympic history: competitors performed nude ('gymnos').",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "olympics",
-      "records"
-    ]
-  },
-  {
     "id": "gk-sport-061",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "True or false: a standard 3x3 Rubik's Cube has more possible arrangements than there are stars in our Milky Way galaxy.",
-    "answer_bool": true,
-    "reasoning": "True, and it isn't close. The cube has about 43 quintillion (4.3 x 10^19) possible states, while the Milky Way holds only a few hundred billion stars. One small toy dwarfs a whole galaxy.",
-    "source_note": "Rubik's Cube has 43,252,003,274,489,856,000 permutations; Milky Way has ~100-400 billion stars.",
+    "prompt": "A standard 3x3 Rubik's Cube has roughly how many quintillion (billion billion) possible arrangements?",
+    "unit": "quintillion arrangements",
+    "answer": 43,
+    "accept_range": [
+      10,
+      100
+    ],
+    "reasoning": "About 43 quintillion — 43,252,003,274,489,856,000 to be exact. That's more states in one palm-sized toy than there are stars in hundreds of Milky Ways, which is why random twisting will never solve it.",
+    "source_note": "Rubik's Cube permutation count: 4.3 x 10^19. Standard combinatorics result.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1284,99 +1229,19 @@
     ]
   },
   {
-    "id": "gk-sport-062",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: Michael Jordan, widely regarded as basketball's greatest player, was once left off his high school's varsity basketball team.",
-    "answer_bool": true,
-    "reasoning": "True. As a sophomore Jordan didn't make the varsity squad. He later said he used the snub as fuel - a favourite story for anyone arguing that early rejection can drive greatness.",
-    "source_note": "Widely documented: Jordan omitted from varsity as a high school sophomore.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "basketball",
-      "records"
-    ]
-  },
-  {
-    "id": "gk-sport-063",
-    "type": "binary",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "True or false: at racing speed, a Formula 1 car generates so much downforce that it could theoretically drive upside down on a ceiling.",
-    "answer_bool": true,
-    "reasoning": "True. Above roughly 150 km/h an F1 car's aerodynamics press down with more force than the car's own weight, so in principle it could stick to an inverted surface. No one has tried it, but the physics holds.",
-    "source_note": "F1 aerodynamics: downforce exceeds car weight at high speed (commonly cited).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "motorsport",
-      "records"
-    ]
-  },
-  {
-    "id": "gk-sport-064",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: Wimbledon requires players to wear predominantly white clothing.",
-    "answer_bool": true,
-    "reasoning": "True. Wimbledon's strict 'almost entirely white' dress code dates back to Victorian sensibilities about visible sweat. It is enforced down to the soles of shoes and even undergarments - the tournament has sent players back to change.",
-    "source_note": "The Championships, Wimbledon: dress code requires predominantly white attire.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "tennis",
-      "rules"
-    ]
-  },
-  {
-    "id": "gk-sport-065",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: baseball's 'World Series' features the champion teams of many different countries around the world.",
-    "answer_bool": false,
-    "reasoning": "False. Despite the grand name, it is contested only between North American Major League Baseball teams (all US-based bar the Toronto Blue Jays). The 'World' label is a piece of historic American branding, not a global tournament.",
-    "source_note": "MLB World Series: contested only among MLB clubs (US and one Canadian team).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "baseball",
-      "rules"
-    ]
-  },
-  {
-    "id": "gk-sport-066",
-    "type": "binary",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "True or false: in darts, the highest possible checkout (finishing score) using three darts is 170.",
-    "answer_bool": true,
-    "reasoning": "True. The classic 'big fish' finish is 170: treble 20, treble 20, then the bullseye. You can't finish on higher because a leg must end on a double, and the bull (50) is the highest double available.",
-    "source_note": "Darts: maximum three-dart checkout is 170 (T20, T20, bull).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "darts",
-      "rules"
-    ]
-  },
-  {
     "id": "gk-sport-067",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "True or false: the granite for Olympic curling stones comes almost entirely from a single tiny island off the coast of Scotland.",
-    "answer_bool": true,
-    "reasoning": "True. Nearly all championship curling stones are made from a rare, dense granite quarried on Ailsa Craig, an uninhabited island in the Firth of Clyde. The whole sport at the top level depends on one small Scottish rock.",
-    "source_note": "Ailsa Craig granite is the primary source for competition curling stones.",
+    "prompt": "Olympic curling stones are carved from rare granite from Ailsa Craig, a tiny Scottish island. Roughly how many kilograms does one stone weigh?",
+    "unit": "kilograms",
+    "answer": 19,
+    "accept_range": [
+      14,
+      26
+    ],
+    "reasoning": "About 19-20 kg — roughly an airline's checked-bag limit, sliding on a sheet of ice. Nearly every top-level stone on Earth comes from that one uninhabited island in the Firth of Clyde.",
+    "source_note": "World Curling Federation: stone weight max 19.96 kg; Ailsa Craig granite.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1386,48 +1251,19 @@
     ]
   },
   {
-    "id": "gk-sport-068",
-    "type": "binary",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "True or false: the Summer Olympic Games have never been held in the Southern Hemisphere.",
-    "answer_bool": false,
-    "reasoning": "False. They have - Melbourne hosted in 1956 and Sydney in 2000, both in Australia. When it's summer in Europe it's winter down south, which is why the 1956 Games ran in November-December.",
-    "source_note": "IOC: Melbourne 1956 and Sydney 2000 were Southern Hemisphere Summer Games.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "olympics",
-      "records"
-    ]
-  },
-  {
-    "id": "gk-sport-069",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: a penalty kick in football is taken from 11 metres (12 yards) from the goal.",
-    "answer_bool": true,
-    "reasoning": "True. The penalty spot sits 12 yards (about 11 metres) out. From there a well-struck penalty reaches the goal in roughly half a second, so keepers usually have to guess a direction before the ball is even hit.",
-    "source_note": "FIFA Laws of the Game, Law 14: penalty mark is 11m (12 yards) from goal line.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "football",
-      "rules"
-    ]
-  },
-  {
     "id": "gk-sport-070",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "True or false: the board game Go has more possible legal positions than chess.",
-    "answer_bool": true,
-    "reasoning": "True, by an unimaginable margin. Go's larger board pushes its number of legal positions to around 10^170, dwarfing chess. This is why a computer beat the world's best chess players decades before AI could conquer Go.",
-    "source_note": "Go has ~2.1 x 10^170 legal positions, far exceeding chess.",
+    "prompt": "The board game Go has vastly more legal positions than chess — about 10 raised to the power of what number?",
+    "unit": "power of ten",
+    "answer": 170,
+    "accept_range": [
+      100,
+      250
+    ],
+    "reasoning": "About 10^170 — a number that dwarfs the count of atoms in the observable universe (~10^80). This combinatorial explosion is why computers beat chess grandmasters two decades before AI finally cracked Go in 2016.",
+    "source_note": "Legal Go positions: ~2.1 x 10^170 (Tromp & Farneback computation).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1437,13 +1273,18 @@
   },
   {
     "id": "gk-sport-071",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "True or false: boxing was an event in the ancient Greek Olympic Games.",
-    "answer_bool": true,
-    "reasoning": "True. Boxing was added to the ancient Games around 688 BC. Fighters wrapped their hands in leather straps and there were no rounds or weight classes - bouts simply went until one man could no longer continue.",
-    "source_note": "Ancient Olympic history: boxing introduced c. 688 BC.",
+    "prompt": "Boxing joined the programme of the ancient Greek Olympics in 688 BCE. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 2714,
+    "accept_range": [
+      2450,
+      2950
+    ],
+    "reasoning": "About 2,700 years. Ancient fighters wrapped their hands in leather straps and fought with no rounds, no points and no weight classes — a bout simply ran until one man could not continue.",
+    "source_note": "Ancient Olympic history: boxing (pygmachia) introduced c. 688 BCE.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1453,31 +1294,19 @@
     ]
   },
   {
-    "id": "gk-sport-072",
-    "type": "binary",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "True or false: in early forms of chess, the queen was one of the weakest pieces on the board.",
-    "answer_bool": true,
-    "reasoning": "True. In the game's medieval ancestors the piece in the queen's place could move only one square diagonally. It became the powerhouse it is today only around the 15th century, in a change sometimes linked to the rise of powerful European queens.",
-    "source_note": "Chess history: the queen's modern long-range move emerged c. 15th century.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "chess",
-      "board-games"
-    ]
-  },
-  {
     "id": "gk-sport-073",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "True or false: a smashed badminton shuttlecock can exceed 400 km/h, making it one of the fastest projectiles in any sport.",
-    "answer_bool": true,
-    "reasoning": "True. Recorded badminton smashes have topped 400 km/h - faster than a Formula 1 car. The shuttle decelerates almost instantly because of its feathered drag, so that blistering speed lasts only a fraction of a second.",
-    "source_note": "Badminton smash speeds recorded above 400 km/h (e.g. Guinness/BWF speed tests).",
+    "prompt": "The fastest badminton smash ever recorded in competition sent the shuttlecock flying at roughly how many km/h?",
+    "unit": "km/h",
+    "answer": 426,
+    "accept_range": [
+      300,
+      550
+    ],
+    "reasoning": "426 km/h — faster than a Formula 1 car at full speed, from a flick of the wrist. The feathered shuttle brakes almost instantly, which is the only reason anyone can return it.",
+    "source_note": "Fastest competition smash: Mads Pieler Kolding, 426 km/h (2017). Guinness/BWF speed records.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1488,13 +1317,18 @@
   },
   {
     "id": "gk-sport-074",
-    "type": "binary",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "True or false: gymnast Nadia Comaneci was the first athlete to score a perfect 10 at the Olympic Games.",
-    "answer_bool": true,
-    "reasoning": "True. At Montreal 1976, 14-year-old Comaneci scored the first perfect 10 in Olympic gymnastics. The scoreboards couldn't even display it - her mark showed as '1.00' because they were never built to show a 10.",
-    "source_note": "IOC: Nadia Comaneci scored the first Olympic perfect 10 at Montreal 1976.",
+    "prompt": "Gymnast Nadia Comaneci scored the first perfect 10 in Olympic history at Montreal 1976 — the scoreboard, unable to show a 10, displayed '1.00'. How old was she?",
+    "unit": "years old",
+    "answer": 14,
+    "accept_range": [
+      13,
+      16
+    ],
+    "reasoning": "Just 14. She collected six more perfect 10s at those same Games. Rule changes since mean no one so young can compete at the Olympics today — the record is effectively frozen forever.",
+    "source_note": "IOC: Nadia Comaneci, born November 1961, scored the first Olympic 10 in July 1976 aged 14.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1504,103 +1338,19 @@
     ]
   },
   {
-    "id": "gk-sport-075",
-    "type": "binary",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "True or false: professional sumo wrestling bouts often last less than ten seconds.",
-    "answer_bool": true,
-    "reasoning": "True. For all the ceremony beforehand - the salt-throwing and staring can take minutes - the actual clash is usually explosive and brief, frequently over in just a few seconds once the wrestlers charge.",
-    "source_note": "Sumo: bouts are typically very short, often under 10 seconds.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "sumo",
-      "traditional-sports"
-    ]
-  },
-  {
-    "id": "gk-sport-076",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "Which of these is NOT a Winter Olympic sport?",
-    "options": [
-      "Field hockey",
-      "Biathlon",
-      "Luge",
-      "Skeleton"
-    ],
-    "answer_index": 0,
-    "reasoning": "Field hockey is a Summer Olympic sport, played on grass or turf. Biathlon (skiing plus shooting), luge and skeleton (both sliding head- or feet-first down an ice track) are all winter events.",
-    "source_note": "IOC programme: field hockey is a Summer Games sport; the others are Winter.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "olympics"
-    ]
-  },
-  {
-    "id": "gk-sport-077",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "The martial art and Olympic sport judo originated in which country?",
-    "options": [
-      "China",
-      "Japan",
-      "Korea",
-      "Thailand"
-    ],
-    "answer_index": 1,
-    "reasoning": "Judo was founded in Japan in 1882 by Jigoro Kano, who refined older jujutsu into a safer sport built on throws and grappling. Its name means 'the gentle way'.",
-    "source_note": "Judo history: founded by Jigoro Kano in Japan, 1882.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "martial-arts"
-    ]
-  },
-  {
-    "id": "gk-sport-078",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "In which sport would you perform a 'slam dunk'?",
-    "options": [
-      "Volleyball",
-      "Handball",
-      "Basketball",
-      "Netball"
-    ],
-    "answer_index": 2,
-    "reasoning": "A slam dunk - forcing the ball down through the hoop from above - is pure basketball. Netball, its close cousin, actually bans it: players may not even touch the ring.",
-    "source_note": "Basketball terminology: the slam dunk.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "basketball"
-    ]
-  },
-  {
     "id": "gk-sport-079",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "Which country has won the most men's FIFA World Cups?",
-    "options": [
-      "Germany",
-      "Italy",
-      "Argentina",
-      "Brazil"
+    "prompt": "Brazil has won the men's FIFA World Cup more times than any other nation. How many titles?",
+    "unit": "titles",
+    "answer": 5,
+    "accept_range": [
+      4,
+      6
     ],
-    "answer_index": 3,
-    "reasoning": "Brazil, with five titles, and the only nation to have played in every World Cup finals tournament. Germany and Italy follow with four apiece.",
-    "source_note": "FIFA: Brazil has won five men's World Cups (most of any nation).",
+    "reasoning": "Five — 1958, 1962, 1970, 1994 and 2002 — and Brazil is the only nation to have appeared at every World Cup finals. Germany and Italy trail on four apiece.",
+    "source_note": "FIFA: Brazil five men's World Cup titles.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1610,19 +1360,18 @@
   },
   {
     "id": "gk-sport-080",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "The Ashes is a historic cricket rivalry between England and which country?",
-    "options": [
-      "Australia",
-      "India",
-      "South Africa",
-      "Pakistan"
+    "prompt": "England and Australia have contested cricket's Ashes since 1882, playing for one of sport's most storied trophies — a terracotta urn that is surprisingly tiny. How tall is it, in centimetres?",
+    "unit": "centimetres",
+    "answer": 10.5,
+    "accept_range": [
+      5,
+      20
     ],
-    "answer_index": 0,
-    "reasoning": "Australia. The name comes from a mock 1882 obituary declaring English cricket dead, its 'ashes' taken to Australia. The tiny urn they now compete for is one of sport's most quirky trophies.",
-    "source_note": "The Ashes: England v Australia Test cricket series since 1882.",
+    "reasoning": "About 10.5 cm — smaller than a coffee mug. It reputedly holds the ashes of a burnt cricket bail, from a mock obituary declaring English cricket dead. The real urn is so fragile it almost never leaves its London museum.",
+    "source_note": "MCC: the Ashes urn is ~10.5 cm tall.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1632,19 +1381,18 @@
   },
   {
     "id": "gk-sport-081",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "Chess evolved from an older game that originated in India. What was that ancestor called?",
-    "options": [
-      "Xiangqi",
-      "Chaturanga",
-      "Shogi",
-      "Go"
+    "prompt": "Chess descends from the Indian game chaturanga, whose infantry, cavalry, elephants and chariots became pawns, knights, bishops and rooks. Roughly how many years old is the chess family of games?",
+    "unit": "years",
+    "answer": 1500,
+    "accept_range": [
+      1100,
+      2000
     ],
-    "answer_index": 1,
-    "reasoning": "Chaturanga, played in India by around the 6th century, is the common ancestor of chess. Its four divisions - infantry, cavalry, elephants and chariots - became the pawns, knights, bishops and rooks we know today.",
-    "source_note": "Chess history: descended from Indian chaturanga (c. 6th century).",
+    "reasoning": "About 1,500 years — chaturanga was being played in India by the 6th century CE. The queen only became the board's superpower around the 15th century; before that the piece could barely crawl one square at a time.",
+    "source_note": "Chaturanga attested c. 6th century CE. Wikipedia 'History of chess'.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1653,152 +1401,19 @@
     ]
   },
   {
-    "id": "gk-sport-082",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "The Olympic martial art taekwondo originated in which country?",
-    "options": [
-      "Japan",
-      "China",
-      "Korea",
-      "Vietnam"
-    ],
-    "answer_index": 2,
-    "reasoning": "Korea. Taekwondo - the name roughly means 'the way of the foot and fist' - is famous for its fast, high kicks. It became a full Olympic medal sport at the Sydney 2000 Games.",
-    "source_note": "Taekwondo: Korean martial art, Olympic sport since Sydney 2000.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "martial-arts"
-    ]
-  },
-  {
-    "id": "gk-sport-083",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "Which of tennis's four Grand Slam tournaments is played on clay courts?",
-    "options": [
-      "Wimbledon",
-      "US Open",
-      "Australian Open",
-      "French Open"
-    ],
-    "answer_index": 3,
-    "reasoning": "The French Open (Roland Garros) is the only major played on clay. The slow, high-bouncing surface rewards patience and stamina, producing the longest rallies of the tennis calendar.",
-    "source_note": "Grand Slam surfaces: French Open is played on clay.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "tennis"
-    ]
-  },
-  {
-    "id": "gk-sport-084",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "In the Tour de France, what colour is the jersey worn by the overall race leader?",
-    "options": [
-      "Yellow",
-      "Green",
-      "Polka dot",
-      "White"
-    ],
-    "answer_index": 0,
-    "reasoning": "Yellow - the 'maillot jaune'. It's said to match the yellow paper of L'Auto, the newspaper that founded the race in 1903. Green rewards the best sprinter, and polka dots the best climber.",
-    "source_note": "Tour de France: the overall leader wears the yellow jersey.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "cycling"
-    ]
-  },
-  {
-    "id": "gk-sport-085",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "The historic 'Temple of Speed' Formula 1 circuit, Monza, is located in which country?",
-    "options": [
-      "Spain",
-      "Italy",
-      "France",
-      "Germany"
-    ],
-    "answer_index": 1,
-    "reasoning": "Italy. Monza, near Milan, is one of the oldest purpose-built circuits in the world and the spiritual home of Ferrari's fans, the 'tifosi', who turn its grandstands into a sea of red every year.",
-    "source_note": "Autodromo Nazionale di Monza is in Monza, Italy.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "motorsport"
-    ]
-  },
-  {
-    "id": "gk-sport-086",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "In chess, which piece can move only diagonally?",
-    "options": [
-      "Rook",
-      "Knight",
-      "Bishop",
-      "King"
-    ],
-    "answer_index": 2,
-    "reasoning": "The bishop moves only along diagonals, so each bishop is stuck on one colour of square for the entire game. A player's two bishops therefore permanently cover opposite colours.",
-    "source_note": "FIDE Laws of Chess: the bishop moves diagonally.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "chess"
-    ]
-  },
-  {
-    "id": "gk-sport-087",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "Which sport uses the scoring terms 'birdie', 'eagle' and 'bogey'?",
-    "options": [
-      "Cricket",
-      "Baseball",
-      "Archery",
-      "Golf"
-    ],
-    "answer_index": 3,
-    "reasoning": "Golf. Each term describes a score relative to par: a birdie is one under, an eagle two under, and a bogey one over. The bird names came from early 1900s American slang, where 'bird' meant something excellent.",
-    "source_note": "Golf scoring terminology: birdie, eagle, bogey.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "golf"
-    ]
-  },
-  {
     "id": "gk-sport-088",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "The 'Haka', a ceremonial challenge performed before matches, is most famously associated with which nation's rugby team?",
-    "options": [
-      "New Zealand",
-      "Australia",
-      "South Africa",
-      "Fiji"
+    "prompt": "New Zealand's All Blacks, famous for their pre-match haka, are statistically among the most successful teams in any sport. Roughly what percentage of all their test matches have they won since 1903?",
+    "unit": "percent",
+    "answer": 77,
+    "accept_range": [
+      65,
+      88
     ],
-    "answer_index": 0,
-    "reasoning": "New Zealand. The All Blacks perform the Maori haka before every international - a war dance of stamping, chanting and fierce gestures. Opponents must decide how to face it, and their response often makes headlines of its own.",
-    "source_note": "New Zealand rugby (the All Blacks) perform the haka before matches.",
+    "reasoning": "About 77% — across more than a century of rugby against everyone, everywhere. For comparison, football's best national sides hover around 60%. Sustaining that for 120 years is the real dynasty.",
+    "source_note": "All Blacks all-time test win rate ~77%. New Zealand Rugby / ESPN records.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1808,173 +1423,39 @@
   },
   {
     "id": "gk-sport-089",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "Which company created the video game franchises Mario, The Legend of Zelda and Metroid?",
-    "options": [
-      "Sega",
-      "Nintendo",
-      "Sony",
-      "Microsoft"
+    "prompt": "Nintendo's Mario is the best-selling video-game series in history. Roughly how many million copies have Mario games sold in total?",
+    "unit": "copies",
+    "answer": 830000000,
+    "accept_range": [
+      500000000,
+      1200000000
     ],
-    "answer_index": 1,
-    "reasoning": "Nintendo. The Japanese company began in 1889 making playing cards, long before video games existed, and only later became the home of Mario, Link and some of gaming's most enduring characters.",
-    "source_note": "Nintendo: publisher of Mario, Zelda and Metroid franchises.",
+    "reasoning": "Over 830 million — roughly one Mario game for every ten people on Earth. The moustachioed plumber has starred in platformers, kart racers, sports games and puzzlers across four decades of consoles.",
+    "source_note": "Nintendo sales data: Mario franchise 830+ million units (2024). Wikipedia 'List of best-selling video game franchises'.",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "video-games"
-    ]
-  },
-  {
-    "id": "gk-sport-090",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "Which hugely popular esport is a 5-versus-5 game where each team tries to destroy the enemy's base structure, the 'Nexus'?",
-    "options": [
-      "Dota 2",
-      "Counter-Strike",
-      "League of Legends",
-      "Overwatch"
-    ],
-    "answer_index": 2,
-    "reasoning": "League of Legends, where victory means destroying the opponent's Nexus. Its rival Dota 2 plays similarly but you destroy an 'Ancient' instead. League's World Championship fills arenas and draws tens of millions of viewers.",
-    "source_note": "League of Legends: 5v5 MOBA; objective is to destroy the enemy Nexus.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "esports"
-    ]
-  },
-  {
-    "id": "gk-sport-091",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "As of the mid-2020s, which is the best-selling video game of all time?",
-    "options": [
-      "Tetris",
-      "Grand Theft Auto V",
-      "Wii Sports",
-      "Minecraft"
-    ],
-    "answer_index": 3,
-    "reasoning": "Minecraft, with over 300 million copies sold. A game about placing and breaking blocks, made by a tiny Swedish studio, outsold every blockbuster shooter and sports title on the market.",
-    "source_note": "Minecraft is the best-selling video game of all time (300M+ copies).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "video-games"
-    ]
-  },
-  {
-    "id": "gk-sport-092",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "The sport of table tennis (ping pong) is generally believed to have originated in which country?",
-    "options": [
-      "England",
-      "China",
-      "Japan",
-      "United States"
-    ],
-    "answer_index": 0,
-    "reasoning": "England. It began as an after-dinner parlour game among the Victorian upper class, using books for a net and a champagne cork for a ball. Only much later did China come to dominate the sport it did not invent.",
-    "source_note": "Table tennis originated as a Victorian parlour game in England.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "table-tennis"
-    ]
-  },
-  {
-    "id": "gk-sport-093",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "The 'Fosbury Flop', a technique that revolutionised its event, is used in which sport?",
-    "options": [
-      "Pole vault",
-      "High jump",
-      "Long jump",
-      "Diving"
-    ],
-    "answer_index": 1,
-    "reasoning": "High jump. Dick Fosbury shocked the 1968 Olympics by going over the bar backwards, headfirst and face-up, instead of the usual scissor or straddle. Within years nearly every jumper had copied him.",
-    "source_note": "Athletics: the Fosbury Flop is a high jump technique (Dick Fosbury, 1968).",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "athletics"
-    ]
-  },
-  {
-    "id": "gk-sport-094",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "Who is credited with inventing the game of basketball?",
-    "options": [
-      "Walter Camp",
-      "Abner Doubleday",
-      "James Naismith",
-      "Pierre de Coubertin"
-    ],
-    "answer_index": 2,
-    "reasoning": "James Naismith, a Canadian physical education instructor, invented basketball in 1891 to keep students active indoors during a harsh Massachusetts winter. His first hoops were literally peach baskets nailed to a balcony.",
-    "source_note": "Basketball history: invented by James Naismith in 1891.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "basketball"
-    ]
-  },
-  {
-    "id": "gk-sport-095",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "The Winter Olympic sport of biathlon combines cross-country skiing with which other activity?",
-    "options": [
-      "Ice skating",
-      "Sledding",
-      "Ski jumping",
-      "Rifle shooting"
-    ],
-    "answer_index": 3,
-    "reasoning": "Rifle shooting. Athletes ski at full exertion, then must calm a pounding heart to shoot at tiny targets - a brutal test of stamina and steadiness. The sport has military patrol roots in Scandinavia.",
-    "source_note": "Biathlon combines cross-country skiing and rifle marksmanship.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "winter-sports"
     ]
   },
   {
     "id": "gk-sport-096",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "The famous Maracana football stadium, host of two World Cup finals, is in which city?",
-    "options": [
-      "Rio de Janeiro",
-      "Buenos Aires",
-      "Sao Paulo",
-      "Montevideo"
+    "prompt": "The 1950 World Cup final at Rio's Maracana holds the record for the biggest attendance in football history. Roughly how many people were inside the stadium?",
+    "unit": "people",
+    "answer": 200000,
+    "accept_range": [
+      150000,
+      250000
     ],
-    "answer_index": 0,
-    "reasoning": "Rio de Janeiro. When it hosted the 1950 World Cup final, a crowd of nearly 200,000 packed in - still among the largest attendances ever at a football match. Brazil's shock loss there is remembered nationally as the 'Maracanazo'.",
-    "source_note": "The Maracana stadium is in Rio de Janeiro, Brazil.",
+    "reasoning": "Around 200,000 — official paid attendance was 173,850, with real numbers estimated near 200,000. Host Brazil's shock defeat to Uruguay that day is still mourned nationally as the 'Maracanazo'.",
+    "source_note": "1950 World Cup final: 173,850 paid, ~200,000 estimated. FIFA; Wikipedia 'Maracanazo'.",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -1985,91 +1466,24 @@
   },
   {
     "id": "gk-sport-097",
-    "type": "multiple_choice",
+    "type": "fermi",
     "category": "sport",
     "tier": 2,
-    "prompt": "The famous Crucible Theatre in Sheffield, England, is the home of the World Championship in which sport?",
-    "options": [
-      "Darts",
-      "Snooker",
-      "Bowls",
-      "Squash"
+    "prompt": "Snooker's World Championship is played in Sheffield's Crucible Theatre, famous for its intimacy — the crowd sits within feet of the players. How many spectators does it hold?",
+    "unit": "seats",
+    "answer": 980,
+    "accept_range": [
+      600,
+      1600
     ],
-    "answer_index": 1,
-    "reasoning": "Snooker. The World Snooker Championship has been held at the intimate Crucible since 1977, with players sitting just feet from a hushed crowd. Its small size is part of the pressure-cooker legend.",
-    "source_note": "The Crucible Theatre hosts the World Snooker Championship.",
+    "reasoning": "Just 980 — smaller than many school halls, for a world championship watched by hundreds of millions on TV. That claustrophobic closeness is deliberate: the Crucible's pressure is part of snooker legend.",
+    "source_note": "Crucible Theatre capacity ~980. World Snooker Tour.",
     "source_url": null,
     "verified": false,
     "status": "draft",
     "tags": [
       "snooker",
       "stadiums"
-    ]
-  },
-  {
-    "id": "gk-sport-098",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "Which of these is the traditional strategy board game of Japan, sometimes called 'Japanese chess'?",
-    "options": [
-      "Xiangqi",
-      "Janggi",
-      "Shogi",
-      "Makruk"
-    ],
-    "answer_index": 2,
-    "reasoning": "Shogi. Its defining twist is that captured pieces can be 'dropped' back onto the board to fight for the player who took them, so material is never truly lost - a rule that makes it wildly different from Western chess.",
-    "source_note": "Shogi is the traditional Japanese chess-like board game.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "board-games"
-    ]
-  },
-  {
-    "id": "gk-sport-099",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 2,
-    "prompt": "Sepak takraw - a spectacular sport played like volleyball but with a rattan ball and no use of the hands - is most popular in which region?",
-    "options": [
-      "Scandinavia",
-      "West Africa",
-      "Central America",
-      "Southeast Asia"
-    ],
-    "answer_index": 3,
-    "reasoning": "Southeast Asia, especially Thailand, Malaysia and Indonesia. Players return the ball with acrobatic bicycle kicks over a high net, making it look like a mix of volleyball and martial-arts gymnastics.",
-    "source_note": "Sepak takraw is a traditional Southeast Asian sport.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "traditional-sports"
-    ]
-  },
-  {
-    "id": "gk-sport-100",
-    "type": "multiple_choice",
-    "category": "sport",
-    "tier": 1,
-    "prompt": "The combat sport Muay Thai, known as 'the art of eight limbs', originated in which country?",
-    "options": [
-      "Thailand",
-      "Cambodia",
-      "Laos",
-      "Myanmar"
-    ],
-    "answer_index": 0,
-    "reasoning": "Thailand. It is called the 'art of eight limbs' because fighters strike with fists, elbows, knees and shins - eight points of contact, versus the two fists of Western boxing. It is Thailand's national sport.",
-    "source_note": "Muay Thai is the national combat sport of Thailand.",
-    "source_url": null,
-    "verified": false,
-    "status": "draft",
-    "tags": [
-      "martial-arts"
     ]
   }
 ]

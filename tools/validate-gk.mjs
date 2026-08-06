@@ -1,28 +1,28 @@
-// Validate the generated GK question batches.
+// Validate the GK question bank — fermi-only era (2026-08-04 binary cut).
 // Run: node tools/validate-gk.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+//
+// The old version enforced the generation-run contract (100/file, 50/25/25
+// format mix, binary true/false balance). That world is gone: every playable
+// question is type "fermi" now; binary/MC/HL live only under
+// content/questions/retired/. This validator enforces the fermi contract.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dir = join(here, '..', 'content', 'questions', 'gk');
+const retiredDir = join(here, '..', 'content', 'questions', 'retired');
 
 const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-if (!files.length) {
-  console.log('No GK json files yet in', dir);
-  process.exit(0);
-}
-
 const allIds = new Set();
 let grandTotal = 0;
 let anyFail = false;
 
 for (const f of files) {
-  const path = join(dir, f);
   const problems = [];
   let arr;
   try {
-    arr = JSON.parse(readFileSync(path, 'utf8'));
+    arr = JSON.parse(readFileSync(join(dir, f), 'utf8'));
   } catch (e) {
     console.log(`\n${f}: ❌ INVALID JSON — ${e.message}`);
     anyFail = true;
@@ -35,12 +35,7 @@ for (const f of files) {
   }
 
   const tiers = {};
-  const formats = {};
-  const themes = new Set();
   const seen = new Set();
-  let boolTrue = 0;
-  let boolFalse = 0;
-  const mcIndex = { 0: 0, 1: 0, 2: 0, 3: 0 };
 
   for (const q of arr) {
     if (!q.id) problems.push('missing id');
@@ -50,54 +45,65 @@ for (const f of files) {
     allIds.add(q.id);
 
     tiers[q.tier] = (tiers[q.tier] || 0) + 1;
-    formats[q.type] = (formats[q.type] || 0) + 1;
-    (q.tags || []).forEach((t) => themes.add(t));
 
     if (!q.prompt) problems.push(`${q.id}: no prompt`);
-    if (q.verified !== false) problems.push(`${q.id}: verified should be false`);
+    if (q.verified !== false) problems.push(`${q.id}: verified should be false (nothing is ranked-legal pre-source-check)`);
     if (q.status !== 'draft') problems.push(`${q.id}: status should be draft`);
+    if (![1, 2, 3].includes(q.tier)) problems.push(`${q.id}: bad tier ${q.tier}`);
 
-    if (q.type === 'fermi') {
-      if (!(q.answer > 0)) problems.push(`${q.id}: fermi answer must be > 0`);
-      const r = q.accept_range;
-      if (!Array.isArray(r) || r.length !== 2) problems.push(`${q.id}: bad accept_range`);
-      else {
-        if (r[0] > r[1]) problems.push(`${q.id}: accept_range reversed`);
-        if (q.answer < r[0] || q.answer > r[1]) problems.push(`${q.id}: answer ${q.answer} outside band [${r[0]},${r[1]}]`);
-      }
-      if (!q.unit) problems.push(`${q.id}: fermi missing unit`);
-    } else if (q.type === 'binary') {
-      if (typeof q.answer_bool !== 'boolean') problems.push(`${q.id}: binary needs answer_bool`);
-      else if (q.answer_bool) boolTrue++; else boolFalse++;
-    } else if (q.type === 'multiple_choice') {
-      if (!Array.isArray(q.options) || q.options.length !== 4) problems.push(`${q.id}: MC needs exactly 4 options`);
-      if (typeof q.answer_index !== 'number' || q.answer_index < 0 || q.answer_index > 3) problems.push(`${q.id}: MC bad answer_index`);
-      else mcIndex[q.answer_index]++;
+    // fermi-only is the contract now
+    if (q.type !== 'fermi') {
+      problems.push(`${q.id}: type "${q.type}" — only fermi is playable; binary/MC/HL belong in retired/`);
+      continue;
+    }
+    if (!(typeof q.answer === 'number' && isFinite(q.answer) && q.answer > 0)) {
+      problems.push(`${q.id}: answer must be a number > 0 (log-scale scoring), got ${JSON.stringify(q.answer)}`);
+    }
+    if (!Array.isArray(q.accept_range) || q.accept_range.length !== 2) {
+      problems.push(`${q.id}: accept_range must be [lo, hi]`);
     } else {
-      problems.push(`${q.id}: unknown type ${q.type}`);
+      const [lo, hi] = q.accept_range;
+      if (!(lo > 0 && hi > lo)) problems.push(`${q.id}: accept_range [${lo}, ${hi}] not 0 < lo < hi`);
+      else if (!(lo <= q.answer && q.answer <= hi)) problems.push(`${q.id}: answer ${q.answer} outside accept_range [${lo}, ${hi}]`);
+    }
+    if (!q.unit) problems.push(`${q.id}: fermi question with no unit`);
+    // Scaled units make typed input ambiguous ("37 million" on a
+    // million-people question) — units must be UNSCALED, answers absolute.
+    // node tools/normalize-units.mjs <file> fixes these mechanically.
+    else if (/^(thousand|million|billion|trillion)\b/i.test(q.unit)) {
+      problems.push(`${q.id}: SCALED unit "${q.unit}" — run normalize-units.mjs`);
     }
   }
 
   grandTotal += arr.length;
-  const tierPct = arr.length ? Math.round((100 * (tiers[1] || 0)) / arr.length) : 0;
-  const status = arr.length === 100 && problems.length === 0 ? '✅' : '⚠️';
-  if (status !== '✅') anyFail = true;
-
-  console.log(`\n${f}: ${status} ${arr.length} questions`);
-  console.log(`   tiers: t1=${tiers[1] || 0} t2=${tiers[2] || 0} t3=${tiers[3] || 0}  (t1 ${tierPct}%)`);
-  console.log(`   formats: fermi=${formats.fermi || 0} binary=${formats.binary || 0} mc=${formats.multiple_choice || 0}`);
-  const boolTot = boolTrue + boolFalse;
-  const truePct = boolTot ? Math.round((100 * boolTrue) / boolTot) : 0;
-  const boolFlag = boolTot && (truePct >= 70 || truePct <= 30) ? '  ⚠️ LOPSIDED' : '';
-  console.log(`   binary answer_bool: true=${boolTrue} false=${boolFalse} (${truePct}% true)${boolFlag}`);
-  console.log(`   MC answer_index: [0]=${mcIndex[0]} [1]=${mcIndex[1]} [2]=${mcIndex[2]} [3]=${mcIndex[3]}`);
-  console.log(`   distinct tags: ${themes.size}`);
+  const tierStr = Object.keys(tiers).sort().map((t) => `t${t}:${tiers[t]}`).join(' ');
   if (problems.length) {
-    console.log(`   PROBLEMS (${problems.length}):`);
-    problems.slice(0, 25).forEach((p) => console.log(`     - ${p}`));
-    if (problems.length > 25) console.log(`     … +${problems.length - 25} more`);
+    anyFail = true;
+    console.log(`\n${f}: ❌ ${arr.length} questions (${tierStr})`);
+    problems.slice(0, 20).forEach((p) => console.log(`   - ${p}`));
+    if (problems.length > 20) console.log(`   … and ${problems.length - 20} more`);
+  } else {
+    console.log(`${f}: ✅ ${arr.length} fermi questions (${tierStr})`);
   }
 }
 
-console.log(`\n———\nTotal across ${files.length} files: ${grandTotal} questions, ${allIds.size} unique ids.`);
-console.log(anyFail ? 'Some files need attention ⚠️' : 'All good ✅');
+// retired files: just structural sanity — valid JSON, each entry has a reason
+if (existsSync(retiredDir)) {
+  let retiredTotal = 0;
+  for (const f of readdirSync(retiredDir).filter((x) => x.endsWith('.json')).sort()) {
+    try {
+      const arr = JSON.parse(readFileSync(join(retiredDir, f), 'utf8'));
+      const missing = arr.filter((q) => !q.retired_reason).length;
+      retiredTotal += arr.length;
+      console.log(`retired/${f}: ${arr.length} entries${missing ? ` — ⚠ ${missing} missing retired_reason` : ''}`);
+      if (missing) anyFail = true;
+    } catch (e) {
+      console.log(`retired/${f}: ❌ INVALID JSON — ${e.message}`);
+      anyFail = true;
+    }
+  }
+  console.log(`retired total: ${retiredTotal}`);
+}
+
+console.log(`\n${anyFail ? '❌ PROBLEMS FOUND' : '✅ ALL GOOD'} — ${grandTotal} playable GK questions across ${files.length} files`);
+process.exit(anyFail ? 1 : 0);
