@@ -340,7 +340,7 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "The 1918 influenza pandemic (the 'Spanish flu') killed roughly how many million people worldwide?",
+    "prompt": "The 1918 influenza pandemic (the 'Spanish flu') killed roughly how many people worldwide?",
     "unit": "people",
     "answer": 50000000,
     "accept_range": [
@@ -386,7 +386,7 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "At its height under the successors of Genghis Khan, the Mongol Empire covered roughly how many million square kilometres?",
+    "prompt": "At its height under the successors of Genghis Khan, the Mongol Empire covered roughly how many square kilometres?",
     "unit": "square kilometres",
     "answer": 24000000,
     "accept_range": [
@@ -455,7 +455,7 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "At its height around 100 CE, the Roman Empire's population is estimated at roughly how many million people?",
+    "prompt": "At its height around 100 CE, the Roman Empire's population is estimated at roughly how many people?",
     "unit": "people",
     "answer": 60000000,
     "accept_range": [
@@ -1014,7 +1014,7 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "World War II is estimated to have killed roughly how many million people worldwide, soldiers and civilians combined?",
+    "prompt": "World War II is estimated to have killed roughly how many people worldwide, soldiers and civilians combined?",
     "unit": "people",
     "answer": 75000000,
     "accept_range": [

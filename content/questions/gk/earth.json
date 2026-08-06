@@ -565,7 +565,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "Greenland looks enormous on most maps. Its actual area is roughly how many million square kilometres?",
+    "prompt": "Greenland looks enormous on most maps. Its actual area is roughly how many square kilometres?",
     "unit": "km²",
     "answer": 2160000,
     "accept_range": [
@@ -765,7 +765,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "Greater Tokyo is the most populous metropolitan area on Earth. How many million people live there?",
+    "prompt": "Greater Tokyo is the most populous metropolitan area on Earth. How many people live there?",
     "unit": "people",
     "answer": 37000000,
     "accept_range": [
@@ -1148,7 +1148,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "Lake Superior in North America is the largest freshwater lake on Earth by surface area. Roughly how many thousand square kilometres does it cover?",
+    "prompt": "Lake Superior in North America is the largest freshwater lake on Earth by surface area. Roughly how many square kilometres does it cover?",
     "unit": "km²",
     "answer": 82000,
     "accept_range": [
@@ -1510,7 +1510,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "Standard world maps shrink Africa badly — in reality the USA, China, India and much of Europe could fit inside it at once. How many million square kilometres does Africa actually cover?",
+    "prompt": "Standard world maps shrink Africa badly — in reality the USA, China, India and much of Europe could fit inside it at once. How many square kilometres does Africa actually cover?",
     "unit": "km²",
     "answer": 30300000,
     "accept_range": [
@@ -1626,7 +1626,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "Add up every continent and every island on Earth — all the dry land there is. Roughly how many million square kilometres do you get?",
+    "prompt": "Add up every continent and every island on Earth — all the dry land there is. Roughly how many square kilometres do you get?",
     "unit": "km²",
     "answer": 149000000,
     "accept_range": [
@@ -1833,7 +1833,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "Trace every Arctic island, fjord and inlet, and Canada has by far the longest coastline of any country. Roughly how many thousand kilometres of coast is that?",
+    "prompt": "Trace every Arctic island, fjord and inlet, and Canada has by far the longest coastline of any country. Roughly how many kilometres of coast is that?",
     "unit": "kilometres",
     "answer": 202000,
     "accept_range": [
@@ -1879,7 +1879,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 2,
-    "prompt": "One country claims more islands than any other on Earth: Sweden, with its vast Baltic archipelagos. Roughly how many thousand islands does it count?",
+    "prompt": "One country claims more islands than any other on Earth: Sweden, with its vast Baltic archipelagos. Roughly how many islands does it count?",
     "unit": "islands",
     "answer": 267000,
     "accept_range": [

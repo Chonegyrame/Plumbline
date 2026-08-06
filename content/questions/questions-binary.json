@@ -114,7 +114,7 @@
     "id": "binary-018",
     "type": "fermi",
     "tier": 2,
-    "prompt": "How many billion litres of jet fuel does the world's commercial aviation burn in a single day?",
+    "prompt": "How many litres of jet fuel does the world's commercial aviation burn in a single day?",
     "unit": "litres per day",
     "answer": 1100000000,
     "accept_range": [
@@ -137,7 +137,7 @@
     "id": "binary-019",
     "type": "fermi",
     "tier": 2,
-    "prompt": "How many million tonnes of crude steel does the world produce in a single year?",
+    "prompt": "How many tonnes of crude steel does the world produce in a single year?",
     "unit": "tonnes",
     "answer": 1900000000,
     "accept_range": [
@@ -181,7 +181,7 @@
     "id": "binary-021",
     "type": "fermi",
     "tier": 2,
-    "prompt": "How many million tonnes of plastic does the world manufacture in a single year?",
+    "prompt": "How many tonnes of plastic does the world manufacture in a single year?",
     "unit": "tonnes",
     "answer": 430000000,
     "accept_range": [

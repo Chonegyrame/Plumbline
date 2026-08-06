@@ -177,7 +177,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "By sheer weight, sugarcane is the most-harvested crop on Earth. Roughly how many billion tonnes are cut each year?",
+    "prompt": "By sheer weight, sugarcane is the most-harvested crop on Earth. Roughly how many tonnes are cut each year?",
     "unit": "tonnes",
     "answer": 1900000000,
     "accept_range": [
@@ -198,7 +198,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Facebook is still the largest social platform on Earth. As of 2024, roughly how many billion people use it every month?",
+    "prompt": "Facebook is still the largest social platform on Earth. As of 2024, roughly how many people use it every month?",
     "unit": "people",
     "answer": 3000000000,
     "accept_range": [
@@ -436,7 +436,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "As of 2023, the United States is the world's largest crude-oil producer. Roughly how many million barrels does it pump per day?",
+    "prompt": "As of 2023, the United States is the world's largest crude-oil producer. Roughly how many barrels does it pump per day?",
     "unit": "barrels per day",
     "answer": 13000000,
     "accept_range": [
@@ -457,7 +457,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "Shanghai is the world's busiest container port. Roughly how many million containers (TEU) does it handle in a year?",
+    "prompt": "Shanghai is the world's busiest container port. Roughly how many containers (TEU) does it handle in a year?",
     "unit": "TEU",
     "answer": 47000000,
     "accept_range": [
@@ -1335,7 +1335,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "The world's most-produced vehicle is not the car. Roughly how many million bicycles are manufactured worldwide each year?",
+    "prompt": "The world's most-produced vehicle is not the car. Roughly how many bicycles are manufactured worldwide each year?",
     "unit": "bicycles",
     "answer": 110000000,
     "accept_range": [
@@ -1357,7 +1357,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Roughly how many million people speak Spanish as their NATIVE language?",
+    "prompt": "Roughly how many people speak Spanish as their NATIVE language?",
     "unit": "people",
     "answer": 485000000,
     "accept_range": [
@@ -1378,7 +1378,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Migrants send home over $650 billion a year. For comparison: all the world's governments combined give roughly how many billion US dollars in official foreign aid annually?",
+    "prompt": "Migrants send home over $650 billion a year. For comparison: all the world's governments combined give roughly how many US dollars in official foreign aid annually?",
     "unit": "USD",
     "answer": 220000000000,
     "accept_range": [
@@ -1507,7 +1507,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "The world's busiest airport is Atlanta in the US — a giant connecting hub. Roughly how many million passengers pass through it in a year?",
+    "prompt": "The world's busiest airport is Atlanta in the US — a giant connecting hub. Roughly how many passengers pass through it in a year?",
     "unit": "passengers",
     "answer": 105000000,
     "accept_range": [
@@ -1529,7 +1529,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 2,
-    "prompt": "São Paulo is the largest metropolitan area in the entire Southern Hemisphere. Roughly how many million people live there?",
+    "prompt": "São Paulo is the largest metropolitan area in the entire Southern Hemisphere. Roughly how many people live there?",
     "unit": "people",
     "answer": 22000000,
     "accept_range": [
@@ -1550,7 +1550,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Cheap phones spread faster than plumbing. Roughly how many billion people worldwide still lack safely managed sanitation (a toilet whose waste is safely treated)?",
+    "prompt": "Cheap phones spread faster than plumbing. Roughly how many people worldwide still lack safely managed sanitation (a toilet whose waste is safely treated)?",
     "unit": "people",
     "answer": 3500000000,
     "accept_range": [
@@ -1572,7 +1572,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Nigeria is Africa's most populous country and one of the fastest-growing on Earth. Roughly how many million people live there (2023)?",
+    "prompt": "Nigeria is Africa's most populous country and one of the fastest-growing on Earth. Roughly how many people live there (2023)?",
     "unit": "people",
     "answer": 223000000,
     "accept_range": [
@@ -1615,7 +1615,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "India overtook the UK around 2022 to become the world's fifth-largest economy. Roughly how many trillion US dollars is India's annual GDP (2023)?",
+    "prompt": "India overtook the UK around 2022 to become the world's fifth-largest economy. Roughly how many US dollars is India's annual GDP (2023)?",
     "unit": "USD",
     "answer": 3500000000000,
     "accept_range": [
@@ -1659,7 +1659,7 @@
     "type": "fermi",
     "category": "society",
     "tier": 1,
-    "prompt": "Australia is the size of a continent. Roughly how many million people live in the whole country?",
+    "prompt": "Australia is the size of a continent. Roughly how many people live in the whole country?",
     "unit": "people",
     "answer": 26000000,
     "accept_range": [

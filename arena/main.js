@@ -985,7 +985,14 @@ function frame() {
   // Silence before impact is the cheapest tension there is.
   hush += (hushTarget - hush) * Math.min(1, dt * 4.0);
   crowdLights.forEach((mat, i) => {
-    mat.emissiveIntensity = (2.4 + Math.sin(clockTime * 2.1 + i * 2.7) * 0.6) * (1 - hush * 0.7);
+    // During the charge the stands drop away to almost nothing and the breathing
+    // speeds up — a crowd going QUIET is more frightening than a crowd going
+    // loud, and it's the one instrument here that can't leak which side is about
+    // to be hit. Costs nothing: the crowd was already modelled and idle.
+    const rate = 2.1 + charge * 6.5;
+    const swell = 1 + charge * 0.5 * Math.sin(clockTime * rate * 1.7 + i * 1.3);
+    mat.emissiveIntensity =
+      (2.4 + Math.sin(clockTime * rate + i * 2.7) * 0.6) * (1 - hush * 0.7) * (1 - charge * 0.82) * swell;
   });
 
   // the ribbon board circulates (and stills during the hush)
@@ -1012,6 +1019,8 @@ function frame() {
 
   tickDemo(dt);
   updateBlobs(dt, clockTime);
+  updateCharge(dt);
+  fadeCharge(dt);
   updateGavel(dt);
   updateShocks(dt);
 
@@ -1114,6 +1123,134 @@ const gavel = (() => {
   return g;
 })();
 
+// ---------- THE CHARGE: anticipation, scaled to the size of the blow ----------
+// The reveal used to deliver everything in one clump at the gavel, so there was
+// nothing to wait for. The charge splits the information in two: the world tells
+// you HOW BIG this is before it tells you WHO it lands on. Since the damage is
+// the GAP between the two answers, "this is a big one" means exactly "one of us
+// nailed it and one of us didn't" — felt by both players at once, neither
+// knowing which they are.
+//
+// Everything here is dead centre and symmetric BY CONSTRUCTION. A charge that
+// leaned toward the loser's side would leak the answer and kill the moment.
+//
+// It scales to near-nothing for a graze on purpose. A ten-round match cannot
+// afford ceremony on every round — small rounds get waved through, and that
+// contrast is what makes a big one land.
+const CHARGE_MIN = 0.22, CHARGE_MAX = 2.1;
+export function chargeDuration(impact) {
+  return CHARGE_MIN + (CHARGE_MAX - CHARGE_MIN) * Math.pow(Math.min(1, Math.max(0, impact)), 1.5);
+}
+
+let charge = 0;           // 0..1, drives crowd + gather glow
+let chargeAnim = null;
+
+// the gather: light drawn INTO the point where the truth will land
+const gatherGlow = (() => {
+  const g = new THREE.Mesh(
+    new THREE.CircleGeometry(1, 48),
+    new THREE.MeshBasicMaterial({
+      color: 0xffc978, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    }),
+  );
+  g.rotation.x = -Math.PI / 2;
+  g.position.y = 0.09;
+  g.visible = false;
+  arena.add(g);
+  return g;
+})();
+
+// ---------- the judge ----------
+// Gustav's call: an astral judge-god, seen only as the SHADOW it casts across
+// the floor. A shadow is the right answer for a reason beyond cost — the reveal
+// camera looks slightly DOWN, so a figure big enough to swing this gavel would
+// sit far above the frame and never be seen. The shadow implies the scale
+// instead of asserting it, and it reads at every camera angle we might pick.
+const judgeShadow = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const x = c.getContext('2d');
+
+  // soft-edged silhouette: hood, shoulders, and one arm raised with the gavel.
+  // Blurred hard — a crisp shadow would read as a decal stuck on the floor.
+  x.filter = 'blur(9px)';
+  x.fillStyle = '#000';
+  x.beginPath(); x.ellipse(256, 150, 54, 66, 0, 0, Math.PI * 2); x.fill();      // hood
+  x.beginPath();                                                                 // shoulders → robe
+  x.moveTo(160, 232); x.quadraticCurveTo(256, 196, 352, 232);
+  x.lineTo(410, 470); x.quadraticCurveTo(256, 430, 102, 470); x.closePath(); x.fill();
+  x.lineWidth = 34; x.strokeStyle = '#000'; x.lineCap = 'round';                 // raised arm
+  x.beginPath(); x.moveTo(330, 250); x.quadraticCurveTo(408, 190, 402, 104); x.stroke();
+  x.lineWidth = 54;                                                              // gavel head
+  x.beginPath(); x.moveTo(360, 84); x.lineTo(446, 84); x.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 30),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }),
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(0, 0.07, -7);
+  m.visible = false;
+  arena.add(m);
+  return m;
+})();
+
+// Starts the charge. onDone fires when the world is fully wound up — the truth
+// column lands on that frame, so the anticipation resolves INTO the evidence
+// rather than running alongside it.
+function playCharge(impact, onDone) {
+  if (REDUCED_MOTION) { if (onDone) onDone(); return; }
+  const dur = chargeDuration(impact);
+  chargeAnim = { t: 0, dur, impact, onDone };
+  gatherGlow.visible = true;
+  judgeShadow.visible = true;
+}
+
+function updateCharge(dt) {
+  if (!chargeAnim) return;
+  const a = chargeAnim;
+  a.t += dt;
+  const p = Math.min(a.t / a.dur, 1);
+  charge = p * a.impact;         // a graze barely disturbs the world at all
+
+  // the glow contracts as it brightens: energy drawn to a point, not a bloom
+  const s = 13 - 10 * (p * p);
+  gatherGlow.scale.set(s, s, s);
+  gatherGlow.material.opacity = 0.06 + 0.5 * p * p * (0.35 + a.impact * 0.65);
+
+  // the judge resolves out of the dark. Held well under 1 — the moment it
+  // becomes crisp it stops being a presence and starts being a sprite.
+  judgeShadow.material.opacity = p * (0.2 + a.impact * 0.42);
+  const js = 1.25 - 0.3 * p;
+  judgeShadow.scale.set(js, js, js);
+
+  if (p >= 1) {
+    chargeAnim = null;
+    if (a.onDone) a.onDone();
+  }
+}
+
+// the strike: the shadow lunges as the arm comes down, then lets go
+function judgeStrike(impact) {
+  judgeShadow.scale.set(1.05 + impact * 0.25, 1, 1.32 + impact * 0.5);
+  judgeShadow.material.opacity = 0.28 + impact * 0.5;
+}
+function fadeCharge(dt) {
+  if (chargeAnim) return;
+  if (charge > 0) charge = Math.max(0, charge - dt * 1.1);
+  if (gatherGlow.visible) {
+    gatherGlow.material.opacity = Math.max(0, gatherGlow.material.opacity - dt * 2.2);
+    if (gatherGlow.material.opacity <= 0) gatherGlow.visible = false;
+  }
+  if (judgeShadow.visible) {
+    judgeShadow.material.opacity = Math.max(0, judgeShadow.material.opacity - dt * 0.85);
+    if (judgeShadow.material.opacity <= 0) judgeShadow.visible = false;
+  }
+}
+
 const GAVEL_REST_Y = 1.5;   // head radius — face touching the floor
 let gavelAnim = null;
 
@@ -1154,6 +1291,7 @@ function updateGavel(dt) {
       a.phase = 'settle'; a.t = 0;
       // THE CONTACT FRAME — everything keys off this instant
       spawnShock(a.impact);
+      judgeStrike(a.impact);   // the arm comes down: the shadow lunges with it
       floorUniforms.uBurst.value.set(0, 0, clockTime, 0.7 + a.impact * 0.9);
       hitstop(55 + a.impact * 45);
       addTrauma(0.28 + a.impact * 0.55);
@@ -1242,6 +1380,9 @@ const ArenaAPI = {
     youBlob.brace = oppBlob.brace = false;
     hushTarget = 0; trauma = 0;
     gavelAnim = null; gavel.visible = false;
+    chargeAnim = null; charge = 0;
+    gatherGlow.visible = false; gatherGlow.material.opacity = 0;
+    judgeShadow.visible = false; judgeShadow.material.opacity = 0;
     cutToShot(ANSWER_POS, ANSWER_TGT, 1.2);
     camReleaseAt = 0;
   },
@@ -1259,6 +1400,12 @@ const ArenaAPI = {
     youBlob.brace = oppBlob.brace = true;
     cutToShot(MATCH_POS, MATCH_TGT, 0.9);
   },
+
+  // the charge: the world winds up in proportion to how big the blow will be,
+  // WITHOUT revealing who takes it. onDone fires when it peaks — the truth
+  // lands on that frame. See playCharge() for why this exists.
+  playCharge(impact, onDone) { playCharge(impact, onDone); },
+  chargeMs(impact) { return chargeDuration(impact) * 1000; },
 
   // the truth lands dead centre — always. the arena is an error space.
   // onLand fires the frame the column reaches full height (the DOM stamps
@@ -1310,6 +1457,9 @@ const ArenaAPI = {
     heldCells.length = 0;
     runners = [];
     gavelAnim = null; gavel.visible = false;
+    chargeAnim = null; charge = 0;
+    gatherGlow.visible = false; gatherGlow.material.opacity = 0;
+    judgeShadow.visible = false; judgeShadow.material.opacity = 0;
     releaseCamera();
   },
 
@@ -1354,17 +1504,26 @@ const ArenaAPI = {
       heldCells.length = 0;
       runners = [];
       gavelAnim = null; gavel.visible = false;
+    chargeAnim = null; charge = 0;
+    gatherGlow.visible = false; gatherGlow.material.opacity = 0;
+    judgeShadow.visible = false; judgeShadow.material.opacity = 0;
       trauma = 0;
 
       const cells = fatal ? 14 : Math.max(1, Math.round((damage / 3000) * 8));
       const r = { damage };
       const d = { loser: 'opp', you: { cells: 0 }, opp: { cells }, fatal };
 
+      const impact = Math.min(1, damage / 3000);
       cutToShot(ANSWER_POS, ANSWER_TGT, 0.25);
-      setTimeout(() => ArenaAPI.playGather(), 260);
-      setTimeout(() => ArenaAPI.playReveal(r, () => {}), 520);
-      setTimeout(() => ArenaAPI.playVerdict(r, () => ArenaAPI.playDamage(d)), 1970);
-      if (fatal) setTimeout(() => { seatBlob(oppBlob); oppBlob.x = HOME_X; }, 6200);
+      setTimeout(() => {
+        ArenaAPI.playGather();
+        // charge → truth → gavel, the same elastic chain the real reveal runs
+        playCharge(impact, () => {
+          ArenaAPI.playReveal(r, () => {});
+          setTimeout(() => ArenaAPI.playVerdict(r, () => ArenaAPI.playDamage(d)), 1750);
+        });
+      }, 260);
+      if (fatal) setTimeout(() => { seatBlob(oppBlob); oppBlob.x = HOME_X; }, 9000);
     },
   },
 };

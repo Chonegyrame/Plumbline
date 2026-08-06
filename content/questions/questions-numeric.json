@@ -581,7 +581,7 @@
     "id": "num-027",
     "type": "fermi",
     "tier": 3,
-    "prompt": "Roughly how many million tonnes of cereal grains - wheat, rice, maize, and other grains combined - are produced worldwide each year?",
+    "prompt": "Roughly how many tonnes of cereal grains - wheat, rice, maize, and other grains combined - are produced worldwide each year?",
     "unit": "tonnes",
     "answer": 2800000000,
     "accept_range": [
@@ -851,7 +851,7 @@
     "id": "num-039",
     "type": "fermi",
     "tier": 1,
-    "prompt": "The Great Pyramid of Giza has a volume of about 2.6 million m³, built mostly from limestone with a density of roughly 2,500 kg/m³. Roughly how many million tonnes of stone does the pyramid contain?",
+    "prompt": "The Great Pyramid of Giza has a volume of about 2.6 million m³, built mostly from limestone with a density of roughly 2,500 kg/m³. Roughly how many tonnes of stone does the pyramid contain?",
     "unit": "tonnes",
     "answer": 6500000,
     "accept_range": [
@@ -1264,7 +1264,7 @@
     "id": "num-057",
     "type": "fermi",
     "tier": 3,
-    "prompt": "The Dead Sea has a surface area of about 605 km², an average depth of roughly 150 m, and a salinity of about 34% (compared to ~3.5% for typical seawater). Assuming the brine's average density is about 1,240 kg/m³, roughly how many billion tonnes of dissolved salt does the Dead Sea contain?",
+    "prompt": "The Dead Sea has a surface area of about 605 km², an average depth of roughly 150 m, and a salinity of about 34% (compared to ~3.5% for typical seawater). Assuming the brine's average density is about 1,240 kg/m³, roughly how many tonnes of dissolved salt does the Dead Sea contain?",
     "unit": "tonnes",
     "answer": 38000000000,
     "accept_range": [

@@ -78,7 +78,9 @@ for (const f of files) {
     // kilometres?" with unit "km²"). A player who follows the prompt is then
     // wrong by 10^6 on a ladder scored in decades. Caught live 2026-08-06 after
     // 15 of these shipped past the unit-field check.
-    else if (/\bin\s+(hundreds|thousands|millions|billions|trillions)\s+of\b/i.test(q.prompt || '')) {
+    else if (/\bin\s+(hundreds|thousands|millions|billions|trillions)\s+of\b/i.test(q.prompt || '')
+          || /\bhow\s+many\s+(hundred|thousand|million|billion|trillion)\s/i.test(q.prompt || '')
+          || /\b(answer|express)\s+(it\s+)?in\s+(hundred|thousand|million|billion|trillion)s?\b/i.test(q.prompt || '')) {
       problems.push(`${q.id}: prompt asks for a SCALED answer but unit is "${q.unit}" — the player will be off by orders of magnitude`);
     }
   }

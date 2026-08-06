@@ -25,7 +25,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "Michael Jackson's 'Thriller' is the best-selling album of all time. Roughly how many million copies has it sold worldwide?",
+    "prompt": "Michael Jackson's 'Thriller' is the best-selling album of all time. Roughly how many copies has it sold worldwide?",
     "unit": "copies",
     "answer": 70000000,
     "accept_range": [
@@ -109,7 +109,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Reggae conquered the world — through Bob Marley and beyond — from the island of Jamaica. Roughly how many million people live in Jamaica?",
+    "prompt": "Reggae conquered the world — through Bob Marley and beyond — from the island of Jamaica. Roughly how many people live in Jamaica?",
     "unit": "people",
     "answer": 2800000,
     "accept_range": [
@@ -235,7 +235,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "The highest-grossing film of all time worldwide has taken roughly how many billion US dollars at the box office?",
+    "prompt": "The highest-grossing film of all time worldwide has taken roughly how many US dollars at the box office?",
     "unit": "USD",
     "answer": 2900000000,
     "accept_range": [
@@ -319,7 +319,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "'Don Quixote' by Cervantes is often called the best-selling novel of all time, with estimated sales of roughly how many million copies?",
+    "prompt": "'Don Quixote' by Cervantes is often called the best-selling novel of all time, with estimated sales of roughly how many copies?",
     "unit": "copies",
     "answer": 500000000,
     "accept_range": [
@@ -403,7 +403,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "The Bible is the most-distributed book in human history. Roughly how many billion copies are estimated to have been printed and distributed?",
+    "prompt": "The Bible is the most-distributed book in human history. Roughly how many copies are estimated to have been printed and distributed?",
     "unit": "copies",
     "answer": 5000000000,
     "accept_range": [
@@ -445,7 +445,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Gabriel García Márquez's 'One Hundred Years of Solitude' (1967) is the defining novel of magical realism. Roughly how many million copies has it sold worldwide?",
+    "prompt": "Gabriel García Márquez's 'One Hundred Years of Solitude' (1967) is the defining novel of magical realism. Roughly how many copies has it sold worldwide?",
     "unit": "copies",
     "answer": 50000000,
     "accept_range": [
@@ -592,7 +592,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Hokusai's 'The Great Wave off Kanagawa' was printed by the thousands as cheap art in 1830s Japan. In 2023, a single original print sold at auction for roughly how many million US dollars?",
+    "prompt": "Hokusai's 'The Great Wave off Kanagawa' was printed by the thousands as cheap art in 1830s Japan. In 2023, a single original print sold at auction for roughly how many US dollars?",
     "unit": "USD",
     "answer": 2800000,
     "accept_range": [
@@ -676,7 +676,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Mandarin Chinese has more native speakers than any other language. Roughly how many million people speak it as a first language?",
+    "prompt": "Mandarin Chinese has more native speakers than any other language. Roughly how many people speak it as a first language?",
     "unit": "speakers",
     "answer": 940000000,
     "accept_range": [
@@ -697,7 +697,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Esperanto was invented in the 1880s as a neutral, easy-to-learn world language — and it never died. Roughly how many million people can speak it today?",
+    "prompt": "Esperanto was invented in the 1880s as a neutral, easy-to-learn world language — and it never died. Roughly how many people can speak it today?",
     "unit": "people",
     "answer": 2000000,
     "accept_range": [
@@ -739,7 +739,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "The Kumbh Mela in India is the largest human gathering on Earth. At its peak, roughly how many million pilgrims attend on a single main day?",
+    "prompt": "The Kumbh Mela in India is the largest human gathering on Earth. At its peak, roughly how many pilgrims attend on a single main day?",
     "unit": "people",
     "answer": 100000000,
     "accept_range": [
@@ -760,7 +760,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Munich's Oktoberfest, the world's largest folk festival, draws roughly how many million visitors each year?",
+    "prompt": "Munich's Oktoberfest, the world's largest folk festival, draws roughly how many visitors each year?",
     "unit": "visitors",
     "answer": 6000000,
     "accept_range": [
@@ -781,7 +781,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Munich's Oktoberfest is the world's largest folk festival. Roughly how many million litres of beer do its visitors drink over the festival?",
+    "prompt": "Munich's Oktoberfest is the world's largest folk festival. Roughly how many litres of beer do its visitors drink over the festival?",
     "unit": "litres",
     "answer": 6500000,
     "accept_range": [
@@ -802,7 +802,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Rio de Janeiro's Carnival is the biggest carnival on Earth. Roughly how many million people fill the streets on each day of the festival?",
+    "prompt": "Rio de Janeiro's Carnival is the biggest carnival on Earth. Roughly how many people fill the streets on each day of the festival?",
     "unit": "people",
     "answer": 2000000,
     "accept_range": [
@@ -844,7 +844,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "Counting all the walls built by successive dynasties, the Great Wall of China stretches for a total of roughly how many thousand kilometres? (answer in km)",
+    "prompt": "Counting all the walls built by successive dynasties, the Great Wall of China stretches for a total of roughly how many kilometres?",
     "unit": "km",
     "answer": 21000,
     "accept_range": [
@@ -1012,7 +1012,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "'Minecraft', the best-selling video game of all time, has sold roughly how many million copies?",
+    "prompt": "'Minecraft', the best-selling video game of all time, has sold roughly how many copies?",
     "unit": "copies",
     "answer": 300000000,
     "accept_range": [
@@ -1096,7 +1096,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Pokémon, born in Japan in 1996, is the highest-grossing media franchise in history. Roughly how many billion US dollars has it generated in total revenue across games, cards, films and merchandise?",
+    "prompt": "Pokémon, born in Japan in 1996, is the highest-grossing media franchise in history. Roughly how many US dollars has it generated in total revenue across games, cards, films and merchandise?",
     "unit": "USD",
     "answer": 100000000000,
     "accept_range": [
@@ -1117,7 +1117,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "The Louvre in Paris is the world's most-visited museum. Roughly how many million people visit it each year?",
+    "prompt": "The Louvre in Paris is the world's most-visited museum. Roughly how many people visit it each year?",
     "unit": "visitors",
     "answer": 9000000,
     "accept_range": [
@@ -1138,7 +1138,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "The British Museum in London holds roughly how many million objects in its total collection?",
+    "prompt": "The British Museum in London holds roughly how many objects in its total collection?",
     "unit": "objects",
     "answer": 8000000,
     "accept_range": [
@@ -1159,7 +1159,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 2,
-    "prompt": "Russia's State Hermitage Museum in St Petersburg, one of the largest in the world, holds roughly how many million items?",
+    "prompt": "Russia's State Hermitage Museum in St Petersburg, one of the largest in the world, holds roughly how many items?",
     "unit": "items",
     "answer": 3000000,
     "accept_range": [

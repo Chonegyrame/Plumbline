@@ -264,7 +264,10 @@ export function createHud(root, match, arena, opts = {}) {
   // lands and the loser is launched. Never all at once.
   let revealTimers = [];
   const clearRevealTimers = () => { revealTimers.forEach(clearTimeout); revealTimers = []; };
-  const BEAT = { truth: 250, scores: 950, off: 1450, verdict: 1700, why: 3050 };
+  // Beats are measured FROM THE END OF THE CHARGE, not from the reveal event —
+  // the charge is elastic (a graze barely happens, a haymaker winds up for two
+  // seconds) and everything downstream has to slide with it.
+  const BEAT = { truth: 0, yours: 620, theirs: 1180, off: 1500, verdict: 1750, why: 3100 };
 
   match.on('reveal', (r) => {
     locked = true;
@@ -303,20 +306,35 @@ export function createHud(root, match, arena, opts = {}) {
     // beat 0 — the gather: the world hushes, both duellists brace
     if (arena && arena.playGather) arena.playGather();
 
-    // beat 1 — the truth: column slams centre; the number stamps on the
-    // frame the column lands (arena calls back), not on a parallel timer
-    later(BEAT.truth, () => {
-      if (arena && arena.playReveal) arena.playReveal(r, () => stamp('.truthline'));
-      else stamp('.truthline');
-    });
+    // beat 0.5 — THE CHARGE: the world winds up in proportion to the damage
+    // that is coming, without saying who takes it. The gap IS the damage, so
+    // "this is a big one" tells both players that one of them nailed it and
+    // one of them didn't — and neither knows which. That is the suspense.
+    // Elastic: near-zero for a graze, ~2s for a haymaker.
+    const impact = Math.min(1, Math.max(0, (r.damage || 0) / 3000));
+    const runBeats = () => {
+      // beat 1 — the truth: column slams centre; the number stamps on the
+      // frame the column lands (arena calls back), not on a parallel timer
+      later(BEAT.truth, () => {
+        if (arena && arena.playReveal) arena.playReveal(r, () => stamp('.truthline'));
+        else stamp('.truthline');
+      });
 
-    // beat 2 — the answers: both scores count up, then the money lines
-    later(BEAT.scores, () => {
-      on('#scoreRow');
-      tickNumber($('scYou'), r.you.score, 480);
-      tickNumber($('scOpp'), r.opp.score, 480);
-    });
-    later(BEAT.off, () => { stamp('#offYou'); stamp('#offOpp'); });
+      // beat 2 — YOUR answer alone. You now know your own error but not
+      // theirs, which is the tensest window the game has and it was being
+      // thrown away by showing both at once.
+      later(BEAT.yours, () => {
+        on('#scoreRow');
+        rev.querySelector('.sc.you')?.classList.add('shown');
+        tickNumber($('scYou'), r.you.score, 460);
+      });
+
+      // beat 3 — and theirs. This is the moment the round is decided.
+      later(BEAT.theirs, () => {
+        rev.querySelector('.sc.opp')?.classList.add('shown');
+        tickNumber($('scOpp'), r.opp.score, 460);
+      });
+      later(BEAT.off, () => { stamp('#offYou'); stamp('#offOpp'); });
 
     // beat 3 — the sentence: the gavel falls. Damage is applied INSIDE the
     // contact-frame callback, so the number, the shake and the launch are
@@ -335,8 +353,12 @@ export function createHud(root, match, arena, opts = {}) {
       else strike();
     });
 
-    // beat 4 — the settle: the why, quietly
-    later(BEAT.why, () => on('.why'));
+      // beat 5 — the settle: the why, quietly
+      later(BEAT.why, () => on('.why'));
+    };
+
+    if (arena && arena.playCharge) arena.playCharge(impact, runBeats);
+    else runBeats();
   });
 
   // score count-up — ~20 lines of rAF beats a dependency

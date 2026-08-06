@@ -1313,7 +1313,7 @@
     "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "Stegosaurus and Tyrannosaurus rex never met — they are separated by a gulf of time bigger than the one separating us from T. rex. How many million years apart did they live?",
+    "prompt": "Stegosaurus and Tyrannosaurus rex never met — they are separated by a gulf of time bigger than the one separating us from T. rex. How many years apart did they live?",
     "unit": "years",
     "answer": 84000000,
     "accept_range": [
@@ -1439,7 +1439,7 @@
     "type": "fermi",
     "category": "life",
     "tier": 2,
-    "prompt": "By sheer weight harvested, sugarcane is the world's biggest crop — ahead of wheat, rice and maize. Roughly how many billion tonnes are cut each year?",
+    "prompt": "By sheer weight harvested, sugarcane is the world's biggest crop — ahead of wheat, rice and maize. Roughly how many tonnes are cut each year?",
     "unit": "tonnes",
     "answer": 1900000000,
     "accept_range": [
@@ -1481,7 +1481,7 @@
     "type": "fermi",
     "category": "life",
     "tier": 1,
-    "prompt": "A dog's nose leaves ours far behind — it can smell in stereo, one nostril at a time. Roughly how many million scent receptors does a dog have?",
+    "prompt": "A dog's nose leaves ours far behind — it can smell in stereo, one nostril at a time. Roughly how many scent receptors does a dog have?",
     "unit": "receptors",
     "answer": 300000000,
     "accept_range": [

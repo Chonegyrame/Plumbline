@@ -1426,7 +1426,7 @@
     "type": "fermi",
     "category": "sport",
     "tier": 1,
-    "prompt": "Nintendo's Mario is the best-selling video-game series in history. Roughly how many million copies have Mario games sold in total?",
+    "prompt": "Nintendo's Mario is the best-selling video-game series in history. Roughly how many copies have Mario games sold in total?",
     "unit": "copies",
     "answer": 830000000,
     "accept_range": [

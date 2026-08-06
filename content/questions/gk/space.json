@@ -623,7 +623,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "The Sun won't shine forever. Roughly how many billion more years will it keep burning steadily before it swells into a red giant?",
+    "prompt": "The Sun won't shine forever. Roughly how many more years will it keep burning steadily before it swells into a red giant?",
     "unit": "years",
     "answer": 5000000000,
     "accept_range": [
@@ -1090,7 +1090,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "There's no wind and no rain on the Moon, so Apollo bootprints simply sit there. Roughly how many million years are they expected to survive?",
+    "prompt": "There's no wind and no rain on the Moon, so Apollo bootprints simply sit there. Roughly how many years are they expected to survive?",
     "unit": "years",
     "answer": 10000000,
     "accept_range": [
@@ -1384,7 +1384,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "The Andromeda galaxy isn't drifting away from us like most galaxies — it's charging straight at us. In how many billion years will it collide with the Milky Way?",
+    "prompt": "The Andromeda galaxy isn't drifting away from us like most galaxies — it's charging straight at us. In how many years will it collide with the Milky Way?",
     "unit": "years",
     "answer": 4000000000,
     "accept_range": [
@@ -1405,7 +1405,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "Voyager 1, launched in 1977, is the most distant human-made object and now flying through interstellar space. How many billion kilometres away is it (as of 2024)?",
+    "prompt": "Voyager 1, launched in 1977, is the most distant human-made object and now flying through interstellar space. How many kilometres away is it (as of 2024)?",
     "unit": "km",
     "answer": 24000000000,
     "accept_range": [
@@ -1469,7 +1469,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 2,
-    "prompt": "India's Mangalyaan reached Mars orbit on its very first attempt in 2014 — something no other nation managed — and it did so absurdly cheaply. How many million US dollars did the mission cost?",
+    "prompt": "India's Mangalyaan reached Mars orbit on its very first attempt in 2014 — something no other nation managed — and it did so absurdly cheaply. How many US dollars did the mission cost?",
     "unit": "USD",
     "answer": 74000000,
     "accept_range": [
@@ -1491,7 +1491,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "The James Webb Space Telescope doesn't orbit Earth like Hubble — it sits at a gravitational parking spot far beyond the Moon. How many million kilometres from Earth is it?",
+    "prompt": "The James Webb Space Telescope doesn't orbit Earth like Hubble — it sits at a gravitational parking spot far beyond the Moon. How many kilometres from Earth is it?",
     "unit": "km",
     "answer": 1500000,
     "accept_range": [
@@ -1641,7 +1641,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "A light-year measures distance, not time — it's how far light travels in a year. How many trillion kilometres is that?",
+    "prompt": "A light-year measures distance, not time — it's how far light travels in a year. How many kilometres is that?",
     "unit": "km",
     "answer": 9500000000000,
     "accept_range": [
