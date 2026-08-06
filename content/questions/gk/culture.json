@@ -928,7 +928,7 @@
     "type": "fermi",
     "category": "culture",
     "tier": 1,
-    "prompt": "Angkor Wat in Cambodia is the largest religious monument in the world. Roughly how many hectares does the walled temple complex cover?",
+    "prompt": "Angkor Wat in Cambodia is the largest religious monument in the world. Roughly how many hectares — squares of 100 m by 100 m — does the walled temple complex cover?",
     "unit": "hectares",
     "answer": 160,
     "accept_range": [

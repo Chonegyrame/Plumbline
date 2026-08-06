@@ -692,14 +692,14 @@
     "id": "num-032",
     "type": "fermi",
     "tier": 1,
-    "prompt": "The Sahara Desert covers about 9.2 million km². Roughly how many standard football (soccer) pitches (about 0.7 hectares each) would it take to tile the entire desert?",
+    "prompt": "Roughly how many standard football (soccer) pitches would it take to tile the entire Sahara Desert?",
     "unit": "pitches",
     "answer": 1300000000,
     "accept_range": [
-      500000000,
-      3000000000
+      300000000,
+      5000000000
     ],
-    "reasoning": "Convert desert area to hectares (9.2 million km² × 100 ha/km² = 920 million ha), then divide by a pitch's area (~0.7 ha): 920,000,000 ÷ 0.7 ≈ 1.3 billion pitches.",
+    "reasoning": "A pitch is about 100 m × 70 m, so roughly 7,000 m². The Sahara is around 9 million km² — near enough the size of the United States — and a km² is a million m², so that's about 9 × 10¹² m². Divide: ≈1.3 billion pitches. The chain is two areas and one division; the trap is dropping a factor of a million on the km² conversion.",
     "source_note": "Sahara Desert area commonly cited at ~9.2 million km² (UN/FAO desert extent surveys); FIFA-recommended pitch area ~0.62–0.82 ha.",
     "source_url": null,
     "verified": false,

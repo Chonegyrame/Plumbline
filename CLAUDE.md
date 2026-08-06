@@ -84,6 +84,54 @@ Strongest questions in archetype 2 are ones where the acceleration intuition is 
 Canonical example: *are more than half of all humans who ever lived alive today?* Answer is
 **no** (~7%). It punishes pattern-matching and rewards actual reasoning.
 
+### The two ways a question fakes the chain
+
+Derived from Gustav's review of live rounds, 2026-08-06. Both of these pass the derivation
+rule on a technicality — the inputs *are* available — while deleting the skill the rule
+exists to protect. Both are easy to write by accident, especially when converting a
+question from another format.
+
+**1. The prompt states its own inputs.** If every number needed is printed in the question,
+the player isn't estimating, they're calculating. **This is not a maths test** (Gustav,
+2026-08-06). The tell is a prompt with two parenthesised magnitudes and one operation
+between them.
+
+- **FAIL** — *"The Sahara covers about 9.2 million km². Roughly how many football pitches
+  (about 0.7 hectares each) would it take to tile it?"* One division, both operands
+  supplied.
+- **FAIL, purest form** — *"How many years passed between the fall of Constantinople (1453)
+  and Columbus reaching the Americas (1492)?"* The history is inside the parentheses; the
+  player does `1492 − 1453`. `history.json` contained **15** of these on one template.
+- **PASS** — the same questions with the numbers deleted. *"How many football pitches would
+  tile the Sahara?"* now requires estimating a desert and a pitch. Identical shape,
+  restored skill.
+
+Screen for it with `node tools/audit-givens.mjs` — it buckets prompts by how many
+magnitudes they volunteer. It is a heuristic (model numbers like "747-400" trip it), so
+read the buckets, don't trust the count.
+
+**2. The chain runs through a unit the player can't picture.** A hectare is not estimable —
+it is a definition you know or don't, and no reasoning recovers you. Same for acres,
+megatons, BTU, nautical miles, parsecs. This also skews by geography, which trips the
+global-by-default constraint.
+
+The precise test — a unit is only a problem when it is an **input to the chain** or the
+**answer's unit**:
+
+- **Harmless — it cancels.** *"10 million hectares cleared per year; the Amazon is 550
+  million hectares; how long?"* Hectares appear on both sides. You never need the
+  definition.
+- **Broken — it's load-bearing.** `num-032`'s own reasoning reads "× 100 ha/km², then ÷
+  0.7". Knowing that conversion *is* the question.
+- **Fixed in six words — define it inline.** `gk-earth-055`: *"One hectare of Amazon
+  rainforest — a square just 100 m on a side — can hold more tree species than entire
+  continents."* The gate is gone and the question is untouched, because the hectare isn't
+  what's being estimated.
+
+Prefer units with a mental image: metres, minutes, people, football pitches, swimming
+pools. Reach for a technical unit only when it is the answer's unit and the question
+defines it.
+
 ### Generation constraints (hard requirements, not preferences)
 
 - **Global by default.** Seed batch 01 was heavily US-centric (LA, Texas/Manhattan, McDonald's,

@@ -8,6 +8,14 @@
 // This is a heuristic screen, not a verdict. It counts numeric magnitudes embedded in
 // the PROMPT (not the answer) and buckets by how many, so a human can see the shape of
 // the problem and spot-check the buckets. Usage: node tools/audit-givens.mjs [--list N]
+//
+// KNOWN FALSE POSITIVES — read the buckets, never the count:
+//   - model names and event names: "Boeing 747-400", "the 50 m freestyle", "4K"
+//   - inline unit definitions, which CLAUDE.md actively recommends: gk-culture-071's
+//     "hectares — squares of 100 m by 100 m" scores 2 givens and is correct as written
+//   - givens that CANCEL: "10 million hectares/year vs 550 million hectares" needs no
+//     unit knowledge at all, because the unit appears on both sides of the division
+// A question is only guilty when its givens are load-bearing inputs to the chain.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
