@@ -11,6 +11,15 @@ import higherLowerRaw from '../../content/questions/questions-higher-lower.json'
 import numericRaw from '../../content/questions/questions-numeric.json';
 import seedRaw from '../../content/questions/seed-batch-01.json';
 
+import gkCulture from '../../content/questions/gk/culture.json';
+import gkEarth from '../../content/questions/gk/earth.json';
+import gkHistory from '../../content/questions/gk/history.json';
+import gkLife from '../../content/questions/gk/life.json';
+import gkScience from '../../content/questions/gk/science.json';
+import gkSociety from '../../content/questions/gk/society.json';
+import gkSpace from '../../content/questions/gk/space.json';
+import gkSport from '../../content/questions/gk/sport.json';
+
 // Normalised shape the engine speaks. Every format collapses to: a prompt, a
 // way to score an answer, and a reasoning line to show on reveal.
 //   { id, format: 'fermi'|'binary'|'higher_lower', tier, prompt, reasoning,
@@ -21,6 +30,7 @@ function normalise(q) {
   const base = {
     id: q.id,
     tier: q.tier || 2,
+    category: q.category || null,
     prompt: q.prompt,
     reasoning: q.reasoning || '',
     sourceNote: q.source_note || '',
@@ -46,27 +56,40 @@ function normalise(q) {
   return null;
 }
 
-const ALL = [...numericRaw, ...binaryRaw, ...higherLowerRaw, ...seedRaw]
-  .map(normalise)
-  .filter(Boolean);
-
 // De-dupe by id — seed-batch-01 overlaps the later batches in places.
-const BANK = [];
-const seenIds = new Set();
-for (const q of ALL) {
-  if (seenIds.has(q.id)) continue;
-  seenIds.add(q.id);
-  BANK.push(q);
+function dedupe(list) {
+  const out = [];
+  const seenIds = new Set();
+  for (const q of list) {
+    if (seenIds.has(q.id)) continue;
+    seenIds.add(q.id);
+    out.push(q);
+  }
+  return out;
 }
 
-export const bankStats = () => {
+// Two pools, two products: 'reasoning' is the derivation-rule bank (the moat),
+// 'gk' is the General-Knowledge bank (the acquisition front door). A mode picks
+// its pool; the engine never mixes them.
+const POOLS = {
+  reasoning: dedupe([...numericRaw, ...binaryRaw, ...higherLowerRaw, ...seedRaw]
+    .map(normalise).filter(Boolean)),
+  gk: dedupe([...gkEarth, ...gkLife, ...gkScience, ...gkSpace,
+    ...gkHistory, ...gkSociety, ...gkCulture, ...gkSport]
+    .map(normalise).filter(Boolean)),
+};
+
+const BANK = [...POOLS.reasoning, ...POOLS.gk];
+
+export const bankStats = (pool) => {
+  const list = pool ? POOLS[pool] || [] : BANK;
   const byFormat = {};
   const byTier = {};
-  for (const q of BANK) {
+  for (const q of list) {
     byFormat[q.format] = (byFormat[q.format] || 0) + 1;
     byTier[q.tier] = (byTier[q.tier] || 0) + 1;
   }
-  return { total: BANK.length, byFormat, byTier, verified: BANK.filter((q) => q.verified).length };
+  return { total: list.length, byFormat, byTier, verified: list.filter((q) => q.verified).length };
 };
 
 export { rng } from './rand.js';
@@ -84,11 +107,16 @@ function shuffled(list, rand) {
 // Pick a match's questions. Template diversity is a HARD generation constraint
 // (CLAUDE.md) — so is not serving the same shape three times in one match.
 // Interleave formats and cap repeats of any one tag.
+//
+// formats defaults to fermi ONLY — the 2026-08-04 decision: binary/higher-lower
+// (and MC) are cut from play. The scoring paths stay in scoring.js but the
+// engine no longer serves those formats unless explicitly asked.
 export function pickRounds(count = 8, seed = 1, opts = {}) {
   const rand = rng(seed);
-  const formats = opts.formats || ['fermi', 'binary', 'higher_lower'];
+  const formats = opts.formats || ['fermi'];
+  const source = POOLS[opts.pool || 'reasoning'] || POOLS.reasoning;
   const pools = {};
-  for (const f of formats) pools[f] = shuffled(BANK.filter((q) => q.format === f), rand);
+  for (const f of formats) pools[f] = shuffled(source.filter((q) => q.format === f), rand);
 
   const out = [];
   const tagUse = {};

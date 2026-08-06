@@ -82,6 +82,173 @@ function lookupSuffix(s) {
   return found;
 }
 
+// ---------- units ----------
+//
+// The QUESTION fixes the unit; the player types a bare number. But a typed
+// unit of the same dimension is tolerated and converted ("0.5 tonnes" on a kg
+// question = 500), because punishing "500 kg" on a kg question would be
+// pedantry. A unit of the WRONG dimension is refused loudly — on a log-scored
+// ladder a silent kg/tonne misread is a 3-orders-of-magnitude error that has
+// nothing to do with estimation skill.
+//
+// Same philosophy as the magnitude table above: deterministic lookup only.
+// Factors convert TO the dimension's base unit.
+const UNIT_TABLES = {
+  mass: { // base: kg
+    mg: 1e-6, milligram: 1e-6, milligrams: 1e-6,
+    g: 1e-3, gram: 1e-3, grams: 1e-3,
+    kg: 1, kilogram: 1, kilograms: 1, kilo: 1, kilos: 1,
+    ton: 1e3, tons: 1e3, tonne: 1e3, tonnes: 1e3, 'metric ton': 1e3, 'metric tons': 1e3,
+    lb: 0.4536, lbs: 0.4536, pound: 0.4536, pounds: 0.4536,
+  },
+  length: { // base: m
+    mm: 1e-3, millimetre: 1e-3, millimetres: 1e-3, millimeter: 1e-3, millimeters: 1e-3,
+    cm: 1e-2, centimetre: 1e-2, centimetres: 1e-2, centimeter: 1e-2, centimeters: 1e-2,
+    m: 1, metre: 1, metres: 1, meter: 1, meters: 1,
+    km: 1e3, kilometre: 1e3, kilometres: 1e3, kilometer: 1e3, kilometers: 1e3,
+    mile: 1609.344, miles: 1609.344,
+    ft: 0.3048, foot: 0.3048, feet: 0.3048,
+  },
+  time: { // base: s
+    s: 1, sec: 1, secs: 1, second: 1, seconds: 1,
+    min: 60, mins: 60, minute: 60, minutes: 60,
+    h: 3600, hr: 3600, hrs: 3600, hour: 3600, hours: 3600,
+    day: 86400, days: 86400,
+    week: 604800, weeks: 604800,
+    month: 2629800, months: 2629800,
+    yr: 31557600, yrs: 31557600, year: 31557600, years: 31557600,
+    decade: 315576000, decades: 315576000,
+    century: 3155760000, centuries: 3155760000,
+  },
+  volume: { // base: litre
+    ml: 1e-3, millilitre: 1e-3, millilitres: 1e-3, milliliter: 1e-3, milliliters: 1e-3,
+    cl: 1e-2,
+    l: 1, litre: 1, litres: 1, liter: 1, liters: 1,
+    'm³': 1e3, m3: 1e3, 'cubic metre': 1e3, 'cubic metres': 1e3, 'cubic meter': 1e3, 'cubic meters': 1e3,
+    gallon: 3.785, gallons: 3.785,
+  },
+  area: { // base: m²
+    'm²': 1, m2: 1, 'square metre': 1, 'square metres': 1, 'square meter': 1, 'square meters': 1,
+    ha: 1e4, hectare: 1e4, hectares: 1e4,
+    'km²': 1e6, km2: 1e6, 'square kilometre': 1e6, 'square kilometres': 1e6,
+    'square kilometer': 1e6, 'square kilometers': 1e6,
+  },
+};
+
+const UNIT_REVERSE = {};
+for (const dim in UNIT_TABLES) {
+  for (const alias in UNIT_TABLES[dim]) {
+    UNIT_REVERSE[alias] = { dim, factor: UNIT_TABLES[dim][alias] };
+  }
+}
+
+// Single letters stay MAGNITUDES ("2m" = 2 million — the input's own promise)
+// unless the question's own dimension claims them ("500 m" on a metres
+// question is metres). Deterministic either way, and the echo confirms.
+const MAG_LETTERS = new Set(['k', 'm', 'b', 't', 'q']);
+
+function unitFor(token, canonDim) {
+  if (canonDim && UNIT_TABLES[canonDim] &&
+      Object.prototype.hasOwnProperty.call(UNIT_TABLES[canonDim], token)) {
+    return { dim: canonDim, factor: UNIT_TABLES[canonDim][token] };
+  }
+  if (MAG_LETTERS.has(token)) return null;
+  return Object.prototype.hasOwnProperty.call(UNIT_REVERSE, token) ? UNIT_REVERSE[token] : null;
+}
+
+export function resolveUnit(unitStr) {
+  if (!unitStr) return null;
+  const s = String(unitStr).toLowerCase().trim();
+  return Object.prototype.hasOwnProperty.call(UNIT_REVERSE, s) ? UNIT_REVERSE[s] : null;
+}
+
+const stripPlural = (s) => String(s).toLowerCase().trim().replace(/s$/, '');
+
+// Full-fat answer parse: number + optional magnitude words + optional unit,
+// converted into the question's canonical unit.
+// Returns { value } on success, { error } for a readable-but-wrong unit,
+// null for input that isn't a usable amount at all.
+export function parseAnswer(raw, canonicalUnit) {
+  if (raw == null) return null;
+  let s = String(raw).toLowerCase().trim();
+  if (!s) return null;
+
+  // Peel space-separated trailing words ("2 million tonnes" -> ["million","tonnes"])
+  const tail = [];
+  let m;
+  while ((m = s.match(/[\s  ]([a-z°%²³/.]+)$/))) {
+    tail.unshift(m[1]);
+    s = s.slice(0, s.length - m[0].length).trim();
+    if (!/\d/.test(s)) return null; // words but no number left — not an amount
+  }
+  // Peel letters attached straight onto the number ("500kg", "2m", "7%")
+  m = s.match(/^(.*?\d)([a-z°%²³/]*)$/);
+  if (!m) return null;
+  if (m[2]) tail.push(m[2]);
+  s = m[1];
+
+  // Numeric head — same rules as parseAmount (comma-decimal, separators, exponent)
+  if (/^-?\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.');
+  s = s.replace(/[,\s  ]/g, '');
+  let n;
+  if (/^-?\d*\.?\d+e[+-]?\d+$/.test(s)) n = Number(s);
+  else if (/^-?\d*\.?\d+$/.test(s)) n = parseFloat(s);
+  else return null;
+  if (!isFinite(n) || n <= 0) return null;
+
+  const canon = resolveUnit(canonicalUnit);
+  const canonDim = canon ? canon.dim : null;
+
+  // The unit, if any, sits at the END of the tail. Try two words ("square
+  // kilometres"), then one.
+  let unit = null;
+  if (tail.length >= 2) {
+    const two = tail.slice(-2).join(' ');
+    unit = unitFor(two, canonDim);
+    if (unit) tail.length -= 2;
+  }
+  if (!unit && tail.length >= 1) {
+    const one = tail[tail.length - 1];
+    const u = unitFor(one, canonDim);
+    if (u) { unit = u; tail.length -= 1; }
+    else if (!canon && canonicalUnit &&
+        (one === String(canonicalUnit).toLowerCase().trim() ||
+         stripPlural(one) === stripPlural(canonicalUnit))) {
+      // dimensionless canonical unit ("people", "%", "km/h") typed back verbatim
+      unit = { dim: null, factor: 1 };
+      tail.length -= 1;
+    }
+  }
+
+  // Whatever words remain must all be magnitudes ("2 million" -> 1e6)
+  let mult = 1;
+  for (const tok of tail) {
+    const f = lookupSuffix(tok);
+    if (f == null) {
+      // an unreadable word — if it LOOKS like a known unit of another
+      // dimension, say so precisely; otherwise it's just unparseable
+      const other = UNIT_REVERSE[tok];
+      if (other) return { error: 'that reads as ' + tok + ' — this question asks for ' + canonicalUnit };
+      return null;
+    }
+    mult *= f;
+  }
+
+  let value = n * mult;
+  if (unit) {
+    if (canon) {
+      if (unit.dim !== canon.dim) {
+        return { error: 'that unit doesn’t fit — this question asks for ' + canonicalUnit };
+      }
+      value = value * unit.factor / canon.factor;
+    } else if (unit.dim !== null) {
+      return { error: 'just the number — this one’s counted in ' + canonicalUnit };
+    }
+  }
+
+  return isFinite(value) && value > 0 ? { value } : null;
+}
+
 // ---------- display ----------
 
 // Space-separated thousands (SI style), which is what Gustav reads natively.

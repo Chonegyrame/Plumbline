@@ -18,8 +18,11 @@ const MAX_HP = Number(process.argv[3] || 10000);
 const TRIALS = Number(process.argv[4] || 4000);
 const CURVE = Number(process.argv[5] || DAMAGE_CURVE);
 
-// Format mix mirrors pickRounds()'s round-robin over the three formats.
-const FORMATS = ['fermi', 'binary', 'higher_lower'];
+// Format mix mirrors pickRounds()'s serving. Since the 2026-08-04 binary cut
+// the engine serves fermi ONLY — the old three-format round-robin is kept
+// here commented for archaeology.
+//   const FORMATS = ['fermi', 'binary', 'higher_lower'];
+const FORMATS = ['fermi'];
 
 function playMatch(seed) {
   const a = makeBot('steady', seed);

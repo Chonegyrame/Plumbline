@@ -69,6 +69,7 @@ export function createMatch(opts = {}) {
     seed = (Math.random() * 1e9) | 0,
     botPreset = 'steady',
     formats,
+    pool = 'reasoning',   // which question bank this mode draws from
     // The Raise is part of the game EVERYWHERE, not a ranked-only rule — if
     // casual played by different rules, nobody practising there would be
     // practising the real game. It's hidden for a new player's first few
@@ -77,7 +78,7 @@ export function createMatch(opts = {}) {
   } = opts;
 
   const bot = makeBot(botPreset, seed ^ 0x5f3759df);
-  const questions = pickRounds(SAFETY_ROUNDS, seed, { formats });
+  const questions = pickRounds(SAFETY_ROUNDS, seed, { formats, pool });
 
   const listeners = new Map();
   const emit = (evt, payload) => {
