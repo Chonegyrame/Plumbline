@@ -73,6 +73,14 @@ for (const f of files) {
     else if (/^(thousand|million|billion|trillion)\b/i.test(q.unit)) {
       problems.push(`${q.id}: SCALED unit "${q.unit}" — run normalize-units.mjs`);
     }
+    // The unit FIELD being clean is necessary but not sufficient: the scale can
+    // hide in the PROMPT instead ("...its area, in millions of square
+    // kilometres?" with unit "km²"). A player who follows the prompt is then
+    // wrong by 10^6 on a ladder scored in decades. Caught live 2026-08-06 after
+    // 15 of these shipped past the unit-field check.
+    else if (/\bin\s+(hundreds|thousands|millions|billions|trillions)\s+of\b/i.test(q.prompt || '')) {
+      problems.push(`${q.id}: prompt asks for a SCALED answer but unit is "${q.unit}" — the player will be off by orders of magnitude`);
+    }
   }
 
   grandTotal += arr.length;

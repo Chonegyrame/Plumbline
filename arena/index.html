@@ -17,15 +17,39 @@
   #ui button,#ui a,#ui .modebox{pointer-events:auto;cursor:pointer}
 
   /* navbar */
-  #navbar{position:absolute;top:0;left:0;right:0;height:58px;display:flex;align-items:center;
-    gap:26px;padding:0 26px;
-    background:linear-gradient(180deg,rgba(5,3,15,.72),rgba(5,3,15,0))}
+  #navbar{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;
+    gap:26px;padding:0 22px;
+    background:linear-gradient(180deg,rgba(5,3,15,.82),rgba(5,3,15,0))}
   .brand{font-weight:700;letter-spacing:.16em;font-size:14px;color:var(--gold)}
   .brand b{color:var(--ink);font-weight:700}
   .navsp{flex:1}
-  .navitem{font-size:13px;letter-spacing:.06em;color:rgba(244,236,221,.6);
-    text-decoration:none;text-transform:uppercase;transition:color .2s}
-  .navitem:hover{color:var(--gold-hi)}
+
+  /* Nav items are raised tiles, not text links — they read as objects sitting
+     in the same lit world as the arena rather than as a web page's chrome.
+     The lift on hover and the press on :active are what sell it as physical. */
+  .navitem{position:relative;display:flex;align-items:center;justify-content:center;
+    min-width:76px;height:36px;padding:0 15px;
+    font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;
+    color:rgba(244,236,221,.72);text-decoration:none;cursor:pointer;user-select:none;
+    border-radius:9px;
+    background:linear-gradient(180deg,rgba(58,44,96,.85),rgba(28,19,54,.9));
+    border:1px solid rgba(255,255,255,.11);
+    border-top-color:rgba(255,255,255,.2);
+    border-bottom-color:rgba(0,0,0,.5);
+    box-shadow:0 3px 0 rgba(0,0,0,.42), 0 6px 16px rgba(0,0,0,.4),
+               inset 0 1px 0 rgba(255,255,255,.13);
+    transform:translateY(0);
+    transition:transform .13s cubic-bezier(.2,.9,.3,1.2), box-shadow .13s ease,
+               color .18s ease, border-color .18s ease}
+  .navitem:hover{color:var(--gold-hi);border-color:rgba(242,185,87,.42);
+    transform:translateY(-2px);
+    box-shadow:0 5px 0 rgba(0,0,0,.42), 0 12px 24px rgba(0,0,0,.46),
+               inset 0 1px 0 rgba(255,255,255,.2)}
+  .navitem:active{transform:translateY(2px);
+    box-shadow:0 1px 0 rgba(0,0,0,.42), 0 3px 8px rgba(0,0,0,.4),
+               inset 0 2px 5px rgba(0,0,0,.4)}
+  .navitem.on{color:var(--gold-hi);border-color:rgba(242,185,87,.55);
+    background:linear-gradient(180deg,rgba(86,63,32,.9),rgba(44,30,14,.92))}
 
   /* centred screens */
   .screen{position:absolute;inset:0;display:flex;flex-direction:column;
@@ -116,6 +140,43 @@
   .hud-card::-webkit-scrollbar-thumb{background:rgba(242,185,87,.22);border-radius:99px}
   .hud-card.in{animation:rise .34s cubic-bezier(.2,.9,.3,1.1) both}
   @keyframes rise{from{opacity:0;transform:translate(-50%,22px)}to{opacity:1;transform:translate(-50%,0)}}
+
+  /* ---------- card style candidates (dev-panel.js switches these) ----------
+     A is the current card and needs no rules — it's the default above.
+     B and C are the two directions worth judging against the real scene:
+     B keeps a surface but makes it belong to the arena; C removes the surface
+     entirely and lets the type sit in the world. Judge them in ?dev. */
+
+  /* B — court glass: lit from above like the floor is, gold hairline instead of
+     a grey border, and cut corners rather than a uniform radius. Angular reads
+     ceremonial; rounded reads app chrome. */
+  body.cardstyle-b .hud-card{
+    background:
+      linear-gradient(180deg,rgba(150,120,220,.14),rgba(10,6,22,.0) 42%),
+      linear-gradient(180deg,rgba(22,14,44,.86),rgba(12,7,26,.93));
+    border:1px solid rgba(242,185,87,.34);
+    border-radius:0;
+    clip-path:polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    box-shadow:0 -1px 0 rgba(242,185,87,.22) inset, 0 26px 80px rgba(0,0,0,.6),
+               0 0 60px rgba(242,185,87,.06)}
+  body.cardstyle-b .hud-card::before{
+    content:'';position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(242,185,87,.75),transparent)}
+  body.cardstyle-b .q{color:#f6efdf}
+
+  /* C — dissolved: no surface at all. The type floats on a soft vignette that
+     only darkens what sits directly behind it. Highest risk, highest payoff:
+     nothing about it reads as a web page. */
+  body.cardstyle-c .hud-card{
+    background:none;border:0;border-radius:0;backdrop-filter:none;
+    box-shadow:none;padding:22px 24px 20px;
+    text-shadow:0 2px 18px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.9)}
+  body.cardstyle-c .hud-card::after{
+    content:'';position:absolute;inset:-40px -60px -30px;z-index:-1;
+    background:radial-gradient(120% 100% at 50% 100%,rgba(6,3,16,.88),rgba(6,3,16,0) 72%)}
+  body.cardstyle-c .q{color:#fff;font-weight:500}
+  body.cardstyle-c .entry input{background:rgba(8,4,20,.72);
+    border-color:rgba(242,185,87,.45)}
 
   .qmeta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
   .chip{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
@@ -273,7 +334,9 @@
   <nav id="navbar">
     <span class="brand">◈ <b>PLUMBLINE</b></span>
     <span class="navsp"></span>
-    <a class="navitem">X</a><a class="navitem">Y</a><a class="navitem">Z</a><a class="navitem">W</a><a class="navitem">D</a>
+    <!-- Placeholder destinations: the labels are stand-ins, the SHAPE is the
+         decision. Wire each to a screen as it gets built. -->
+    <a class="navitem on">Play</a><a class="navitem">Daily</a><a class="navitem">Ranked</a><a class="navitem">Learn</a><a class="navitem">Profile</a>
   </nav>
 
   <div id="landing" class="screen">

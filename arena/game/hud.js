@@ -46,6 +46,9 @@ export function createHud(root, match, arena, opts = {}) {
   match.on('round_start', ({ idx, question }) => {
     locked = false;
     clearRevealTimers(); // a stale beat from the last reveal must never fire into this round
+    // back in close for the answering phase — the camera only sits wide for the
+    // reveal, so the duellists stay legible during the part you actually play
+    if (arena && arena.playRoundStart) arena.playRoundStart();
     $('rNum').textContent = idx + 1;
     card.className = 'hud-card in';
     const cat = question.category ? categoryById(question.category) : null;

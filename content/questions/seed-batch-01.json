@@ -561,7 +561,7 @@
     "id": "binary-009",
     "type": "fermi",
     "tier": 2,
-    "prompt": "Packed shoulder to shoulder with no gaps at all, what total volume would all 8 billion humans occupy, in millions of cubic metres?",
+    "prompt": "Packed shoulder to shoulder with no gaps at all, what total volume would all 8 billion humans occupy?",
     "unit": "cubic metres",
     "answer": 560000000,
     "accept_range": [

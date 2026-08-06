@@ -2078,7 +2078,7 @@
     "id": "num-093",
     "type": "fermi",
     "tier": 3,
-    "prompt": "Roughly how many times does the human heart beat, in total, across all living humans combined, in a single day? Answer in trillions of beats.",
+    "prompt": "Roughly how many times does the human heart beat, in total, across all living humans combined, in a single day?",
     "unit": "heartbeats per day",
     "answer": 800000000000000,
     "accept_range": [
@@ -2193,7 +2193,7 @@
     "id": "num-098",
     "type": "fermi",
     "tier": 2,
-    "prompt": "Roughly how much physical cash — all banknotes and coins in circulation worldwide, across every currency — exists right now, in trillions of US dollars?",
+    "prompt": "Roughly how much physical cash — all banknotes and coins in circulation worldwide, across every currency — exists right now?",
     "unit": "US dollars",
     "answer": 8000000000000,
     "accept_range": [

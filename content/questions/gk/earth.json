@@ -117,7 +117,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 1,
-    "prompt": "The Sahara is the world's largest hot desert. Its area, in millions of square kilometres, is roughly?",
+    "prompt": "The Sahara is the world's largest hot desert. Roughly what area does it cover?",
     "unit": "km²",
     "answer": 9200000,
     "accept_range": [
@@ -250,7 +250,7 @@
     "type": "fermi",
     "category": "earth",
     "tier": 2,
-    "prompt": "The Caspian Sea is the largest enclosed body of water on Earth — technically the world's biggest lake. Its area, in thousands of square kilometres, is roughly?",
+    "prompt": "The Caspian Sea is the largest enclosed body of water on Earth — technically the world's biggest lake. Roughly what area does it cover?",
     "unit": "km²",
     "answer": 371000,
     "accept_range": [

@@ -292,7 +292,7 @@
     "id": "binary-026",
     "type": "fermi",
     "tier": 3,
-    "prompt": "What is the total length of the world's submarine telecommunications cables in service, in millions of kilometres?",
+    "prompt": "What is the total length of the world's submarine telecommunications cables in service?",
     "unit": "km",
     "answer": 1400000,
     "accept_range": [
@@ -1424,7 +1424,7 @@
     "id": "binary-074",
     "type": "fermi",
     "tier": 3,
-    "prompt": "What is Russia's total land area, in millions of square kilometres?",
+    "prompt": "What is Russia's total land area?",
     "unit": "sq km",
     "answer": 17100000,
     "accept_range": [
@@ -1501,7 +1501,7 @@
     "id": "binary-078",
     "type": "fermi",
     "tier": 3,
-    "prompt": "What is the surface area of the Caspian Sea, in thousands of square kilometres?",
+    "prompt": "What is the surface area of the Caspian Sea?",
     "unit": "sq km",
     "answer": 371000,
     "accept_range": [
@@ -1526,7 +1526,7 @@
     "id": "binary-079",
     "type": "fermi",
     "tier": 2,
-    "prompt": "What is the area of the Amazon rainforest, in millions of square kilometres?",
+    "prompt": "What is the area of the Amazon rainforest?",
     "unit": "sq km",
     "answer": 5500000,
     "accept_range": [
@@ -1998,7 +1998,7 @@
     "id": "binary-101",
     "type": "fermi",
     "tier": 3,
-    "prompt": "What is the total volume of water in all of Earth's oceans, in billions of cubic kilometres?",
+    "prompt": "What is the total volume of water in all of Earth's oceans?",
     "unit": "cubic km",
     "answer": 1300000000,
     "accept_range": [
@@ -2117,7 +2117,7 @@
     "id": "binary-108",
     "type": "fermi",
     "tier": 2,
-    "prompt": "What is the surface area of the Pacific Ocean, in millions of square kilometres?",
+    "prompt": "What is the surface area of the Pacific Ocean?",
     "unit": "sq km",
     "answer": 160000000,
     "accept_range": [
@@ -2141,7 +2141,7 @@
     "id": "binary-109",
     "type": "fermi",
     "tier": 1,
-    "prompt": "What is Australia's total land area, in millions of square kilometres?",
+    "prompt": "What is Australia's total land area?",
     "unit": "sq km",
     "answer": 7700000,
     "accept_range": [

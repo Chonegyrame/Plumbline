@@ -581,7 +581,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "How old is the universe, in billions of years?",
+    "prompt": "How old is the universe?",
     "unit": "years",
     "answer": 13800000000,
     "accept_range": [
@@ -602,7 +602,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "How old is our Sun, in billions of years?",
+    "prompt": "How old is our Sun?",
     "unit": "years",
     "answer": 4600000000,
     "accept_range": [
@@ -898,7 +898,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 2,
-    "prompt": "The universe is 13.8 billion years old, yet the observable universe is far wider than 13.8 billion light-years because space itself has stretched. Roughly what is its radius, in billions of light-years?",
+    "prompt": "The universe is 13.8 billion years old, yet the observable universe is far wider than 13.8 billion light-years because space itself has stretched. Roughly what is its radius?",
     "unit": "light-years",
     "answer": 46000000000,
     "accept_range": [
@@ -1026,7 +1026,7 @@
     "type": "fermi",
     "category": "space",
     "tier": 1,
-    "prompt": "The Sun's surface is thousands of degrees, but its heart is far more extreme. Roughly how hot is the Sun's core, in millions of °C?",
+    "prompt": "The Sun's surface is thousands of degrees, but its heart is far more extreme. Roughly how hot is the Sun's core?",
     "unit": "°C",
     "answer": 15000000,
     "accept_range": [

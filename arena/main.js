@@ -614,9 +614,19 @@ let camReleaseAt = 0;
 const SHOT_POS = new THREE.Vector3(0, 13, 41);
 const SHOT_TGT = new THREE.Vector3(0, 3.5, 0);
 
-// The MATCH shot is framed differently from the demo shot: the HUD card owns
-// the bottom half of the screen, so the camera looks at a point BELOW the
-// duellists to push them into the upper half where they're actually visible.
+// TWO match framings, not one. A single shot used to serve the whole round,
+// framed wide enough that a fatal fly-off stays on screen — which meant every
+// round paid, in character legibility, for a moment that happens once a match.
+//
+//   ANSWER — close and low. You spend ~80% of a match here, so this is the one
+//            that has to read: close enough to see a blob brace or lean.
+//   REVEAL — the old wide framing. Pulls back as answers lock, so the world
+//            physically opens up for the verdict. The widening IS the drama.
+//
+// Both are live-tunable: run with ?dev and drag. See dev-panel.js.
+const ANSWER_POS = new THREE.Vector3(0, 5, 15.5);
+const ANSWER_TGT = new THREE.Vector3(0, -2.2, 0);
+
 // Framed to cover the FULL width of the floor — a fatal blow throws you past
 // the rim, and that has to happen on screen. The low target pushes the
 // duellists into the upper half, clear of the HUD card.
@@ -1231,14 +1241,22 @@ const ArenaAPI = {
     youBlob.brace = oppBlob.brace = false;
     hushTarget = 0; trauma = 0;
     gavelAnim = null; gavel.visible = false;
-    cutToShot(MATCH_POS, MATCH_TGT, 1.2);
+    cutToShot(ANSWER_POS, ANSWER_TGT, 1.2);
     camReleaseAt = 0;
   },
 
-  // the gather: answers are locked, the world goes quiet, both duellists brace
+  // a new question: come back in close for the part the player actually plays
+  playRoundStart() {
+    cutToShot(ANSWER_POS, ANSWER_TGT, 0.7);
+  },
+
+  // the gather: answers are locked, the world goes quiet, both duellists brace.
+  // the camera pulls back here — the widening is the intake of breath before
+  // the truth column lands.
   playGather() {
     hushTarget = 1;
     youBlob.brace = oppBlob.brace = true;
+    cutToShot(MATCH_POS, MATCH_TGT, 0.9);
   },
 
   // the truth lands dead centre — always. the arena is an error space.
@@ -1295,6 +1313,29 @@ const ArenaAPI = {
   },
 
   zoom(dist) { targetDist = dist; },
+
+  // ---- dev-only surface, used by dev-panel.js (loaded only with ?dev) ----
+  // Handing out the live vectors lets the panel mutate the framing in place and
+  // see it on the next frame, with no rebuild and no separate preview path —
+  // what you tune is literally what the match uses.
+  _dev: {
+    shots: { answer: { pos: ANSWER_POS, tgt: ANSWER_TGT }, reveal: { pos: MATCH_POS, tgt: MATCH_TGT } },
+    preview(which, dur) {
+      const s = which === 'reveal'
+        ? { pos: MATCH_POS, tgt: MATCH_TGT }
+        : { pos: ANSWER_POS, tgt: ANSWER_TGT };
+      cutToShot(s.pos, s.tgt, dur == null ? 0.45 : dur);
+    },
+    // re-apply without a transition, so dragging a slider tracks the pointer
+    apply(which) {
+      const s = which === 'reveal'
+        ? { pos: MATCH_POS, tgt: MATCH_TGT }
+        : { pos: ANSWER_POS, tgt: ANSWER_TGT };
+      shotPos.copy(s.pos); shotTgt.copy(s.tgt);
+      camAnim = null;
+      controls.enabled = false;
+    },
+  },
 };
 
 // ---------- shell wiring ----------
@@ -1387,5 +1428,13 @@ uiEl('backBtn').addEventListener('click', quitMatch);
 hudRoot.addEventListener('plumbline:replay', () => {
   if (lastMatchOpts) startMatch(lastMatchOpts);
 });
+
+// Tuning rig. Dynamically imported so it is not in the bundle a player loads —
+// visit ?dev to get camera sliders and the card-style switcher.
+if (new URLSearchParams(location.search).has('dev')) {
+  import('./dev-panel.js')
+    .then((m) => m.mountDevPanel(ArenaAPI))
+    .catch((e) => console.warn('[dev] panel failed to load', e));
+}
 
 frame();
