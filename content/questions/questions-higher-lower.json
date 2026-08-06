@@ -100,7 +100,7 @@
       3,
       15
     ],
-    "reasoning": "Pure geometry. A basketball is about 24 cm across, so the radius is 12 cm. Sphere volume is (4/3) x pi x r^3 = 1.33 x 3.14 x 1,728 cm^3, roughly 7,200 cm^3, and 1,000 cm^3 is a litre - so about 7 litres. Worth registering the scale: that is more than the roughly 5 litres of blood in an entire adult human body.",
+    "reasoning": "Pure geometry. A basketball is about 24 cm across, so the radius is 12 cm. Sphere volume is (4/3) x pi x r^3 = 1.33 x 3.14 x 1,728 cm³, roughly 7,200 cm³, and 1,000 cm³ is a litre - so about 7 litres. Worth registering the scale: that is more than the roughly 5 litres of blood in an entire adult human body.",
     "source_note": "Confirm average adult blood volume (typically 4.5-5.5 L) and regulation basketball diameter for the volume calculation.",
     "source_url": null,
     "verified": false,
@@ -145,7 +145,7 @@
       2,
       12
     ],
-    "reasoning": "Both sides are computable. Atmosphere: sea-level pressure of about 100,000 pascals is just the weight of the air column above each square metre, i.e. about 10,000 kg/m^2; times Earth's 5.1x10^14 m^2 of surface gives roughly 5x10^18 kg. Ice: Antarctica covers about 14 million km^2 (1.4x10^13 m^2) to an average depth close to 2 km, so around 2.6x10^16 m^3 at ~900 kg/m^3, about 2.4x10^19 kg. Divide and ice wins by roughly five. Air feels vast because it is everywhere, but it is a thousand times less dense than what it is being compared to.",
+    "reasoning": "Both sides are computable. Atmosphere: sea-level pressure of about 100,000 pascals is just the weight of the air column above each square metre, i.e. about 10,000 kg/m²; times Earth's 5.1x10^14 m² of surface gives roughly 5x10^18 kg. Ice: Antarctica covers about 14 million km² (1.4x10^13 m²) to an average depth close to 2 km, so around 2.6x10^16 m³ at ~900 kg/m³, about 2.4x10^19 kg. Divide and ice wins by roughly five. Air feels vast because it is everywhere, but it is a thousand times less dense than what it is being compared to.",
     "source_note": "Confirm published Antarctic ice sheet volume/mass estimates (e.g. NSIDC/IPCC figures) against standard atmospheric mass figures.",
     "source_url": null,
     "verified": false,
@@ -185,13 +185,13 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "What is the total land area of Australia, in square kilometres?",
-    "unit": "km^2",
+    "unit": "km²",
     "answer": 7692000,
     "accept_range": [
       4000000,
       15000000
     ],
-    "reasoning": "Bound it with a rectangle. Australia is about 4,000 km from the west coast to the east coast and about 3,200 km from the north coast down to the southern edge, so the bounding box is roughly 13 million km^2. The continent's rounded shape fills maybe 55-65% of that box, giving around 7-8 million km^2. Sanity check: that is close to the contiguous United States, and still smaller than the Sahara.",
+    "reasoning": "Bound it with a rectangle. Australia is about 4,000 km from the west coast to the east coast and about 3,200 km from the north coast down to the southern edge, so the bounding box is roughly 13 million km². The continent's rounded shape fills maybe 55-65% of that box, giving around 7-8 million km². Sanity check: that is close to the contiguous United States, and still smaller than the Sahara.",
     "source_note": "Confirm the Sahara Desert's total area and Australia's total land area from standard geographic references.",
     "source_url": null,
     "verified": false,
@@ -208,13 +208,13 @@
     "type": "fermi",
     "tier": 3,
     "prompt": "How many cubic kilometres of water does the Caspian Sea hold?",
-    "unit": "km^3",
+    "unit": "km³",
     "answer": 78200,
     "accept_range": [
       25000,
       250000
     ],
-    "reasoning": "Surface area times average depth. The Caspian runs roughly 1,200 km north to south and averages perhaps 300 km across, so about 360,000 km^2 of surface. It is shallow in the north and deep in the south, averaging a couple of hundred metres - call it 0.2 km. 360,000 x 0.2 gives roughly 70,000 km^3. The trap is assuming famously deep Lake Baikal must hold more water; surface area beats depth by a factor of three here.",
+    "reasoning": "Surface area times average depth. The Caspian runs roughly 1,200 km north to south and averages perhaps 300 km across, so about 360,000 km² of surface. It is shallow in the north and deep in the south, averaging a couple of hundred metres - call it 0.2 km. 360,000 x 0.2 gives roughly 70,000 km³. The trap is assuming famously deep Lake Baikal must hold more water; surface area beats depth by a factor of three here.",
     "source_note": "Confirm published volume figures for the Caspian Sea and Lake Baikal, and note the freshwater vs. all-lakes distinction.",
     "source_url": null,
     "verified": false,
@@ -231,13 +231,13 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "What is India's land area, in square kilometres?",
-    "unit": "km^2",
+    "unit": "km²",
     "answer": 3300000,
     "accept_range": [
       1800000,
       6000000
     ],
-    "reasoning": "Two independent routes agree. Geometrically, India spans roughly 3,000 km north to south and 2,500 km east to west, but it tapers to a point in the south, so take somewhat under half the 7.5 million km^2 bounding box - about 3 million km^2. By population: 1.4 billion people at a density of roughly 400-450 per km^2 also gives about 3.2 million km^2. Map projections stretch Greenland toward the pole and make it look comparable; in true area India is half again larger.",
+    "reasoning": "Two independent routes agree. Geometrically, India spans roughly 3,000 km north to south and 2,500 km east to west, but it tapers to a point in the south, so take somewhat under half the 7.5 million km² bounding box - about 3 million km². By population: 1.4 billion people at a density of roughly 400-450 per km² also gives about 3.2 million km². Map projections stretch Greenland toward the pole and make it look comparable; in true area India is half again larger.",
     "source_note": "Confirm official land area figures for India and Greenland and note the map-projection distortion involved.",
     "source_url": null,
     "verified": false,
@@ -254,13 +254,13 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "What is the surface area of the Pacific Ocean, in square kilometres?",
-    "unit": "km^2",
+    "unit": "km²",
     "answer": 165000000,
     "accept_range": [
       80000000,
       300000000
     ],
-    "reasoning": "Start from the whole planet. Earth's surface is 4 x pi x R^2 with R about 6,371 km, so roughly 510 million km^2. Water covers about 70% of it, giving 360 million km^2 of ocean. The Pacific stretches across nearly half the globe's circumference and is by far the largest basin - call it 45% of all ocean, or about 165 million km^2. That single ocean beats every continent's land added together (~149 million km^2).",
+    "reasoning": "Start from the whole planet. Earth's surface is 4 x pi x R^2 with R about 6,371 km, so roughly 510 million km². Water covers about 70% of it, giving 360 million km² of ocean. The Pacific stretches across nearly half the globe's circumference and is by far the largest basin - call it 45% of all ocean, or about 165 million km². That single ocean beats every continent's land added together (~149 million km²).",
     "source_note": "Confirm the Pacific Ocean's surface area and Earth's total land area from standard geographic references.",
     "source_url": null,
     "verified": false,
@@ -413,13 +413,13 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "What is Saturn's average density, in grams per cubic centimetre?",
-    "unit": "g/cm^3",
+    "unit": "g/cm³",
     "answer": 0.69,
     "accept_range": [
       0.25,
       1.8
     ],
-    "reasoning": "Bracket it with materials you already know: rock is 3-5 g/cm^3, water is 1, loose gas is essentially nothing. Saturn is overwhelmingly hydrogen and helium around a modest core, and it is the least self-compressed of the giants because it is far lighter than Jupiter (which comes out at 1.3). So the answer has to sit below water and well above gas - a few tenths. That is exactly the famous consequence: Saturn would float.",
+    "reasoning": "Bracket it with materials you already know: rock is 3-5 g/cm³, water is 1, loose gas is essentially nothing. Saturn is overwhelmingly hydrogen and helium around a modest core, and it is the least self-compressed of the giants because it is far lighter than Jupiter (which comes out at 1.3). So the answer has to sit below water and well above gas - a few tenths. That is exactly the famous consequence: Saturn would float.",
     "source_note": "Confirm Saturn's average density from NASA planetary fact sheets against water's standard density.",
     "source_url": null,
     "verified": false,
@@ -459,7 +459,7 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "How many cubic metres of air does an adult breathe in a day?",
-    "unit": "m^3",
+    "unit": "m³",
     "answer": 10,
     "accept_range": [
       4,
@@ -510,7 +510,7 @@
       3,
       30
     ],
-    "reasoning": "Lifetime air: about 10 m^3 a day across roughly 28,500 days in 78 years is about 285,000 m^3. Pyramid: a square base about 230 m on a side and about 145 m tall, and a pyramid is base area x height / 3, so 230 x 230 x 145 / 3 is about 2.6 million m^3. Divide and you get roughly nine lifetimes. Both figures sound enormous; the point is that the monument beats a whole life of breathing by only one order of magnitude.",
+    "reasoning": "Lifetime air: about 10 m³ a day across roughly 28,500 days in 78 years is about 285,000 m³. Pyramid: a square base about 230 m on a side and about 145 m tall, and a pyramid is base area x height / 3, so 230 x 230 x 145 / 3 is about 2.6 million m³. Divide and you get roughly nine lifetimes. Both figures sound enormous; the point is that the monument beats a whole life of breathing by only one order of magnitude.",
     "source_note": "Confirm the arithmetic chain for lifetime breathing volume, and the Great Pyramid of Giza's base dimensions and original height for its volume.",
     "source_url": null,
     "verified": false,
@@ -641,13 +641,13 @@
     "type": "fermi",
     "tier": 3,
     "prompt": "How much ground area, in square kilometres, do all the world's installed solar panels cover?",
-    "unit": "km^2",
+    "unit": "km²",
     "answer": 8800,
     "accept_range": [
       2500,
       30000
     ],
-    "reasoning": "Work backwards from output. Solar supplies roughly 2,000 TWh a year worldwide, and a kilowatt of panel yields around 1,200 kWh a year, implying about 1.5-1.7 terawatts installed. Panels take roughly 5-6 m^2 per installed kilowatt once tilt spacing is included, so 1.6x10^9 kW x 5.5 m^2 is about 9x10^9 m^2, or roughly 9,000 km^2. That is a small-country-sized sheet of glass - over a hundred times Manhattan - even though 'solar panels' sounds rooftop-scale.",
+    "reasoning": "Work backwards from output. Solar supplies roughly 2,000 TWh a year worldwide, and a kilowatt of panel yields around 1,200 kWh a year, implying about 1.5-1.7 terawatts installed. Panels take roughly 5-6 m² per installed kilowatt once tilt spacing is included, so 1.6x10^9 kW x 5.5 m² is about 9x10^9 m², or roughly 9,000 km². That is a small-country-sized sheet of glass - over a hundred times Manhattan - even though 'solar panels' sounds rooftop-scale.",
     "source_note": "Compare cumulative global solar PV capacity (IRENA/IEA) times typical land-use factor per installed kW to Manhattan's land area.",
     "source_url": null,
     "verified": false,
@@ -943,7 +943,7 @@
       20000000,
       200000000
     ],
-    "reasoning": "Try it per person: in a developed country there is roughly 10-15 metres of public road per inhabitant, since one street frontage serves a few dozen homes along its length. Much of the world has far less, so call the global average 8 metres: 8 billion x 8 m is about 64 million km. Cross-check by area - roughly 30 million km^2 of inhabited land at about 2 km of road per km^2 gives the same order. Even so, the whole planet's road network is under half the 150 million km to the Sun.",
+    "reasoning": "Try it per person: in a developed country there is roughly 10-15 metres of public road per inhabitant, since one street frontage serves a few dozen homes along its length. Much of the world has far less, so call the global average 8 metres: 8 billion x 8 m is about 64 million km. Cross-check by area - roughly 30 million km² of inhabited land at about 2 km of road per km² gives the same order. Even so, the whole planet's road network is under half the 150 million km to the Sun.",
     "source_note": "Compare total global road-length estimates (e.g. CIA World Factbook aggregate) to one astronomical unit.",
     "source_url": null,
     "verified": false,
@@ -1152,7 +1152,7 @@
       70000,
       700000
     ],
-    "reasoning": "Most gold was mined recently. World output today is around 3,000 tonnes a year, and industrial-scale mining has run for roughly a century, ramping up from a few hundred tonnes a year in 1900. Averaging perhaps 1,500 tonnes a year over 120 years gives about 180,000 tonnes, plus a modest few tens of thousands from all of antiquity. Cross-check it physically: 200,000 tonnes at gold's 19.3 tonnes per cubic metre is about 10,000 m^3 - a cube only around 22 m on a side.",
+    "reasoning": "Most gold was mined recently. World output today is around 3,000 tonnes a year, and industrial-scale mining has run for roughly a century, ramping up from a few hundred tonnes a year in 1900. Averaging perhaps 1,500 tonnes a year over 120 years gives about 180,000 tonnes, plus a modest few tens of thousands from all of antiquity. Cross-check it physically: 200,000 tonnes at gold's 19.3 tonnes per cubic metre is about 10,000 m³ - a cube only around 22 m on a side.",
     "source_note": "Compare World Gold Council-style cumulative gold mining estimates to the Eiffel Tower's published structural mass.",
     "source_url": null,
     "verified": false,

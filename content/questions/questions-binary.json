@@ -509,7 +509,7 @@
       5,
       10
     ],
-    "reasoning": "Chain: treat it as a sphere of radius 12 cm and apply (4/3) x pi x r^3 - that is 4.19 x 1,728 cm^3, about 7,200 cm^3, or 7.2 litres. Useful anchor: an adult's entire blood volume, about 5 litres, would not quite fill it.",
+    "reasoning": "Chain: treat it as a sphere of radius 12 cm and apply (4/3) x pi x r^3 - that is 4.19 x 1,728 cm³, about 7,200 cm³, or 7.2 litres. Useful anchor: an adult's entire blood volume, about 5 litres, would not quite fill it.",
     "source_note": "Verify regulation basketball diameter (~24 cm) from the FIBA/NBA ball specification, then apply the sphere volume formula.",
     "source_url": null,
     "verified": false,
@@ -697,7 +697,7 @@
       25,
       75
     ],
-    "reasoning": "Chain: each grain is (0.03 cm)^3 = 2.7 x 10^-5 cm^3, so a million of them is about 27 cm^3 of solid salt. Loosely poured grains only fill about 60% of the space they sit in, so the pile needs roughly 27 / 0.6, about 45 cm^3 - noticeably more than a matchbox's 26 cm^3 interior. Forgetting the packing gap is the easy slip here.",
+    "reasoning": "Chain: each grain is (0.03 cm)^3 = 2.7 x 10^-5 cm³, so a million of them is about 27 cm³ of solid salt. Loosely poured grains only fill about 60% of the space they sit in, so the pile needs roughly 27 / 0.6, about 45 cm³ - noticeably more than a matchbox's 26 cm³ interior. Forgetting the packing gap is the easy slip here.",
     "source_note": "Verify matchbox interior dimensions with a ruler on a real box; verify table salt crystal size (~0.2-0.5 mm) and random packing fraction of granular solids (~55-64%) in any physics/materials reference.",
     "source_url": null,
     "verified": false,
@@ -769,7 +769,7 @@
       90,
       260
     ],
-    "reasoning": "Chain: a tub is roughly 1.5 m long and 0.6 m wide, filled to about 0.2 m deep, which is about 0.18 m^3, and typical real fills land nearer 150 litres. Water is 1 kg per litre, so the water weighs about 150 kg - less than three average adults standing in it.",
+    "reasoning": "Chain: a tub is roughly 1.5 m long and 0.6 m wide, filled to about 0.2 m deep, which is about 0.18 m³, and typical real fills land nearer 150 litres. Water is 1 kg per litre, so the water weighs about 150 kg - less than three average adults standing in it.",
     "source_note": "Verify typical full-bathtub volume (120-180 L range) and average adult mass (global average is debated but 60-75 kg is a reasonable household estimate) in general references.",
     "source_url": null,
     "verified": false,
@@ -817,7 +817,7 @@
       45,
       120
     ],
-    "reasoning": "Chain: 12 x 2.4 x 2.6 is about 75 m^3, and a cubic metre of water is 1,000 kg, or one tonne, so the water weighs about 75 tonnes. That is about fifteen elephants' worth - a container is big, but not fifty-elephants big.",
+    "reasoning": "Chain: 12 x 2.4 x 2.6 is about 75 m³, and a cubic metre of water is 1,000 kg, or one tonne, so the water weighs about 75 tonnes. That is about fifteen elephants' worth - a container is big, but not fifty-elephants big.",
     "source_note": "Verify standard shipping container internal dimensions (20-ft or 40-ft, ~12 m variant used here) from freight specs, and average adult elephant mass (~4,000-6,000 kg) from zoology references.",
     "source_url": null,
     "verified": false,
@@ -1013,7 +1013,7 @@
       85,
       230
     ],
-    "reasoning": "Chain: the pitch is 105 x 68 = 7,140 m^2, and 20 mm of rain is 0.02 m of depth, so 7,140 x 0.02 is about 143 m^3 - which is also 143 tonnes of water. A lot of mass, but under a third of what a 25 m swimming pool holds.",
+    "reasoning": "Chain: the pitch is 105 x 68 = 7,140 m², and 20 mm of rain is 0.02 m of depth, so 7,140 x 0.02 is about 143 m³ - which is also 143 tonnes of water. A lot of mass, but under a third of what a 25 m swimming pool holds.",
     "source_note": "Verify FIFA pitch dimensions (100-110 m × 64-75 m; 105×68 is the recommended standard), standard 25 m pool dimensions, and that 20 mm is a plausible 'heavy rain' daily total (meteorological references).",
     "source_url": null,
     "verified": false,
@@ -1431,7 +1431,7 @@
       10000000,
       28000000
     ],
-    "reasoning": "Chain: Russia spans about 9,000 km west to east - it covers roughly eleven time zones, each about 1,000 km wide at those latitudes - and averages perhaps 2,500 km north to south. 9,000 x 2,500 is about 22 million km^2 gross, and trimming for the ragged Arctic coast and the narrow eastern wedge brings it near 17 million. Canada and the United States are each close to 10 million, so the two together edge out even the biggest single country.",
+    "reasoning": "Chain: Russia spans about 9,000 km west to east - it covers roughly eleven time zones, each about 1,000 km wide at those latitudes - and averages perhaps 2,500 km north to south. 9,000 x 2,500 is about 22 million km² gross, and trimming for the ragged Arctic coast and the narrow eastern wedge brings it near 17 million. Canada and the United States are each close to 10 million, so the two together edge out even the biggest single country.",
     "source_note": "Compare Russia's total area against the summed total areas of Canada and the United States from any standard country-area reference (e.g. CIA World Factbook or UN data).",
     "source_url": null,
     "verified": false,
@@ -1508,7 +1508,7 @@
       180000,
       700000
     ],
-    "reasoning": "Chain: the Caspian runs roughly 1,200 km north to south and averages perhaps 300 km wide, so 1,200 x 300 is about 360,000 km^2. That makes the world's largest inland body of water bigger than the United Kingdom's roughly 244,000 km^2.",
+    "reasoning": "Chain: the Caspian runs roughly 1,200 km north to south and averages perhaps 300 km wide, so 1,200 x 300 is about 360,000 km². That makes the world's largest inland body of water bigger than the United Kingdom's roughly 244,000 km².",
     "source_note": "Compare the published surface area of the Caspian Sea to the total land area of the United Kingdom.",
     "source_url": null,
     "verified": false,
@@ -1533,7 +1533,7 @@
       3000000,
       9000000
     ],
-    "reasoning": "Chain: Brazil covers about 8.5 million km^2 and roughly 60% of it is Amazon, which is about 5 million km^2, with the Peruvian, Colombian, Bolivian and Guianan portions on top. That gives about 5.5 million km^2 - larger than the European Union's 4.2 million.",
+    "reasoning": "Chain: Brazil covers about 8.5 million km² and roughly 60% of it is Amazon, which is about 5 million km², with the Peruvian, Colombian, Bolivian and Guianan portions on top. That gives about 5.5 million km² - larger than the European Union's 4.2 million.",
     "source_note": "Compare a standard figure for Amazon rainforest area (not the full river basin) against the total land area of EU member states.",
     "source_url": null,
     "verified": false,
@@ -1632,7 +1632,7 @@
       18,
       48
     ],
-    "reasoning": "Chain: the Sahara stretches the full width of the continent, about 4,800 km, and roughly 1,800 km from the Mediterranean coast down to the Sahel - about 9 million km^2. Africa's total land area is about 30 million km^2, so the desert covers close to a third of it, an area comparable to the whole United States or China.",
+    "reasoning": "Chain: the Sahara stretches the full width of the continent, about 4,800 km, and roughly 1,800 km from the Mediterranean coast down to the Sahel - about 9 million km². Africa's total land area is about 30 million km², so the desert covers close to a third of it, an area comparable to the whole United States or China.",
     "source_note": "Compare a standard figure for total Sahara Desert area against Africa's total land area.",
     "source_url": null,
     "verified": false,
@@ -1888,14 +1888,14 @@
     "type": "fermi",
     "tier": 1,
     "prompt": "What is Saturn's average density, in grams per cubic centimetre?",
-    "unit": "g/cm3",
+    "unit": "g/cm³",
     "answer": 0.69,
     "accept_range": [
       0.35,
       1.2
     ],
-    "reasoning": "Chain: Saturn holds about 95 Earth masses inside about 9.4 Earth radii. Volume goes as the cube of radius, so 9.4^3 is about 830 Earth volumes, and 95 / 830 is about 0.11 of Earth's density. Earth averages 5.5 g/cm^3, so Saturn lands near 0.6-0.7 - a planet built almost entirely of hydrogen and helium coming out lighter than water is the expected result, not a fluke.",
-    "source_note": "Compare Saturn's published bulk density (~0.687 g/cm3) to water's density (1.0 g/cm3).",
+    "reasoning": "Chain: Saturn holds about 95 Earth masses inside about 9.4 Earth radii. Volume goes as the cube of radius, so 9.4^3 is about 830 Earth volumes, and 95 / 830 is about 0.11 of Earth's density. Earth averages 5.5 g/cm³, so Saturn lands near 0.6-0.7 - a planet built almost entirely of hydrogen and helium coming out lighter than water is the expected result, not a fluke.",
+    "source_note": "Compare Saturn's published bulk density (~0.687 g/cm³) to water's density (1.0 g/cm³).",
     "source_url": null,
     "verified": false,
     "status": "draft",
@@ -2005,7 +2005,7 @@
       600000000,
       2600000000
     ],
-    "reasoning": "Chain: Earth's surface is about 510 million km^2 and oceans cover roughly 70% of it, about 360 million km^2. Multiply by an average depth of about 3.7 km: 360,000,000 x 3.7 is roughly 1.3 billion km^3. For scale, the Moon's own volume is about 22 billion km^3, so all the oceans together are a thin wet film by comparison.",
+    "reasoning": "Chain: Earth's surface is about 510 million km² and oceans cover roughly 70% of it, about 360 million km². Multiply by an average depth of about 3.7 km: 360,000,000 x 3.7 is roughly 1.3 billion km³. For scale, the Moon's own volume is about 22 billion km³, so all the oceans together are a thin wet film by comparison.",
     "source_note": "Build ocean volume from surface coverage (~70% of Earth) times average depth (~3.7 km); build Moon volume from its published mean radius (~1,737 km) via the sphere volume formula.",
     "source_url": null,
     "verified": false,
@@ -2124,7 +2124,7 @@
       90000000,
       260000000
     ],
-    "reasoning": "Chain: Earth's whole surface is about 510 million km^2, water covers roughly 71% of it (about 360 million km^2), and the Pacific is the largest basin with something like 45% of that ocean area. 360 x 0.45 is about 160 million km^2 - larger than all the continents' land, about 149 million km^2, put together.",
+    "reasoning": "Chain: Earth's whole surface is about 510 million km², water covers roughly 71% of it (about 360 million km²), and the Pacific is the largest basin with something like 45% of that ocean area. 360 x 0.45 is about 160 million km² - larger than all the continents' land, about 149 million km², put together.",
     "source_note": "Compare published Pacific Ocean surface-area figures with total global land-area figures (both widely tabulated in geography references).",
     "source_url": null,
     "verified": false,
@@ -2148,7 +2148,7 @@
       4500000,
       12000000
     ],
-    "reasoning": "Chain: the continent is roughly 4,000 km wide and about 3,200 km from north to south, which bounds a rectangle of about 12.8 million km^2. Australia's outline fills perhaps 60% of that box, giving roughly 7.7 million km^2 - slightly less than the Sahara's 9 million, so the desert is bigger than the continent.",
+    "reasoning": "Chain: the continent is roughly 4,000 km wide and about 3,200 km from north to south, which bounds a rectangle of about 12.8 million km². Australia's outline fills perhaps 60% of that box, giving roughly 7.7 million km² - slightly less than the Sahara's 9 million, so the desert is bigger than the continent.",
     "source_note": "Compare standard published area figures for the Sahara Desert and for the continent of Australia.",
     "source_url": null,
     "verified": false,
@@ -2266,7 +2266,7 @@
       60000,
       500000
     ],
-    "reasoning": "Chain: about 1,360 watts of sunlight cross every square metre at Earth's distance, and the planet intercepts a disc of area pi x R^2 with R about 6,371 km, so pi x (6.37 x 10^6)^2 is about 1.3 x 10^14 m^2. Multiply: 1,360 x 1.3 x 10^14 is roughly 1.7 x 10^17 watts, or about 174,000 terawatts. Humanity runs on about 20 terawatts on average, which is why one hour of sunshine is comparable to a year of human energy use.",
+    "reasoning": "Chain: about 1,360 watts of sunlight cross every square metre at Earth's distance, and the planet intercepts a disc of area pi x R^2 with R about 6,371 km, so pi x (6.37 x 10^6)^2 is about 1.3 x 10^14 m². Multiply: 1,360 x 1.3 x 10^14 is roughly 1.7 x 10^17 watts, or about 174,000 terawatts. Humanity runs on about 20 terawatts on average, which is why one hour of sunshine is comparable to a year of human energy use.",
     "source_note": "Compare the solar constant and Earth's cross-sectional area (standard astrophysics figures) against global annual primary energy consumption (IEA/EIA statistics).",
     "source_url": null,
     "verified": false,

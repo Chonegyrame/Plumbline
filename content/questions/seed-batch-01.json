@@ -438,7 +438,7 @@
       1200,
       3200
     ],
-    "reasoning": "Chain: 8,000,000,000 / 4 per m^2 = 2 x 10^9 m^2. A square kilometre is 1,000,000 m^2, so that is about 2,000 km^2 - the built-up footprint of one large city. The million-fold step from m^2 to km^2 is where most estimates slip by three orders of magnitude.",
+    "reasoning": "Chain: 8,000,000,000 / 4 per m² = 2 x 10^9 m². A square kilometre is 1,000,000 m², so that is about 2,000 km² - the built-up footprint of one large city. The million-fold step from m² to km² is where most estimates slip by three orders of magnitude.",
     "source_note": "4 people/m² is a standard crowd-density figure; sanity-check the result against a real city area (Los Angeles city is 1,302 km², US Census).",
     "source_url": null,
     "verified": false,
@@ -460,7 +460,7 @@
       80000,
       500000
     ],
-    "reasoning": "Chain: world gold production now runs about 3,000 tonnes a year, and it was far lower before the 20th century - a few hundred tonnes a year in the 1800s and less before that. A century at an average of 1,500-2,000 tonnes plus a long thin tail of earlier mining gives on the order of 200,000 tonnes. Sanity check: at 19.3 tonnes per cubic metre that is about 11,000 m^3, a cube roughly 22 m on a side. The oceans hold perhaps a hundred times as much gold, dissolved at parts per trillion and far too dilute to be worth extracting.",
+    "reasoning": "Chain: world gold production now runs about 3,000 tonnes a year, and it was far lower before the 20th century - a few hundred tonnes a year in the 1800s and less before that. A century at an average of 1,500-2,000 tonnes plus a long thin tail of earlier mining gives on the order of 200,000 tonnes. Sanity check: at 19.3 tonnes per cubic metre that is about 11,000 m³, a cube roughly 22 m on a side. The oceans hold perhaps a hundred times as much gold, dissolved at parts per trillion and far too dilute to be worth extracting.",
     "source_note": "NOAA on gold in seawater; World Gold Council for total above-ground stocks.",
     "source_url": null,
     "verified": false,
@@ -503,7 +503,7 @@
       0.1,
       0.5
     ],
-    "reasoning": "Chain: 8,000,000,000 / 27,500 is about 290,000 km^2 of city. The world's land area is about 149 million km^2, so 290,000 / 149,000,000 is roughly 0.2% - a fifth of one percent, about the size of Italy. Humanity's footprint is about how land is used, not how much room the bodies need.",
+    "reasoning": "Chain: 8,000,000,000 / 27,500 is about 290,000 km² of city. The world's land area is about 149 million km², so 290,000 / 149,000,000 is roughly 0.2% - a fifth of one percent, about the size of Italy. Humanity's footprint is about how land is used, not how much room the bodies need.",
     "source_note": "Manhattan density ~27,500/km² (US Census); total world land area ~149 million km².",
     "source_url": null,
     "verified": false,
@@ -568,7 +568,7 @@
       300000000,
       1000000000
     ],
-    "reasoning": "Chain: a human body is close to water in density, so a 62 kg person is about 0.06-0.07 m^3. 8 x 10^9 x 0.07 m^3 is 5.6 x 10^8 m^3, or 560 million m^3 - a single cube about 830 m on a side. It is our footprint that is large, not our bulk.",
+    "reasoning": "Chain: a human body is close to water in density, so a 62 kg person is about 0.06-0.07 m³. 8 x 10^9 x 0.07 m³ is 5.6 x 10^8 m³, or 560 million m³ - a single cube about 830 m on a side. It is our footprint that is large, not our bulk.",
     "source_note": "Human body volume from ~62 kg at ~985 kg/m³; sanity-check the result against a large natural volume (the Grand Canyon is ~4.17 trillion m³, NPS).",
     "source_url": null,
     "verified": false,

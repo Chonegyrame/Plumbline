@@ -125,6 +125,8 @@ const UNIT_TABLES = {
     cl: 1e-2,
     l: 1, litre: 1, litres: 1, liter: 1, liters: 1,
     'm³': 1e3, m3: 1e3, 'cubic metre': 1e3, 'cubic metres': 1e3, 'cubic meter': 1e3, 'cubic meters': 1e3,
+    'km³': 1e12, km3: 1e12, 'cubic kilometre': 1e12, 'cubic kilometres': 1e12,
+    'cubic kilometer': 1e12, 'cubic kilometers': 1e12,
     gallon: 3.785, gallons: 3.785,
   },
   area: { // base: m²

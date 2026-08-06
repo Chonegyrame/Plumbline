@@ -66,6 +66,15 @@ answer('2 000 000', 'litres', 2e6);
 answer('3 square kilometres', 'km²', 3);
 answer('banana', 'kg', null);
 
+// ---- cubic volume (km³ added 2026-08-06 alongside the ASCII-unit fix) ----
+// The bank used to carry "m^3" / "km^2", which resolve to NOTHING in the unit
+// tables — so those questions silently lost unit tolerance entirely. Content is
+// normalised to real glyphs; these lock the behaviour in.
+answer('500 litres', 'm³', 0.5);
+answer('2.5 m³', 'litres', 2500);
+answer('1 km³', 'litres', 1e12);
+answer('3 cubic kilometres', 'km³', 3);
+
 // ---- wrong dimension / wrong unit: refuse loudly, never guess ----
 answerErr('500 kilo', 'litres');
 answerErr('500 litres', 'kg');
