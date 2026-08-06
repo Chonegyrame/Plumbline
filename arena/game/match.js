@@ -250,6 +250,7 @@ export function createMatch(opts = {}) {
       by: 'opp',
       multiplier: RAISE_MULT,
       foldCost: foldCost(state.lastRound.damageCap),
+      windowMs: RAISE_WINDOW_MS,   // the offer needs its own clock, same as the declare window
     });
     return { pending: true };
   }

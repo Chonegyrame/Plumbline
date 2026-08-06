@@ -238,7 +238,7 @@ export function createHud(root, match, arena, opts = {}) {
   });
 
   // The opponent raised and it's on you: take it or fold.
-  match.on('raise_offered', ({ foldCost: fc, multiplier }) => {
+  match.on('raise_offered', ({ foldCost: fc, multiplier, windowMs }) => {
     clearRaiseTimer();
     const box = card.querySelector('.raisebox');
     if (!box) return;
@@ -254,8 +254,34 @@ export function createHud(root, match, arena, opts = {}) {
     box.insertAdjacentHTML('beforeend',
       '<div class="raise-note hot">' + match.state.opp.name + ' raised. they think they have this one.</div>');
 
-    root.querySelector('#doAccept').addEventListener('click', () => { actions.remove(); match.respondRaise('accept'); });
-    root.querySelector('#doFold').addEventListener('click', () => { actions.remove(); match.respondRaise('fold'); });
+    const respond = (choice) => {
+      clearRaiseTimer();
+      actions.remove();
+      match.respondRaise(choice);
+    };
+    root.querySelector('#doAccept').addEventListener('click', () => respond('accept'));
+    root.querySelector('#doFold').addEventListener('click', () => respond('fold'));
+
+    // The offer MUST run itself down, or the match hangs: respondRaise is the
+    // only thing that resolves the OFFERED state, and without a clock nothing
+    // ever calls it. Not answering FOLDS — the bounded outcome (a fixed cost)
+    // rather than auto-doubling a hit the player never opted into. Gated to
+    // non-spectator, exactly like the declare window's auto-pass: in attract
+    // mode the demo driver owns the response.
+    const wMs = windowMs || 5000;
+    const bar = $('rbar');
+    if (bar) bar.style.transform = 'scaleX(1)';
+    const t0 = performance.now();
+    clearRaiseTimer();
+    raiseTimer = setInterval(() => {
+      const left = Math.max(0, 1 - (performance.now() - t0) / wMs);
+      const b = $('rbar');
+      if (b) b.style.transform = 'scaleX(' + left + ')';
+      if (left <= 0) {
+        if (!spectator) respond('fold');
+        else clearRaiseTimer();
+      }
+    }, 50);
   });
 
   // ---------------- reveal ----------------
