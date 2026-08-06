@@ -1,17 +1,69 @@
 # Session State
 
-Last updated: 2026-08-06 (**THE CHARGE + THE TUNING RIG + 76 SCORING BUGS.** Everything
-through 2026-08-05 is now COMMITTED and pushed-ready. Reveal has an anticipation phase
+Last updated: 2026-08-06 (**RAISE-HANG FIX + THE QUESTION-REVIEW PLAYBOOK.** Later
+session, same day. Two things shipped and PUSHED: the raise offer no longer hangs the
+match, and there's a new git-saved review tool for accept/deny/**unsure**-ing every
+question, with free-text comments. Gustav started his review pass. See "Session log —
+2026-08-06 (later)" directly below; the charge header follows it.)
+Branch: main · HEAD `7a374dc` · working tree clean · **pushed to origin/main ✅** — the
+long-standing "not yet pushed" backlog (the charge, the scoring fixes) is now all on
+GitHub too. Repo: github.com/Chonegyrame/Plumbline.
+
+---
+
+**Earlier 2026-08-06** (**THE CHARGE + THE TUNING RIG + 76 SCORING BUGS.** Everything
+through 2026-08-05 is now COMMITTED. Reveal has an anticipation phase
 scaled to the blow. Camera is two shots. Real navbar. `?dev` tuning rig with camera
 sliders, card-style switcher and reveal rehearsal. 76 questions were silently asking for
 a rescaled answer — all fixed, validator guards all three phrasings. See
-"Session log — 2026-08-06" directly below.)
-Branch: main · HEAD `25f8e01` · working tree clean · **not yet pushed to origin**
+"Session log — 2026-08-06" further below.)
 
 ## ⇒ START HERE — 2026-08-06
 
-**Run it:** `npm run dev --prefix arena` → http://localhost:5173/**?dev** ← the `?dev` is
-the point. See CLAUDE.md "How to run" for the rig.
+### Session log — 2026-08-06 (later) — RAISE FIX + THE REVIEW PLAYBOOK
+
+**The raise offer no longer hangs the match** (`50d843a`). The bug from the last handoff's
+"STILL OPEN": when the BOT raised and it was on the player to respond, the HUD installed
+Accept/Fold with **no timer**, and `respondRaise()` is the only thing that resolves the
+OFFERED state — so not clicking sat in `PHASE.RAISE` forever. Fix: the offer now runs its
+own countdown (reuses the `#rbar` bar) and **auto-folds** on expiry — the bounded outcome,
+not an auto-doubled hit. Gated `!spectator`, like the declare window's auto-pass;
+`match.js` now carries `windowMs` on the `raise_offered` event. **Loads clean; the fold
+path itself is still Gustav's to test by hand** (needs bot-raises-you-pass, non-scriptable).
+
+**THE QUESTION-REVIEW PLAYBOOK** (`cfe45bd`, `7a374dc`) — `tools/review/`. A local tool to
+go through every question one at a time and mark it **accept / unsure / deny** + a
+free-text comment. Sectioned like the game: Reasoning (299) + the 8 GK categories = 885.
+- **Run:** `npm run review` → http://localhost:5273. Zero-dependency Node server
+  (`tools/review/server.mjs`) + a single-file UI (`tools/review/index.html`).
+- **The save IS a git-tracked file**: `content/review/decisions.json`, keyed by question id
+  → `{verdict, comment, updatedAt}`. Autosaves atomically on every change. That's the whole
+  point — it's the pause/resume state AND what Claude reads back. Cross-machine via
+  `git pull` / push (one file; don't review on both machines at once). Reads the question
+  files LIVE, so content edits show on refresh.
+- Keys: `A` accept · `U` unsure (amber) · `D` deny · `S` clear · `←/→` nav · `C` comment.
+  The `unsure` filter chip = the "come back later" bucket. Export/Import = manual JSON
+  backup only, NOT needed (the file already autosaves).
+- **Gustav's review pass STARTED: 11 done** (num-001..011 — 6 accept, 4 unsure, 1 reject).
+  His `num-001` note, "just write total weight, in kilograms otherwise good", is a pending
+  edit to apply. He confirmed `gk-history-003` (Ottoman 1299→1922) is pure subtraction —
+  exactly the "prompt states its own inputs" FAIL; the ~45 arithmetic-only questions are
+  now visible and gettable in the tool.
+- **When Gustav says the review is far enough: read `decisions.json`**, then act — retire
+  the rejects, apply the "change this" comments, mine "more like this" for new questions,
+  and re-pass the `unsure` bucket with him.
+
+### ⚠ Carried-over open items (still Gustav's calls)
+- **Reasoning-round timer** — he wants it LONGER; never gave the number. Current is
+  `words × 400ms + ANSWER_MS(5000)` in `match.js`. Options offered: +3s (`ANSWER_MS=8000`),
+  +5s (`10000`), or reasoning-pool-only. **Not applied — awaiting his number.**
+- Fold-path hand test (above). Card style / typography / reveal camera / judge shadow /
+  health rails — all still parked; see the charge handoff below.
+
+---
+
+**Run it (the game):** `npm run dev --prefix arena` → http://localhost:5173/**?dev** ← the
+`?dev` is the point. See CLAUDE.md "How to run" for the rig.
 
 ### What Gustav needs to do next
 1. **Send screenshots + judge the charge.** Reload, start a match, press `fatal` in the
