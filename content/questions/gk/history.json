@@ -27,12 +27,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "From Augustus becoming Rome's first emperor (27 BCE) to the fall of the last Western emperor (476 CE), how many years did the Western Roman Empire last?",
+    "prompt": "From Augustus becoming Rome's first emperor to the fall of the last Western emperor, how many years did the Western Roman Empire last?",
     "unit": "years",
     "answer": 503,
     "accept_range": [
-      460,
-      550
+      380,
+      640
     ],
     "reasoning": "27 BCE to 476 CE is 503 years. The eastern half then carried on as the Byzantine Empire for almost another thousand years.",
     "source_note": "Standard dates: Augustus 27 BCE, deposition of Romulus Augustulus 476 CE. Wikipedia 'Roman Empire'.",
@@ -95,12 +95,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "How many years passed between the fall of Constantinople (1453) and Columbus reaching the Americas (1492)?",
+    "prompt": "How many years passed between the fall of Constantinople and Columbus reaching the Americas?",
     "unit": "years",
     "answer": 39,
     "accept_range": [
-      34,
-      44
+      25,
+      60
     ],
     "reasoning": "Just 39 years. The Ottoman capture of Constantinople choking the old land routes east is part of why Europeans went looking for a sea road in the first place.",
     "source_note": "Fall of Constantinople 1453; Columbus's first landfall 1492. Both well documented.",
@@ -139,12 +139,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "Cleopatra died in 30 BCE. Roughly how many years before her death was the Great Pyramid (c. 2560 BCE) completed?",
+    "prompt": "Roughly how many years before Cleopatra's death was the Great Pyramid completed?",
     "unit": "years",
     "answer": 2530,
     "accept_range": [
-      2350,
-      2700
+      1900,
+      3200
     ],
     "reasoning": "About 2,530 years. The pyramid was more ancient to Cleopatra than she is to us, one of the great facts for making time feel enormous.",
     "source_note": "Pyramid c. 2560 BCE, Cleopatra died 30 BCE. Difference ~2,530 years.",
@@ -162,12 +162,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "How many years separate Cleopatra's death (30 BCE) from the Apollo 11 Moon landing (1969)?",
+    "prompt": "How many years separate Cleopatra's death from the Apollo 11 Moon landing?",
     "unit": "years",
     "answer": 1999,
     "accept_range": [
-      1900,
-      2100
+      1700,
+      2300
     ],
     "reasoning": "About 1,999 years. That is less than the gap between Cleopatra and the pyramids, so she really did live closer to the Moon landing than to the building of the pyramids.",
     "source_note": "Cleopatra died 30 BCE; Apollo 11 landed July 1969. Difference ~1,999 years.",
@@ -184,12 +184,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "How many years passed between Gutenberg's printing press (around 1440) and the Apollo 11 Moon landing (1969)?",
+    "prompt": "How many years passed between Gutenberg's printing press and the Apollo 11 Moon landing?",
     "unit": "years",
     "answer": 529,
     "accept_range": [
-      490,
-      570
+      420,
+      650
     ],
     "reasoning": "About 529 years took us from the first mechanically printed books to standing on the Moon, an accelerating half-millennium of information and technology.",
     "source_note": "Gutenberg's press c. 1440; Apollo 11 1969. Wikipedia 'Printing press'.",
@@ -252,12 +252,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "The Hundred Years' War between England and France did not actually last exactly a hundred years. How many years did it run (1337 to 1453)?",
+    "prompt": "The Hundred Years' War between England and France did not actually last exactly a hundred years. How many years did it run?",
     "unit": "years",
     "answer": 116,
     "accept_range": [
-      108,
-      124
+      100,
+      135
     ],
     "reasoning": "116 years, so the name undersells it. It was really a series of on-and-off conflicts across four generations of kings.",
     "source_note": "Hundred Years' War conventionally dated 1337-1453. Wikipedia 'Hundred Years' War'.",
@@ -700,12 +700,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "China's Han Dynasty, contemporary of the Roman Empire, ruled from 206 BCE to 220 CE. How many years is that?",
+    "prompt": "China's Han Dynasty, contemporary of the Roman Empire, ruled for roughly how many years?",
     "unit": "years",
     "answer": 426,
     "accept_range": [
-      380,
-      470
+      320,
+      550
     ],
     "reasoning": "About 426 years. It was so formative that China's majority ethnic group still calls itself 'Han' today, and it traded silk all the way to Rome.",
     "source_note": "Han Dynasty 206 BCE-220 CE (with brief interruption). Wikipedia 'Han dynasty'.",
@@ -722,12 +722,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "Alexander the Great died in 323 BCE, having conquered an empire from Greece to India by the age of 32. Roughly how many years ago is that?",
+    "prompt": "Alexander the Great died having conquered an empire from Greece to India by the age of 32. Roughly how many years ago is that?",
     "unit": "years",
     "answer": 2348,
     "accept_range": [
-      2200,
-      2500
+      1900,
+      2800
     ],
     "reasoning": "About 2,348 years ago. His empire fractured almost immediately among his generals, but Greek culture spread across the whole region for centuries after.",
     "source_note": "Alexander the Great died 323 BCE. Wikipedia 'Alexander the Great'.",
@@ -837,12 +837,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "Roughly how many years did the main construction of Notre-Dame de Paris take (about 1163 to 1345)?",
+    "prompt": "Roughly how many years did the main construction of Notre-Dame de Paris take?",
     "unit": "years",
     "answer": 182,
     "accept_range": [
-      150,
-      220
+      120,
+      250
     ],
     "reasoning": "Nearly two centuries. Great medieval cathedrals routinely took longer than a human lifetime, so the masons who laid the foundations never saw them finished.",
     "source_note": "Notre-Dame de Paris built c. 1163-1345. Wikipedia 'Notre-Dame de Paris'.",
@@ -947,12 +947,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "From the unification of Egypt around 3100 BCE to Cleopatra's death in 30 BCE, roughly how many years did ancient Egyptian civilisation endure as a distinct state?",
+    "prompt": "From the unification of Egypt to Cleopatra's death, roughly how many years did ancient Egyptian civilisation endure as a distinct state?",
     "unit": "years",
     "answer": 3000,
     "accept_range": [
-      2700,
-      3300
+      2300,
+      3700
     ],
     "reasoning": "About 3,000 years, longer than the entire span from Cleopatra to today. Few civilisations have ever sustained a recognisable identity for so long.",
     "source_note": "Dynastic Egypt c. 3100 BCE (unification) to 30 BCE (Roman conquest). Wikipedia 'Ancient Egypt'.",
@@ -970,12 +970,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "How many years separate the completion of the Great Pyramid (c. 2560 BCE) from the opening of the Roman Colosseum (80 CE)?",
+    "prompt": "How many years separate the completion of the Great Pyramid from the opening of the Roman Colosseum?",
     "unit": "years",
     "answer": 2640,
     "accept_range": [
-      2450,
-      2850
+      2000,
+      3300
     ],
     "reasoning": "About 2,640 years. The pyramids were already impossibly ancient wonders to the Romans, older to them than the Colosseum is to us.",
     "source_note": "Great Pyramid c. 2560 BCE; Colosseum inaugurated 80 CE.",
@@ -1058,12 +1058,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "How many years passed between the fall of the Western Roman Empire (476 CE) and the fall of Constantinople (1453), the end of the Eastern Roman Empire?",
+    "prompt": "How many years passed between the fall of the Western Roman Empire and the fall of Constantinople, the end of the Eastern Roman Empire?",
     "unit": "years",
     "answer": 977,
     "accept_range": [
-      900,
-      1050
+      800,
+      1150
     ],
     "reasoning": "Almost a thousand years. The Roman Empire did not really 'fall' in 476; its eastern, Greek-speaking half carried the name and the institutions for another millennium.",
     "source_note": "Western Rome fell 476 CE; Constantinople fell to the Ottomans 1453.",
@@ -1126,12 +1126,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "Teaching at the University of Oxford began around 1096 — before the Aztec Empire even existed. Roughly how many years after Oxford started teaching was the Aztec Empire founded (1428)?",
+    "prompt": "Teaching at the University of Oxford began before the Aztec Empire even existed. Roughly how many years after Oxford started teaching was the Aztec Empire founded?",
     "unit": "years",
     "answer": 332,
     "accept_range": [
-      280,
-      380
+      230,
+      450
     ],
     "reasoning": "332 years. Oxford dons had been lecturing for more than three centuries before the Aztec Triple Alliance formed in 1428 — 'ancient' Mexico is younger than the English university.",
     "source_note": "Oxford teaching from c. 1096; Aztec Empire founded 1428. Wikipedia 'University of Oxford', 'Aztec Empire'.",
@@ -1252,12 +1252,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 1,
-    "prompt": "The Viking Age is usually dated from the raid on Lindisfarne (793) to the Battle of Hastings (1066). How many years did it last?",
+    "prompt": "The Viking Age is usually dated from the raid on Lindisfarne to the Battle of Hastings. How many years did it last?",
     "unit": "years",
     "answer": 273,
     "accept_range": [
-      240,
-      300
+      200,
+      350
     ],
     "reasoning": "273 years. And through all of it the Eastern Roman Empire was still running — Vikings even served the emperor in Constantinople as his elite Varangian Guard.",
     "source_note": "Viking Age conventionally 793-1066. Wikipedia 'Viking Age', 'Varangian Guard'.",
@@ -1530,12 +1530,12 @@
     "type": "fermi",
     "category": "history",
     "tier": 2,
-    "prompt": "The Reconquista — the campaign to retake the Iberian Peninsula from Muslim rule — ran from 711 to the fall of Granada in 1492. How many years is that?",
+    "prompt": "The Reconquista — the campaign to retake the Iberian Peninsula from Muslim rule — ran from the initial conquest to the fall of Granada. How many years is that?",
     "unit": "years",
     "answer": 781,
     "accept_range": [
-      700,
-      860
+      600,
+      950
     ],
     "reasoning": "781 years — a 'war' spanning more than seven centuries, longer than the entire history of printing. It ended in 1492, the same year Columbus sailed, partly bankrolled by the newly freed royal treasury.",
     "source_note": "Muslim conquest of Iberia 711; fall of Granada 1492. Wikipedia 'Reconquista'.",
