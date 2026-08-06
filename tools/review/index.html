@@ -10,6 +10,7 @@
     --ink: #ece9f6; --dim: #a49ec6; --faint: #6f6a90;
     --gold: #e7b24a; --violet: #8b7bd8;
     --accept: #46c98a; --accept-bg: #17372a; --reject: #e0665f; --reject-bg: #3a1e22;
+    --unsure: #e0a83a; --unsure-bg: #3a2c12;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -50,7 +51,7 @@
   .sec .name { font-weight: 600; font-size: 14px; }
   .sec .frac { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
   .sec .sbar { height: 6px; border-radius: 3px; background: var(--panel); margin-top: 7px; overflow: hidden; display: flex; }
-  .sec .sbar .a { background: var(--accept); height: 100%; } .sec .sbar .r { background: var(--reject); height: 100%; }
+  .sec .sbar .a { background: var(--accept); height: 100%; } .sec .sbar .u { background: var(--unsure); height: 100%; } .sec .sbar .r { background: var(--reject); height: 100%; }
   .hintbox { color: var(--faint); font-size: 11.5px; padding: 12px 11px 4px; line-height: 1.7; }
   .hintbox kbd { background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 11px ui-monospace, monospace; color: var(--dim); }
   /* ---- reader ---- */
@@ -63,6 +64,7 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; max-width: 820px; transition: border-color .2s, box-shadow .2s; }
   .card.accept { border-color: var(--accept); box-shadow: 0 0 0 1px var(--accept) inset; }
   .card.reject { border-color: var(--reject); box-shadow: 0 0 0 1px var(--reject) inset; }
+  .card.unsure { border-color: var(--unsure); box-shadow: 0 0 0 1px var(--unsure) inset; }
   .meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; align-items: center; }
   .chip { font-size: 11.5px; color: var(--dim); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
   .chip.id { color: var(--faint); font-family: ui-monospace, monospace; }
@@ -82,6 +84,7 @@
   .vbtn small { color: var(--faint); font-weight: 400; font-size: 12px; }
   .vbtn.accept.on { background: var(--accept-bg); border-color: var(--accept); color: var(--accept); }
   .vbtn.reject.on { background: var(--reject-bg); border-color: var(--reject); color: var(--reject); }
+  .vbtn.unsure.on { background: var(--unsure-bg); border-color: var(--unsure); color: var(--unsure); }
   .vbtn:hover { border-color: var(--violet); }
   .vbtn.clear { flex: 0 0 84px; font-weight: 400; color: var(--dim); }
   label.clab { display: block; color: var(--faint); font-size: 12px; margin-bottom: 6px; }
@@ -149,27 +152,28 @@ function saveLocal() { localStorage.setItem('plumbline-review', JSON.stringify({
 function renderAll() { renderSidebar(); renderCard(); renderHeaderProgress(); }
 
 function sectionStats(id) {
-  let a = 0, r = 0, total = 0;
-  for (const it of S.items) if (it.section === id) { total++; const v = S.decisions[it.id] && S.decisions[it.id].verdict; if (v === 'accept') a++; else if (v === 'reject') r++; }
-  return { a, r, total };
+  let a = 0, r = 0, u = 0, total = 0;
+  for (const it of S.items) if (it.section === id) { total++; const v = S.decisions[it.id] && S.decisions[it.id].verdict; if (v === 'accept') a++; else if (v === 'reject') r++; else if (v === 'unsure') u++; }
+  return { a, r, u, total };
 }
 function renderSidebar() {
   const cur = S.items[S.pos];
   $('sidebar').innerHTML = S.sections.map((sec) => {
     const st = sectionStats(sec.id);
-    const decided = st.a + st.r;
+    const decided = st.a + st.r + st.u;
     const aw = st.total ? (st.a / st.total * 100) : 0;
+    const uw = st.total ? (st.u / st.total * 100) : 0;
     const rw = st.total ? (st.r / st.total * 100) : 0;
     const active = cur && cur.section === sec.id ? ' active' : '';
     return '<button class="sec' + active + '" data-sec="' + sec.id + '">' +
       '<div class="row1"><span class="name">' + esc(sec.label) + '</span><span class="frac">' + decided + '/' + st.total + '</span></div>' +
-      '<div class="sbar"><i class="a" style="width:' + aw + '%"></i><i class="r" style="width:' + rw + '%"></i></div>' +
+      '<div class="sbar"><i class="a" style="width:' + aw + '%"></i><i class="u" style="width:' + uw + '%"></i><i class="r" style="width:' + rw + '%"></i></div>' +
     '</button>';
   }).join('') +
   '<div class="hintbox"><b>keys</b><br>' +
-    '<kbd>A</kbd> accept &nbsp; <kbd>D</kbd> deny &nbsp; <kbd>S</kbd> clear<br>' +
-    '<kbd>←</kbd> <kbd>→</kbd> prev / next &nbsp; <kbd>C</kbd> comment<br>' +
-    '<kbd>Esc</kbd> leave comment box' +
+    '<kbd>A</kbd> accept &nbsp; <kbd>U</kbd> unsure &nbsp; <kbd>D</kbd> deny<br>' +
+    '<kbd>S</kbd> clear &nbsp; <kbd>←</kbd> <kbd>→</kbd> prev / next<br>' +
+    '<kbd>C</kbd> comment &nbsp; <kbd>Esc</kbd> leave comment' +
   '</div>';
   document.querySelectorAll('.sec').forEach((b) => b.onclick = () => jumpSection(b.dataset.sec));
 }
@@ -201,7 +205,7 @@ function renderCard() {
       '<span>' + p.i + ' of ' + p.n + ' in section</span>' +
       '<span>·</span><span>#' + (S.pos + 1) + ' of ' + S.items.length + ' overall</span>' +
       '<div class="filters">' +
-        ['all', 'undecided', 'accept', 'reject'].map((f) =>
+        ['all', 'undecided', 'accept', 'unsure', 'reject'].map((f) =>
           '<button data-f="' + f + '" class="' + (S.filter === f ? 'on' : '') + '">' + f + '</button>').join('') +
       '</div>' +
     '</div>' +
@@ -221,6 +225,7 @@ function renderCard() {
       '</div>' +
       '<div class="verdicts">' +
         '<button class="vbtn accept ' + (dec.verdict === 'accept' ? 'on' : '') + '" data-v="accept">✓ Accept <small>A</small></button>' +
+        '<button class="vbtn unsure ' + (dec.verdict === 'unsure' ? 'on' : '') + '" data-v="unsure">? Unsure <small>U</small></button>' +
         '<button class="vbtn reject ' + (dec.verdict === 'reject' ? 'on' : '') + '" data-v="reject">✕ Deny <small>D</small></button>' +
         '<button class="vbtn clear" data-v="clear">clear <small>S</small></button>' +
       '</div>' +
@@ -323,6 +328,7 @@ document.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (k === 'a') { e.preventDefault(); setVerdict('accept'); }
+  else if (k === 'u') { e.preventDefault(); setVerdict('unsure'); }
   else if (k === 'd') { e.preventDefault(); setVerdict('reject'); }
   else if (k === 's') { e.preventDefault(); setVerdict('clear'); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
