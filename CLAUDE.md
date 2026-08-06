@@ -10,10 +10,19 @@ Working name only. Easily renamed.
 
 ## Core product decisions (locked)
 
-- **V1 = Rationality Duel only.** Numeric/Fermi estimates + yes-no-with-confidence. Nothing else.
-- **V1 scoring uses NO AI.** Log-scale error for Fermi, Brier score for binary. Closed-form,
+- **ONE answer format: numeric, closest wins.** (Gustav, 2026-08-04.) Binary yes/no + confidence,
+  higher/lower, and multiple-choice are CUT — research showed binary resolves skill ~4× slower
+  per round than numeric, its honest-50% floor rewards disengagement, and no mass-market game
+  has ever made a confidence slider work. Variety comes from WHAT you estimate (quantities,
+  percentages, durations, ratios), never from how you answer. Confidence-as-stakes lives in
+  the Raise. Full rationale + phases in `PLAN.md`.
+- **V1 scoring uses NO AI.** Log-scale error on the numeric answer. Closed-form,
   deterministic, sub-millisecond, free, auditable in front of the player. This is deliberate:
   a ranked ladder must never be disputable as "the AI graded me wrong."
+- **The question fixes the unit; the player types a bare number.** Typed same-dimension units
+  are converted deterministically (`parse.js` lookup tables, no NLP); wrong-dimension input is
+  refused with a message, never guessed. Units in content are always UNSCALED ("people", never
+  "million people") — the answer is absolute and magnitude shorthand ("37m") does the rest.
 - **Embeddings are Phase 2+**, only for free-text answers, and free-text launches **unranked**.
 - **EQ / video mode is out of scope** for beta. If it ever ships it's a casual plurality mode
   ("what did most players say?"), never a scored ladder — no defensible ground truth.
@@ -126,6 +135,8 @@ well as it recalls. The defence is time, not cleverness.
 
 ## How to run
 
-Nothing to run yet — currently at Phase 0 (question pipeline validation).
-To review questions: open `tools/review.html` in a browser, load a batch from
-`content/questions/`, export the reviewed file.
+- Game: `npm run dev --prefix arena` → http://localhost:5173 → Play → pick a mode.
+- Parser tests: `node tools/test-parse.mjs` (run after ANY touch of `arena/game/parse.js`).
+- GK question review: double-click `tools/review-gk.html` (self-contained; regenerate after
+  content edits with `node tools/build-gk-review.mjs`).
+- Older reasoning-bank review: `tools/review.html`, load a batch from `content/questions/`.
