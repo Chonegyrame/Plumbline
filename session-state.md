@@ -1,10 +1,35 @@
 # Session State
 
-Last updated: 2026-07-25 (**IT IS A PLAYABLE GAME** — the engine exists, mode box 1 runs a real
-8-round duel against a bot in the real arena, verified in Chrome. See "Session log — 2026-07-25".)
+Last updated: 2026-08-07 (**IT IS AN ONLINE GAME** — mode 3 sends a friend a link and you duel
+them live, seeing each other lock in. See "Session log — 2026-08-07 (part 2)".)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
 
 ## ⇒ START HERE (next session pick-up)
+
+**⚡⚡⚡⚡⚡ 2026-08-07 — LIVE 1v1 WORKS. `npm run dev --prefix arena` → Play → box 3 →
+name → Create a duel → send the link.** Supabase project `plumbline` created and wired.
+Read "Session log — 2026-08-07 (part 2)".
+
+**GUSTAV HAS STILL NOT PLAYED ANY OF THIS.** Everything is verified by tests and browser
+automation, never by a human. That is the next thing, and it outranks all building:
+1. **Play the bot (mode 1)** — is the duel fun? Dials likely wrong: `MAX_TAIL_MS` 2000,
+   `THINK_CEILING_MS` 9000, `RAISE_WINDOW_MS` 5000.
+2. **Play a friend (mode 3)** — the actual alpha test.
+3. Only then build more.
+
+**Most likely thing to bite in a real playtest: the QUESTIONS.** Zero are `verified: true`,
+`pickRounds()` filters on nothing, and the bank still contains questions its own derivation
+rule rejects (the ants question is in there and CLAUDE.md names it as a canonical FAIL). If a
+match serves three bad questions, that is the bottleneck — not the engine, not the netcode.
+
+**Deferred, in rough order:** knockout camera fix (the fly-off goes to ±28 but the match
+camera only covers ~±17, so the game's ONE win condition happens off-screen) → sound
+(`prototype/duel.html` has a working assetless synth, never ported) → reveal choreography
+(opponent's answer, 900ms silence, then truth on the same frame as the blow) → bot biases →
+confidence 60/75/90 buttons instead of the 75%-default slider.
+
+---
+
 
 **⚡⚡⚡ 2026-07-25 — THE GAME ENGINE EXISTS AND THE LOOP IS PLAYABLE. Read
 "Session log — 2026-07-25" first; it supersedes the 07-24 "immediate next step".**
@@ -190,6 +215,214 @@ exceeds the 5s window, so I can't click in time — Gustav should test this by h
 **KNOWN GAP: `tools/sim-balance.mjs` does NOT model the raise**, so the measured 8.3-round
 average is now optimistic — doubled rounds will shorten matches somewhat. Re-measure before
 tuning anything else.
+
+---
+
+## Session log — 2026-08-07 (part 2) — LIVE 1v1 OVER THE WIRE
+
+**Mode 3 is a real online duel.** Host creates a room, sends a link, friend opens it, both
+play the same questions at the same time and see each other lock in. Verified in two browser
+tabs and by a two-client headless test against the real Supabase channel.
+
+### Gustav's calls
+- **LIVE, not a challenge link.** An earlier recommendation to build the cheap async
+  "ghost" version (record your match, friend plays your recording) was **rejected**:
+  *"it should basically be live match, he should see when i answer and vice versa."* Correct
+  call — watching each other answer IS the tell mechanic, and a recording only half-delivers
+  it. The recorder/ghost idea is dropped, not parked.
+- Alpha's purpose is to find out whether the game is fun before investing in rank/accounts.
+  Gustav explicitly accepted iterating on engine and logic as it goes rather than pre-planning.
+
+### The architecture, and why it is this small
+**There is no game server.** Scoring is closed-form and deterministic (CLAUDE.md: no AI in
+scoring), so two clients given the same seed and the same pair of answers compute
+byte-identical damage without consulting anyone. Supabase is a **message pipe**, not a
+referee. Three message kinds: `answer` (+lockMs), `raise`, `response`.
+
+**Proved, not assumed** — the headless two-client test asserts both sides independently
+computed damage **2846 vs 2846**, mirrored losers, and mirrored scores.
+
+### Built
+- **`arena/game/net.js`** — Supabase client, room codes (no 0/O/1/I/L), invite link, the
+  channel and the handshake. Joiner repeats `hello` until answered, because channel
+  subscription has no ordering guarantee and a one-shot hello that lands early is a silently
+  dead room. Host replies to every hello but starts once.
+- **`createRemoteOpponent`** in `opponent.js` — note how much smaller it is than the bot: no
+  timers, no policy, no opinions. It forwards. It feeds the peer's actions IN via
+  `receiveOpponent*` and puts the local player's actions OUT by listening to `local_action`.
+- **`local_action`** event on the engine — everything the player just did, in wire form. Kept
+  deliberately SEPARATE from `you_locked`/`you_declared`, which are information-free so a
+  local bot can react to your pacing without ever seeing your choice. A future opponent
+  cannot accidentally read what it must not know by listening to the wrong event.
+- **`timings.autoNextMs`** — online matches advance themselves. There is no shared Next
+  button, and two players clicking independently would drift apart within a round.
+- **Lobby UI** (mode box 3 → "duel a friend"): name field, Create a duel, copyable link,
+  waiting state. `?m=CODE` in the URL jumps straight to a prefilled join screen.
+- `newSupabaseClient()` alongside the singleton — two clients in one process (a test driving
+  both sides) must not share, because supabase-js returns the same channel object per topic
+  and the second subscriber inherits the first's already-subscribed channel and throws.
+
+### Supabase project — CREATED
+**`plumbline` · ref `erhdrdpqpzhtdrwjbqjr` · eu-north-1 (Stockholm) · free tier.**
+URL `https://erhdrdpqpzhtdrwjbqjr.supabase.co`. Publishable key is inlined in `net.js` with a
+`VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` env override, so a fresh clone and a Vercel deploy
+both work with no setup. **No tables, no RLS, no schema** — broadcast only. Nothing is stored.
+⚠ Free-tier projects PAUSE after ~a week idle. A link sent on Friday can be dead the next
+weekend. Both of Gustav's older projects are INACTIVE right now for exactly this reason.
+
+### Verified
+- **11/11 two-client wire assertions** against the real channel: handshake, shared seed, name
+  exchange, same question drawn, locks crossing both directions, identical damage, mirrored
+  losers, lock times intact.
+- **27/27 engine assertions still green** after the refactor.
+- **Two live browser tabs**: host created room `HUEE3`, joiner opened `?m=HUEE3`, both landed
+  in the same match on the same question, rails read GUSTAV vs FRIEND, and the raise window
+  showed `you 27.5s · Friend 15.2s`. Build clean.
+
+### KNOWN AND ACCEPTED FOR ALPHA — do not build a ladder on this
+- **Each client reports its own answer and its own time.** Two friends cannot meaningfully
+  cheat each other; anyone with devtools could. 
+- **The whole question bank, answers included, is in the JS bundle.**
+- **No reconnect.** Close the tab and the match is gone. Presence-leave surfaces "your
+  opponent left" and returns to the lobby.
+- No rematch button online (it would need both to agree).
+- The fix for the first three is one job: questions move server-side and a Postgres function
+  becomes the referee. `net.js` carries this warning in its header.
+
+---
+
+## Session log — 2026-08-07 — THE OPPONENT ANSWERS ON ITS OWN CLOCK
+
+Gustav's calls this session (asked as design questions, answered before any code):
+1. **Reveal order** — the opponent's answer lands FIRST, then a beat, then yours, then the
+   truth. The feeling wanted is *"that's way off… isn't it?"* then confirmation or humiliation.
+   **NOT BUILT YET** — this is step 5.
+2. **Opponent presence** — you must see that they haven't answered yet, and see when they do,
+   **with the time taken**. Built.
+3. **Both locked with time left → advance immediately.** No dead air. Built.
+4. **The Raise stays the only outplay mechanic**, but the bot gets human biases so it thinks
+   badly rather than rolls dice badly. Biases NOT built (step 7); the belief layer they'll
+   hang off IS built.
+5. **Next push = the duel moment**, not Supabase, not the draft, not the post-match card.
+
+### What was built (steps 1 and 2 of the plan)
+
+**1. The opponent is now asynchronous.** It used to fabricate its answer *synchronously at the
+instant the player submitted* (`drawBotAnswer` called from inside `submit`). There was no
+opponent to watch and nothing to wait for — the game rolled a dice the moment you committed.
+Now the answer is drawn at `round_start`, held privately, and only the FACT of being finished
+is published after the bot's own thinking time.
+- New events: `opponent_locked` / `you_locked`, both carrying `{ ms, waiting }`.
+- New state: `state.pending {you,opp}` and `state.lockMs {you,opp}`. The round resolves in a
+  new `resolveRound()` only when both are true. `submit()` now COMMITS your half and returns
+  null while the opponent is still thinking.
+- `PHASE.LOCKED` is real at last — it was set and overwritten one statement later, and the
+  `locked` event had no subscribers.
+- **This is multiplayer refactor step 2.** The engine no longer cares *who* the opponent is:
+  a bot on a timer and a human over a wire look identical to it.
+
+**2. Timers moved out of the view and into the engine.**
+- **THE HANG IS FIXED.** The offer branch (opponent raised, you must Accept/Fold) had *no
+  clock at all* — `hud.js` cleared the only running timer when the offer arrived and nothing
+  replaced it. A player who never clicked left the match parked in `PHASE.RAISE` forever.
+  `OFFER_WINDOW_MS = 3500` now runs in the engine.
+- **An expired offer defaults to ACCEPT, not fold.** Folding costs a guaranteed 25% of the cap,
+  so fold-on-timeout charges a certain price for a dropped frame; accepting is also the
+  percentage play by the 63.9% take point. **Inaction must never be the strategically
+  distinctive choice** — if timing out beat acting, the optimal line becomes "stall".
+- Both windows are engine-owned; the HUD bars are display-only. A clock is a RULE.
+- All engine timers live in one `timers` Set; `destroy()` and `endMatch()` cancel every one.
+  Same for the HUD's own beats (the reveal's `applyDamage` timeout and the Next button), which
+  previously survived teardown and leaked into the next match on "← back".
+
+**3. The bot forms a BELIEF about its own answer** (`bot.appraise`, called once per round).
+Deliberately NOT the true quality: `belief = trueQ × insight + (1−insight) × hunch`, insight
+0.45 novice / 0.70 steady / 0.85 sharp. Everything downstream — when it locks, whether it
+raises, whether it folds — reads this one number, so the bot holds one consistent opinion.
+- **This fixed a real information leak.** `wantsToRaise`/`acceptsRaise` called `qualityOf()`
+  directly, handing the bot its TRUE answer quality — strictly more than a human has at the
+  same moment. The bot was quietly cheating at the raise. It is now weaker and readable.
+- A bot that knows exactly how good its answer was is both unbeatable and *unreadable* — there
+  is no tell to read, only a verdict. It must be able to lock fast and be wrong.
+
+**4. Bot pacing — measured, and a bug caught live.** `pace` is per-preset and **orthogonal to
+skill** (Tessellate 0.75 hasty/weakest, Meridian 1.25 deliberate/strongest) so "locked quickly"
+never collapses into "is good".
+- **Caught in the browser:** reading time scaled unbounded off prompt length, so a 53-word
+  question produced a **12-second opponent** — the player locked at 3.0s and watched a static
+  card for nine seconds. Fixed with `READ_CAP_MS` 2400 and `THINK_CEILING_MS` 9000.
+- Swept 20,000 draws for three properties at once: median ~5s, enough spread to carry
+  information, and few enough draws pinned to the ceiling that "locked in · 9.0s" doesn't
+  recur visibly. Landed on `THINK_SIGMA` 0.28 → **median 4.9s, p10 3.3s, p90 7.5s, ~3% clipped**,
+  and now flat across prompt lengths (was 12s at 53 words, is 4.7s).
+
+**5. HUD.** `Vega is thinking…` → `Vega locked in · 3.2s`; a `locked in at 2.0s — waiting for
+Vega…` strip when you commit first; both lock times carried into the raise window
+(`you 2.9s · Vega 8.9s`); a drain bar on the offer window; `no call = accept` stated on the card.
+
+**6. `main.js`:** "Play again" called `startMatch(MODES[1])`, passing a FUNCTION where the
+options object goes. It worked by accident (destructuring a function yields undefined for every
+key, so `createMatch` fell through to defaults that happened to match mode 1) and would have
+broken silently the moment mode 1 gained a real option. Now `MODES[1]()`.
+
+### Verified
+- **27/27 headless engine assertions green** (harness in the session scratchpad; it stubs only
+  the question bank via a Node loader, same principle as `sim-balance.mjs`, and plays the HUD's
+  role by calling `applyDamage`/`next` itself).
+  The load-bearing one: a **zombie player who submits answers but NEVER touches the raise
+  controls plays a full 7-round match to knockout**, with all 3 offers auto-accepting. That is
+  the exact scenario that used to hang.
+- **Live in Chrome**, full sequence recorded: `Vega is thinking…` (t=3.0s) → `locked in at
+  2.0s — waiting for Vega…` (t=6.0s) → raise window with `you 2.0s / Vega 7.0s` (t=11.0s) →
+  reveal (t=17.0s). Vite build clean.
+
+### 7. THE WAIT CAP (Gustav's call, added after seeing the 12s bug)
+> *"the bot can never answer more than 2 seconds after you, and it can answer before you.
+> and then just make like a randomizer with that."*
+
+`MIN_TAIL_MS` 300 / `MAX_TAIL_MS` 2000 in `match.js`. The opponent may finish whenever it
+likes BEFORE you — that half is untouched and the tell there is fully honest. But the instant
+YOU commit, `capTheWait()` brings its lock forward to a random 0.3–2.0s if its own draw was
+going to land later. It only ever SHORTENS a wait; a draw already inside the tail stands.
+
+**Accepted trade-off, recorded so it isn't rediscovered as a bug:** when the cap bites, the
+lock time you're shown is partly an artifact of when *you* locked rather than pure
+deliberation. It stays honest whenever the opponent finishes first, which at a ~5s median is
+the common case against a player who actually reads the question. Waiting is pure dead air —
+you have decided, nothing changes on screen — so it was worth paying for.
+
+Measured over 14 matches with the player answering at ~250ms: worst wait **1,609ms**, spread
+357–1,609ms, never same-instant.
+
+### Known / deliberately not done
+- **Rounds are longer now** — bot think (~5s median) plus the 5s window, plus 3.5s when an
+  offer happens. Against an ~8-round match that is real added length. Watch it in playtest;
+  `RAISE_WINDOW_MS` 5000 → 4000 is the first dial if it drags.
+- **The raise-latency tell is PARKED** ("Vega raised · 0.4s in"), Gustav's call — he wants to
+  play some games first before deciding whether a second tell is wanted at all (one may be the
+  right number; two tells is a solved puzzle). Deliberately NOT faked: the bot decides at the
+  instant the window opens, so it has no latency, and an invented number would be read as
+  information while being noise. Full build note sits at the `raise_offered` emit in
+  `match.js` — derive latency from `botBelief` exactly as `thinkMs` does, declare on that
+  timer inside the window, report the real figure. The lock timer is the working template.
+- `applyDamage()` is **still called by the HUD**, not the engine. Fine locally, impossible
+  server-authoritative. It's step 5's job (damage lands on the truth frame).
+- `tools/sim-balance.mjs` still does not model the raise, so 8.3 rounds remains optimistic —
+  and now also ignores the belief change to the raise policy. Re-measure before tuning.
+- Not committed.
+
+### ⚠ GUSTAV HAS NOT PLAYED THIS YET (as of 2026-08-07)
+Everything above is verified by 27 headless assertions plus one live browser run of the
+pre-wait-cap build. **The wait cap itself was never seen in a browser** — the Chrome extension
+lost host permission mid-verification and I stopped rather than keep retrying. The cap's
+numbers are simulated timing, not eyes on a screen.
+**First thing next session: Gustav plays a few rounds.** The dials most likely to need taste
+rather than measurement, in order: `MAX_TAIL_MS` (2000), `THINK_CEILING_MS` (9000),
+`RAISE_WINDOW_MS` (5000).
+
+### Files touched this session
+`arena/game/match.js` · `bot.js` · `raise.js` · `hud.js` · `demo.js` · `arena/index.html` ·
+`arena/main.js` · `session-state.md`
 
 ---
 

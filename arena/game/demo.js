@@ -7,6 +7,7 @@
 
 import { createMatch } from './match.js';
 import { makeBot } from './bot.js';
+import { createBotOpponent } from './opponent.js';
 import { takePoint } from './raise.js';
 
 // Beats between events. Slower than a played round on purpose — nobody is
@@ -40,9 +41,14 @@ export function createDemo({ arena, hud, onMatch, seed }) {
     n++;
 
     if (match) match.destroy();
-    match = createMatch({ seed: matchSeed, botPreset: oppPreset });
+    // The east seat is a real opponent controller — the same one mode 1 uses.
+    match = createMatch({
+      seed: matchSeed,
+      opponent: createBotOpponent({ preset: oppPreset, seed: matchSeed ^ 0x5f3759df }),
+    });
 
-    // stand-in for the human side
+    // The west seat stands in for the human, so it drives the PLAYER inputs
+    // (submit / declareRaise / respondRaise) rather than the opponent ones.
     const ghost = makeBot(youPreset, matchSeed ^ 0x9e3779b9);
 
     match.on('round_start', ({ question, limitMs }) => {
@@ -62,19 +68,26 @@ export function createDemo({ arena, hud, onMatch, seed }) {
     // The ghost plays the raise too, so the demo exercises the real mechanic
     // rather than skipping past it. It judges only its OWN answer, same as a
     // human at the window.
-    match.on('raise_window', ({ damageCap }) => {
-      wait(900 + ((matchSeed >> 5) % 900), () => {
-        const own = match.state.lastRound && match.state.lastRound.you;
-        match.declareRaise(ghost.wantsToRaise(own) ? 'raise' : 'pass');
+    //
+    // The belief is formed ONCE, when the window opens, and reused if the
+    // raise comes back to it. Re-appraising would give the ghost a fresh
+    // opinion of the same answer halfway through one decision.
+    let ghostBelief = 0.5;
+
+    match.on('raise_window', () => {
+      const own = match.state.lastRound && match.state.lastRound.you;
+      ghostBelief = ghost.appraise(own);
+      wait(700 + ((matchSeed >> 5) % 900), () => {
+        match.declareRaise(ghost.wantsToRaise(ghostBelief) ? 'raise' : 'pass');
       });
     });
 
     match.on('raise_offered', () => {
       wait(1100, () => {
         const r = match.state.lastRound;
-        const own = r && r.you;
+        if (!r) return;
         const takePt = takePoint(r.damageCap, r.damageCap * 0.45);
-        match.respondRaise(ghost.acceptsRaise(own, takePt) ? 'accept' : 'fold');
+        match.respondRaise(ghost.acceptsRaise(ghostBelief, takePt) ? 'accept' : 'fold');
       });
     });
 
@@ -100,10 +113,11 @@ export function createDemo({ arena, hud, onMatch, seed }) {
   }
 
   // The engine deliberately withholds the answer from the public question
-  // object (that's the anti-cheat rule). The demo bot needs it, so it reaches
-  // into the engine's own state rather than the engine leaking it to clients.
+  // object (that's the anti-cheat rule). The stand-in player needs it to
+  // generate an answer, so it asks the engine directly — the same escape hatch
+  // opponent controllers use, and the same one that moves server-side later.
   function fullQuestion(m, publicQ) {
-    const q = m.state.question;
+    const q = m.currentQuestion();
     return q && q.id === publicQ.id ? q : null;
   }
 

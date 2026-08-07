@@ -19,6 +19,9 @@ const el = (tag, cls, html) => {
 // advances the rounds instead of a Next button.
 export function createHud(root, match, arena, opts = {}) {
   const spectator = !!opts.spectator;
+  // Online, the engine paces the match so both screens stay together — there is
+  // no Next button to press, because there is no shared button to press.
+  const online = !!opts.online;
   root.innerHTML = '';
   root.classList.remove('hidden');
   root.classList.toggle('spectating', spectator);
@@ -41,6 +44,14 @@ export function createHud(root, match, arena, opts = {}) {
 
   let locked = false;
 
+  // Every pending presentation beat, so teardown can cancel all of them.
+  const hudTimers = new Set();
+  function hudLater(ms, fn) {
+    const id = setTimeout(() => { hudTimers.delete(id); fn(); }, ms);
+    hudTimers.add(id);
+    return id;
+  }
+
   // ---------------- round start ----------------
   match.on('round_start', ({ idx, question }) => {
     locked = false;
@@ -53,9 +64,46 @@ export function createHud(root, match, arena, opts = {}) {
       '</div>' +
       '<p class="q">' + question.prompt + '</p>' +
       '<div class="timer" id="tw"><i id="tbar"></i></div>' +
+      '<div class="oppstate" id="oppState"><span class="dot"></span>' +
+        '<span class="txt">' + oppName() + ' is thinking…</span></div>' +
       inputFor(question) +
       '<div class="reveal" id="rev"></div>';
     wireInput(question);
+  });
+
+  const oppName = () => match.state.opp.name;
+  const secs = (ms) => (ms / 1000).toFixed(1) + 's';
+
+  // ---------------- the opponent's presence ----------------
+  // This is the one thing you learn about them before the reveal: that they
+  // are done, and how long it took. Not their answer, not their confidence,
+  // not whether they're ahead. A fast lock might be conviction or it might be
+  // a shrug — that ambiguity is what makes it worth reading rather than just
+  // obeying.
+  match.on('opponent_locked', ({ ms }) => {
+    const n = $('oppState');
+    if (!n) return;
+    n.classList.add('locked', 'flash');
+    n.querySelector('.txt').innerHTML = oppName() + ' locked in · <b>' + secs(ms) + '</b>';
+    // If you're already committed, the round is about to resolve on its own.
+    const wait = card.querySelector('.youwait');
+    if (wait) wait.innerHTML = '<span>both in — stakes…</span>';
+  });
+
+  // You committed. Your input goes away whether or not they're done, and if
+  // they aren't, you sit and watch — which is the moment your own speed
+  // becomes a signal you chose to send.
+  match.on('you_locked', ({ ms, waiting }) => {
+    ['.entry', '.binrow', '.confbox', '.metric', '.echo'].forEach((sel) => {
+      const n = card.querySelector(sel);
+      if (n) n.remove();
+    });
+    const tw = $('tw');
+    if (tw) tw.classList.add('spent');
+    if (!waiting || spectator) return;
+    const w = el('div', 'youwait');
+    w.innerHTML = '<span>locked in at <b>' + secs(ms) + '</b> — waiting for ' + oppName() + '…</span>';
+    card.insertBefore(w, $('rev'));
   });
 
   match.on('tick', ({ timeLeft }) => {
@@ -174,11 +222,27 @@ export function createHud(root, match, arena, opts = {}) {
   // ---------------- the raise ----------------
   // Nothing is revealed here. You know only how good YOUR answer felt — that
   // asymmetry is the whole mechanic, so the card must not leak anything.
+  // The bar below is DISPLAY ONLY. It paints a countdown; it does not decide
+  // anything. The engine owns both raise windows and both timeouts now — a
+  // clock that lives in the view can't survive being moved to a server, and a
+  // dropped frame must never change the rules.
   let raiseTimer = null;
   const clearRaiseTimer = () => { if (raiseTimer) { clearInterval(raiseTimer); raiseTimer = null; } };
 
-  match.on('raise_window', ({ windowMs, multiplier, foldCost: fc, yourAnswer }) => {
-    ['.entry', '.binrow', '.confbox', '.metric', '.timer', '.echo', '.thinking'].forEach((sel) => {
+  function drainBar(barId, windowMs) {
+    clearRaiseTimer();
+    const t0 = performance.now();
+    raiseTimer = setInterval(() => {
+      const left = Math.max(0, 1 - (performance.now() - t0) / windowMs);
+      const bar = $(barId);
+      if (bar) bar.style.transform = 'scaleX(' + left + ')';
+      if (left <= 0) clearRaiseTimer();
+    }, 50);
+  }
+
+  match.on('raise_window', ({ windowMs, multiplier, foldCost: fc, yourAnswer, lockMs }) => {
+    ['.entry', '.binrow', '.confbox', '.metric', '.timer', '.echo', '.thinking',
+     '.youwait', '.oppstate'].forEach((sel) => {
       const n = card.querySelector(sel);
       if (n) n.remove();
     });
@@ -194,6 +258,17 @@ export function createHud(root, match, arena, opts = {}) {
             '<button class="ghost" id="doPass">Pass</button>' +
           '</div>' +
           '<div class="raise-note">a raise doubles this round · folding to one costs ' + commas(fc) + '</div>');
+
+    // Both lock times carried into the window. They were already public before
+    // it opened, so they add no new asymmetry — they're just the only read you
+    // have while deciding.
+    if (lockMs && lockMs.you != null && lockMs.opp != null) {
+      box.insertAdjacentHTML('beforeend',
+        '<div class="locktimes">' +
+          '<span>you <b>' + secs(lockMs.you) + '</b></span>' +
+          '<span>' + oppName() + ' <b>' + secs(lockMs.opp) + '</b></span>' +
+        '</div>');
+    }
     card.appendChild(box);
 
     if (!spectator) {
@@ -207,28 +282,25 @@ export function createHud(root, match, arena, opts = {}) {
       root.querySelector('#doPass').addEventListener('click', () => decide('pass'));
     }
 
-    // The window runs itself down; not deciding is the same as passing.
-    const t0 = performance.now();
-    clearRaiseTimer();
-    raiseTimer = setInterval(() => {
-      const left = Math.max(0, 1 - (performance.now() - t0) / windowMs);
-      const bar = $('rbar');
-      if (bar) bar.style.transform = 'scaleX(' + left + ')';
-      if (left <= 0) {
-        clearRaiseTimer();
-        if (!spectator) match.declareRaise('pass');
-      }
-    }, 50);
+    drainBar('rbar', windowMs);
   });
 
   // The opponent raised and it's on you: take it or fold.
-  match.on('raise_offered', ({ foldCost: fc, multiplier }) => {
+  match.on('raise_offered', ({ foldCost: fc, multiplier, windowMs }) => {
     clearRaiseTimer();
     const box = card.querySelector('.raisebox');
     if (!box) return;
     box.classList.add('offered');
     box.querySelector('.raise-actions')?.remove();
     box.querySelector('.raise-note')?.remove();
+    box.querySelector('.locktimes')?.remove();
+
+    // This branch used to have no clock at all — the only running timer was
+    // cleared on the line above and nothing replaced it, so a player who never
+    // clicked left the match stuck here permanently. The engine now runs the
+    // real timeout; this bar just shows it.
+    const bar = box.querySelector('.raise-bar');
+    if (bar) bar.innerHTML = '<i id="obar"></i>';
 
     const actions = el('div', 'raise-actions');
     actions.innerHTML =
@@ -236,10 +308,13 @@ export function createHud(root, match, arena, opts = {}) {
       '<button class="ghost" id="doFold">Fold · −' + commas(fc) + '</button>';
     box.appendChild(actions);
     box.insertAdjacentHTML('beforeend',
-      '<div class="raise-note hot">' + match.state.opp.name + ' raised. they think they have this one.</div>');
+      '<div class="raise-note hot">' + oppName() + ' raised. they think they have this one.' +
+      ' <em>no call = accept</em></div>');
 
     root.querySelector('#doAccept').addEventListener('click', () => { actions.remove(); match.respondRaise('accept'); });
     root.querySelector('#doFold').addEventListener('click', () => { actions.remove(); match.respondRaise('fold'); });
+
+    if (windowMs) drainBar('obar', windowMs);
   });
 
   // ---------------- reveal ----------------
@@ -252,7 +327,8 @@ export function createHud(root, match, arena, opts = {}) {
     // the score row) and the question collapses to a single line, which keeps
     // the arena and both blobs visible above the card.
     clearRaiseTimer();
-    ['.entry', '.binrow', '.confbox', '.metric', '.timer', '.thinking', '.echo', '.raisebox'].forEach((sel) => {
+    ['.entry', '.binrow', '.confbox', '.metric', '.timer', '.thinking', '.echo',
+     '.raisebox', '.youwait', '.oppstate'].forEach((sel) => {
       const n = card.querySelector(sel);
       if (n) n.remove();
     });
@@ -272,18 +348,11 @@ export function createHud(root, match, arena, opts = {}) {
       '<div class="why">' + r.question.reasoning + '</div>';
     rev.classList.add('on');
 
-    // hand the blow to the arena, then land the damage on the same beat
+    // hand the blow to the arena; the ENGINE lands the damage on its own beat
+    // and we pick it up in the `damage` handler below. The HUD used to call
+    // applyDamage() itself from a timeout, which made the view responsible for
+    // a state transition it has no business owning.
     if (arena && arena.playReveal) arena.playReveal(r);
-
-    setTimeout(() => {
-      const d = match.applyDamage();
-      if (!d) return;
-      const lbl = $('dmgLabel');
-      if (lbl) {
-        lbl.textContent = '−' + commas(d.damage);
-        lbl.className = 'vs ' + (d.loser === 'opp' ? 'to-opp' : 'to-you');
-      }
-    }, 900);
   });
 
   // A one-line account of what the stakes did, so the damage number is never
@@ -301,10 +370,16 @@ export function createHud(root, match, arena, opts = {}) {
   // ---------------- damage / vitals ----------------
   match.on('damage', (d) => {
     paintVitals(d.you, d.opp);
+    const lbl = $('dmgLabel');
+    if (lbl) {
+      lbl.textContent = '−' + commas(d.damage);
+      lbl.className = 'vs ' + (d.loser === 'opp' ? 'to-opp' : 'to-you');
+    }
     if (arena && arena.playDamage) arena.playDamage(d);
     if (d.fatal) return;      // the match_end card takes over
     if (spectator) return;    // the demo driver advances the rounds itself
-    setTimeout(() => {
+    if (online) return;       // the engine advances both clients together
+    hudLater(1100, () => {
       // There's no "last round" any more — you play until someone goes over.
       const actions = el('div', 'actions');
       actions.innerHTML = '<button class="ghost" id="next">Next round →</button>';
@@ -312,7 +387,7 @@ export function createHud(root, match, arena, opts = {}) {
       const nb = $('next');
       nb.addEventListener('click', () => { actions.remove(); match.next(); });
       nb.focus();
-    }, 1100);
+    });
   });
 
   function paintVitals(you, opp) {
@@ -342,7 +417,10 @@ export function createHud(root, match, arena, opts = {}) {
         ? '<div class="sub demo-next">next duel starting…</div>'
         : '<div class="actions">' +
             '<button class="ghost" id="copyShare">Copy result</button>' +
-            '<button class="ghost" id="again">Play again</button>' +
+            // "Play again" starts a fresh BOT match, which is not what either
+            // player wants at the end of an online duel. Rematch needs both to
+            // agree, so it stays out until there's a message for it.
+            (online ? '' : '<button class="ghost" id="again">Play again</button>') +
           '</div>');
     if (arena && arena.playMatchEnd) arena.playMatchEnd(m);
     if (spectator) return;
@@ -350,12 +428,23 @@ export function createHud(root, match, arena, opts = {}) {
       navigator.clipboard.writeText(m.shareGrid + '\nplumbline · seed ' + m.seed);
       e.currentTarget.textContent = 'Copied ✓';
     });
-    root.querySelector('#again').addEventListener('click', () => {
-      root.dispatchEvent(new CustomEvent('plumbline:replay', { bubbles: true }));
-    });
+    if (!online) {
+      root.querySelector('#again').addEventListener('click', () => {
+        root.dispatchEvent(new CustomEvent('plumbline:replay', { bubbles: true }));
+      });
+    }
   });
 
   return {
-    destroy() { root.innerHTML = ''; root.classList.add('hidden'); },
+    // Used to clear innerHTML and nothing else, which left the reveal's
+    // applyDamage timeout and the Next-button timeout alive after teardown.
+    // Hitting "← back" mid-reveal leaked them into whatever came next.
+    destroy() {
+      clearRaiseTimer();
+      hudTimers.forEach(clearTimeout);
+      hudTimers.clear();
+      root.innerHTML = '';
+      root.classList.add('hidden');
+    },
   };
 }

@@ -1093,20 +1093,24 @@ const hudRoot = uiEl('hud');
 let match = null, hud = null, demo = null;
 
 const showScreen = (id) => {
-  ['landing', 'modes'].forEach((s) => uiEl(s).classList.toggle('hidden', s !== id));
+  ['landing', 'modes', 'lobby'].forEach((s) => uiEl(s).classList.toggle('hidden', s !== id));
   uiEl('backBtn').classList.toggle('hidden', id === 'landing');
 };
+
+let room = null;
 
 function teardown() {
   if (demo) { demo.stop(); demo = null; }
   if (hud) { hud.destroy(); hud = null; }
   if (match) { match.destroy(); match = null; }
+  if (room) { room.leave(); room = null; }
 }
 
-async function startMatch(opts) {
-  const [{ createMatch }, { createHud }] = await Promise.all([
+async function startMatch(opts = {}) {
+  const [{ createMatch }, { createHud }, { createBotOpponent }] = await Promise.all([
     import('./game/match.js'),
     import('./game/hud.js'),
+    import('./game/opponent.js'),
   ]);
   teardown();
 
@@ -1114,7 +1118,17 @@ async function startMatch(opts) {
   targetDist = ZOOM_DIST;
   ArenaAPI.beginMatch();
 
-  match = createMatch(opts);
+  const seed = opts.seed ?? ((Math.random() * 1e9) | 0);
+  // Who sits opposite is now chosen HERE, not inside the engine. Swapping this
+  // for a recorded ghost or a remote peer is the whole online plan.
+  match = createMatch({
+    ...opts,
+    seed,
+    opponent: createBotOpponent({
+      preset: opts.botPreset || 'steady',
+      seed: seed ^ 0x5f3759df,
+    }),
+  });
   hud = createHud(hudRoot, match, ArenaAPI);
   match.start();
 }
@@ -1145,6 +1159,102 @@ async function startDemo() {
   });
 }
 
+// ---------- online: duel a friend ----------
+//
+// Both browsers run their own copy of the engine on the same seed. Neither is
+// authoritative and neither needs to be: scoring is deterministic, so the same
+// two answers produce the same damage on both screens without anyone asking a
+// server. See game/net.js for what that buys and what it costs.
+async function startOnline({ code, host }) {
+  const [{ createMatch }, { createHud }, { createRemoteOpponent }, net] = await Promise.all([
+    import('./game/match.js'),
+    import('./game/hud.js'),
+    import('./game/opponent.js'),
+    import('./game/net.js'),
+  ]);
+
+  const nameField = uiEl('playerName');
+  const myName = (nameField.value || '').trim().slice(0, 14) || 'Anonymous';
+  localStorage.setItem('plumbline:name', myName);
+
+  const err = uiEl('lobbyErr');
+  const showErr = (msg) => { err.textContent = msg; err.classList.remove('hidden'); };
+  err.classList.add('hidden');
+
+  if (host) {
+    uiEl('lobbyActions').classList.add('hidden');
+    uiEl('lobbyLink').classList.remove('hidden');
+    uiEl('linkField').value = net.roomLink(code);
+  } else {
+    uiEl('lobbyActions').classList.add('hidden');
+    uiEl('lobbySub').textContent = 'joining ' + code + '…';
+    uiEl('lobbyLink').classList.remove('hidden');
+    uiEl('linkField').value = net.roomLink(code);
+    uiEl('waitMsg').textContent = 'connecting…';
+  }
+
+  let opponentCtl = null;
+
+  room = net.createRoom({
+    code,
+    host,
+    name: myName,
+    onPeer: (peer) => { uiEl('waitMsg').textContent = peer + ' is here — starting…'; },
+    onMessage: (kind, payload) => { if (opponentCtl) opponentCtl.receive(kind, payload); },
+    onLeave: () => {
+      if (match && match.state.phase !== 'match_end') showErr('Your opponent left the duel.');
+      teardown();
+      ArenaAPI.endMatch();
+      targetDist = HOME_DIST;
+      showScreen('lobby');
+      uiEl('lobbyActions').classList.remove('hidden');
+      uiEl('lobbyLink').classList.add('hidden');
+    },
+    onStart: ({ seed, peerName }) => {
+      showScreen(null);
+      targetDist = ZOOM_DIST;
+      ArenaAPI.beginMatch();
+
+      opponentCtl = createRemoteOpponent({ room, name: peerName });
+      match = createMatch({
+        seed,
+        opponent: opponentCtl,
+        // No shared Next button exists, so the match paces itself identically
+        // on both screens instead of waiting on either player.
+        timings: { autoNextMs: 2600 },
+      });
+      hud = createHud(hudRoot, match, ArenaAPI, { youName: myName, online: true });
+      match.start();
+    },
+  });
+}
+
+async function openLobby(prefillCode) {
+  const net = await import('./game/net.js');
+  teardown();
+  ArenaAPI.endMatch();
+  targetDist = HOME_DIST;
+  showScreen('lobby');
+
+  uiEl('lobbyActions').classList.remove('hidden');
+  uiEl('lobbyLink').classList.add('hidden');
+  uiEl('lobbyErr').classList.add('hidden');
+  uiEl('playerName').value = localStorage.getItem('plumbline:name') || '';
+
+  if (prefillCode) {
+    uiEl('lobbyTitle').textContent = 'Join the duel';
+    uiEl('lobbySub').textContent = 'Room ' + prefillCode + ' — pick a name and go.';
+    uiEl('lobbyActions').innerHTML = '<button class="go wide" id="joinBtn">Join</button>';
+    uiEl('joinBtn').addEventListener('click', () => startOnline({ code: prefillCode, host: false }));
+  } else {
+    uiEl('lobbyTitle').textContent = 'Duel a friend';
+    uiEl('lobbySub').textContent = 'Pick a name, then send the link.';
+    uiEl('lobbyActions').innerHTML = '<button class="go wide" id="hostBtn">Create a duel</button>';
+    uiEl('hostBtn').addEventListener('click', () => startOnline({ code: net.newRoomCode(), host: true }));
+  }
+  setTimeout(() => uiEl('playerName').focus(), 80);
+}
+
 function quitMatch() {
   teardown();
   ArenaAPI.endMatch();
@@ -1159,7 +1269,7 @@ uiEl('playBtn').addEventListener('click', () => showScreen('modes'));
 const MODES = {
   1: () => startMatch({ botPreset: 'steady' }),
   2: () => startDemo(),
-  3: null,
+  3: () => openLobby(null),
 };
 document.querySelectorAll('.modebox').forEach((box) => {
   box.addEventListener('click', () => {
@@ -1171,6 +1281,28 @@ document.querySelectorAll('.modebox').forEach((box) => {
 });
 
 uiEl('backBtn').addEventListener('click', quitMatch);
-hudRoot.addEventListener('plumbline:replay', () => startMatch(MODES[1]));
+// MODES[1] is a FUNCTION, so the old `startMatch(MODES[1])` handed a function
+// where the options object goes. It happened to work — destructuring a
+// function yields undefined for every key, so createMatch fell through to
+// defaults that matched mode 1 exactly — and would have broken silently the
+// moment mode 1 gained a real option.
+hudRoot.addEventListener('plumbline:replay', () => MODES[1]());
+
+// Copy the invite link.
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'copyLink') {
+    navigator.clipboard.writeText(uiEl('linkField').value);
+    e.target.textContent = 'Copied ✓';
+    setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
+  }
+});
+
+// Arriving on ?m=CODE means someone sent you a duel — go straight to the lobby
+// with the room prefilled rather than making them find mode 3.
+(async () => {
+  const net = await import('./game/net.js');
+  const code = net.roomFromUrl();
+  if (code) openLobby(code);
+})();
 
 frame();

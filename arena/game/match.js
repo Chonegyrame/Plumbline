@@ -7,19 +7,24 @@
 // the timer comes from Postgres instead of performance.now().
 
 import {
-  fermiScore, brierScore, pickScore, fermiDecades, roundDamage,
-  cellsForDamage, offByLine, compact, MAX_HP, RIM_CELLS,
+  roundDamage, cellsForDamage, evaluateAnswer, truthOf,
+  MAX_HP, RIM_CELLS,
 } from './scoring.js';
 import { pickRounds } from './questions.js';
-import { makeBot } from './bot.js';
 import {
-  RAISE_STATE, RAISE_MULT, RAISE_WINDOW_MS, foldCost, resolveStake, takePoint,
+  RAISE_STATE, RAISE_MULT, RAISE_WINDOW_MS, OFFER_WINDOW_MS,
+  RAISE_TIMEOUT_CHOICE, OFFER_TIMEOUT_CHOICE,
+  foldCost, resolveStake,
 } from './raise.js';
 
-// Roughly what fraction of a format's cap a typical round actually deals —
-// measured at ~2,000 average against caps of 3,000/6,000 (tools/sim-balance.mjs).
-// Used only to compute the bot's take point.
-const EXPECTED_DAMAGE_FRAC = 0.45;
+// How long the truth sits on screen before the blow lands. Presentation pacing,
+// but the ENGINE owns it: this is the REVEAL -> ROUND_END transition, and a
+// server-authoritative build can never let a client decide when damage applies.
+// The view subscribes to `damage`; it no longer causes it.
+const REVEAL_TO_DAMAGE_MS = 900;
+
+// A beat to watch the fall before the match is called.
+const FATAL_TO_END_MS = 1400;
 
 // Round timers are the PRIMARY anti-cheat (CLAUDE.md): make the round shorter
 // than the copy-paste-into-an-LLM loop, which costs ~15-20s.
@@ -47,7 +52,7 @@ export function timeLimitFor(q) {
 export const PHASE = {
   IDLE: 'idle',
   QUESTION: 'question',   // clock running, input live
-  LOCKED: 'locked',       // answer in, waiting on the opponent
+  LOCKED: 'locked',       // YOUR answer is in; the opponent is still thinking
   RAISE: 'raise',         // both locked, stakes on the table, nothing revealed
   REVEAL: 'reveal',       // truth lands, blobs take the blow
   ROUND_END: 'round_end', // damage applied, "next" available
@@ -67,16 +72,32 @@ const SAFETY_ROUNDS = 30;
 export function createMatch(opts = {}) {
   const {
     seed = (Math.random() * 1e9) | 0,
-    botPreset = 'steady',
     formats,
     // The Raise is part of the game EVERYWHERE, not a ranked-only rule — if
     // casual played by different rules, nobody practising there would be
     // practising the real game. It's hidden for a new player's first few
     // matches instead, so the base loop is learned first.
     raiseEnabled = true,
+    // WHO IS IN THE OTHER CHAIR. A controller (see opponent.js) — bot, recorded
+    // ghost, or remote peer. The engine only ever learns what it publishes.
+    // Omitted means an inert opponent that never answers, which is only useful
+    // in tests; real callers always pass one.
+    opponent = null,
+    // The clock, injectable so a server deadline can drive rounds instead of
+    // this machine's monotonic timer. Everything time-related goes through it.
+    now = () => performance.now(),
+    timings = {},
   } = opts;
 
-  const bot = makeBot(botPreset, seed ^ 0x5f3759df);
+  const revealToDamageMs = timings.revealToDamageMs ?? REVEAL_TO_DAMAGE_MS;
+  const fatalToEndMs = timings.fatalToEndMs ?? FATAL_TO_END_MS;
+  // ONLINE ONLY. Offline, the player clicks "Next round" and the game waits.
+  // Online there are two players and no shared button — if each advanced on
+  // their own click the two clients would drift apart within a round. So an
+  // online match advances itself on a fixed beat, identically on both screens.
+  // null = wait for next() to be called (the offline default).
+  const autoNextMs = timings.autoNextMs ?? null;
+
   const questions = pickRounds(SAFETY_ROUNDS, seed, { formats });
 
   const listeners = new Map();
@@ -92,16 +113,36 @@ export function createMatch(opts = {}) {
     question: null,
     rounds: null,          // no fixed length — the match runs until someone dies
     you: { hp: MAX_HP, damage: 0, cells: 0, dead: false, name: 'You' },
-    opp: { hp: MAX_HP, damage: 0, cells: 0, dead: false, name: bot.name },
+    opp: { hp: MAX_HP, damage: 0, cells: 0, dead: false, name: (opponent && opponent.name) || 'Opponent' },
     log: [],           // 'w' | 'l' | 'd' per round — this IS the share grid
     timeLeft: 1,
     startedAt: 0,
     lastRound: null,
     winner: null,
+    // Who has committed this round. The round cannot resolve until both are
+    // true — that is the whole of the async-opponent change.
+    pending: { you: false, opp: false },
+    // How long each side took, in ms. Public information: it is shown to the
+    // player and it feeds the raise read. It is NEVER scored.
+    lockMs: { you: null, opp: null },
   };
 
   let timerId = null;
-  let botAnswer = null;
+  let oppAnswer = null;    // whatever the controller sent; not read until resolve
+  let playerAnswer = null;
+
+  // ---------- timers ----------
+  // Every timer the engine owns lives here so teardown can kill all of them.
+  // Timers that outlive their match are not cosmetic: a stale callback fires
+  // into a destroyed closure and mutates a match nobody is playing any more.
+  const timers = new Set();
+  function later(ms, fn) {
+    const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+    timers.add(id);
+    return id;
+  }
+  function cancel(id) { if (id) { clearTimeout(id); timers.delete(id); } }
+  function cancelAll() { timers.forEach(clearTimeout); timers.clear(); }
 
   // ---------- clock ----------
   function startClock() {
@@ -131,14 +172,46 @@ export function createMatch(opts = {}) {
     state.phase = PHASE.QUESTION;
     state.timeLeft = 1;
     state.lastRound = null;
-    botAnswer = null;
+    oppAnswer = null;
+    playerAnswer = null;
+    state.pending = { you: false, opp: false };
+    state.lockMs = { you: null, opp: null };
 
+    const limitMs = timeLimitFor(state.question);
+
+    // The engine no longer produces the opponent's answer — it waits to be
+    // told. The controller decides in private and calls receiveOpponentAnswer()
+    // when it is ready, which is exactly what a network message does.
     emit('round_start', {
       idx: state.idx,
       question: publicQuestion(state.question), // answer withheld until reveal
-      limitMs: timeLimitFor(state.question),
+      limitMs,
     });
     startClock();
+  }
+
+  // ---------- committing ----------
+  // One side has committed. The round resolves only when both have.
+  //
+  // Order matters and both orders are real: the opponent can finish while you
+  // are still typing (you see them waiting), or you can finish first and watch
+  // them think. Neither side's clock is affected by the other's.
+  function lockIn(side, ms) {
+    if (state.phase !== PHASE.QUESTION && state.phase !== PHASE.LOCKED) return;
+    if (state.pending[side]) return;
+
+    state.pending[side] = true;
+    state.lockMs[side] = ms == null ? Math.round(now() - state.startedAt) : ms;
+
+    emit(side === 'you' ? 'you_locked' : 'opponent_locked', {
+      side,
+      ms: state.lockMs[side],
+      // Whether the round is now waiting on the other side. The HUD uses this
+      // to decide between "locked, waiting" and "straight on to the stakes".
+      waiting: !(state.pending.you && state.pending.opp),
+    });
+
+    if (state.pending.you && state.pending.opp) resolveRound();
   }
 
   // What the client is allowed to see while the clock is running. Mirrors the
@@ -155,54 +228,92 @@ export function createMatch(opts = {}) {
   //   binary        -> { choice: 'yes'|'no', confidence: 0.5..0.99 }
   //   higher_lower  -> { pick: 'a'|'b', confidence: 0.5..0.99 }
   //   null          -> timed out
+  // Submitting no longer resolves the round — it commits YOUR half of it. The
+  // round resolves in resolveRound(), when the opponent is in too.
   function submit(answer) {
-    if (state.phase !== PHASE.QUESTION) return;
+    if (state.phase !== PHASE.QUESTION) return null;
     stopClock();
     state.phase = PHASE.LOCKED;
+    playerAnswer = answer;
+    lockIn('you');
+    // For transport. See the note on `local_action` below.
+    emit('local_action', { kind: 'answer', round: state.idx, answer, ms: state.lockMs.you });
+    return state.lastRound; // null while the opponent is still thinking
+  }
 
+  // ---------- local_action ----------
+  //
+  // Everything the PLAYER just did, in a form something else can put on a wire.
+  // The online controller subscribes to this and broadcasts; the peer receives
+  // it and feeds it into their engine through receiveOpponent*.
+  //
+  // It exists as its own event, separate from `you_locked` / `you_declared`,
+  // because those are deliberately information-free: they say only THAT you
+  // acted, so a local bot can react to your pacing without ever seeing your
+  // choice. Keeping the two apart means a future opponent cannot accidentally
+  // read what it must not know just by listening to the wrong event.
+
+  // ---------- the opponent's inputs ----------
+  // The only three ways anything outside the engine can act for the opponent.
+  // A bot on a timer, a replayed recording and a websocket message all arrive
+  // through exactly these, which is what keeps them interchangeable.
+  function receiveOpponentAnswer(answer, ms) {
+    if (state.pending.opp) return;
+    if (state.phase !== PHASE.QUESTION && state.phase !== PHASE.LOCKED) return;
+    oppAnswer = answer ?? null;
+    lockIn('opp', ms);
+  }
+
+  // Both sides are committed. Score them, work out the blow, and put the
+  // stakes on the table.
+  function resolveRound() {
     const q = state.question;
-    const elapsedMs = performance.now() - state.startedAt;
-    const oppAns = drawBotAnswer(q);
+    const you = evaluateAnswer(q, playerAnswer);
+    const opp = evaluateAnswer(q, oppAnswer);
 
-    const you = evaluate(q, answer);
-    const opp = evaluate(q, oppAns);
-
-    emit('locked', { you: you.display, elapsedMs });
+    emit('locked', { you: you.display, elapsedMs: state.lockMs.you });
 
     const { damage, loser, cap } = roundDamage(you.score, opp.score, q.format);
     const result = {
       idx: state.idx,
       question: q,
       truth: truthOf(q),
-      you: { ...you, answer },
-      opp: { ...opp, answer: oppAns },
+      you: { ...you, answer: playerAnswer },
+      opp: { ...opp, answer: oppAnswer },
       baseDamage: damage,   // before any raise multiplier
       damage,
       loser,
       damageCap: cap,
-      elapsedMs,
-      timedOut: answer === null,
+      elapsedMs: state.lockMs.you,
+      lockMs: { ...state.lockMs },
+      timedOut: playerAnswer === null,
       raise: null,
     };
     state.lastRound = result;
 
     // THE RAISE WINDOW. Both answers are locked and NOTHING is revealed — not
     // the truth, not the opponent's answer, not their confidence. All either
-    // side knows is how good they think their own answer was. That asymmetry
-    // is the entire game here.
+    // side knows is how good they think their own answer was, plus how long
+    // the other took. That asymmetry is the entire game here.
     if (raiseEnabled) return openRaise(result);
 
     state.phase = PHASE.REVEAL;
     emit('reveal', result);
+    scheduleDamage();
     return result;
   }
 
   // ---------- the raise ----------
   let raiseState = null;
+  let raiseTimerId = null;
 
   function openRaise(result) {
     state.phase = PHASE.RAISE;
     const cap = result.damageCap;
+    // NEITHER side's declaration is known yet. The opponent used to be decided
+    // synchronously here, the instant the window opened — fine against a local
+    // bot, impossible across a wire. Both are now awaited, and whoever has not
+    // declared when the window expires is treated as having passed.
     raiseState = {
       status: RAISE_STATE.OPEN,
       you: null,          // 'raise' | 'pass'
@@ -210,9 +321,6 @@ export function createMatch(opts = {}) {
       raiser: null,
       outcome: 'none',
     };
-    // The bot decides at the same moment the player does; neither sees the
-    // other's choice first, so there's no seat advantage.
-    raiseState.opp = bot.wantsToRaise(result.opp) ? 'raise' : 'pass';
 
     emit('raise_window', {
       idx: state.idx,
@@ -221,6 +329,16 @@ export function createMatch(opts = {}) {
       foldCost: foldCost(cap),
       damageCap: cap,
       yourAnswer: result.you.display,
+      lockMs: { ...state.lockMs },
+    });
+
+    // The window is the engine's, not the view's. Not deciding is a pass.
+    cancel(raiseTimerId);
+    raiseTimerId = later(RAISE_WINDOW_MS, () => {
+      raiseTimerId = null;
+      if (raiseState.you === null) raiseState.you = RAISE_TIMEOUT_CHOICE;
+      if (raiseState.opp === null) raiseState.opp = RAISE_TIMEOUT_CHOICE;
+      settleDeclarations();
     });
     return result;
   }
@@ -229,7 +347,29 @@ export function createMatch(opts = {}) {
   function declareRaise(choice) {
     if (state.phase !== PHASE.RAISE || !raiseState) return null;
     if (raiseState.status !== RAISE_STATE.OPEN) return null;
+    if (raiseState.you !== null) return null;
     raiseState.you = choice === 'raise' ? 'raise' : 'pass';
+    // Lets the opponent's controller stop dawdling — see opponent.js. It is
+    // told only THAT you declared, never which way.
+    emit('you_declared', {});
+    emit('local_action', { kind: 'raise', round: state.idx, choice: raiseState.you });
+    return settleDeclarations();
+  }
+
+  // Opponent declares. Same rules, opposite chair.
+  function receiveOpponentRaise(choice) {
+    if (state.phase !== PHASE.RAISE || !raiseState) return null;
+    if (raiseState.status !== RAISE_STATE.OPEN) return null;
+    if (raiseState.opp !== null) return null;
+    raiseState.opp = choice === 'raise' ? 'raise' : 'pass';
+    return settleDeclarations();
+  }
+
+  // Runs on every declaration; does nothing until both are in.
+  function settleDeclarations() {
+    if (raiseState.you === null || raiseState.opp === null) return { pending: true };
+    cancel(raiseTimerId);
+    raiseTimerId = null;
 
     const y = raiseState.you, o = raiseState.opp;
     if (y === 'raise' && o === 'raise') return settleRaise('mutual', null);
@@ -239,16 +379,45 @@ export function createMatch(opts = {}) {
     raiseState.raiser = y === 'raise' ? 'you' : 'opp';
     raiseState.status = RAISE_STATE.OFFERED;
 
+    // THE OFFER TIMER. Without it this branch hangs forever — it is the bug
+    // that used to park a match in PHASE.RAISE with no clock and no exit.
+    cancel(raiseTimerId);
+    raiseTimerId = later(OFFER_WINDOW_MS, () => {
+      raiseTimerId = null;
+      if (raiseState.raiser === 'you') receiveOpponentResponse(OFFER_TIMEOUT_CHOICE);
+      else respondRaise(OFFER_TIMEOUT_CHOICE);
+    });
+
     if (raiseState.raiser === 'you') {
-      // bot responds
-      const takePt = takePoint(state.lastRound.damageCap, EXPECTED_DAMAGE_FRAC * state.lastRound.damageCap);
-      const accepts = bot.acceptsRaise(state.lastRound.opp, takePt);
-      return settleRaise(accepts ? 'accept' : 'fold', 'opp');
+      // It is on the opponent now. Its controller answers via receiveOpponentResponse.
+      emit('raise_offer_sent', {
+        to: 'opp',
+        multiplier: RAISE_MULT,
+        damageCap: state.lastRound.damageCap,
+        foldCost: foldCost(state.lastRound.damageCap),
+        windowMs: OFFER_WINDOW_MS,
+      });
+      return { pending: true };
     }
+
     emit('raise_offered', {
       by: 'opp',
       multiplier: RAISE_MULT,
       foldCost: foldCost(state.lastRound.damageCap),
+      windowMs: OFFER_WINDOW_MS,
+
+      // ---- PARKED (Gustav, 2026-08-07): the raise-latency tell ----
+      // "Vega raised · 0.4s into the window". A snap raise and a three-second
+      // one read completely differently, and if bluffs are drawn from the fast
+      // tail a snap raise stays genuinely ambiguous between conviction and
+      // nerve — which is the point of having it at all.
+      //
+      // The DATA now exists: since the raise became two-sided, the opponent
+      // declares on a real clock inside the window (opponent.js) rather than
+      // instantly, so an honest latency could be measured and reported here.
+      // Still not shown, by Gustav's call — he wants to play some games first
+      // and decide whether a second tell is wanted at all. One may be the right
+      // number; two tells is a solved puzzle.
     });
     return { pending: true };
   }
@@ -257,10 +426,27 @@ export function createMatch(opts = {}) {
   function respondRaise(choice) {
     if (state.phase !== PHASE.RAISE || !raiseState) return null;
     if (raiseState.status !== RAISE_STATE.OFFERED) return null;
-    return settleRaise(choice === 'fold' ? 'fold' : 'accept', 'you');
+    if (raiseState.raiser !== 'opp') return null;   // not your call to make
+    cancel(raiseTimerId);
+    raiseTimerId = null;
+    const c = choice === 'fold' ? 'fold' : 'accept';
+    emit('local_action', { kind: 'response', round: state.idx, choice: c });
+    return settleRaise(c, 'you');
+  }
+
+  // Opponent answers the player's raise.
+  function receiveOpponentResponse(choice) {
+    if (state.phase !== PHASE.RAISE || !raiseState) return null;
+    if (raiseState.status !== RAISE_STATE.OFFERED) return null;
+    if (raiseState.raiser !== 'you') return null;
+    cancel(raiseTimerId);
+    raiseTimerId = null;
+    return settleRaise(choice === 'fold' ? 'fold' : 'accept', 'opp');
   }
 
   function settleRaise(outcome, responder) {
+    cancel(raiseTimerId);
+    raiseTimerId = null;
     raiseState.status = RAISE_STATE.RESOLVED;
     raiseState.outcome = outcome;
     const r = state.lastRound;
@@ -285,62 +471,26 @@ export function createMatch(opts = {}) {
 
     state.phase = PHASE.REVEAL;
     emit('reveal', r);
+    scheduleDamage();
     return r;
   }
 
-  function drawBotAnswer(q) {
-    if (botAnswer) return botAnswer;
-    if (q.format === 'fermi') botAnswer = bot.answerFermi(q);
-    else if (q.format === 'binary') botAnswer = bot.answerBinary(q);
-    else botAnswer = bot.answerHigherLower(q);
-    return botAnswer;
-  }
-
-  // ---------- evaluation ----------
-  function evaluate(q, answer) {
-    if (q.format === 'fermi') {
-      const v = answer && answer.value > 0 ? answer.value : null;
-      const score = v === null ? 0 : fermiScore(v, q.answer);
-      return {
-        score,
-        decades: v === null ? Infinity : fermiDecades(v, q.answer),
-        display: v === null ? 'no answer' : compact(v) + (q.unit ? ' ' + q.unit : ''),
-        line: v === null ? 'no answer' : offByLine(v, q.answer),
-        raw: v,
-      };
-    }
-    if (q.format === 'binary') {
-      if (!answer) return { score: brierScore(0.5, q.answerBool ? 1 : 0), display: 'no answer', line: 'no answer', p: 0.5, correct: false };
-      const p = answer.choice === 'yes' ? answer.confidence : 1 - answer.confidence;
-      const outcome = q.answerBool ? 1 : 0;
-      const correct = (answer.choice === 'yes') === q.answerBool;
-      return {
-        score: brierScore(p, outcome),
-        display: answer.choice.toUpperCase() + ' · ' + Math.round(answer.confidence * 100) + '%',
-        line: correct ? 'right, ' + Math.round(answer.confidence * 100) + '% sure' : 'wrong, ' + Math.round(answer.confidence * 100) + '% sure',
-        p, correct,
-      };
-    }
-    // higher_lower
-    if (!answer) return { score: pickScore(0.5, false), display: 'no answer', line: 'no answer', p: 0.5, correct: false };
-    const correct = answer.pick === q.answerKey;
-    return {
-      score: pickScore(answer.confidence, correct),
-      display: (answer.pick === 'a' ? q.optionA : q.optionB) + ' · ' + Math.round(answer.confidence * 100) + '%',
-      line: correct ? 'right, ' + Math.round(answer.confidence * 100) + '% sure' : 'wrong, ' + Math.round(answer.confidence * 100) + '% sure',
-      p: answer.confidence, correct,
-    };
-  }
-
-  function truthOf(q) {
-    if (q.format === 'fermi') return { text: compact(q.answer) + (q.unit ? ' ' + q.unit : ''), value: q.answer };
-    if (q.format === 'binary') return { text: q.answerBool ? 'YES' : 'NO', value: q.answerBool };
-    return { text: (q.answerKey === 'a' ? q.optionA : q.optionB), value: q.answerKey };
-  }
-
   // ---------- damage ----------
-  // Called by the presentation layer at the moment the truth column lands, so
-  // the number and the physical blow happen on the same frame.
+  //
+  // ENGINE-OWNED. This used to be called by the HUD, from a setTimeout, and it
+  // is the only REVEAL -> ROUND_END transition and the only writer of the share
+  // log — so a view that failed to call it parked the match, and a view that
+  // called it early rewrote the scoreboard. A server-authoritative build can
+  // never let a client choose when damage lands.
+  //
+  // It is now scheduled by the engine when the reveal is emitted, and the view
+  // subscribes to `damage` instead of causing it. `revealToDamageMs` is
+  // injectable so the reveal choreography can move the blow onto the exact
+  // frame the truth column hits without the timing living in the HUD.
+  function scheduleDamage() {
+    later(revealToDamageMs, applyDamage);
+  }
+
   function applyDamage() {
     const r = state.lastRound;
     if (!r || state.phase !== PHASE.REVEAL) return null;
@@ -366,13 +516,15 @@ export function createMatch(opts = {}) {
     // Going over the rim IS the loss condition, and the only one. Death ends
     // the match on the spot — but not before the blow has been seen, so the
     // presentation layer gets a beat to play the fall.
-    if (target.dead) setTimeout(() => endMatch(false), 1400);
+    if (target.dead) later(fatalToEndMs, () => endMatch(false));
+    else if (autoNextMs != null) later(autoNextMs, nextRound);
     return payload;
   }
 
   function endMatch(bySafetyCap) {
     if (state.phase === PHASE.MATCH_END) return;
     stopClock();
+    cancelAll();   // nothing pending outlives the match
     state.phase = PHASE.MATCH_END;
     const byKnockout = state.you.dead || state.opp.dead;
     // The HP comparison only ever runs in the degenerate safety-cap case.
@@ -426,17 +578,45 @@ export function createMatch(opts = {}) {
     if (l) listeners.set(evt, l.filter((f) => f !== fn));
   }
 
-  function destroy() { stopClock(); listeners.clear(); }
+  // Teardown must be total. A destroyed match with a live timer still fires
+  // its callback into a dead closure — the classic symptom is the previous
+  // match's damage landing on the new one after a "← back".
+  function destroy() {
+    stopClock();
+    cancelAll();
+    if (opponent && opponent.detach) opponent.detach();
+    listeners.clear();
+  }
 
-  return {
-    state, on, off, destroy,
+  const api = {
+    state, on, off, destroy, now,
     start: nextRound,
     next: nextRound,
+
+    // ---- the player's inputs ----
     submit,
     declareRaise,        // 'raise' | 'pass' during the window
     respondRaise,        // 'accept' | 'fold' when the opponent has raised
-    applyDamage,
+
+    // ---- the opponent's inputs ----
+    // The complete surface a controller may touch. A bot, a replayed recording
+    // and a websocket message all arrive through these three and nothing else.
+    receiveOpponentAnswer,
+    receiveOpponentRaise,
+    receiveOpponentResponse,
+
+    // The full question INCLUDING the answer key. Only an opponent controller
+    // that must generate an answer may read this, and in a networked build that
+    // code runs on the server. Everything the player sees goes through
+    // publicQuestion() instead.
+    currentQuestion: () => state.question,
+
     get history() { return history.slice(); },
-    bot,
   };
+
+  // The controller subscribes here, after every listener hook exists but before
+  // the first round — nothing has been emitted yet, so it cannot miss anything.
+  if (opponent && opponent.attach) opponent.attach(api);
+
+  return api;
 }

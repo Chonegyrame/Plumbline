@@ -119,6 +119,31 @@
   .timer.warn i{background:#ff6b6b}
   .timer.spent{opacity:.25}
 
+  /* the opponent's presence — the only thing you learn about them before the
+     reveal. State and duration, never anything about the answer itself. */
+  .oppstate{display:flex;align-items:center;gap:8px;margin:-8px 0 14px;
+    font-size:12.5px;letter-spacing:.02em;color:rgba(244,236,221,.5);
+    transition:color .3s}
+  .oppstate .dot{width:6px;height:6px;border-radius:99px;flex:none;
+    background:rgba(244,236,221,.4);animation:oppPulse 1.15s ease-in-out infinite}
+  @keyframes oppPulse{0%,100%{opacity:.28;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+  .oppstate.locked{color:rgba(244,236,221,.82)}
+  .oppstate.locked .dot{background:var(--gold);animation:none;
+    box-shadow:0 0 10px rgba(242,185,87,.75)}
+  .oppstate.locked b{color:var(--gold-hi);font-weight:700;font-variant-numeric:tabular-nums}
+  .oppstate.flash{animation:oppFlash .5s ease-out}
+  @keyframes oppFlash{0%{background:rgba(242,185,87,.22)}100%{background:transparent}}
+
+  /* you have committed and the round is waiting on them */
+  .youwait{display:flex;align-items:center;gap:8px;padding:15px 2px;
+    font-size:13.5px;color:rgba(244,236,221,.62)}
+  .youwait b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+
+  /* both lock times, side by side, carried into the raise window */
+  .locktimes{display:flex;gap:14px;margin-top:9px;font-size:11.5px;
+    color:rgba(244,236,221,.45);font-variant-numeric:tabular-nums}
+  .locktimes span b{color:rgba(244,236,221,.75)}
+
   .entry{display:flex;gap:10px}
   .numwrap{flex:1;display:flex;align-items:center;gap:8px;
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
@@ -247,6 +272,35 @@
     line-height:1.5;color:rgba(244,236,221,.7);background:rgba(0,0,0,.3);
     border-radius:10px;padding:11px;margin:12px 0 0;white-space:pre-wrap}
 
+  /* ---- lobby ---- */
+  .lobbycard{width:min(440px,90vw);padding:26px 26px 22px;border-radius:20px;
+    background:rgba(24,14,40,.86);border:1px solid rgba(255,255,255,.13);
+    backdrop-filter:blur(13px);box-shadow:0 26px 70px rgba(0,0,0,.5);text-align:center}
+  .lobbycard h2{font-size:23px;margin:0 0 6px;letter-spacing:-.01em}
+  .lobbysub{font-size:13px;color:rgba(244,236,221,.55);margin:0 0 18px}
+  .namewrap{display:block;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:0 14px;margin-bottom:12px}
+  .namewrap:focus-within{border-color:var(--gold)}
+  .namewrap input{width:100%;background:none;border:none;outline:none;color:var(--ink);
+    font-size:17px;font-family:inherit;padding:13px 0;text-align:center}
+  .lobbyactions{display:flex;gap:10px}
+  .linkbox{margin-top:16px;text-align:left}
+  .linklab{font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:rgba(244,236,221,.42);margin-bottom:7px}
+  .linkrow{display:flex;gap:8px}
+  .linkrow input{flex:1;min-width:0;background:rgba(0,0,0,.32);
+    border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:11px 12px;
+    color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;outline:none}
+  .linkrow .ghost{flex:0 0 auto;padding:11px 16px}
+  .waiting{display:flex;align-items:center;gap:7px;margin-top:14px;
+    font-size:12.5px;color:rgba(244,236,221,.5)}
+  .waiting i{width:6px;height:6px;border-radius:99px;background:var(--gold);
+    animation:oppPulse 1.15s ease-in-out infinite}
+  .waiting i:nth-child(2){animation-delay:.16s}
+  .waiting i:nth-child(3){animation-delay:.32s}
+  .waiting span{margin-left:6px}
+  .lobbyerr{margin-top:14px;font-size:12.5px;color:#ff9a9a}
+
   @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -265,7 +319,30 @@
   <div id="modes" class="screen hidden">
     <div class="modebox" data-mode="1">1<em>duel a bot</em></div>
     <div class="modebox" data-mode="2">2<em>watch a demo</em></div>
-    <div class="modebox" data-mode="3">3</div>
+    <div class="modebox" data-mode="3">3<em>duel a friend</em></div>
+  </div>
+
+  <div id="lobby" class="screen hidden">
+    <div class="lobbycard">
+      <h2 id="lobbyTitle">Duel a friend</h2>
+      <p class="lobbysub" id="lobbySub">Pick a name, then send the link.</p>
+
+      <label class="namewrap"><input type="text" id="playerName" maxlength="14"
+        placeholder="your name" autocomplete="off" spellcheck="false"></label>
+
+      <div class="lobbyactions" id="lobbyActions">
+        <button class="go wide" id="hostBtn">Create a duel</button>
+      </div>
+
+      <div id="lobbyLink" class="linkbox hidden">
+        <div class="linklab">send this to your opponent</div>
+        <div class="linkrow"><input type="text" id="linkField" readonly>
+          <button class="ghost" id="copyLink">Copy</button></div>
+        <div class="waiting"><i></i><i></i><i></i><span id="waitMsg">waiting for them to join…</span></div>
+      </div>
+
+      <div id="lobbyErr" class="lobbyerr hidden"></div>
+    </div>
   </div>
 
   <div id="hud" class="hidden"></div>
