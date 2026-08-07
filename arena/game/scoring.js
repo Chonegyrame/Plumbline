@@ -90,6 +90,71 @@ export function roundDamage(scoreYou, scoreOpp, format, curve = DAMAGE_CURVE) {
   return { damage: dmg, loser: scoreYou >= scoreOpp ? 'opp' : 'you', gap, cap };
 }
 
+// ---------- evaluating one answer ----------
+//
+// Lifted out of match.js so that anything which needs to score an answer can,
+// without owning a match: the local bot judging its own answer, a recorded
+// ghost being replayed, or a server resolving a round. One implementation, so
+// the player and the opponent can never drift onto different scoring paths.
+//
+// `answer` shapes:
+//   fermi         -> { value: Number }
+//   binary        -> { choice: 'yes'|'no', confidence: 0.5..0.99 }
+//   higher_lower  -> { pick: 'a'|'b', confidence: 0.5..0.99 }
+//   null          -> no answer (timed out). NOT a free pass.
+export function evaluateAnswer(q, answer) {
+  if (q.format === 'fermi') {
+    const v = answer && answer.value > 0 ? answer.value : null;
+    return {
+      score: v === null ? 0 : fermiScore(v, q.answer),
+      decades: v === null ? Infinity : fermiDecades(v, q.answer),
+      display: v === null ? 'no answer' : compact(v) + (q.unit ? ' ' + q.unit : ''),
+      line: v === null ? 'no answer' : offByLine(v, q.answer),
+      raw: v,
+    };
+  }
+  if (q.format === 'binary') {
+    if (!answer) {
+      return {
+        score: brierScore(0.5, q.answerBool ? 1 : 0),
+        display: 'no answer', line: 'no answer', p: 0.5, correct: false,
+      };
+    }
+    const p = answer.choice === 'yes' ? answer.confidence : 1 - answer.confidence;
+    const outcome = q.answerBool ? 1 : 0;
+    const correct = (answer.choice === 'yes') === q.answerBool;
+    const pct = Math.round(answer.confidence * 100);
+    return {
+      score: brierScore(p, outcome),
+      display: answer.choice.toUpperCase() + ' · ' + pct + '%',
+      line: (correct ? 'right, ' : 'wrong, ') + pct + '% sure',
+      p, correct,
+    };
+  }
+  // higher_lower
+  if (!answer) {
+    return {
+      score: pickScore(0.5, false),
+      display: 'no answer', line: 'no answer', p: 0.5, correct: false,
+    };
+  }
+  const correct = answer.pick === q.answerKey;
+  const pct = Math.round(answer.confidence * 100);
+  return {
+    score: pickScore(answer.confidence, correct),
+    display: (answer.pick === 'a' ? q.optionA : q.optionB) + ' · ' + pct + '%',
+    line: (correct ? 'right, ' : 'wrong, ') + pct + '% sure',
+    p: answer.confidence, correct,
+  };
+}
+
+// What the truth was, in display terms.
+export function truthOf(q) {
+  if (q.format === 'fermi') return { text: compact(q.answer) + (q.unit ? ' ' + q.unit : ''), value: q.answer };
+  if (q.format === 'binary') return { text: q.answerBool ? 'YES' : 'NO', value: q.answerBool };
+  return { text: (q.answerKey === 'a' ? q.optionA : q.optionB), value: q.answerKey };
+}
+
 // ---------- formatting ----------
 
 const trim = (x) => {

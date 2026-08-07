@@ -25,6 +25,34 @@ export const FOLD_FRACTION = 0.25;
 
 export const RAISE_WINDOW_MS = 5000;
 
+// The OFFER sub-window: one player has raised and the other must answer it.
+// This timer did not exist. The HUD cleared the only running clock the moment
+// the offer appeared, so a player who never clicked left the match parked in
+// PHASE.RAISE forever — no clock, no fallback, no exit, on the most common
+// raise branch. Both windows are now owned by the engine, because a clock is
+// a RULE, not a decoration: a view-owned timer cannot survive being moved to
+// a server, and a display hiccup must never change what the game does.
+export const OFFER_WINDOW_MS = 3500;
+
+// What inaction means.
+//
+// An expired raise window is a PASS — passing is the null action, so doing
+// nothing does nothing.
+//
+// An expired offer is a FOLD (Gustav, 2026-08-06). This was argued both ways
+// and his call stands, because it is the one that can be explained to a player:
+// **never take a hit you did not agree to.** Auto-accepting doubles the stakes
+// on someone who was not there to consent, and a doubled round can end a match;
+// auto-folding costs a known, bounded FOLD_FRACTION of the cap.
+//
+// The case against, recorded so it isn't re-litigated from scratch: folding is
+// a certain loss, so a dropped frame or a second's hesitation now costs real
+// health, and by the take point below (~64%) accepting is the better call more
+// often than not — so the default is the percentage-losing play. Both true.
+// Bounded-and-explicable beat optimal-but-surprising.
+export const RAISE_TIMEOUT_CHOICE = 'pass';
+export const OFFER_TIMEOUT_CHOICE = 'fold';
+
 export const RAISE_STATE = {
   OPEN: 'open',        // both may raise
   OFFERED: 'offered',  // one raised, the other must answer
