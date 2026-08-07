@@ -1,0 +1,494 @@
+[
+  {
+    "id": "gk-life-055",
+    "type": "binary",
+    "category": "life",
+    "tier": 1,
+    "prompt": "True or false: underneath their white fur, polar bears actually have black skin.",
+    "answer_bool": true,
+    "reasoning": "True. Polar bear skin is black, which helps absorb heat, and their fur is not white but transparent and hollow, scattering light to appear white.",
+    "source_note": "Polar Bears International; San Diego Zoo",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ],
+    "retired_reason": "Colour fact (black skin under white fur) — irreducibly categorical, no numeric core worth estimating."
+  },
+  {
+    "id": "gk-life-059",
+    "type": "binary",
+    "category": "life",
+    "tier": 1,
+    "prompt": "True or false: snakes 'smell' the air using their flicking forked tongue.",
+    "answer_bool": true,
+    "reasoning": "True. A snake's tongue collects scent particles and delivers them to the Jacobson's organ in the roof of the mouth. The fork lets it sense direction — smell in stereo.",
+    "source_note": "Wikipedia 'Snake'; San Diego Zoo",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ],
+    "retired_reason": "Mechanism fact (forked tongue smelling); nothing numeric to estimate."
+  },
+  {
+    "id": "gk-life-062",
+    "type": "binary",
+    "category": "life",
+    "tier": 2,
+    "prompt": "True or false: lobsters and octopuses have blue blood.",
+    "answer_bool": true,
+    "reasoning": "True. Their blood uses copper-based hemocyanin to carry oxygen, which turns blue — unlike our iron-based, red haemoglobin.",
+    "source_note": "Wikipedia 'Hemocyanin'; marine-biology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ],
+    "retired_reason": "Blood-colour/copper chemistry is categorical; no estimable magnitude."
+  },
+  {
+    "id": "gk-life-063",
+    "type": "binary",
+    "category": "life",
+    "tier": 1,
+    "prompt": "True or false: clownfish are all born male, and a dominant one can later change into a female.",
+    "answer_bool": true,
+    "reasoning": "True. Clownfish live in groups where the largest becomes the single female. If she dies, the top male changes sex to replace her — a real 'Finding Nemo' twist.",
+    "source_note": "Wikipedia 'Clownfish'; marine-biology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ],
+    "retired_reason": "Sequential hermaphroditism is a categorical life-history fact with no numeric core."
+  },
+  {
+    "id": "gk-life-066",
+    "type": "binary",
+    "category": "life",
+    "tier": 2,
+    "prompt": "True or false: gram for gram, spider silk is stronger than steel.",
+    "answer_bool": true,
+    "reasoning": "True. By weight, spider dragline silk has a higher tensile strength than steel and is tougher than Kevlar — while remaining stretchy and light.",
+    "source_note": "Wikipedia 'Spider silk'; materials-science research",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ],
+    "retired_reason": "Comparative material claim (silk vs steel); the honest numbers are GPa tensile figures — unfair to estimate and dull."
+  },
+  {
+    "id": "gk-life-067",
+    "type": "binary",
+    "category": "life",
+    "tier": 1,
+    "prompt": "True or false: botanically speaking, a banana is a berry but a strawberry is not.",
+    "answer_bool": true,
+    "reasoning": "True. A berry comes from a single flower with one ovary — bananas qualify, strawberries don't. The strawberry's 'seeds' on the outside are actually its true fruits.",
+    "source_note": "Wikipedia 'Berry (botany)'; botanical classification",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plants-trees"
+    ],
+    "retired_reason": "Botanical classification quirk; purely definitional, no magnitude."
+  },
+  {
+    "id": "gk-life-069",
+    "type": "binary",
+    "category": "life",
+    "tier": 1,
+    "prompt": "True or false: peanuts are not true nuts — they are legumes, more closely related to peas and beans.",
+    "answer_bool": true,
+    "reasoning": "True. Peanuts grow underground in pods, like peas and beans, making them legumes. Many 'nuts' like almonds and cashews aren't true nuts either.",
+    "source_note": "Wikipedia 'Peanut'; botanical classification",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food-crops"
+    ],
+    "retired_reason": "Botanical classification quirk (legume vs nut); no numeric core."
+  },
+  {
+    "id": "gk-life-070",
+    "type": "binary",
+    "category": "life",
+    "tier": 2,
+    "prompt": "True or false: the male platypus has a venomous spur on its hind legs.",
+    "answer_bool": true,
+    "reasoning": "True. Male platypuses have a spur on each hind leg that delivers venom strong enough to cause excruciating pain in humans — one of very few venomous mammals.",
+    "source_note": "Australian Museum; Wikipedia 'Platypus'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venom-defence"
+    ],
+    "retired_reason": "Categorical 'is it venomous' fact; spur/venom magnitudes are obscure and unfair."
+  },
+  {
+    "id": "gk-life-071",
+    "type": "binary",
+    "category": "life",
+    "tier": 1,
+    "prompt": "True or false: the slow loris is the world's only venomous primate.",
+    "answer_bool": true,
+    "reasoning": "True. The slow loris licks a gland on its arm to mix a toxin with its saliva, giving it a venomous bite — unique among primates and our own close relatives.",
+    "source_note": "Wikipedia 'Slow loris'; primatology research",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venom-defence"
+    ],
+    "retired_reason": "Categorical 'only venomous primate'; no estimable number, and venom-lethality template already used by gk-life-019."
+  },
+  {
+    "id": "gk-life-075",
+    "type": "binary",
+    "category": "life",
+    "tier": 2,
+    "prompt": "True or false: Antarctica is technically the largest desert on Earth.",
+    "answer_bool": true,
+    "reasoning": "True. A desert is defined by how little precipitation it gets, not by heat. Antarctica is vast, frozen and extremely dry, making it the largest desert — bigger than the Sahara.",
+    "source_note": "National Geographic; British Antarctic Survey",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ecosystems"
+    ],
+    "retired_reason": "Duplicate of gk-earth-075 (Antarctica as largest desert), which was converted in the earth file."
+  },
+  {
+    "id": "gk-life-077",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Three of these animals are mammals. Which one is NOT?",
+    "options": [
+      "Dolphin",
+      "Penguin",
+      "Bat",
+      "Platypus"
+    ],
+    "answer_index": 1,
+    "reasoning": "Penguins are birds. Dolphins and bats are mammals, and the platypus is an egg-laying mammal — one of the few that surprises people.",
+    "source_note": "Standard zoology; Wikipedia",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ],
+    "retired_reason": "Odd-one-out taxonomy question; no numeric core."
+  },
+  {
+    "id": "gk-life-079",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Which small creature is the strongest animal relative to its body weight, able to pull over 1,000 times its own weight?",
+    "options": [
+      "Leafcutter ant",
+      "Rhinoceros beetle",
+      "Bullet ant",
+      "Dung beetle"
+    ],
+    "answer_index": 3,
+    "reasoning": "The horned dung beetle can pull about 1,140 times its own body weight — like a person dragging six double-decker buses. It happens while wrestling rivals over dung balls.",
+    "source_note": "Proceedings of the Royal Society B (Knell & Simmons); Guinness World Records",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ],
+    "retired_reason": "Would duplicate the 'times its own body weight' template already used by fermi gk-life-035 (ants)."
+  },
+  {
+    "id": "gk-life-080",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A coral reef looks like colourful rock or plants, but what is coral itself?",
+    "options": [
+      "An animal",
+      "A plant",
+      "A mineral",
+      "A fungus"
+    ],
+    "answer_index": 0,
+    "reasoning": "Coral is an animal — colonies of tiny polyps related to jellyfish. They build stony skeletons and host algae that give them both colour and food.",
+    "source_note": "NOAA; Wikipedia 'Coral'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ],
+    "retired_reason": "What-is-coral is categorical; coral growth rates vary too widely by species to score fairly."
+  },
+  {
+    "id": "gk-life-081",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Measured by the toxicity of its venom, which is the most venomous snake in the world?",
+    "options": [
+      "King cobra",
+      "Inland taipan",
+      "Black mamba",
+      "Indian cobra"
+    ],
+    "answer_index": 1,
+    "reasoning": "The inland taipan of Australia has the most toxic venom of any snake — one bite holds enough to kill many adults. Luckily it is shy and rarely encountered.",
+    "source_note": "Australian Museum; Wikipedia 'Inland taipan'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venom-defence"
+    ],
+    "retired_reason": "Venom-lethality-in-people template already used by fermi gk-life-019 (blue-ringed octopus)."
+  },
+  {
+    "id": "gk-life-083",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "How many chromosomes are there in a typical human cell?",
+    "options": [
+      "23",
+      "44",
+      "64",
+      "46"
+    ],
+    "answer_index": 3,
+    "reasoning": "Humans have 46 chromosomes — 23 pairs. You inherit one of each pair from each parent. (A potato has 48; number of chromosomes says nothing about complexity.)",
+    "source_note": "National Human Genome Research Institute; standard genetics",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ],
+    "retired_reason": "Chromosome count is memorise-or-nothing with no reasoning path — degenerate as closest-numeric."
+  },
+  {
+    "id": "gk-life-084",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Vanilla flavouring comes from the seed pod of which kind of plant?",
+    "options": [
+      "An orchid",
+      "A cactus",
+      "A fern",
+      "A palm"
+    ],
+    "answer_index": 0,
+    "reasoning": "Vanilla comes from the pods of a climbing orchid. Most orchid species must be hand-pollinated for vanilla, which is why real vanilla is the second-most expensive spice after saffron.",
+    "source_note": "Kew Gardens; Wikipedia 'Vanilla'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food-crops"
+    ],
+    "retired_reason": "Which-plant categorical; vanilla price is the only number and it drifts with the market."
+  },
+  {
+    "id": "gk-life-087",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "What is the collective name for a group of lions?",
+    "options": [
+      "A pack",
+      "A herd",
+      "A troop",
+      "A pride"
+    ],
+    "answer_index": 3,
+    "reasoning": "A group of lions is a pride — the only truly social big cat. A pack is wolves, a herd is grazers, and a troop is monkeys.",
+    "source_note": "Wikipedia 'Lion'; standard usage",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ],
+    "retired_reason": "Collective-noun vocabulary question, not knowledge with a magnitude."
+  },
+  {
+    "id": "gk-life-089",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Which part of a cell is known as the 'powerhouse', producing most of its energy?",
+    "options": [
+      "Nucleus",
+      "Mitochondrion",
+      "Ribosome",
+      "Golgi apparatus"
+    ],
+    "answer_index": 1,
+    "reasoning": "Mitochondria generate most of a cell's energy. Curiously, they have their own DNA and are thought to be descended from ancient free-living bacteria a cell swallowed billions of years ago.",
+    "source_note": "Standard cell biology; Wikipedia 'Mitochondrion'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "microbiology"
+    ],
+    "retired_reason": "Which-organelle categorical; mitochondria-per-cell counts are too obscure and variable for tier 1."
+  },
+  {
+    "id": "gk-life-091",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Which of these is botanically a fruit, even though we treat it as a vegetable?",
+    "options": [
+      "Carrot",
+      "Potato",
+      "Lettuce",
+      "Tomato"
+    ],
+    "answer_index": 3,
+    "reasoning": "A tomato develops from a flower and contains seeds, making it a fruit. Cucumbers, peppers and pumpkins are fruits too — a carrot is a root and lettuce is a leaf.",
+    "source_note": "Botanical classification; Wikipedia 'Fruit'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food-crops"
+    ],
+    "retired_reason": "Botanical fruit/vegetable classification; definitional, no magnitude."
+  },
+  {
+    "id": "gk-life-093",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The largest wingspan of any living bird belongs to which of these?",
+    "options": [
+      "Bald eagle",
+      "Wandering albatross",
+      "Andean condor",
+      "Marabou stork"
+    ],
+    "answer_index": 1,
+    "reasoning": "The wandering albatross has the widest wingspan of any living bird — around 3.4 m — letting it glide over open ocean for hours, even days, barely flapping.",
+    "source_note": "Guinness World Records; Wikipedia 'Wandering albatross'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ],
+    "retired_reason": "Duplicate: albatross wingspan is already asked as fermi in gk-life-011."
+  },
+  {
+    "id": "gk-life-096",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Which animal makes the longest migration on Earth, travelling roughly pole to pole every year?",
+    "options": [
+      "Arctic tern",
+      "Humpback whale",
+      "Monarch butterfly",
+      "Caribou"
+    ],
+    "answer_index": 0,
+    "reasoning": "The Arctic tern migrates between the Arctic and Antarctic each year, chasing summer at both ends — the longest migration of any animal and more daylight than any creature alive.",
+    "source_note": "Wikipedia 'Arctic tern'; tracking studies",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "migration"
+    ],
+    "retired_reason": "Duplicate: Arctic tern migration distance is already asked as fermi in gk-life-013."
+  },
+  {
+    "id": "gk-life-097",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Which of these creatures lived most recently in Earth's history?",
+    "options": [
+      "Stegosaurus",
+      "Woolly mammoth",
+      "Trilobite",
+      "Tyrannosaurus rex"
+    ],
+    "answer_index": 1,
+    "reasoning": "Woolly mammoths survived until about 4,000 years ago. Trilobites vanished around 250 million years ago, before the dinosaurs — Stegosaurus and T. rex — even appeared.",
+    "source_note": "Wikipedia palaeontology timelines",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ],
+    "retired_reason": "Chronological ordering of extinct species; mammoth timing is now covered by the converted gk-life-073."
+  },
+  {
+    "id": "gk-life-098",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "How many legs does a spider have — the feature that separates it from insects?",
+    "options": [
+      "6",
+      "10",
+      "8",
+      "12"
+    ],
+    "answer_index": 2,
+    "reasoning": "Spiders have eight legs and two body segments, marking them as arachnids. Insects have six legs and three body segments — so a spider is not an insect.",
+    "source_note": "Standard zoology; Wikipedia 'Spider'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ],
+    "retired_reason": "Spider leg count — trivial and degenerate as a numeric estimate."
+  },
+  {
+    "id": "gk-life-099",
+    "type": "multiple_choice",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Along with the echidna, which is the only mammal that lays eggs instead of giving birth to live young?",
+    "options": [
+      "Opossum",
+      "Sloth",
+      "Aardvark",
+      "Platypus"
+    ],
+    "answer_index": 3,
+    "reasoning": "The platypus is a monotreme — an egg-laying mammal. It also has a duck-like bill that senses electricity, and the males are venomous. It baffled the first scientists who saw one.",
+    "source_note": "Australian Museum; Wikipedia 'Monotreme'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ],
+    "retired_reason": "Which-mammal-lays-eggs categorical; no numeric core."
+  }
+]

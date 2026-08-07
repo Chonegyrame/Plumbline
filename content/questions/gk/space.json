@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "gk-space-001",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Sun is so far away that its light doesn't reach us instantly. Roughly how many minutes does sunlight take to travel from the Sun to Earth?",
+    "unit": "minutes",
+    "answer": 8,
+    "accept_range": [
+      7,
+      10
+    ],
+    "reasoning": "About 8 minutes and 20 seconds. So you never see the Sun as it is right now — you see where it was 8 minutes ago. If it vanished, we'd have 8 blissful minutes before noticing.",
+    "source_note": "Mean Earth-Sun distance (1 AU, ~150M km) divided by the speed of light; NASA solar fact sheet.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun",
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-002",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Sun is a genuine monster next to us. Roughly how many Earths could you fit inside the Sun by volume?",
+    "unit": "Earths",
+    "answer": 1300000,
+    "accept_range": [
+      900000,
+      1700000
+    ],
+    "reasoning": "About 1.3 million. The Sun holds 99.86% of all the mass in the solar system — everything else, all eight planets included, is basically leftover crumbs.",
+    "source_note": "Ratio of solar volume to Earth volume; NASA Sun fact sheet.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun",
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-003",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How hot is the visible surface of the Sun, in degrees Celsius?",
+    "unit": "°C",
+    "answer": 5500,
+    "accept_range": [
+      4800,
+      6200
+    ],
+    "reasoning": "About 5,500 °C at the surface — and yet its core runs to around 15 million °C. The surface is the cool part.",
+    "source_note": "Solar photosphere effective temperature ~5,772 K; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ]
+  },
+  {
+    "id": "gk-space-004",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The International Space Station is not drifting lazily overhead — it is screaming around the planet. Roughly how fast does the ISS travel, in km/h?",
+    "unit": "km/h",
+    "answer": 28000,
+    "accept_range": [
+      24000,
+      31000
+    ],
+    "reasoning": "About 28,000 km/h — fast enough to cross a continent in minutes. At that speed it laps the entire Earth in about an hour and a half.",
+    "source_note": "ISS orbital velocity ~7.66 km/s; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "iss"
+    ]
+  },
+  {
+    "id": "gk-space-005",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Astronauts on the ISS see sunrise and sunset over and over each day. Roughly how many minutes does the station take to circle the Earth once?",
+    "unit": "minutes",
+    "answer": 90,
+    "accept_range": [
+      85,
+      100
+    ],
+    "reasoning": "About 90 minutes per lap — meaning the crew watches roughly 16 sunrises and 16 sunsets every single day.",
+    "source_note": "ISS orbital period ~92-93 minutes; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "iss"
+    ]
+  },
+  {
+    "id": "gk-space-006",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The ISS feels far away, but on a global scale it hugs the planet. Roughly how high above Earth's surface does it orbit, in km?",
+    "unit": "km",
+    "answer": 400,
+    "accept_range": [
+      300,
+      500
+    ],
+    "reasoning": "About 400 km — closer than the distance from London to Paris and back. On a classroom globe it would orbit a finger-width off the surface.",
+    "source_note": "ISS mean altitude ~400-420 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "iss"
+    ]
+  },
+  {
+    "id": "gk-space-007",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How many crew members typically live aboard the International Space Station at once?",
+    "unit": "people",
+    "answer": 7,
+    "accept_range": [
+      5,
+      10
+    ],
+    "reasoning": "Usually about 7. It has been continuously inhabited since November 2000 — no human has been alone on Earth's surface without someone living in orbit for over two decades.",
+    "source_note": "Standard ISS Expedition crew size; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "iss"
+    ]
+  },
+  {
+    "id": "gk-space-008",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How far away is the Moon from Earth, on average, in km?",
+    "unit": "km",
+    "answer": 384000,
+    "accept_range": [
+      330000,
+      430000
+    ],
+    "reasoning": "About 384,000 km. Remarkably, you could line up all seven other planets of the solar system side by side in that gap and still have room to spare.",
+    "source_note": "Mean Earth-Moon distance 384,400 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon",
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-009",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How many days pass between one full moon and the next?",
+    "unit": "days",
+    "answer": 29.5,
+    "accept_range": [
+      27,
+      32
+    ],
+    "reasoning": "About 29.5 days — which is exactly why a 'month' is roughly that long. The word 'month' literally descends from 'moon'.",
+    "source_note": "Synodic month 29.53 days; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-010",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "How wide is the Moon across its diameter, in km?",
+    "unit": "km",
+    "answer": 3474,
+    "accept_range": [
+      2800,
+      4200
+    ],
+    "reasoning": "About 3,474 km — roughly the width of Australia, or a bit more than a quarter of Earth's diameter. That's unusually large for a moon compared to its planet.",
+    "source_note": "Lunar diameter 3,474 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-011",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How many human beings have walked on the surface of the Moon?",
+    "unit": "people",
+    "answer": 12,
+    "accept_range": [
+      10,
+      14
+    ],
+    "reasoning": "Just 12 — all between 1969 and 1972, all on Apollo missions. More people have summited Everest in a single busy morning than have ever stood on the Moon.",
+    "source_note": "Twelve Apollo moonwalkers, Apollo 11-17; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-012",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "When Apollo 11 flew to the Moon, roughly how many days did the outbound journey take?",
+    "unit": "days",
+    "answer": 3,
+    "accept_range": [
+      3,
+      5
+    ],
+    "reasoning": "About 3 days each way. The Moon is close enough that a road trip at highway speed would take about six months — but a rocket does it in a long weekend.",
+    "source_note": "Apollo 11 translunar coast ~76 hours; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon",
+      "spaceflight"
+    ]
+  },
+  {
+    "id": "gk-space-013",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Gravity on the Moon is famously weak. The Moon's surface gravity is roughly what percentage of Earth's?",
+    "unit": "%",
+    "answer": 17,
+    "accept_range": [
+      12,
+      22
+    ],
+    "reasoning": "About 17% — one-sixth of Earth's. A person who weighs 90 kg on Earth would tip the scales at just 15 kg on the Moon, which is why the astronauts bounced.",
+    "source_note": "Lunar surface gravity 1.62 m/s² vs 9.81 m/s²; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-014",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Surprisingly, a day on Mars is almost the same length as a day on Earth. Roughly how many hours long is a Martian day?",
+    "unit": "hours",
+    "answer": 24.6,
+    "accept_range": [
+      23,
+      26
+    ],
+    "reasoning": "About 24 hours 39 minutes — so close to Earth's that Mars rovers run on 'Mars time', and their controllers drift an extra 39 minutes later each day.",
+    "source_note": "Martian sol 24h 37m; NASA Mars fact sheet.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mars"
+    ]
+  },
+  {
+    "id": "gk-space-015",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Mars is farther from the Sun than we are, so its year is longer. Roughly how many Earth days does one Martian year last?",
+    "unit": "days",
+    "answer": 687,
+    "accept_range": [
+      560,
+      780
+    ],
+    "reasoning": "About 687 days — nearly two Earth years. So a 30-year-old human would only be about 16 in Mars years.",
+    "source_note": "Martian orbital period 687 Earth days; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mars"
+    ]
+  },
+  {
+    "id": "gk-space-016",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Mercury races around the Sun on the shortest orbit of any planet. Roughly how many Earth days does one Mercury year take?",
+    "unit": "days",
+    "answer": 88,
+    "accept_range": [
+      70,
+      105
+    ],
+    "reasoning": "About 88 days. Oddly, a single day-night cycle on Mercury lasts about 176 Earth days — so on Mercury the day is literally twice as long as the year.",
+    "source_note": "Mercury orbital period 88 days; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mercury"
+    ]
+  },
+  {
+    "id": "gk-space-017",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Mercury sits closest to the Sun, so its sunlit side gets brutally hot. Roughly how hot does the day side reach, in °C?",
+    "unit": "°C",
+    "answer": 430,
+    "accept_range": [
+      350,
+      500
+    ],
+    "reasoning": "About 430 °C on the day side — hot enough to melt lead. Yet at night it plunges to around -180 °C, the biggest temperature swing of any planet, because it has almost no atmosphere to hold the heat.",
+    "source_note": "Mercury peak surface temperature ~430 °C; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mercury"
+    ]
+  },
+  {
+    "id": "gk-space-018",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Venus, not Mercury, is the hottest planet in the solar system. Roughly how hot is its surface, in °C?",
+    "unit": "°C",
+    "answer": 465,
+    "accept_range": [
+      380,
+      540
+    ],
+    "reasoning": "About 465 °C everywhere, day and night. Its thick carbon-dioxide atmosphere traps heat in a runaway greenhouse effect — hot enough to melt lead, and hotter than Mercury despite being farther from the Sun.",
+    "source_note": "Venus mean surface temperature 464 °C; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venus"
+    ]
+  },
+  {
+    "id": "gk-space-019",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Jupiter is the biggest planet, yet it spins the fastest. Roughly how many hours does Jupiter take to complete one rotation (one Jupiter day)?",
+    "unit": "hours",
+    "answer": 10,
+    "accept_range": [
+      8,
+      12
+    ],
+    "reasoning": "Just under 10 hours. Despite being over 1,000 times the volume of Earth, Jupiter whirls around so fast it visibly bulges at its equator.",
+    "source_note": "Jupiter rotation period 9.9 hours; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter"
+    ]
+  },
+  {
+    "id": "gk-space-020",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Jupiter is enormous. Roughly how many Earths could you line up across Jupiter's diameter?",
+    "unit": "Earths",
+    "answer": 11,
+    "accept_range": [
+      8,
+      14
+    ],
+    "reasoning": "About 11. And by volume more than 1,300 Earths would fit inside it. Jupiter is more than twice as massive as all the other planets in the solar system combined.",
+    "source_note": "Jupiter equatorial diameter 11.2x Earth's; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter",
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-021",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "As of 2024, one planet has by far the most known moons. Roughly how many confirmed moons does Saturn have?",
+    "unit": "moons",
+    "answer": 146,
+    "accept_range": [
+      100,
+      170
+    ],
+    "reasoning": "About 146 — Saturn overtook Jupiter in 2023 when a wave of tiny moonlets was confirmed. The count keeps climbing as surveys find more icy fragments.",
+    "source_note": "Saturn confirmed moons ~146 as of 2024; IAU / NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "saturn",
+      "moons"
+    ]
+  },
+  {
+    "id": "gk-space-022",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Neptune is the farthest planet from the Sun. Its distance is measured in Astronomical Units (1 AU = Earth's distance from the Sun). Roughly how many AU is Neptune from the Sun?",
+    "unit": "AU",
+    "answer": 30,
+    "accept_range": [
+      25,
+      35
+    ],
+    "reasoning": "About 30 AU — thirty times farther from the Sun than we are. Sunlight that reaches us in 8 minutes takes over 4 hours to crawl out to Neptune.",
+    "source_note": "Neptune mean distance 30.1 AU; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "neptune",
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-023",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Out on the frozen edge of the solar system, roughly how many degrees below zero does Pluto’s surface get, in °C?",
+    "unit": "°C below zero",
+    "answer": 230,
+    "accept_range": [
+      205,
+      245
+    ],
+    "reasoning": "About 230 degrees below zero (−230 °C) — cold enough that the nitrogen and methane in its thin air freeze onto the ground as frost.",
+    "source_note": "Pluto surface temperature ~44 K (-229 °C); NASA New Horizons.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pluto"
+    ]
+  },
+  {
+    "id": "gk-space-024",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The nearest star to our Sun, Proxima Centauri, is a mind-bending distance away. How many light-years is it from us?",
+    "unit": "light-years",
+    "answer": 4.2,
+    "accept_range": [
+      3.5,
+      5
+    ],
+    "reasoning": "About 4.2 light-years. Travelling at the speed of the fastest spacecraft ever built, the trip would still take tens of thousands of years — and this is the closest star there is.",
+    "source_note": "Proxima Centauri distance 4.24 light-years; ESA/NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars",
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-025",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Our galaxy, the Milky Way, is vast. Roughly how many light-years across is it?",
+    "unit": "light-years",
+    "answer": 100000,
+    "accept_range": [
+      70000,
+      130000
+    ],
+    "reasoning": "About 100,000 light-years. Light — the fastest thing there is — would need 100,000 years just to cross our own galaxy, and ours is only one of trillions.",
+    "source_note": "Milky Way disc diameter ~100,000-105,000 light-years; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "galaxies",
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-026",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Roughly how many stars are in our galaxy, the Milky Way?",
+    "unit": "stars",
+    "answer": 200000000000,
+    "accept_range": [
+      100000000000,
+      400000000000
+    ],
+    "reasoning": "Somewhere between 100 and 400 billion. If you tried to count them one per second, you'd be counting for thousands of years — and there are an estimated two trillion galaxies beyond ours.",
+    "source_note": "Milky Way stellar population estimate 100-400 billion; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "galaxies"
+    ]
+  },
+  {
+    "id": "gk-space-027",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "The Andromeda Galaxy is the most distant thing visible to the naked eye. How far away is it, in light-years?",
+    "unit": "light-years",
+    "answer": 2500000,
+    "accept_range": [
+      2000000,
+      3000000
+    ],
+    "reasoning": "About 2.5 million light-years — so the faint smudge you see is light that left before humans existed. Andromeda and the Milky Way are also on a slow collision course, set to merge in about 4 billion years.",
+    "source_note": "Andromeda distance 2.5 million light-years; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "galaxies",
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-028",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How old is the universe?",
+    "unit": "years",
+    "answer": 13800000000,
+    "accept_range": [
+      12000000000,
+      15000000000
+    ],
+    "reasoning": "About 13.8 billion years. Our Sun and Earth only formed about 4.6 billion years ago — so the universe was already three times its current age of the Sun before the Sun even lit up.",
+    "source_note": "Age of the universe 13.8 billion years; Planck mission / NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cosmology"
+    ]
+  },
+  {
+    "id": "gk-space-029",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How old is our Sun?",
+    "unit": "years",
+    "answer": 4600000000,
+    "accept_range": [
+      3500000000,
+      5500000000
+    ],
+    "reasoning": "About 4.6 billion years — and it is roughly halfway through its life. The Sun formed at the same time as Earth and the rest of the solar system, from a single collapsing cloud of gas and dust.",
+    "source_note": "Solar age 4.6 billion years; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ]
+  },
+  {
+    "id": "gk-space-030",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Sun won't shine forever. Roughly how many more years will it keep burning steadily before it swells into a red giant?",
+    "unit": "years",
+    "answer": 5000000000,
+    "accept_range": [
+      3000000000,
+      7000000000
+    ],
+    "reasoning": "About 5 billion more years. Then it will balloon into a red giant, likely swallowing Mercury and Venus, before shedding its layers and shrinking to a dim white dwarf. Earth's oceans will boil away long before that.",
+    "source_note": "Sun's remaining main-sequence lifetime ~5 billion years; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars"
+    ]
+  },
+  {
+    "id": "gk-space-031",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How far is the Earth from the Sun, in kilometres?",
+    "unit": "km",
+    "answer": 150000000,
+    "accept_range": [
+      120000000,
+      180000000
+    ],
+    "reasoning": "About 150 million km, a distance astronomers call one Astronomical Unit. It's the sweet spot: any closer and our water would boil, any farther and it would freeze.",
+    "source_note": "1 AU = 149.6 million km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "earth",
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-032",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Light is the fastest thing in the universe. Roughly how fast does it travel, in km per second?",
+    "unit": "km/s",
+    "answer": 300000,
+    "accept_range": [
+      250000,
+      340000
+    ],
+    "reasoning": "About 300,000 km per second — fast enough to circle the Earth more than seven times in a single second. Nothing with mass can ever reach this speed.",
+    "source_note": "Speed of light 299,792 km/s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-033",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "As of 2024, roughly how many planets have astronomers confirmed orbiting other stars (exoplanets)?",
+    "unit": "exoplanets",
+    "answer": 5500,
+    "accept_range": [
+      4000,
+      8000
+    ],
+    "reasoning": "Over 5,500 confirmed — and the first was only found in the 1990s. Astronomers now think nearly every star has planets, meaning our galaxy alone holds hundreds of billions of worlds.",
+    "source_note": "Confirmed exoplanet count >5,500 as of 2024; NASA Exoplanet Archive.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "exoplanets"
+    ]
+  },
+  {
+    "id": "gk-space-034",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "To break free of Earth's gravity and never fall back, a rocket must hit 'escape velocity'. Roughly how fast is that, in km per second?",
+    "unit": "km/s",
+    "answer": 11,
+    "accept_range": [
+      8,
+      14
+    ],
+    "reasoning": "About 11.2 km/s — nearly 40,000 km/h. That's the price of leaving Earth entirely, which is why rockets are mostly fuel by weight.",
+    "source_note": "Earth escape velocity 11.2 km/s; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "spaceflight"
+    ]
+  },
+  {
+    "id": "gk-space-035",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Space Age began when the Soviet Union launched the first artificial satellite, Sputnik 1. In what year?",
+    "unit": "year",
+    "answer": 1957,
+    "accept_range": [
+      1953,
+      1961
+    ],
+    "reasoning": "1957. A polished metal sphere the size of a beach ball, beeping on the radio, triggered the Space Race overnight — and just four years later a human would be in orbit.",
+    "source_note": "Sputnik 1 launched 4 October 1957; USSR.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "spaceflight"
+    ]
+  },
+  {
+    "id": "gk-space-036",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Soviet cosmonaut Yuri Gagarin became the first human to travel into space and orbit the Earth. In what year?",
+    "unit": "year",
+    "answer": 1961,
+    "accept_range": [
+      1957,
+      1965
+    ],
+    "reasoning": "1961. His flight lasted just 108 minutes — a single orbit — but it made him instantly the most famous person on the planet he had just circled.",
+    "source_note": "Gagarin's Vostok 1 flight 12 April 1961; USSR.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronauts"
+    ]
+  },
+  {
+    "id": "gk-space-037",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Sun dwarfs the Earth. Roughly how many Earths could you line up across the Sun's diameter?",
+    "unit": "Earths",
+    "answer": 109,
+    "accept_range": [
+      80,
+      140
+    ],
+    "reasoning": "About 109. If the Sun were a typical front door, Earth would be smaller than a five-cent coin held against it.",
+    "source_note": "Solar diameter 109x Earth's; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-038",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "People picture the Moon as close, but the gap is bigger than it looks. Roughly how many Earths could you line up in the space between the Earth and the Moon?",
+    "unit": "Earths",
+    "answer": 30,
+    "accept_range": [
+      22,
+      40
+    ],
+    "reasoning": "About 30 — and astonishingly, all seven other planets of the solar system would also fit, side by side, in that same gap. The Moon is much farther than most diagrams suggest.",
+    "source_note": "Earth-Moon distance ÷ Earth diameter ≈ 30; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scale",
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-039",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "How wide is the Sun across its diameter, in kilometres?",
+    "unit": "km",
+    "answer": 1400000,
+    "accept_range": [
+      1000000,
+      1800000
+    ],
+    "reasoning": "About 1.4 million km — so wide that you could fit the entire Earth-to-Moon distance inside it and still have room left over. And the Sun is only an average-sized star.",
+    "source_note": "Solar diameter 1.39 million km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ]
+  },
+  {
+    "id": "gk-space-040",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Halley's Comet is the most famous comet, swinging past Earth on a regular schedule. Roughly how many years pass between its visits?",
+    "unit": "years",
+    "answer": 76,
+    "accept_range": [
+      65,
+      86
+    ],
+    "reasoning": "About 76 years — roughly one human lifetime, so most people see it at most once. It last appeared in 1986 and returns in 2061. Mark Twain was born and died on Halley years.",
+    "source_note": "Halley's Comet orbital period ~75-76 years.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "comets"
+    ]
+  },
+  {
+    "id": "gk-space-041",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "The Sun contains almost all the material in the solar system. What percentage of the solar system's total mass is the Sun?",
+    "unit": "%",
+    "answer": 99.8,
+    "accept_range": [
+      97,
+      100
+    ],
+    "reasoning": "About 99.86%. Everything else — all eight planets, every moon, asteroid and comet — makes up less than 0.2% of the total. The solar system is basically the Sun with a bit of debris orbiting it.",
+    "source_note": "Sun holds 99.86% of solar system mass; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ]
+  },
+  {
+    "id": "gk-space-042",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The empty space between galaxies glows faintly with the afterheat of the Big Bang. Roughly how many degrees below zero is deep space, in °C?",
+    "unit": "°C below zero",
+    "answer": 270,
+    "accept_range": [
+      265,
+      273
+    ],
+    "reasoning": "About 270 degrees below zero (−270 °C) — just 2.7 degrees above absolute zero. That faint warmth is the cosmic microwave background, the cooled-down echo of the Big Bang.",
+    "source_note": "Cosmic microwave background temperature 2.7 K (-270.4 °C).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cosmology"
+    ]
+  },
+  {
+    "id": "gk-space-043",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "The universe is 13.8 billion years old, yet the observable universe is far wider than 13.8 billion light-years because space itself has stretched. Roughly what is its radius?",
+    "unit": "light-years",
+    "answer": 46000000000,
+    "accept_range": [
+      35000000000,
+      55000000000
+    ],
+    "reasoning": "About 46 billion light-years in every direction. It's bigger than its age in light-years because space expanded while the light was travelling — the most distant galaxies have been carried much farther away since they emitted it.",
+    "source_note": "Observable universe radius ~46.5 billion light-years; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cosmology",
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-044",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "As of 2024, roughly how many confirmed moons does Jupiter have?",
+    "unit": "moons",
+    "answer": 95,
+    "accept_range": [
+      65,
+      120
+    ],
+    "reasoning": "About 95. The four biggest — Io, Europa, Ganymede and Callisto — were spotted by Galileo in 1610 with a homemade telescope, the first moons ever found orbiting another world.",
+    "source_note": "Jupiter confirmed moons ~95 as of 2024; IAU / NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter",
+      "moons"
+    ]
+  },
+  {
+    "id": "gk-space-045",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "When a giant star dies, its core can collapse into a neutron star — matter so dense a teaspoon would weigh billions of tonnes. Roughly how wide across is a typical neutron star, in km?",
+    "unit": "km",
+    "answer": 20,
+    "accept_range": [
+      10,
+      35
+    ],
+    "reasoning": "About 20 km — smaller than most cities, yet packing more mass than the entire Sun. Its gravity is so fierce that a marshmallow hitting the surface would strike with the energy of an atomic bomb.",
+    "source_note": "Typical neutron star diameter ~20 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars"
+    ]
+  },
+  {
+    "id": "gk-space-046",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Voyager 1, now the most distant human-made object and out in interstellar space, launched from Earth in which year?",
+    "unit": "year",
+    "answer": 1977,
+    "accept_range": [
+      1972,
+      1982
+    ],
+    "reasoning": "1977. Nearly half a century later it is still faintly phoning home from beyond the planets, carrying a golden record of sounds and images from Earth in case anyone ever finds it.",
+    "source_note": "Voyager 1 launched 5 September 1977; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "spaceflight"
+    ]
+  },
+  {
+    "id": "gk-space-047",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Long before telescopes, people tracked the 'wandering stars' — planets bright enough to see with the naked eye. How many planets can be seen from Earth without any equipment?",
+    "unit": "planets",
+    "answer": 5,
+    "accept_range": [
+      4,
+      6
+    ],
+    "reasoning": "Five: Mercury, Venus, Mars, Jupiter and Saturn. Ancient civilisations tracked all five, which is why we ended up with seven days named for the Sun, Moon and these planets.",
+    "source_note": "Five classical naked-eye planets.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "planets"
+    ]
+  },
+  {
+    "id": "gk-space-048",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Venus spins so slowly that its day is longer than its year. Roughly how many Earth days does Venus take to rotate once?",
+    "unit": "Earth days",
+    "answer": 243,
+    "accept_range": [
+      190,
+      290
+    ],
+    "reasoning": "About 243 Earth days to spin once — longer than its 225-day orbit around the Sun. And it spins backwards, so on Venus the Sun would rise in the west and set in the east.",
+    "source_note": "Venus rotation period 243 Earth days; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venus"
+    ]
+  },
+  {
+    "id": "gk-space-049",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Sun's surface is thousands of degrees, but its heart is far more extreme. Roughly how hot is the Sun's core?",
+    "unit": "°C",
+    "answer": 15000000,
+    "accept_range": [
+      10000000,
+      20000000
+    ],
+    "reasoning": "About 15 million °C. At that heat and crushing pressure, hydrogen fuses into helium — the reaction that powers sunlight and, ultimately, nearly all life on Earth.",
+    "source_note": "Solar core temperature ~15 million °C; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ]
+  },
+  {
+    "id": "gk-space-050",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "There are famously more stars in the universe than grains of sand on Earth. Roughly how many stars are estimated to exist in the observable universe? (Enter the number.)",
+    "unit": "stars",
+    "answer": 2e+23,
+    "accept_range": [
+      1e+22,
+      1e+24
+    ],
+    "reasoning": "Roughly 200 billion trillion — a 2 followed by 23 zeros. That's more stars than there are grains of sand on every beach and desert on Earth combined, and likely fewer than the number of planets.",
+    "source_note": "Estimated ~10^22-10^24 stars in observable universe; NASA/ESA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "galaxies",
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-053",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Saturn is so light for its size that it would float in a big enough bathtub. What is its average density, in grams per cubic centimetre? (Water is 1.0.)",
+    "unit": "g/cm³",
+    "answer": 0.69,
+    "accept_range": [
+      0.35,
+      0.98
+    ],
+    "reasoning": "About 0.69 — the only planet less dense than water. It's essentially a colossal ball of hydrogen and helium with no solid surface to stand on; the 'surface' in every picture is just cloud tops.",
+    "source_note": "Saturn mean density 0.687 g/cm³; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "saturn"
+    ]
+  },
+  {
+    "id": "gk-space-054",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "There's no wind and no rain on the Moon, so Apollo bootprints simply sit there. Roughly how many years are they expected to survive?",
+    "unit": "years",
+    "answer": 10000000,
+    "accept_range": [
+      1000000,
+      120000000
+    ],
+    "reasoning": "On the order of ten million years. The only erosion is a slow drizzle of micrometeorites and solar wind, sandblasting the surface at a rate measured in millimetres per million years. Armstrong's first step will outlast most mountain ranges on Earth.",
+    "source_note": "Lunar surface erosion rates (micrometeorite gardening); NASA estimates.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-058",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "The bright stars we admire are the rare exception — most of the Milky Way is made of small, dim red dwarfs. What percentage of our galaxy's stars are they?",
+    "unit": "%",
+    "answer": 70,
+    "accept_range": [
+      50,
+      88
+    ],
+    "reasoning": "About 70%. They burn so slowly that not a single one has ever died of old age in the entire history of the universe — every red dwarf ever formed is still shining. Not one is visible from Earth without a telescope.",
+    "source_note": "Red dwarfs ~70-75% of Milky Way stellar population; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars"
+    ]
+  },
+  {
+    "id": "gk-space-059",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Neptune was found with mathematics: wobbles in Uranus's orbit told Le Verrier exactly where to point a telescope. When astronomers looked in 1846, how many degrees off was the prediction?",
+    "unit": "degrees",
+    "answer": 1,
+    "accept_range": [
+      0.2,
+      6
+    ],
+    "reasoning": "About one degree — two full-moon widths — and they spotted it the very first night. Pen-and-paper physics found an entire planet before any eye had seen it. Galileo had actually recorded Neptune twice in 1613 and mistaken it for a star.",
+    "source_note": "Le Verrier's prediction; Galle's observation of Neptune, 23 September 1846.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "neptune"
+    ]
+  },
+  {
+    "id": "gk-space-060",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Jupiter outweighs every other planet in the solar system put together. By what factor — how many times their combined mass is it?",
+    "unit": "times",
+    "answer": 2.5,
+    "accept_range": [
+      1.4,
+      4.5
+    ],
+    "reasoning": "About 2.5 times all seven others combined. Jupiter is so heavy that it doesn't quite orbit the Sun: the pair orbit a shared point that sits just outside the Sun's surface. Another 75-fold and it would have ignited as a star.",
+    "source_note": "Jupiter mass ≈ 2.5× sum of all other planets; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter"
+    ]
+  },
+  {
+    "id": "gk-space-061",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Mars hosts Olympus Mons, the tallest volcano in the solar system. How many kilometres does it rise?",
+    "unit": "km",
+    "answer": 22,
+    "accept_range": [
+      13,
+      32
+    ],
+    "reasoning": "About 22 km — roughly 2.5 Everests. Mars has no drifting tectonic plates, so a single hotspot piled lava in one place for billions of years. It's so broad (about the size of France) that standing on it, the slopes would vanish below the horizon.",
+    "source_note": "Olympus Mons height ~22 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mars"
+    ]
+  },
+  {
+    "id": "gk-space-062",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "A year isn't exactly 365 days — that leftover scrap is why we bolt an extra day onto February. How many extra hours beyond 365 days does one orbit take?",
+    "unit": "hours",
+    "answer": 5.8,
+    "accept_range": [
+      2.5,
+      10
+    ],
+    "reasoning": "About 5 hours 49 minutes — just under a quarter day, which is why one leap day every four years very nearly fixes it. 'Very nearly' is why century years skip the leap unless divisible by 400: 2000 had one, 1900 didn't.",
+    "source_note": "Tropical year = 365 d 5 h 48 m 45 s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "earth"
+    ]
+  },
+  {
+    "id": "gk-space-063",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Pluto was discovered in 1930 and still hasn't finished the orbit it was on. How many years does one Pluto year take?",
+    "unit": "years",
+    "answer": 248,
+    "accept_range": [
+      140,
+      400
+    ],
+    "reasoning": "About 248 years — it won't complete that lap until around 2178. Its orbit is so lopsided that for twenty years at a stretch it comes closer to the Sun than Neptune does, most recently from 1979 to 1999.",
+    "source_note": "Pluto orbital period 248 years; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pluto"
+    ]
+  },
+  {
+    "id": "gk-space-065",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Astronauts come home from long missions measurably taller, because nothing is compressing their spine. How many centimetres do they typically gain?",
+    "unit": "cm",
+    "answer": 5,
+    "accept_range": [
+      1.5,
+      10
+    ],
+    "reasoning": "Up to about 5 cm — the spinal discs expand without gravity squeezing them. It's temporary: they shrink back within days of landing, often with back pain on the way. Spacesuits have to be sized for the taller in-orbit version.",
+    "source_note": "Spinal lengthening in microgravity (up to ~3% of height); NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronauts"
+    ]
+  },
+  {
+    "id": "gk-space-067",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Jupiter's Great Red Spot is a storm that has been raging for centuries and is wide enough to swallow the Earth. How many kilometres across is it now?",
+    "unit": "km",
+    "answer": 14000,
+    "accept_range": [
+      7000,
+      26000
+    ],
+    "reasoning": "Around 14,000 km — for scale, Earth is 12,700 km wide. It's been shrinking steadily: a century ago it was three Earths across, now it barely fits one. Nobody is sure why it has lasted so long, or why it's finally contracting.",
+    "source_note": "Great Red Spot diameter (shrinking, ~14,000 km); NASA/Hubble monitoring.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter"
+    ]
+  },
+  {
+    "id": "gk-space-068",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Line up all seven other planets side by side, diameter to diameter. How many kilometres would that row stretch?",
+    "unit": "km",
+    "answer": 380000,
+    "accept_range": [
+      220000,
+      550000
+    ],
+    "reasoning": "About 380,000 km — which fits, just barely, inside the 384,000 km gap between Earth and the Moon. Jupiter and Saturn contribute two-thirds of that row by themselves. Every diagram you've seen draws the Moon far too close.",
+    "source_note": "Sum of planetary diameters ≈ 380,000 km vs mean Earth-Moon distance 384,400 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "scale"
+    ]
+  },
+  {
+    "id": "gk-space-069",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Moon is quietly escaping — laser reflectors left by Apollo let us measure it exactly. How many centimetres farther away does it drift each year?",
+    "unit": "cm per year",
+    "answer": 3.8,
+    "accept_range": [
+      1,
+      9
+    ],
+    "reasoning": "About 3.8 cm a year, roughly the rate your fingernails grow, driven by tides slowly transferring Earth's spin into the Moon's orbit. Far enough in the future it will look too small to cover the Sun, and total solar eclipses will end forever.",
+    "source_note": "Lunar recession 3.8 cm/yr measured by laser ranging; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moon"
+    ]
+  },
+  {
+    "id": "gk-space-071",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Uranus is tipped so far over that it essentially rolls around the Sun on its side. What is its axial tilt, in degrees?",
+    "unit": "degrees",
+    "answer": 98,
+    "accept_range": [
+      70,
+      125
+    ],
+    "reasoning": "About 98° — past the horizontal, so it technically spins backwards. Probably the result of an ancient colossal impact. Each pole gets 42 years of unbroken sunlight followed by 42 years of night. Earth, for comparison, leans a modest 23°.",
+    "source_note": "Uranus axial tilt 97.8°; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "uranus"
+    ]
+  },
+  {
+    "id": "gk-space-075",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Our Sun will never explode as a supernova — it's simply too small. Roughly how many times the Sun's mass must a star be to go supernova?",
+    "unit": "solar masses",
+    "answer": 8,
+    "accept_range": [
+      3,
+      20
+    ],
+    "reasoning": "About 8 solar masses. Below that, a dying star puffs off its outer layers and settles into a white dwarf, which is the Sun's fate. Above it, the core collapses in seconds and the star briefly outshines its entire galaxy.",
+    "source_note": "Core-collapse supernova mass threshold ~8 solar masses; NASA/astrophysics references.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stars"
+    ]
+  },
+  {
+    "id": "gk-space-080",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Valentina Tereshkova flew as the first woman in space in 1963 — and then the door quietly shut. How many years passed before any woman flew again?",
+    "unit": "years",
+    "answer": 19,
+    "accept_range": [
+      8,
+      32
+    ],
+    "reasoning": "Nineteen: Svetlana Savitskaya went up in 1982, and Sally Ride in 1983. Tereshkova was a textile worker and amateur skydiver picked partly for propaganda, orbited Earth 48 times, and the programme then dropped women for two decades.",
+    "source_note": "Tereshkova, Vostok 6 (1963); Savitskaya, Soyuz T-7 (1982).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronauts"
+    ]
+  },
+  {
+    "id": "gk-space-083",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The Andromeda galaxy isn't drifting away from us like most galaxies — it's charging straight at us. In how many years will it collide with the Milky Way?",
+    "unit": "years",
+    "answer": 4000000000,
+    "accept_range": [
+      2000000000,
+      8000000000
+    ],
+    "reasoning": "About 4 billion. 'Collide' is misleading though: stars are so sparsely spread that essentially none will hit. The two galaxies will pass through each other and eventually settle into one giant elliptical, sometimes nicknamed 'Milkomeda'.",
+    "source_note": "Milky Way-Andromeda collision in ~4-4.5 billion years; NASA/Hubble.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "galaxies"
+    ]
+  },
+  {
+    "id": "gk-space-085",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Voyager 1, launched in 1977, is the most distant human-made object and now flying through interstellar space. How many kilometres away is it (as of 2024)?",
+    "unit": "km",
+    "answer": 24000000000,
+    "accept_range": [
+      10000000000,
+      45000000000
+    ],
+    "reasoning": "About 24 billion km — its radio signal, travelling at light speed, takes over 22 hours to reach us. It runs on a plutonium battery with a few watts left, and carries a golden record of Earth's sounds for whoever might find it.",
+    "source_note": "Voyager 1 distance ~24 billion km as of 2024; NASA JPL.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "spaceflight"
+    ]
+  },
+  {
+    "id": "gk-space-086",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "The largest moon in the solar system, Jupiter's Ganymede, is bigger than the planet Mercury. How many kilometres across is it?",
+    "unit": "km",
+    "answer": 5268,
+    "accept_range": [
+      3500,
+      7500
+    ],
+    "reasoning": "5,268 km, against Mercury's 4,879. It's the only moon with its own magnetic field, and it likely hides a salty ocean beneath the ice. If it orbited the Sun instead of Jupiter, we'd call it a planet without hesitation.",
+    "source_note": "Ganymede diameter 5,268 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "moons"
+    ]
+  },
+  {
+    "id": "gk-space-087",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Titan is the only moon with a thick atmosphere — dense orange haze, and lakes of liquid methane. How does its surface air pressure compare with Earth's, as a multiple?",
+    "unit": "times Earth's pressure",
+    "answer": 1.45,
+    "accept_range": [
+      0.7,
+      3
+    ],
+    "reasoning": "About 1.45 times Earth's — comparable to being 5 m underwater. Combine that thick air with a seventh of Earth's gravity and a human with strapped-on wings could genuinely fly by flapping. You would, however, freeze at −179 °C.",
+    "source_note": "Titan surface pressure 1.45 bar; NASA/ESA Cassini-Huygens.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "saturn",
+      "moons"
+    ]
+  },
+  {
+    "id": "gk-space-088",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "India's Mangalyaan reached Mars orbit on its very first attempt in 2014 — something no other nation managed — and it did so absurdly cheaply. How many US dollars did the mission cost?",
+    "unit": "USD",
+    "answer": 74000000,
+    "accept_range": [
+      25000000,
+      180000000
+    ],
+    "reasoning": "About $74 million — less than the Hollywood film 'Gravity' cost to make, and roughly a tenth of NASA's contemporary MAVEN mission. ISRO kept it lean by using a small launcher and slingshotting around Earth to build up speed.",
+    "source_note": "ISRO Mars Orbiter Mission cost ~₹450 crore (~US$74 million), 2014.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "india",
+      "mars"
+    ]
+  },
+  {
+    "id": "gk-space-089",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "The James Webb Space Telescope doesn't orbit Earth like Hubble — it sits at a gravitational parking spot far beyond the Moon. How many kilometres from Earth is it?",
+    "unit": "km",
+    "answer": 1500000,
+    "accept_range": [
+      600000,
+      3500000
+    ],
+    "reasoning": "1.5 million km, at the L2 point — four times farther than the Moon, which is why nobody can fly out to repair it. Out there it can keep Earth, Moon and Sun all behind one sunshield and stay at about −233 °C so it can see infrared.",
+    "source_note": "JWST at Sun-Earth L2, ~1.5 million km; NASA/ESA/CSA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "telescopes"
+    ]
+  },
+  {
+    "id": "gk-space-090",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "ESA's Rosetta made the first ever landing on a comet, dropping the Philae lander onto 67P. How many years did the spacecraft chase the comet before it got there?",
+    "unit": "years",
+    "answer": 10,
+    "accept_range": [
+      4,
+      18
+    ],
+    "reasoning": "Ten years and four gravity-assist loops around the inner solar system, 2004 to 2014. Comet gravity is so weak that Philae bounced roughly a kilometre off the surface before settling in a shadowed crack, where its solar panels slowly starved.",
+    "source_note": "Rosetta launched 2004, Philae landed on comet 67P in November 2014; ESA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "comets",
+      "esa"
+    ]
+  },
+  {
+    "id": "gk-space-092",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Auroras glow where the solar wind slams charged particles into the upper atmosphere. How many kilometres above the ground does that happen?",
+    "unit": "km",
+    "answer": 150,
+    "accept_range": [
+      60,
+      500
+    ],
+    "reasoning": "Mostly 100-300 km up — well above aircraft, and near or above the altitude where the space station orbits. Oxygen glows green low down and rare red higher up; nitrogen adds blue and purple at the bottom edge of the curtain.",
+    "source_note": "Aurora emission altitudes ~100-300 km; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "sun"
+    ]
+  },
+  {
+    "id": "gk-space-093",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Saturn's rings stretch about 280,000 km across, yet they are shockingly flimsy in the other direction. How many metres thick are the main rings, typically?",
+    "unit": "m",
+    "answer": 20,
+    "accept_range": [
+      4,
+      400
+    ],
+    "reasoning": "As little as 10-20 m in places — scale them to a sheet of paper and the rings would be thinner. They're made of countless chunks of ice, and they're gradually raining onto Saturn: they may be gone in another hundred million years.",
+    "source_note": "Saturn's main rings ~10 m to 1 km thick; NASA/Cassini.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "saturn"
+    ]
+  },
+  {
+    "id": "gk-space-094",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "Pluto was demoted in 2006 because it hasn't cleared its orbital neighbourhood — and it isn't alone in that club. How many dwarf planets does the IAU officially recognise?",
+    "unit": "dwarf planets",
+    "answer": 5,
+    "accept_range": [
+      3,
+      10
+    ],
+    "reasoning": "Five: Pluto, Eris, Haumea, Makemake and Ceres — the last one sitting in the asteroid belt and once counted as a planet itself in the 1800s. Astronomers suspect dozens more lurk unconfirmed out in the Kuiper Belt.",
+    "source_note": "IAU recognises 5 dwarf planets (Ceres, Pluto, Haumea, Makemake, Eris).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "pluto"
+    ]
+  },
+  {
+    "id": "gk-space-095",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "In 1970 the Soviet probe Venera 7 made the first soft landing on another planet — onto Venus, where the surface is 465 °C and the pressure crushes like deep ocean. How many minutes did it keep transmitting from the ground?",
+    "unit": "minutes",
+    "answer": 23,
+    "accept_range": [
+      8,
+      70
+    ],
+    "reasoning": "About 23 minutes before Venus destroyed it. Later Venera landers managed around two hours at best. The signal was so faint that the Soviets only realised months afterwards, on re-analysing the tape, that it had survived the landing at all.",
+    "source_note": "Venera 7 transmitted ~23 minutes from the Venusian surface, 1970; USSR.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venus",
+      "spaceflight"
+    ]
+  },
+  {
+    "id": "gk-space-096",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "Beneath Europa's cracked ice shell lies a global ocean, making Jupiter's moon a prime place to hunt for life. How many times more water does it hold than all of Earth's oceans?",
+    "unit": "times",
+    "answer": 2,
+    "accept_range": [
+      1,
+      5
+    ],
+    "reasoning": "Roughly twice as much, on a moon smaller than ours — the ice crust may be 15-25 km thick with 60-150 km of water below. Jupiter's tides knead the interior and keep it warm, which is why it stays liquid so far from the Sun.",
+    "source_note": "Europa's subsurface ocean volume ~2× Earth's oceans; NASA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "jupiter",
+      "moons"
+    ]
+  },
+  {
+    "id": "gk-space-097",
+    "type": "fermi",
+    "category": "space",
+    "tier": 1,
+    "prompt": "A light-year measures distance, not time — it's how far light travels in a year. How many kilometres is that?",
+    "unit": "km",
+    "answer": 9500000000000,
+    "accept_range": [
+      4000000000000,
+      18000000000000
+    ],
+    "reasoning": "About 9.5 trillion km, and you can derive it: 300,000 km every second, times roughly 31.5 million seconds in a year. Kilometres get useless fast out there — the nearest star is 40 trillion of them away.",
+    "source_note": "1 light-year = 9.46 trillion km.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "distance"
+    ]
+  },
+  {
+    "id": "gk-space-099",
+    "type": "fermi",
+    "category": "space",
+    "tier": 2,
+    "prompt": "China's Tiangong station has been crewed and orbiting since 2022, but it's a much lighter build than the International Space Station's 420 tonnes. How many tonnes does Tiangong weigh?",
+    "unit": "tonnes",
+    "answer": 100,
+    "accept_range": [
+      40,
+      250
+    ],
+    "reasoning": "About 100 tonnes across three modules — roughly a quarter of the ISS, and closer in size to the old Soviet Mir. Its name means 'Heavenly Palace', it carries a crew of three, and China built it alone after being excluded from the ISS partnership.",
+    "source_note": "Tiangong mass ~100 tonnes (3 modules); CNSA.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china",
+      "iss"
+    ]
+  }
+]

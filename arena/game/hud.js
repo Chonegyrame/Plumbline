@@ -5,7 +5,8 @@
 // The HUD only ever reads the match's events — it never computes a score.
 
 import { commas } from './scoring.js';
-import { parseAmount, formatAmount, magnitudeLabel, isPlainNumeric, reformatWithCaret } from './parse.js';
+import { parseAnswer, formatAmount, magnitudeLabel, isPlainNumeric, reformatWithCaret } from './parse.js';
+import { byId as categoryById } from './categories.js';
 
 const el = (tag, cls, html) => {
   const d = document.createElement(tag);
@@ -55,11 +56,17 @@ export function createHud(root, match, arena, opts = {}) {
   // ---------------- round start ----------------
   match.on('round_start', ({ idx, question }) => {
     locked = false;
+    clearRevealTimers(); // a stale beat from the last reveal must never fire into this round
+    // back in close for the answering phase — the camera only sits wide for the
+    // reveal, so the duellists stay legible during the part you actually play
+    if (arena && arena.playRoundStart) arena.playRoundStart();
     $('rNum').textContent = idx + 1;
     card.className = 'hud-card in';
+    const cat = question.category ? categoryById(question.category) : null;
     card.innerHTML =
       '<div class="qmeta">' +
         '<span class="chip hot">' + formatLabel(question.format) + '</span>' +
+        (cat ? '<span class="chip">' + cat.name + '</span>' : '') +
         '<span class="chip">Tier ' + question.tier + '</span>' +
       '</div>' +
       '<p class="q">' + question.prompt + '</p>' +
@@ -159,7 +166,14 @@ export function createHud(root, match, arena, opts = {}) {
     if (q.format === 'fermi') {
       const inp = $('ans');
       const echo = $('echo');
-      const val = () => parseAmount(inp.value);
+      // parseAnswer converts a typed same-dimension unit into the question's
+      // canonical unit ("0.5 tonnes" on a kg question -> 500) and refuses a
+      // wrong-dimension one with a message. The echo always reads back in the
+      // CANONICAL unit, so any conversion is confirmed before lock-in.
+      const val = () => {
+        const r = parseAnswer(inp.value, q.unit);
+        return r && r.value > 0 ? r.value : null;
+      };
 
       const refresh = () => {
         // autofill thousands separators as you type — the player never types
@@ -172,18 +186,20 @@ export function createHud(root, match, arena, opts = {}) {
             inp.setSelectionRange(caret, caret);
           }
         }
-        const v = val();
+        const r = parseAnswer(inp.value, q.unit);
+        const v = r && r.value > 0 ? r.value : null;
         btn.disabled = !(v > 0);
         if (v > 0) {
           const label = magnitudeLabel(v);
           echo.textContent = formatAmount(v) + (q.unit ? ' ' + q.unit : '') + (label ? '  ·  ' + label : '');
           echo.classList.add('on');
+          echo.classList.remove('bad');
         } else {
-          echo.textContent = inp.value.trim() ? "can't read that — try 2m, 2 million, or 2000000" : '';
+          const msg = r && r.error ? r.error : "can't read that — try 2m, 2 million, or 2000000";
+          echo.textContent = inp.value.trim() ? msg : '';
           echo.classList.toggle('on', !!inp.value.trim());
           echo.classList.toggle('bad', !!inp.value.trim());
         }
-        if (v > 0) echo.classList.remove('bad');
       };
 
       inp.addEventListener('input', refresh);
@@ -311,15 +327,35 @@ export function createHud(root, match, arena, opts = {}) {
       '<div class="raise-note hot">' + oppName() + ' raised. they think they have this one.' +
       ' <em>no call = accept</em></div>');
 
-    root.querySelector('#doAccept').addEventListener('click', () => { actions.remove(); match.respondRaise('accept'); });
-    root.querySelector('#doFold').addEventListener('click', () => { actions.remove(); match.respondRaise('fold'); });
+    const respond = (choice) => {
+      clearRaiseTimer();
+      actions.remove();
+      match.respondRaise(choice);
+    };
+    root.querySelector('#doAccept').addEventListener('click', () => respond('accept'));
+    root.querySelector('#doFold').addEventListener('click', () => respond('fold'));
 
+    // Not answering FOLDS — the bounded outcome (a fixed cost) rather than
+    // auto-doubling a hit the player never opted into.
+    //
+    // The DECISION now lives in the engine (OFFER_TIMEOUT_CHOICE in raise.js),
+    // not here. This bar only draws the clock. A view-owned timer cannot
+    // survive being moved to a server, and a dropped frame must never change
+    // what the game does — so the engine folds and this just shows it coming.
     if (windowMs) drainBar('obar', windowMs);
   });
 
   // ---------------- reveal ----------------
-  // Sequencing IS the juice: silence, then the truth lands, then the numbers,
-  // then the blow. Never all at once.
+  // Sequencing IS the juice: the gather (quiet), the truth (evidence), the
+  // scores, then the gavel (sentence) — whose CONTACT FRAME is where damage
+  // lands and the loser is launched. Never all at once.
+  let revealTimers = [];
+  const clearRevealTimers = () => { revealTimers.forEach(clearTimeout); revealTimers = []; };
+  // Beats are measured FROM THE END OF THE CHARGE, not from the reveal event —
+  // the charge is elastic (a graze barely happens, a haymaker winds up for two
+  // seconds) and everything downstream has to slide with it.
+  const BEAT = { truth: 0, yours: 620, theirs: 1180, off: 1500, verdict: 1750, why: 3100 };
+
   match.on('reveal', (r) => {
     locked = true;
     // The knockback IS the feedback, so the card must SHRINK on reveal, not
@@ -327,6 +363,7 @@ export function createHud(root, match, arena, opts = {}) {
     // the score row) and the question collapses to a single line, which keeps
     // the arena and both blobs visible above the card.
     clearRaiseTimer();
+    clearRevealTimers();
     ['.entry', '.binrow', '.confbox', '.metric', '.timer', '.thinking', '.echo',
      '.raisebox', '.youwait', '.oppstate'].forEach((sel) => {
       const n = card.querySelector(sel);
@@ -334,26 +371,96 @@ export function createHud(root, match, arena, opts = {}) {
     });
     card.classList.add('revealed');
 
+    // Everything is laid out at once (visibility reserves the space — no
+    // layout jumps) and arrives in beats.
     const rev = $('rev');
     rev.innerHTML =
       (r.raise && r.raise.outcome !== 'none' ? raiseBanner(r) : '') +
-      '<div class="truthline"><span>the answer</span><b>' + r.truth.text + '</b></div>' +
-      '<div class="scores">' +
-        '<div class="sc you"><div class="n" id="scYou">' + commas(r.you.score) + '</div>' +
-          '<div class="l">' + r.you.display + '</div><div class="off">' + r.you.line + '</div></div>' +
+      '<div class="truthline rslot"><span>the answer</span><b>' + r.truth.text + '</b></div>' +
+      '<div class="scores rslot" id="scoreRow">' +
+        '<div class="sc you"><div class="n" id="scYou">0</div>' +
+          '<div class="l">' + r.you.display + '</div><div class="off rslot" id="offYou">' + r.you.line + '</div></div>' +
         '<div class="vs" id="dmgLabel">—</div>' +
-        '<div class="sc opp"><div class="n">' + commas(r.opp.score) + '</div>' +
-          '<div class="l">' + r.opp.display + '</div><div class="off">' + r.opp.line + '</div></div>' +
+        '<div class="sc opp"><div class="n" id="scOpp">0</div>' +
+          '<div class="l">' + r.opp.display + '</div><div class="off rslot" id="offOpp">' + r.opp.line + '</div></div>' +
       '</div>' +
-      '<div class="why">' + r.question.reasoning + '</div>';
+      '<div class="why rslot">' + r.question.reasoning + '</div>';
     rev.classList.add('on');
 
-    // hand the blow to the arena; the ENGINE lands the damage on its own beat
-    // and we pick it up in the `damage` handler below. The HUD used to call
-    // applyDamage() itself from a timeout, which made the view responsible for
-    // a state transition it has no business owning.
-    if (arena && arena.playReveal) arena.playReveal(r);
+    const on = (sel) => { const n = rev.querySelector(sel); if (n) n.classList.add('on'); };
+    const stamp = (sel) => { const n = rev.querySelector(sel); if (n) n.classList.add('on', 'stamp'); };
+    const later = (ms, fn) => revealTimers.push(setTimeout(fn, ms));
+
+    // beat 0 — the gather: the world hushes, both duellists brace
+    if (arena && arena.playGather) arena.playGather();
+
+    // beat 0.5 — THE CHARGE: the world winds up in proportion to the damage
+    // that is coming, without saying who takes it. The gap IS the damage, so
+    // "this is a big one" tells both players that one of them nailed it and
+    // one of them didn't — and neither knows which. That is the suspense.
+    // Elastic: near-zero for a graze, ~2s for a haymaker.
+    const impact = Math.min(1, Math.max(0, (r.damage || 0) / 3000));
+    const runBeats = () => {
+      // beat 1 — the truth: column slams centre; the number stamps on the
+      // frame the column lands (arena calls back), not on a parallel timer
+      later(BEAT.truth, () => {
+        if (arena && arena.playReveal) arena.playReveal(r, () => stamp('.truthline'));
+        else stamp('.truthline');
+      });
+
+      // beat 2 — YOUR answer alone. You now know your own error but not
+      // theirs, which is the tensest window the game has and it was being
+      // thrown away by showing both at once.
+      later(BEAT.yours, () => {
+        on('#scoreRow');
+        rev.querySelector('.sc.you')?.classList.add('shown');
+        tickNumber($('scYou'), r.you.score, 460);
+      });
+
+      // beat 3 — and theirs. This is the moment the round is decided.
+      later(BEAT.theirs, () => {
+        rev.querySelector('.sc.opp')?.classList.add('shown');
+        tickNumber($('scOpp'), r.opp.score, 460);
+      });
+      later(BEAT.off, () => { stamp('#offYou'); stamp('#offOpp'); });
+
+    // beat 3 — the sentence: the gavel falls. Damage is applied INSIDE the
+    // contact-frame callback, so the number, the shake and the launch are
+    // one instant. (match.applyDamage emits 'damage' → arena.playDamage.)
+    later(BEAT.verdict, () => {
+      const strike = () => {
+        const d = match.applyDamage();
+        const lbl = $('dmgLabel');
+        if (!lbl) return;
+        if (d) {
+          lbl.textContent = '−' + commas(d.damage);
+          lbl.className = 'vs stamp ' + (d.loser === 'opp' ? 'to-opp' : 'to-you');
+        }
+      };
+      if (arena && arena.playVerdict) arena.playVerdict(r, strike);
+      else strike();
+    });
+
+      // beat 5 — the settle: the why, quietly
+      later(BEAT.why, () => on('.why'));
+    };
+
+    if (arena && arena.playCharge) arena.playCharge(impact, runBeats);
+    else runBeats();
   });
+
+  // score count-up — ~20 lines of rAF beats a dependency
+  function tickNumber(el, target, dur) {
+    if (!el) return;
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = commas(Math.round(target * eased));
+      if (p < 1 && el.isConnected) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 
   // A one-line account of what the stakes did, so the damage number is never
   // a surprise. "Why did I lose 4,000?" must always have a visible answer.
@@ -436,10 +543,11 @@ export function createHud(root, match, arena, opts = {}) {
   });
 
   return {
-    // Used to clear innerHTML and nothing else, which left the reveal's
-    // applyDamage timeout and the Next-button timeout alive after teardown.
-    // Hitting "← back" mid-reveal leaked them into whatever came next.
+    // Teardown must cancel every pending beat, or a stale timer fires into a
+    // destroyed match — the reveal's beats, the raise bar, and the Next button
+    // all outlived "← back" at various points.
     destroy() {
+      clearRevealTimers();
       clearRaiseTimer();
       hudTimers.forEach(clearTimeout);
       hudTimers.clear();

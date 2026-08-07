@@ -1,0 +1,335 @@
+[
+  {
+    "id": "gk-earth-044",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which is the highest mountain peak in all of North America?",
+    "options": [
+      "Mount Logan",
+      "Pico de Orizaba",
+      "Mount Rainier",
+      "Denali"
+    ],
+    "answer_index": 3,
+    "reasoning": "Denali in Alaska, 6,190 m. Measured base-to-summit from the surrounding lowlands it actually rises more vertical distance than Everest does from its high plateau.",
+    "source_note": "USGS 2015 survey: Denali (6,190 m, highest in North America)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "north-america",
+      "continental-extremes"
+    ],
+    "retired_reason": "Height-in-metres template already saturated in this file; Denali adds no hook beyond the Aconcagua/Mauna Kea conversions."
+  },
+  {
+    "id": "gk-earth-069",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which is the highest mountain in the Alps and in western Europe?",
+    "options": [
+      "Mont Blanc",
+      "The Matterhorn",
+      "Zugspitze",
+      "Grossglockner"
+    ],
+    "answer_index": 0,
+    "reasoning": "Mont Blanc, about 4,808 m, on the France–Italy border. Its exact height changes by a few metres year to year as the ice cap on the summit grows and shrinks.",
+    "source_note": "Wikipedia: Mont Blanc (~4,808 m, highest in Alps/western Europe)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "europe",
+      "continental-extremes"
+    ],
+    "retired_reason": "Famous-peak height with no surprise; would be yet another 'how tall in metres' in an already saturated file."
+  },
+  {
+    "id": "gk-earth-070",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which is the longest river in Europe, draining into the Caspian Sea rather than any ocean?",
+    "options": [
+      "The Danube",
+      "The Volga",
+      "The Rhine",
+      "The Dnieper"
+    ],
+    "answer_index": 1,
+    "reasoning": "The Volga, about 3,530 km, entirely within Russia. Roughly half of Russia's population lives in its basin, and it empties into the landlocked Caspian.",
+    "source_note": "Wikipedia: Volga (~3,530 km, longest river in Europe)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rivers",
+      "europe"
+    ],
+    "retired_reason": "Which-river categorical; length conversion duplicates the river-length template (Nile) with a weaker hook."
+  },
+  {
+    "id": "gk-earth-076",
+    "type": "binary",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "True or false: almost the entire continent of South America lies to the east of Florida.",
+    "answer_bool": true,
+    "reasoning": "True, and it surprises almost everyone. Mental maps stack the Americas neatly, but South America is shoved well to the east — nearly all of it sits east of Miami's longitude.",
+    "source_note": "Longitude comparison: Miami ~80°W; the bulk of South America lies east of that meridian",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "continental-extremes",
+      "south-america",
+      "no-way-really"
+    ],
+    "retired_reason": "Map-position surprise (South America east of Florida) with no natural numeric core; a longitude question would be unfair recall."
+  },
+  {
+    "id": "gk-earth-085",
+    "type": "binary",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "True or false: because it sits near the equator with hot ground, the Sahara Desert never experiences snow.",
+    "answer_bool": false,
+    "reasoning": "False. The Sahara occasionally gets snow — towns like Ain Sefra in Algeria have seen desert dunes dusted white, because clear desert nights can plunge below freezing even where days are scorching.",
+    "source_note": "News/meteorological records: snow in Ain Sefra, Algeria",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "climate-extremes",
+      "africa",
+      "no-way-really"
+    ],
+    "retired_reason": "Payoff is the myth-busting 'false'; snow-in-the-Sahara has no defensible numeric core (events are anecdotal)."
+  },
+  {
+    "id": "gk-earth-086",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "Which country has three official capital cities, each holding a different branch of government?",
+    "options": [
+      "Switzerland",
+      "Bolivia",
+      "South Africa",
+      "Malaysia"
+    ],
+    "answer_index": 2,
+    "reasoning": "South Africa splits power across Pretoria (executive), Cape Town (legislative) and Bloemfontein (judicial) — a compromise baked in when the country was formed from separate territories.",
+    "source_note": "Wikipedia: South Africa (three capitals)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "capitals-cities",
+      "africa"
+    ],
+    "retired_reason": "Memorise-or-nothing count of 3 with no estimation path — degenerate as closest-numeric."
+  },
+  {
+    "id": "gk-earth-087",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which of these is the world's largest island (excluding continent-sized Australia)?",
+    "options": [
+      "Madagascar",
+      "Borneo",
+      "New Guinea",
+      "Greenland"
+    ],
+    "answer_index": 3,
+    "reasoning": "Greenland, at about 2.16 million km². It's more than three times the size of the runner-up, New Guinea — though roughly 80% of it lies buried under ice.",
+    "source_note": "Wikipedia: List of islands by area (Greenland largest)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "islands",
+      "north-america"
+    ],
+    "retired_reason": "Duplicate once converted: Greenland's area is already asked in gk-earth-026."
+  },
+  {
+    "id": "gk-earth-088",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which desert is generally considered the driest place on Earth outside the polar regions?",
+    "options": [
+      "Atacama",
+      "Sahara",
+      "Gobi",
+      "Kalahari"
+    ],
+    "answer_index": 0,
+    "reasoning": "The Atacama in Chile. Some weather stations there have never recorded rain, and its Mars-like terrain is used to test rovers before they're sent to the red planet.",
+    "source_note": "Wikipedia: Atacama Desert (driest non-polar desert)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "deserts",
+      "south-america"
+    ],
+    "retired_reason": "Duplicate once converted: Atacama dryness already covered by gk-earth-040."
+  },
+  {
+    "id": "gk-earth-091",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which of the world's five oceans is the smallest and shallowest?",
+    "options": [
+      "Southern Ocean",
+      "Indian Ocean",
+      "Atlantic Ocean",
+      "Arctic Ocean"
+    ],
+    "answer_index": 3,
+    "reasoning": "The Arctic Ocean — small enough that it's largely covered by sea ice, and shallow enough that its average depth is roughly a third of the Pacific's.",
+    "source_note": "NOAA / Wikipedia: Arctic Ocean (smallest, shallowest)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "arctic"
+    ],
+    "retired_reason": "Which-ocean categorical; a depth/area conversion would clash with gk-earth-039 (average ocean depth)."
+  },
+  {
+    "id": "gk-earth-093",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "The deepest lake in the world is found on which continent?",
+    "options": [
+      "North America",
+      "Asia",
+      "Africa",
+      "South America"
+    ],
+    "answer_index": 1,
+    "reasoning": "Asia — Lake Baikal in Siberia plunges to 1,642 m. It's also the oldest lake on Earth at around 25 million years, and holds a fifth of the planet's unfrozen fresh water.",
+    "source_note": "Wikipedia: Lake Baikal (deepest lake, Asia)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lakes",
+      "asia"
+    ],
+    "retired_reason": "Duplicate once converted: Baikal's depth is already asked in gk-earth-013."
+  },
+  {
+    "id": "gk-earth-094",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which strait is the busy shipping gateway separating mainland Europe from Africa?",
+    "options": [
+      "Strait of Hormuz",
+      "Bering Strait",
+      "Strait of Gibraltar",
+      "Strait of Malacca"
+    ],
+    "answer_index": 2,
+    "reasoning": "The Strait of Gibraltar, just 14 km wide at its narrowest. Ships passing through it move between the Atlantic and the Mediterranean, with Spain on one side and Morocco on the other.",
+    "source_note": "Wikipedia: Strait of Gibraltar",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "straits-canals",
+      "europe",
+      "africa"
+    ],
+    "retired_reason": "Duplicate once converted: Gibraltar's width is already asked in gk-earth-064."
+  },
+  {
+    "id": "gk-earth-096",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Which inhabited continent has no active volcanoes on its mainland?",
+    "options": [
+      "Australia",
+      "Europe",
+      "South America",
+      "Africa"
+    ],
+    "answer_index": 0,
+    "reasoning": "Australia — it sits in the stable middle of its tectonic plate, far from the boundaries where volcanoes form, and much of its interior is bone-dry desert.",
+    "source_note": "Geological consensus: Australian mainland has no active volcanoes",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "volcanoes",
+      "tectonics",
+      "oceania"
+    ],
+    "retired_reason": "Zero-count fact (no active volcanoes) — no positive numeric core; last-eruption timing too obscure for tier 1."
+  },
+  {
+    "id": "gk-earth-099",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 2,
+    "prompt": "The Sargasso Sea is unusual because it is the only sea on Earth defined without which feature?",
+    "options": [
+      "Salt water",
+      "Marine life",
+      "Ocean currents",
+      "A coastline"
+    ],
+    "answer_index": 3,
+    "reasoning": "A coastline. The Sargasso Sea in the North Atlantic is bounded not by land but by ocean currents that circle it, making it the only sea with no shore at all.",
+    "source_note": "Wikipedia: Sargasso Sea (bounded by currents, no coastline)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "oceans",
+      "atlantic",
+      "no-way-really"
+    ],
+    "retired_reason": "The quirk is categorical (a sea with no coastline); its current-bounded area is too fuzzy to score fairly."
+  },
+  {
+    "id": "gk-earth-100",
+    "type": "multiple_choice",
+    "category": "earth",
+    "tier": 1,
+    "prompt": "Mount Everest sits on the border between Nepal and which other country?",
+    "options": [
+      "China",
+      "India",
+      "Bhutan",
+      "Pakistan"
+    ],
+    "answer_index": 0,
+    "reasoning": "China — specifically the Tibet Autonomous Region. Climbers can approach the summit from the Nepalese south side or the Tibetan north side, and the exact border runs right over the peak.",
+    "source_note": "Wikipedia: Mount Everest (Nepal–China border)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mountains",
+      "countries-borders",
+      "asia"
+    ],
+    "retired_reason": "Which-country border fact; Everest's magnitude is already covered by gk-earth-001."
+  }
+]

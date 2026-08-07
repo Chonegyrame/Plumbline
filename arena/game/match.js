@@ -17,11 +17,20 @@ import {
   foldCost, resolveStake,
 } from './raise.js';
 
-// How long the truth sits on screen before the blow lands. Presentation pacing,
-// but the ENGINE owns it: this is the REVEAL -> ROUND_END transition, and a
-// server-authoritative build can never let a client decide when damage applies.
-// The view subscribes to `damage`; it no longer causes it.
-const REVEAL_TO_DAMAGE_MS = 900;
+// A LIVENESS BACKSTOP — not the pacing.
+//
+// The reveal choreography in hud.js applies damage itself, from inside the
+// arena's contact-frame callback, so the number, the shake and the launch land
+// on one instant. That frame-accuracy is the entire point of the charge and
+// verdict beats, and the engine must not pre-empt it. Those beats run to ~3.8s
+// in the worst case (a long charge on a big hit).
+//
+// But applyDamage is the ONLY REVEAL -> ROUND_END transition, so a view that
+// never calls it parks the match forever — which is exactly how the old raise
+// hang felt. This timer guarantees the match outlives a broken, torn-down or
+// absent view. applyDamage no-ops unless the phase is still REVEAL, so whoever
+// arrives first wins and this is normally dead weight.
+const REVEAL_TO_DAMAGE_MS = 8000;
 
 // A beat to watch the fall before the match is called.
 const FATAL_TO_END_MS = 1400;
@@ -73,6 +82,7 @@ export function createMatch(opts = {}) {
   const {
     seed = (Math.random() * 1e9) | 0,
     formats,
+    pool = 'reasoning',   // which question bank this mode draws from
     // The Raise is part of the game EVERYWHERE, not a ranked-only rule — if
     // casual played by different rules, nobody practising there would be
     // practising the real game. It's hidden for a new player's first few
@@ -98,7 +108,9 @@ export function createMatch(opts = {}) {
   // null = wait for next() to be called (the offline default).
   const autoNextMs = timings.autoNextMs ?? null;
 
-  const questions = pickRounds(SAFETY_ROUNDS, seed, { formats });
+  // `pool` picks the bank (reasoning vs general knowledge); the bot is gone
+  // from in here entirely and arrives as an injected opponent controller.
+  const questions = pickRounds(SAFETY_ROUNDS, seed, { formats, pool });
 
   const listeners = new Map();
   const emit = (evt, payload) => {

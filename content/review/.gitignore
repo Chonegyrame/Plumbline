@@ -1,0 +1,2 @@
+# the atomic-write scratch file (server writes here then renames over decisions.json)
+decisions.json.tmp

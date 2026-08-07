@@ -1,0 +1,1549 @@
+[
+  {
+    "id": "gk-history-001",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Great Pyramid of Giza was finished around 2560 BCE. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 4585,
+    "accept_range": [
+      4300,
+      4900
+    ],
+    "reasoning": "About 2560 BCE plus the ~2025 years since year zero gives roughly 4,585 years. It stood as the tallest human-made structure on Earth for nearly 3,800 of them.",
+    "source_note": "Egyptologist consensus dates the pyramid's completion to c. 2560 BCE (reign of Khufu). See Wikipedia 'Great Pyramid of Giza'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "years-ago",
+      "egypt"
+    ]
+  },
+  {
+    "id": "gk-history-002",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "From Augustus becoming Rome's first emperor to the fall of the last Western emperor, how many years did the Western Roman Empire last?",
+    "unit": "years",
+    "answer": 503,
+    "accept_range": [
+      380,
+      640
+    ],
+    "reasoning": "27 BCE to 476 CE is 503 years. The eastern half then carried on as the Byzantine Empire for almost another thousand years.",
+    "source_note": "Standard dates: Augustus 27 BCE, deposition of Romulus Augustulus 476 CE. Wikipedia 'Roman Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-003",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Ottoman Empire ran from 1299 until it was abolished in 1922. How many years did it last?",
+    "unit": "years",
+    "answer": 623,
+    "accept_range": [
+      580,
+      660
+    ],
+    "reasoning": "1299 to 1922 is 623 years, spanning from before the Renaissance to just after World War I. It outlived the Byzantine Empire it conquered.",
+    "source_note": "Founding traditionally 1299; sultanate abolished 1922. Wikipedia 'Ottoman Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "middle-east",
+      "empires",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-004",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The shortest war in recorded history, the Anglo-Zanzibar War of 1896, was over in roughly how many minutes?",
+    "unit": "minutes",
+    "answer": 40,
+    "accept_range": [
+      30,
+      50
+    ],
+    "reasoning": "Sources put it between 38 and 45 minutes. The Zanzibari palace was shelled at dawn and the sultan had fled before most people finished breakfast.",
+    "source_note": "Guinness World Records lists it as the shortest war, c. 38-45 minutes. Wikipedia 'Anglo-Zanzibar War'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "wars-battles",
+      "magnitude",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-history-005",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years passed between the fall of Constantinople and Columbus reaching the Americas?",
+    "unit": "years",
+    "answer": 39,
+    "accept_range": [
+      25,
+      60
+    ],
+    "reasoning": "Just 39 years. The Ottoman capture of Constantinople choking the old land routes east is part of why Europeans went looking for a sea road in the first place.",
+    "source_note": "Fall of Constantinople 1453; Columbus's first landfall 1492. Both well documented.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-006",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The last woolly mammoths died out on Wrangel Island around 1650 BCE. How many years ago is that?",
+    "unit": "years",
+    "answer": 3650,
+    "accept_range": [
+      3300,
+      4000
+    ],
+    "reasoning": "About 3,650 years ago, which means a dwindling herd of mammoths was still alive on that Arctic island while the Egyptians were already building pyramids and writing hieroglyphs.",
+    "source_note": "Wrangel Island mammoth population survived to c. 1650 BCE. Vartanyan et al.; Wikipedia 'Woolly mammoth'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock",
+      "years-ago"
+    ]
+  },
+  {
+    "id": "gk-history-007",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Roughly how many years before Cleopatra's death was the Great Pyramid completed?",
+    "unit": "years",
+    "answer": 2530,
+    "accept_range": [
+      1900,
+      3200
+    ],
+    "reasoning": "About 2,530 years. The pyramid was more ancient to Cleopatra than she is to us, one of the great facts for making time feel enormous.",
+    "source_note": "Pyramid c. 2560 BCE, Cleopatra died 30 BCE. Difference ~2,530 years.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock",
+      "gap",
+      "egypt"
+    ]
+  },
+  {
+    "id": "gk-history-008",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years separate Cleopatra's death from the Apollo 11 Moon landing?",
+    "unit": "years",
+    "answer": 1999,
+    "accept_range": [
+      1700,
+      2300
+    ],
+    "reasoning": "About 1,999 years. That is less than the gap between Cleopatra and the pyramids, so she really did live closer to the Moon landing than to the building of the pyramids.",
+    "source_note": "Cleopatra died 30 BCE; Apollo 11 landed July 1969. Difference ~1,999 years.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-009",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years passed between Gutenberg's printing press and the Apollo 11 Moon landing?",
+    "unit": "years",
+    "answer": 529,
+    "accept_range": [
+      420,
+      650
+    ],
+    "reasoning": "About 529 years took us from the first mechanically printed books to standing on the Moon, an accelerating half-millennium of information and technology.",
+    "source_note": "Gutenberg's press c. 1440; Apollo 11 1969. Wikipedia 'Printing press'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-010",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Roughly how many years ago did humans first begin farming, in the Fertile Crescent?",
+    "unit": "years",
+    "answer": 11000,
+    "accept_range": [
+      9000,
+      13000
+    ],
+    "reasoning": "Around 11,000 years ago, at the end of the last Ice Age. Everything else, cities, writing, empires, is packed into that final sliver of the human story.",
+    "source_note": "Neolithic agricultural revolution began c. 10,000-9000 BCE in the Fertile Crescent. Wikipedia 'Neolithic Revolution'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "years-ago",
+      "middle-east"
+    ]
+  },
+  {
+    "id": "gk-history-011",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Writing was first invented in Mesopotamia around 3200 BCE. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 5300,
+    "accept_range": [
+      4700,
+      5800
+    ],
+    "reasoning": "About 5,300 years. Everything before that is prehistory by definition, because there are no written records, and the whole of recorded history fits in that span.",
+    "source_note": "Sumerian cuneiform emerges c. 3400-3200 BCE. Wikipedia 'History of writing'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "writing-money",
+      "years-ago",
+      "middle-east"
+    ]
+  },
+  {
+    "id": "gk-history-012",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Hundred Years' War between England and France did not actually last exactly a hundred years. How many years did it run?",
+    "unit": "years",
+    "answer": 116,
+    "accept_range": [
+      100,
+      135
+    ],
+    "reasoning": "116 years, so the name undersells it. It was really a series of on-and-off conflicts across four generations of kings.",
+    "source_note": "Hundred Years' War conventionally dated 1337-1453. Wikipedia 'Hundred Years' War'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "wars-battles",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-013",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "China's Ming Dynasty, builders of most of the Great Wall we see today, ruled from 1368 to 1644. How many years is that?",
+    "unit": "years",
+    "answer": 276,
+    "accept_range": [
+      250,
+      300
+    ],
+    "reasoning": "276 years. The Ming also sent Admiral Zheng He's treasure fleets across the Indian Ocean decades before Columbus set sail.",
+    "source_note": "Ming Dynasty 1368-1644. Wikipedia 'Ming dynasty'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-014",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "When the Spanish arrived in 1519, the Aztec capital Tenochtitlan was one of the world's largest cities. Roughly how many people lived there?",
+    "unit": "people",
+    "answer": 200000,
+    "accept_range": [
+      150000,
+      400000
+    ],
+    "reasoning": "Estimates run 150,000 to 400,000, larger than any city in Spain at the time. It was built on an island in a lake, laced with canals and causeways.",
+    "source_note": "Tenochtitlan population estimates 150,000-400,000 at Spanish contact. Wikipedia 'Tenochtitlan'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mesoamerica",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-015",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Black Death of 1347 to 1351 killed roughly what percentage of Europe's population?",
+    "unit": "percent",
+    "answer": 50,
+    "accept_range": [
+      30,
+      60
+    ],
+    "reasoning": "Around a third to a half of everyone in Europe. It reshaped labour, wages and religion, arguably helping end serfdom because survivors could suddenly demand more.",
+    "source_note": "Black Death killed an estimated 30-60% of Europe's population. Wikipedia 'Black Death'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plagues-disease",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-016",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "The 1918 influenza pandemic (the 'Spanish flu') killed roughly how many people worldwide?",
+    "unit": "people",
+    "answer": 50000000,
+    "accept_range": [
+      20000000,
+      100000000
+    ],
+    "reasoning": "Estimates range from about 17 to 100 million, commonly cited near 50 million, more than died in World War I. Unusually it hit healthy young adults hard.",
+    "source_note": "1918 flu death toll estimated 17-100 million. Wikipedia 'Spanish flu'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plagues-disease",
+      "magnitude",
+      "20th-century"
+    ]
+  },
+  {
+    "id": "gk-history-017",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The temple complex of Angkor Wat in Cambodia was built in the early 1100s. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 900,
+    "accept_range": [
+      800,
+      1000
+    ],
+    "reasoning": "About 900 years. It is the largest religious monument on Earth by area, built by the Khmer Empire and later turned from a Hindu to a Buddhist site.",
+    "source_note": "Angkor Wat built c. 1122-1150 under Suryavarman II. Wikipedia 'Angkor Wat'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "years-ago",
+      "southeast-asia"
+    ]
+  },
+  {
+    "id": "gk-history-018",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "At its height under the successors of Genghis Khan, the Mongol Empire covered roughly how many square kilometres?",
+    "unit": "square kilometres",
+    "answer": 24000000,
+    "accept_range": [
+      18000000,
+      30000000
+    ],
+    "reasoning": "About 24 million square kilometres, the largest contiguous land empire ever, stretching from Korea to the gates of Europe. Only the (non-contiguous) British Empire covered more.",
+    "source_note": "Mongol Empire peak area c. 24 million km2. Wikipedia 'Mongol Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "central-asia",
+      "empires",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-019",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years passed between the first ancient Olympic Games (776 BCE) and the first modern Olympics in Athens (1896)?",
+    "unit": "years",
+    "answer": 2672,
+    "accept_range": [
+      2500,
+      2850
+    ],
+    "reasoning": "About 2,672 years. The ancient games ran for over a millennium before a Roman emperor banned them; the modern revival deliberately returned them to Greece.",
+    "source_note": "First ancient Olympiad traditionally 776 BCE; first modern Games 1896. Wikipedia 'Olympic Games'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "gap",
+      "greece"
+    ]
+  },
+  {
+    "id": "gk-history-020",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Mansa Musa of Mali made a famously lavish pilgrimage to Mecca in 1324, giving away so much gold he disrupted economies along the way. Roughly how many years ago was that?",
+    "unit": "years",
+    "answer": 700,
+    "accept_range": [
+      640,
+      760
+    ],
+    "reasoning": "About 700 years ago. He is often called the richest person in history, and his gold spending reportedly caused inflation in Cairo that lasted years.",
+    "source_note": "Mansa Musa's hajj dated to 1324. Wikipedia 'Mansa Musa'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes",
+      "years-ago",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-history-021",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "At its height around 100 CE, the Roman Empire's population is estimated at roughly how many people?",
+    "unit": "people",
+    "answer": 60000000,
+    "accept_range": [
+      45000000,
+      80000000
+    ],
+    "reasoning": "Around 60 million, perhaps a fifth of everyone alive on Earth at the time, all under one government stretching from Britain to the Persian Gulf.",
+    "source_note": "Roman Empire population at peak estimated 50-70 million. Wikipedia 'Demography of the Roman Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-022",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The transatlantic slave trade forcibly shipped people from Africa to the Americas for roughly how many years (from the early 1500s to the 1860s)?",
+    "unit": "years",
+    "answer": 350,
+    "accept_range": [
+      300,
+      400
+    ],
+    "reasoning": "About 350 years. An estimated 12 million Africans were transported, one of the largest forced migrations in human history.",
+    "source_note": "Atlantic slave trade ran c. 1500s-1860s. Trans-Atlantic Slave Trade Database; Wikipedia 'Atlantic slave trade'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-023",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Magellan's expedition set out in 1519 to sail all the way around the world. Roughly how many years did the voyage take?",
+    "unit": "years",
+    "answer": 3,
+    "accept_range": [
+      2,
+      4
+    ],
+    "reasoning": "About three years (1519-1522). Magellan himself was killed in the Philippines partway through; the survivors completed the first circumnavigation without him.",
+    "source_note": "Magellan-Elcano expedition 1519-1522. Wikipedia 'Magellan expedition'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "explorers-voyages",
+      "duration"
+    ]
+  },
+  {
+    "id": "gk-history-024",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "About 270 men set out on Magellan's five ships in 1519. Roughly how many made it all the way around the world and back to Spain?",
+    "unit": "people",
+    "answer": 18,
+    "accept_range": [
+      12,
+      25
+    ],
+    "reasoning": "Only about 18 of roughly 270, on a single battered ship. The first voyage around the world was a survival story as much as a triumph.",
+    "source_note": "Around 18 of ~270 crew completed the circumnavigation aboard the Victoria. Wikipedia 'Magellan expedition'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "explorers-voyages",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-025",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Great Pyramid of Giza originally stood about how many metres tall?",
+    "unit": "metres",
+    "answer": 147,
+    "accept_range": [
+      138,
+      156
+    ],
+    "reasoning": "About 147 metres, roughly a 48-storey building. It held the record for tallest structure on Earth for almost 4,000 years until medieval cathedrals overtook it.",
+    "source_note": "Great Pyramid original height c. 146.6 m. Wikipedia 'Great Pyramid of Giza'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "magnitude",
+      "egypt"
+    ]
+  },
+  {
+    "id": "gk-history-026",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Roughly how many large stone blocks make up the Great Pyramid of Giza?",
+    "unit": "blocks",
+    "answer": 2300000,
+    "accept_range": [
+      1800000,
+      2800000
+    ],
+    "reasoning": "About 2.3 million blocks averaging over two tonnes each. Set in place over roughly two decades, that is one block every couple of minutes during daylight for 20 years.",
+    "source_note": "Estimated ~2.3 million blocks. Wikipedia 'Great Pyramid of Giza'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "magnitude",
+      "egypt"
+    ]
+  },
+  {
+    "id": "gk-history-027",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Roughly how many years ago did anatomically modern humans (Homo sapiens) first appear?",
+    "unit": "years",
+    "answer": 300000,
+    "accept_range": [
+      200000,
+      350000
+    ],
+    "reasoning": "About 300,000 years, based on fossils from Jebel Irhoud in Morocco. So for most of our species' existence there were no cities, farms or writing at all.",
+    "source_note": "Earliest Homo sapiens fossils c. 300,000 years old (Jebel Irhoud). Wikipedia 'Homo sapiens'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "years-ago",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-history-028",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Taking the usual dates of 1947 to 1991, how many years did the Cold War last?",
+    "unit": "years",
+    "answer": 44,
+    "accept_range": [
+      40,
+      48
+    ],
+    "reasoning": "About 44 years, from the start of US-Soviet rivalry after World War II to the collapse of the Soviet Union. It never became a direct 'hot' war between the two.",
+    "source_note": "Cold War commonly dated 1947-1991. Wikipedia 'Cold War'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "20th-century",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-029",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Berlin Wall divided the city for how many years, from 1961 until it fell in 1989?",
+    "unit": "years",
+    "answer": 28,
+    "accept_range": [
+      24,
+      32
+    ],
+    "reasoning": "28 years. It went up almost overnight in 1961 and came down amid celebration in November 1989, becoming the great symbol of the Cold War's end.",
+    "source_note": "Berlin Wall stood 1961-1989. Wikipedia 'Berlin Wall'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "20th-century",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-030",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years passed between the Wright brothers' first powered flight (1903) and the Apollo 11 Moon landing (1969)?",
+    "unit": "years",
+    "answer": 66,
+    "accept_range": [
+      60,
+      72
+    ],
+    "reasoning": "Just 66 years, a single human lifetime, took us from a 12-second hop over a beach to walking on the Moon. Some people alive for both had been born before either happened.",
+    "source_note": "First Wright flight Dec 1903; Apollo 11 July 1969.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-031",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years separate the invention of the telephone (1876) from the first handheld mobile phone call (1973)?",
+    "unit": "years",
+    "answer": 97,
+    "accept_range": [
+      88,
+      106
+    ],
+    "reasoning": "About 97 years. Motorola's Martin Cooper reportedly made that first mobile call standing on a New York street, calling a rival to boast.",
+    "source_note": "Bell's telephone patent 1876; first handheld cellphone call 1973. Wikipedia 'History of mobile phones'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-032",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "China's Han Dynasty, contemporary of the Roman Empire, ruled for roughly how many years?",
+    "unit": "years",
+    "answer": 426,
+    "accept_range": [
+      320,
+      550
+    ],
+    "reasoning": "About 426 years. It was so formative that China's majority ethnic group still calls itself 'Han' today, and it traded silk all the way to Rome.",
+    "source_note": "Han Dynasty 206 BCE-220 CE (with brief interruption). Wikipedia 'Han dynasty'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china",
+      "span"
+    ]
+  },
+  {
+    "id": "gk-history-033",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Alexander the Great died having conquered an empire from Greece to India by the age of 32. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 2348,
+    "accept_range": [
+      1900,
+      2800
+    ],
+    "reasoning": "About 2,348 years ago. His empire fractured almost immediately among his generals, but Greek culture spread across the whole region for centuries after.",
+    "source_note": "Alexander the Great died 323 BCE. Wikipedia 'Alexander the Great'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "monarchs-leaders",
+      "years-ago",
+      "greece"
+    ]
+  },
+  {
+    "id": "gk-history-034",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "The Terracotta Army buried with China's first emperor around 210 BCE contains roughly how many life-sized soldier figures?",
+    "unit": "figures",
+    "answer": 8000,
+    "accept_range": [
+      6000,
+      10000
+    ],
+    "reasoning": "About 8,000, each with distinct facial features, plus horses and chariots, all to guard the emperor in the afterlife. They lay undiscovered until farmers dug a well in 1974.",
+    "source_note": "Terracotta Army estimated ~8,000 soldiers. Wikipedia 'Terracotta Army'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china",
+      "archaeology-wonders",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-035",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "The Indus Valley Civilisation, with cities like Mohenjo-daro, was at its height around 2500 BCE. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 4500,
+    "accept_range": [
+      4000,
+      5000
+    ],
+    "reasoning": "About 4,500 years. It rivalled Egypt and Mesopotamia in size, had planned cities with drainage, yet its script has never been deciphered.",
+    "source_note": "Indus Valley Civilisation mature phase c. 2600-1900 BCE. Wikipedia 'Indus Valley Civilisation'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "years-ago",
+      "india"
+    ]
+  },
+  {
+    "id": "gk-history-036",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Apartheid was official government policy in South Africa for how many years, from 1948 until the first fully democratic election in 1994?",
+    "unit": "years",
+    "answer": 46,
+    "accept_range": [
+      42,
+      50
+    ],
+    "reasoning": "46 years. It ended with Nelson Mandela, imprisoned for 27 of those years, becoming president in the country's first election open to all races.",
+    "source_note": "Apartheid formalised 1948, ended with 1994 election. Wikipedia 'Apartheid'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "20th-century",
+      "span",
+      "africa"
+    ]
+  },
+  {
+    "id": "gk-history-037",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Roughly how many years did it take to build the Taj Mahal (about 1632 to 1653)?",
+    "unit": "years",
+    "answer": 21,
+    "accept_range": [
+      15,
+      26
+    ],
+    "reasoning": "About 21 years. The Mughal emperor Shah Jahan built it as a tomb for his wife Mumtaz Mahal, using an estimated 20,000 workers and marble hauled by elephant.",
+    "source_note": "Taj Mahal construction c. 1632-1653. Wikipedia 'Taj Mahal'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "duration",
+      "india"
+    ]
+  },
+  {
+    "id": "gk-history-038",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Roughly how many years did the main construction of Notre-Dame de Paris take?",
+    "unit": "years",
+    "answer": 182,
+    "accept_range": [
+      120,
+      250
+    ],
+    "reasoning": "Nearly two centuries. Great medieval cathedrals routinely took longer than a human lifetime, so the masons who laid the foundations never saw them finished.",
+    "source_note": "Notre-Dame de Paris built c. 1163-1345. Wikipedia 'Notre-Dame de Paris'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "duration"
+    ]
+  },
+  {
+    "id": "gk-history-039",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The great standing stones of Stonehenge were raised around 2500 BCE. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 4500,
+    "accept_range": [
+      4000,
+      5000
+    ],
+    "reasoning": "About 4,500 years, roughly the same era as the Great Pyramid. The largest stones were dragged from over 20 km away with only muscle, rope and timber.",
+    "source_note": "Stonehenge sarsen stage c. 2500 BCE. Wikipedia 'Stonehenge'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "years-ago"
+    ]
+  },
+  {
+    "id": "gk-history-040",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "At its peak around 1920, the British Empire covered roughly what percentage of the world's land area?",
+    "unit": "percent",
+    "answer": 24,
+    "accept_range": [
+      18,
+      30
+    ],
+    "reasoning": "About a quarter of all land, and a similar share of the world's people. It was the largest empire in history, the origin of the phrase 'the empire on which the sun never sets'.",
+    "source_note": "British Empire peak c. 24% of world land area (~35 million km2). Wikipedia 'British Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-041",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Suez Canal opened in 1869 and the Panama Canal in 1914. How many years apart were they?",
+    "unit": "years",
+    "answer": 45,
+    "accept_range": [
+      40,
+      50
+    ],
+    "reasoning": "45 years. Both slashed shipping routes by cutting through a narrow neck of land, but Panama cost tens of thousands of lives to disease during construction.",
+    "source_note": "Suez Canal opened 1869; Panama Canal 1914.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-042",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "How many years passed between the American Declaration of Independence (1776) and the start of the French Revolution (1789)?",
+    "unit": "years",
+    "answer": 13,
+    "accept_range": [
+      9,
+      17
+    ],
+    "reasoning": "Just 13 years. France's costly support for the American rebels helped bankrupt its monarchy, one of the sparks of its own revolution.",
+    "source_note": "US Declaration 1776; storming of the Bastille 1789.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "revolutions",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-043",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "From the unification of Egypt to Cleopatra's death, roughly how many years did ancient Egyptian civilisation endure as a distinct state?",
+    "unit": "years",
+    "answer": 3000,
+    "accept_range": [
+      2300,
+      3700
+    ],
+    "reasoning": "About 3,000 years, longer than the entire span from Cleopatra to today. Few civilisations have ever sustained a recognisable identity for so long.",
+    "source_note": "Dynastic Egypt c. 3100 BCE (unification) to 30 BCE (Roman conquest). Wikipedia 'Ancient Egypt'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "span",
+      "egypt"
+    ]
+  },
+  {
+    "id": "gk-history-044",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "How many years separate the completion of the Great Pyramid from the opening of the Roman Colosseum?",
+    "unit": "years",
+    "answer": 2640,
+    "accept_range": [
+      2000,
+      3300
+    ],
+    "reasoning": "About 2,640 years. The pyramids were already impossibly ancient wonders to the Romans, older to them than the Colosseum is to us.",
+    "source_note": "Great Pyramid c. 2560 BCE; Colosseum inaugurated 80 CE.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-045",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "At its height, the total length of the Roman road network is estimated at roughly how many kilometres?",
+    "unit": "kilometres",
+    "answer": 400000,
+    "accept_range": [
+      250000,
+      500000
+    ],
+    "reasoning": "Around 400,000 km of roads, of which roughly 80,000 km were stone-paved. Built for legions to march, they knit the empire together and outlasted it by centuries.",
+    "source_note": "Roman road network estimated ~400,000 km total, ~80,500 km paved. Wikipedia 'Roman roads'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-046",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "World War II is estimated to have killed roughly how many people worldwide, soldiers and civilians combined?",
+    "unit": "people",
+    "answer": 75000000,
+    "accept_range": [
+      60000000,
+      85000000
+    ],
+    "reasoning": "Around 70 to 85 million, the deadliest conflict in human history. Most of the dead were civilians, and the Soviet Union and China suffered the heaviest losses.",
+    "source_note": "WWII death toll estimated 70-85 million. Wikipedia 'World War II casualties'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "20th-century",
+      "magnitude"
+    ]
+  },
+  {
+    "id": "gk-history-047",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Roughly how many years ago did the last Ice Age end?",
+    "unit": "years",
+    "answer": 11700,
+    "accept_range": [
+      10000,
+      13500
+    ],
+    "reasoning": "About 11,700 years ago. The warming that followed is what made farming, and therefore civilisation, possible, so almost all of human history sits in this warm interval.",
+    "source_note": "Last glacial period ended c. 11,700 years ago (start of the Holocene). Wikipedia 'Last Glacial Period'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "years-ago"
+    ]
+  },
+  {
+    "id": "gk-history-048",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "How many years passed between the fall of the Western Roman Empire and the fall of Constantinople, the end of the Eastern Roman Empire?",
+    "unit": "years",
+    "answer": 977,
+    "accept_range": [
+      800,
+      1150
+    ],
+    "reasoning": "Almost a thousand years. The Roman Empire did not really 'fall' in 476; its eastern, Greek-speaking half carried the name and the institutions for another millennium.",
+    "source_note": "Western Rome fell 476 CE; Constantinople fell to the Ottomans 1453.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires",
+      "gap"
+    ]
+  },
+  {
+    "id": "gk-history-049",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Roughly how many years did it take to build the Great Pyramid of Giza?",
+    "unit": "years",
+    "answer": 20,
+    "accept_range": [
+      15,
+      30
+    ],
+    "reasoning": "Around 20 years, according to the usual estimate, during the reign of pharaoh Khufu. That means a workforce of tens of thousands moving stone almost continuously.",
+    "source_note": "Great Pyramid built in roughly 20 years (Khufu's reign). Wikipedia 'Great Pyramid of Giza'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "duration",
+      "egypt"
+    ]
+  },
+  {
+    "id": "gk-history-050",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Genghis Khan united the Mongol tribes and founded his empire in 1206. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 819,
+    "accept_range": [
+      770,
+      870
+    ],
+    "reasoning": "About 819 years ago. Within a single lifetime his descendants ruled the largest connected land empire in history, and a notable share of men in that region today share his Y-chromosome lineage.",
+    "source_note": "Genghis Khan proclaimed Great Khan in 1206. Wikipedia 'Genghis Khan'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "central-asia",
+      "empires",
+      "years-ago"
+    ]
+  },
+  {
+    "id": "gk-history-052",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Teaching at the University of Oxford began before the Aztec Empire even existed. Roughly how many years after Oxford started teaching was the Aztec Empire founded?",
+    "unit": "years",
+    "answer": 332,
+    "accept_range": [
+      230,
+      450
+    ],
+    "reasoning": "332 years. Oxford dons had been lecturing for more than three centuries before the Aztec Triple Alliance formed in 1428 — 'ancient' Mexico is younger than the English university.",
+    "source_note": "Oxford teaching from c. 1096; Aztec Empire founded 1428. Wikipedia 'University of Oxford', 'Aztec Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock"
+    ]
+  },
+  {
+    "id": "gk-history-053",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Woolly mammoths were still alive on Wrangel Island when the Great Pyramid was completed (c. 2560 BCE). Roughly how many more years did mammoths survive after that?",
+    "unit": "years",
+    "answer": 910,
+    "accept_range": [
+      600,
+      1200
+    ],
+    "reasoning": "About 910 years — the last mammoths died out around 1650 BCE, so the pyramid was approaching its first millennium while mammoths still grazed an Arctic island. If you guessed low, everyone files mammoths under 'Ice Age', not 'Bronze Age'.",
+    "source_note": "Wrangel Island mammoths survived to c. 1650 BCE; pyramid completed c. 2560 BCE. Wikipedia 'Woolly mammoth'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock"
+    ]
+  },
+  {
+    "id": "gk-history-054",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "The guillotine stayed in service in France far longer than most people think — its last use came in 1977, the year the first Star Wars film premiered. Counting from its revolutionary debut in 1792, how many years was it France's method of execution?",
+    "unit": "years",
+    "answer": 185,
+    "accept_range": [
+      160,
+      210
+    ],
+    "reasoning": "185 years. Introduced during the Revolution in 1792, it was last used in September 1977, a few months after Star Wars opened in cinemas. Most people anchor its end somewhere in the 1800s; France only abolished the death penalty in 1981.",
+    "source_note": "First guillotine execution 1792; last (Hamida Djandoubi) September 1977. Wikipedia 'Capital punishment in France'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock"
+    ]
+  },
+  {
+    "id": "gk-history-055",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Nintendo is far older than video games — it started out making hand-made playing cards. Roughly how many years old was the company when it released its first video-game console in 1977?",
+    "unit": "years",
+    "answer": 88,
+    "accept_range": [
+      70,
+      105
+    ],
+    "reasoning": "88 years. Founded in 1889 as a Kyoto playing-card maker, Nintendo spent almost nine decades on cards, toys and other ventures before its first console. If you anchored on the 1970s video-game boom, the company had already been trading since the 19th century.",
+    "source_note": "Nintendo founded 1889; first console (Color TV-Game) 1977. Wikipedia 'Nintendo'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "firsts"
+    ]
+  },
+  {
+    "id": "gk-history-058",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "A working fax machine — sending images over wires — was patented decades before the telephone (1876). Roughly how many years earlier?",
+    "unit": "years",
+    "answer": 33,
+    "accept_range": [
+      20,
+      45
+    ],
+    "reasoning": "33 years. Alexander Bain patented his facsimile device in 1843, a full generation before Bell's telephone. The fax feels like 1980s office tech, but it is genuinely older than the phone call.",
+    "source_note": "Alexander Bain's fax patent 1843; telephone 1876. Wikipedia 'Fax'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing"
+    ]
+  },
+  {
+    "id": "gk-history-061",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "The Aztec Empire feels ancient, but it was strikingly short-lived. How many years passed between its founding as the Triple Alliance (1428) and its fall to the Spanish (1521)?",
+    "unit": "years",
+    "answer": 93,
+    "accept_range": [
+      80,
+      110
+    ],
+    "reasoning": "Just 93 years — the whole empire rose and fell in less than a century, overlapping the Inca, the Ottomans and the European Renaissance. If you guessed several centuries, that's the 'ancient Mexico' anchor at work.",
+    "source_note": "Aztec Triple Alliance founded 1428; Tenochtitlan fell 1521. Wikipedia 'Aztec Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires"
+    ]
+  },
+  {
+    "id": "gk-history-064",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Viking Age is usually dated from the raid on Lindisfarne to the Battle of Hastings. How many years did it last?",
+    "unit": "years",
+    "answer": 273,
+    "accept_range": [
+      200,
+      350
+    ],
+    "reasoning": "273 years. And through all of it the Eastern Roman Empire was still running — Vikings even served the emperor in Constantinople as his elite Varangian Guard.",
+    "source_note": "Viking Age conventionally 793-1066. Wikipedia 'Viking Age', 'Varangian Guard'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires"
+    ]
+  },
+  {
+    "id": "gk-history-067",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Norse settlers led by Leif Erikson reached North America long before Columbus. Roughly how many years before Columbus's 1492 voyage did they get there?",
+    "unit": "years",
+    "answer": 490,
+    "accept_range": [
+      350,
+      650
+    ],
+    "reasoning": "About 490 years. The Norse site at L'Anse aux Meadows in Newfoundland dates to around 1000 CE — Columbus was beaten to the continent by nearly half a millennium.",
+    "source_note": "L'Anse aux Meadows Norse site dated c. 1000 CE; Columbus 1492. Wikipedia 'Norse colonization of North America'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "explorers-voyages"
+    ]
+  },
+  {
+    "id": "gk-history-068",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Song-dynasty China was using paper money centuries before Europe printed its first banknote (Stockholm, 1661). Roughly how many years ahead was China?",
+    "unit": "years",
+    "answer": 600,
+    "accept_range": [
+      450,
+      750
+    ],
+    "reasoning": "About 600 years. Chinese merchants and then the Song state were circulating paper notes by the 11th century, while Europe was still weighing coins — Stockholms Banco issued Europe's first banknote only in 1661.",
+    "source_note": "Chinese paper money from the 11th-century Song dynasty; first European banknote Stockholms Banco 1661. Wikipedia 'Banknote'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "writing-money",
+      "china"
+    ]
+  },
+  {
+    "id": "gk-history-071",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The legendary Pony Express mail relay across the American West was killed off by the telegraph almost immediately. How many months did it actually operate?",
+    "unit": "months",
+    "answer": 18,
+    "accept_range": [
+      12,
+      26
+    ],
+    "reasoning": "Only about 18 months, from April 1860 to October 1861. Its legend — lone riders galloping across a continent — has now outlived the service itself by more than 160 years.",
+    "source_note": "Pony Express operated April 1860 to October 1861. Wikipedia 'Pony Express'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "firsts"
+    ]
+  },
+  {
+    "id": "gk-history-075",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Great Wall of China is famously NOT visible from space with the naked eye — it is far too narrow. Roughly how many metres wide is the wall's main body at the base?",
+    "unit": "metres",
+    "answer": 6.5,
+    "accept_range": [
+      4,
+      10
+    ],
+    "reasoning": "Only about 6.5 metres — roughly the width of a two-lane road. From orbit that is like trying to spot a human hair from across a football pitch, which is why astronauts report they cannot pick it out unaided.",
+    "source_note": "Ming-era wall averages c. 6.5 m base width; 'visible from space' claim debunked by NASA. Wikipedia 'Great Wall of China'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china"
+    ]
+  },
+  {
+    "id": "gk-history-076",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "At its height around 480 BCE, the Persian Achaemenid Empire ruled roughly what percentage of all the people alive on Earth at the time?",
+    "unit": "percent",
+    "answer": 44,
+    "accept_range": [
+      25,
+      55
+    ],
+    "reasoning": "An estimated 44% — nearly half of humanity under one king, a share no empire since has matched. If you lowballed it, remember the ancient world's population was concentrated in exactly the lands Persia held: Egypt, Mesopotamia and the Indus fringe.",
+    "source_note": "Estimates put the Achaemenid Empire at ~49 million subjects of a ~112 million world population c. 480 BCE. Guinness World Records; Wikipedia 'Achaemenid Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires"
+    ]
+  },
+  {
+    "id": "gk-history-077",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Inca citadel of Machu Picchu sits on a ridge high in the Peruvian Andes. Roughly how many metres above sea level is it?",
+    "unit": "metres",
+    "answer": 2430,
+    "accept_range": [
+      1800,
+      3200
+    ],
+    "reasoning": "About 2,430 metres — high, yet actually lower than the old Inca capital Cusco at 3,400 m. Visitors acclimatise in Cusco and then descend to Machu Picchu, the opposite of what most people assume.",
+    "source_note": "Machu Picchu elevation 2,430 m. UNESCO; Wikipedia 'Machu Picchu'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "south-america"
+    ]
+  },
+  {
+    "id": "gk-history-083",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "A bolt of silk carried overland from China's old capital Chang'an to the Mediterranean travelled roughly how many kilometres along the Silk Road?",
+    "unit": "kilometres",
+    "answer": 6400,
+    "accept_range": [
+      4500,
+      9000
+    ],
+    "reasoning": "Roughly 6,400 kilometres — and no single trader walked it all. Goods changed hands caravan by caravan through Central Asia and Persia, which is why silk cost its weight in gold by the time it reached Rome.",
+    "source_note": "Silk Road overland route commonly cited as c. 6,400 km. Wikipedia 'Silk Road'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes"
+    ]
+  },
+  {
+    "id": "gk-history-085",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Hammurabi's law code of Babylon (c. 1750 BCE), famous for 'an eye for an eye', was carved onto a single stone pillar. Roughly how many laws does it contain?",
+    "unit": "laws",
+    "answer": 282,
+    "accept_range": [
+      150,
+      450
+    ],
+    "reasoning": "282 laws, covering wages, divorce, medical malpractice and even beer quality. For a Bronze Age kingdom, a few hundred rules is the right ballpark — thousands would outrun what one pillar could hold.",
+    "source_note": "Code of Hammurabi contains 282 laws. Wikipedia 'Code of Hammurabi'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "middle-east"
+    ]
+  },
+  {
+    "id": "gk-history-086",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Counting every branch and section built across all dynasties, China's official 2012 survey measured the total length of the Great Wall at roughly how many kilometres?",
+    "unit": "kilometres",
+    "answer": 21000,
+    "accept_range": [
+      13000,
+      30000
+    ],
+    "reasoning": "About 21,200 km — more than half the circumference of the Earth. Most people picture only the restored Ming wall near Beijing and anchor far too low; the survey counted every dynasty's overlapping fortifications.",
+    "source_note": "China's State Administration of Cultural Heritage 2012 survey: 21,196 km. Wikipedia 'Great Wall of China'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china"
+    ]
+  },
+  {
+    "id": "gk-history-092",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Roughly how many workers laboured to build the Taj Mahal, the tomb Shah Jahan raised for his wife Mumtaz Mahal?",
+    "unit": "workers",
+    "answer": 20000,
+    "accept_range": [
+      8000,
+      40000
+    ],
+    "reasoning": "The traditional figure is about 20,000 artisans and labourers, plus a thousand elephants hauling marble from Rajasthan. A workforce in the tens of thousands is the scale grand imperial monuments demanded — the pyramids ran on similar numbers.",
+    "source_note": "Commonly cited figure of c. 20,000 workers. Wikipedia 'Taj Mahal'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "monarchs-leaders",
+      "india"
+    ]
+  },
+  {
+    "id": "gk-history-093",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Athens invented democracy around 500 BCE — but only adult male citizens could vote. Roughly what percentage of the people living in Athens actually had that right?",
+    "unit": "percent",
+    "answer": 15,
+    "accept_range": [
+      8,
+      30
+    ],
+    "reasoning": "Only around 10-20%. Women, enslaved people and resident foreigners — the large majority of the city — were all excluded. 'Rule by the people' meant a much smaller 'people' than the word suggests today.",
+    "source_note": "Estimates put enfranchised adult male citizens at 10-20% of Athens' population. Wikipedia 'Athenian democracy'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "greece"
+    ]
+  },
+  {
+    "id": "gk-history-095",
+    "type": "fermi",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The wheel is younger than most people think. Roughly how many years ago was it invented in Mesopotamia?",
+    "unit": "years",
+    "answer": 5500,
+    "accept_range": [
+      4500,
+      6500
+    ],
+    "reasoning": "About 5,500 years ago (c. 3500 BCE) — after farming, boats, woven cloth and even beer. If you guessed tens of thousands of years, you anchored on 'caveman tech'; the first wheels may have been potter's wheels, not cart wheels.",
+    "source_note": "Earliest wheels c. 3500 BCE in Mesopotamia. Wikipedia 'Wheel'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing"
+    ]
+  },
+  {
+    "id": "gk-history-097",
+    "type": "fermi",
+    "category": "history",
+    "tier": 2,
+    "prompt": "The Reconquista — the campaign to retake the Iberian Peninsula from Muslim rule — ran from the initial conquest to the fall of Granada. How many years is that?",
+    "unit": "years",
+    "answer": 781,
+    "accept_range": [
+      600,
+      950
+    ],
+    "reasoning": "781 years — a 'war' spanning more than seven centuries, longer than the entire history of printing. It ended in 1492, the same year Columbus sailed, partly bankrolled by the newly freed royal treasury.",
+    "source_note": "Muslim conquest of Iberia 711; fall of Granada 1492. Wikipedia 'Reconquista'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "wars-battles"
+    ]
+  }
+]

@@ -1,0 +1,1605 @@
+[
+  {
+    "id": "gk-life-001",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A blue whale's heart is so large that a small child could crawl through its main arteries. Roughly how much does that heart weigh?",
+    "unit": "kg",
+    "answer": 180,
+    "accept_range": [
+      120,
+      250
+    ],
+    "reasoning": "The best-preserved blue whale heart (Royal Ontario Museum) weighs about 180 kg — the size of a small piano. It only beats a few times a minute.",
+    "source_note": "Royal Ontario Museum blue whale heart specimen; Wikipedia 'Blue whale'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-002",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "How many bones are there in a typical adult human body?",
+    "unit": "bones",
+    "answer": 206,
+    "accept_range": [
+      200,
+      210
+    ],
+    "reasoning": "An adult has 206 bones. Over a quarter of them are in the hands and feet alone.",
+    "source_note": "Standard human anatomy (Gray's Anatomy); Wikipedia 'List of bones of the human skeleton'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-003",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A newborn baby has MORE bones than an adult. Roughly how many bones is a baby born with?",
+    "unit": "bones",
+    "answer": 300,
+    "accept_range": [
+      270,
+      350
+    ],
+    "reasoning": "Babies start with about 300 bones; many fuse together as they grow, leaving 206 by adulthood. The skull plates fuse to let the head pass through birth.",
+    "source_note": "Pediatric anatomy references; Wikipedia 'Human skeleton'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-004",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A cheetah can go from standstill to full sprint faster than most sports cars. What is its top running speed?",
+    "unit": "km/h",
+    "answer": 110,
+    "accept_range": [
+      95,
+      120
+    ],
+    "reasoning": "Cheetahs hit around 110 km/h in short bursts — the fastest land animal, but only for about 20 seconds before overheating.",
+    "source_note": "Guinness World Records; Wikipedia 'Cheetah'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "speeds"
+    ]
+  },
+  {
+    "id": "gk-life-005",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The peregrine falcon is the fastest animal on Earth, reaching its top speed only during a hunting dive. How fast can it go?",
+    "unit": "km/h",
+    "answer": 390,
+    "accept_range": [
+      320,
+      410
+    ],
+    "reasoning": "In a hunting stoop a peregrine falcon exceeds 380 km/h — faster than a Formula 1 car. It tucks into a teardrop shape to cut drag.",
+    "source_note": "National Geographic; Guinness World Records",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "speeds",
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-006",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "A sperm whale hunts giant squid in near-total darkness far below the surface. How long can it hold its breath on a single dive?",
+    "unit": "minutes",
+    "answer": 90,
+    "accept_range": [
+      60,
+      120
+    ],
+    "reasoning": "Sperm whales routinely dive for around 90 minutes, holding a single breath while descending over a kilometre to hunt squid.",
+    "source_note": "NOAA Fisheries; Wikipedia 'Sperm whale'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-007",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A Galápagos giant tortoise can outlive several human generations. Roughly how many years can one live?",
+    "unit": "years",
+    "answer": 150,
+    "accept_range": [
+      100,
+      200
+    ],
+    "reasoning": "Galápagos giant tortoises commonly live 100 to 150 years; some captive individuals have topped 175. They can also survive a year without food or water.",
+    "source_note": "Galápagos Conservancy; Wikipedia 'Galápagos tortoise'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lifespans",
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-008",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A hummingbird's wings beat so fast they blur into a hum. Roughly how many times per second do they flap?",
+    "unit": "beats per second",
+    "answer": 50,
+    "accept_range": [
+      30,
+      80
+    ],
+    "reasoning": "Most hummingbirds beat their wings around 50 times a second — some small species reach 80. That is why they can hover and even fly backwards.",
+    "source_note": "Cornell Lab of Ornithology; Wikipedia 'Hummingbird'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-009",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "An African elephant has the longest pregnancy of any land mammal. Roughly how many months does it last?",
+    "unit": "months",
+    "answer": 22,
+    "accept_range": [
+      20,
+      24
+    ],
+    "reasoning": "An elephant is pregnant for about 22 months — nearly two years — producing a calf that can already weigh 120 kg at birth.",
+    "source_note": "San Diego Zoo; Wikipedia 'African elephant'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-010",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "An ostrich egg is the largest egg laid by any living bird. Roughly how much does one weigh?",
+    "unit": "kg",
+    "answer": 1.4,
+    "accept_range": [
+      1.1,
+      1.8
+    ],
+    "reasoning": "A single ostrich egg weighs about 1.4 kg — the equivalent of roughly two dozen chicken eggs.",
+    "source_note": "Wikipedia 'Ostrich'; San Diego Zoo",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-011",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The wandering albatross has the largest wingspan of any living bird, letting it glide for hours without a single flap. How wide is that wingspan?",
+    "unit": "m",
+    "answer": 3.4,
+    "accept_range": [
+      3,
+      3.7
+    ],
+    "reasoning": "A wandering albatross can span about 3.4 m wingtip to wingtip — wider than a car — and can circle the entire Southern Ocean.",
+    "source_note": "Guinness World Records; Wikipedia 'Wandering albatross'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-012",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "An emperor penguin can dive far deeper than any other bird to hunt fish. Roughly how deep can it go?",
+    "unit": "m",
+    "answer": 500,
+    "accept_range": [
+      400,
+      560
+    ],
+    "reasoning": "Emperor penguins dive to around 500 m — the deepest recorded is 564 m — holding their breath for over 20 minutes.",
+    "source_note": "British Antarctic Survey; Wikipedia 'Emperor penguin'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-013",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The Arctic tern migrates from pole to pole and back every year, chasing endless summer. Roughly how far does it travel annually?",
+    "unit": "km",
+    "answer": 70000,
+    "accept_range": [
+      50000,
+      90000
+    ],
+    "reasoning": "Arctic terns fly around 70,000 km a year between the Arctic and Antarctic — the longest migration of any animal, seeing more daylight than any other creature.",
+    "source_note": "Study tracking Arctic terns (Egevang et al.); Wikipedia 'Arctic tern'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "migration"
+    ]
+  },
+  {
+    "id": "gk-life-014",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Roughly how many times does an average human heart beat in a single day?",
+    "unit": "beats",
+    "answer": 100000,
+    "accept_range": [
+      80000,
+      120000
+    ],
+    "reasoning": "At about 70 beats a minute the heart beats roughly 100,000 times a day — around 2.5 billion times over an average lifetime, never taking a break.",
+    "source_note": "British Heart Foundation; standard physiology",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-015",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "If you laid out all the blood vessels in one adult human body end to end, roughly how long would they stretch?",
+    "unit": "km",
+    "answer": 100000,
+    "accept_range": [
+      60000,
+      150000
+    ],
+    "reasoning": "The body's blood vessels total roughly 100,000 km — enough to wrap around the Earth about two and a half times.",
+    "source_note": "National Institutes of Health; standard physiology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-016",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "What percentage of the adult human body is made up of water?",
+    "unit": "%",
+    "answer": 60,
+    "accept_range": [
+      50,
+      70
+    ],
+    "reasoning": "About 60% of the adult body is water. The brain and lungs are closer to 80%, and blood is over 90%.",
+    "source_note": "USGS Water Science; standard physiology",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-017",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The small intestine is coiled up to fit inside you, but unravelled it is surprisingly long. Roughly how long is an adult's small intestine?",
+    "unit": "m",
+    "answer": 6.5,
+    "accept_range": [
+      5,
+      7.5
+    ],
+    "reasoning": "The small intestine is about 6.5 m long — roughly four times your height — folded tightly to pack in a huge surface area for absorbing nutrients.",
+    "source_note": "Gray's Anatomy; Wikipedia 'Small intestine'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-018",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "An owl can't move its eyes in their sockets, so it swivels its whole head instead. Roughly how many degrees can an owl rotate its head?",
+    "unit": "degrees",
+    "answer": 270,
+    "accept_range": [
+      180,
+      300
+    ],
+    "reasoning": "Owls can turn their heads about 270 degrees thanks to extra neck vertebrae and special blood vessels that keep the brain supplied while twisted.",
+    "source_note": "National Geographic; Wikipedia 'Owl'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "animal-senses",
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-019",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A tiny blue-ringed octopus carries enough venom to kill many adult humans, and there is no antivenom. Roughly how many people could one animal's venom kill?",
+    "unit": "people",
+    "answer": 26,
+    "accept_range": [
+      10,
+      30
+    ],
+    "reasoning": "A single blue-ringed octopus carries enough tetrodotoxin to kill about 26 adults within minutes — yet it is only the size of a golf ball.",
+    "source_note": "Australian Museum; Wikipedia 'Blue-ringed octopus'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "venom-defence"
+    ]
+  },
+  {
+    "id": "gk-life-020",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Roughly how many neurons (nerve cells) are in the human brain?",
+    "unit": "neurons",
+    "answer": 86000000000,
+    "accept_range": [
+      70000000000,
+      100000000000
+    ],
+    "reasoning": "The human brain holds about 86 billion neurons, each wired to thousands of others — more connections than there are stars in the Milky Way.",
+    "source_note": "Herculano-Houzel neuron-count studies; Wikipedia 'Human brain'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-021",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The whale shark is the largest fish in the sea, yet it feeds on tiny plankton. Roughly how long can one grow?",
+    "unit": "m",
+    "answer": 12,
+    "accept_range": [
+      10,
+      15
+    ],
+    "reasoning": "Whale sharks reach about 12 m — as long as a bus — making them the biggest fish alive, though they are gentle filter-feeders.",
+    "source_note": "Georgia Aquarium; Wikipedia 'Whale shark'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-022",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The giant squid has the largest eyes of any animal, built to catch faint glimmers in the deep sea. Roughly how wide is one eye?",
+    "unit": "cm",
+    "answer": 27,
+    "accept_range": [
+      20,
+      35
+    ],
+    "reasoning": "A giant squid's eye can be about 27 cm across — the size of a dinner plate — the biggest eye in the animal kingdom.",
+    "source_note": "Smithsonian Ocean; Wikipedia 'Giant squid'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-023",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The Mariana Trench is the deepest point in the ocean — deeper than Mount Everest is tall. Roughly how deep is it?",
+    "unit": "m",
+    "answer": 11000,
+    "accept_range": [
+      10000,
+      11100
+    ],
+    "reasoning": "The Mariana Trench bottoms out near 11,000 m. If Everest were dropped in, its peak would still be over 2 km underwater.",
+    "source_note": "NOAA; Wikipedia 'Mariana Trench'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ecosystems"
+    ]
+  },
+  {
+    "id": "gk-life-024",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "What percentage of all the water on Earth is salty ocean water, rather than fresh water?",
+    "unit": "%",
+    "answer": 97,
+    "accept_range": [
+      95,
+      98
+    ],
+    "reasoning": "About 97% of Earth's water is in the oceans. Most of the rest is locked in ice caps, leaving under 1% as accessible fresh water.",
+    "source_note": "USGS Water Science School",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ecosystems"
+    ]
+  },
+  {
+    "id": "gk-life-025",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The reticulated python is the longest snake in the world. Roughly how long can one grow?",
+    "unit": "m",
+    "answer": 6.5,
+    "accept_range": [
+      6,
+      8
+    ],
+    "reasoning": "Reticulated pythons routinely exceed 6 m, with the longest verified individuals topping 7 m — long enough to stretch across a bus.",
+    "source_note": "Guinness World Records; Wikipedia 'Reticulated python'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-026",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The saltwater crocodile has the strongest bite ever measured in a living animal. Roughly how much bite force can it generate?",
+    "unit": "newtons",
+    "answer": 16000,
+    "accept_range": [
+      12000,
+      20000
+    ],
+    "reasoning": "A large saltwater crocodile bites with over 16,000 newtons of force — but the muscles that OPEN its jaws are so weak you could hold them shut by hand.",
+    "source_note": "Erickson et al. crocodilian bite-force study; National Geographic",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-027",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The king cobra is the longest venomous snake on Earth. Roughly how long can one grow?",
+    "unit": "m",
+    "answer": 4,
+    "accept_range": [
+      3.5,
+      5.5
+    ],
+    "reasoning": "King cobras average 3 to 4 m and can reach 5.5 m — long enough to raise a third of its body off the ground and look a person in the eye.",
+    "source_note": "Smithsonian's National Zoo; Wikipedia 'King cobra'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-028",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The Komodo dragon is the largest living lizard. Roughly how long can one grow?",
+    "unit": "m",
+    "answer": 3,
+    "accept_range": [
+      2.5,
+      3.3
+    ],
+    "reasoning": "Komodo dragons reach about 3 m and 70 kg. They can take down prey as big as a water buffalo using a venomous, bacteria-laden bite.",
+    "source_note": "Smithsonian's National Zoo; Wikipedia 'Komodo dragon'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-029",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The tallest tree ever measured is a coast redwood in California named Hyperion. Roughly how tall is it?",
+    "unit": "m",
+    "answer": 116,
+    "accept_range": [
+      100,
+      120
+    ],
+    "reasoning": "Hyperion stands about 116 m — taller than the Statue of Liberty and Big Ben stacked. Its exact location is kept secret to protect it.",
+    "source_note": "Guinness World Records; National Park Service",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plants-trees"
+    ]
+  },
+  {
+    "id": "gk-life-030",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The oldest known living non-clonal tree is a bristlecone pine in the White Mountains of California. Roughly how old is it?",
+    "unit": "years",
+    "answer": 4850,
+    "accept_range": [
+      4000,
+      5100
+    ],
+    "reasoning": "This bristlecone pine is around 4,850 years old — it was already a sapling before the Great Pyramid was built.",
+    "source_note": "US Forest Service; Wikipedia 'Methuselah (tree)'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plants-trees",
+      "lifespans"
+    ]
+  },
+  {
+    "id": "gk-life-031",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Bamboo is the fastest-growing plant on the planet — you can almost watch it shoot up. Roughly how much can some species grow in a single day?",
+    "unit": "cm",
+    "answer": 90,
+    "accept_range": [
+      60,
+      120
+    ],
+    "reasoning": "Certain bamboos grow up to about 90 cm in one day — nearly 4 cm an hour. It is a giant grass, not a tree.",
+    "source_note": "Guinness World Records; Wikipedia 'Bamboo'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plants-trees"
+    ]
+  },
+  {
+    "id": "gk-life-032",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Rafflesia produces the largest single flower in the world — and it smells like rotting meat to attract flies. Roughly how wide can one bloom be?",
+    "unit": "cm",
+    "answer": 100,
+    "accept_range": [
+      80,
+      110
+    ],
+    "reasoning": "A Rafflesia flower can be about 1 m across and weigh 10 kg. It has no leaves, stems or roots — it lives as a parasite inside a vine.",
+    "source_note": "Kew Gardens; Wikipedia 'Rafflesia'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plants-trees"
+    ]
+  },
+  {
+    "id": "gk-life-033",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The common housefly lives fast and dies young. Roughly how long is an adult housefly's lifespan?",
+    "unit": "days",
+    "answer": 28,
+    "accept_range": [
+      15,
+      40
+    ],
+    "reasoning": "An adult housefly lives only about four weeks. In that time it tastes the world through its feet — its taste receptors are on its legs.",
+    "source_note": "Wikipedia 'Housefly'; entomology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ]
+  },
+  {
+    "id": "gk-life-034",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A honeybee queen is an egg-laying machine that keeps the whole hive going. At peak season, roughly how many eggs can she lay in a single day?",
+    "unit": "eggs",
+    "answer": 1500,
+    "accept_range": [
+      1000,
+      2500
+    ],
+    "reasoning": "A queen bee can lay up to about 2,000 eggs a day — more than her own body weight — while every worker bee in the hive is her daughter.",
+    "source_note": "USDA; Wikipedia 'Queen bee'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ]
+  },
+  {
+    "id": "gk-life-035",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Ants are famously strong for their size. Roughly how many times its own body weight can a typical ant lift?",
+    "unit": "times body weight",
+    "answer": 50,
+    "accept_range": [
+      20,
+      100
+    ],
+    "reasoning": "Ants can lift around 50 times their own body weight — the equivalent of a human hoisting a car overhead — thanks to their tiny scale.",
+    "source_note": "Ohio State University biomechanics study; Wikipedia 'Ant'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ]
+  },
+  {
+    "id": "gk-life-036",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Periodical cicadas spend almost their whole lives underground, emerging all at once in vast numbers. How many years do the longest-cycle broods stay buried?",
+    "unit": "years",
+    "answer": 17,
+    "accept_range": [
+      13,
+      17
+    ],
+    "reasoning": "Some periodical cicadas stay underground for 17 years, then surface together for a few noisy weeks to mate. The prime-number cycle helps them dodge predators.",
+    "source_note": "University of Connecticut cicada research; Wikipedia 'Periodical cicadas'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects",
+      "lifespans"
+    ]
+  },
+  {
+    "id": "gk-life-037",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The adult mayfly is famous for its extremely short life — it doesn't even have a working mouth. Roughly how long does an adult mayfly live?",
+    "unit": "days",
+    "answer": 1,
+    "accept_range": [
+      1,
+      2
+    ],
+    "reasoning": "Most adult mayflies live about a day — just long enough to mate. They spend a year or more as aquatic nymphs before that brief final flight.",
+    "source_note": "Wikipedia 'Mayfly'; entomology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lifespans",
+      "insects"
+    ]
+  },
+  {
+    "id": "gk-life-038",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The Greenland shark is the longest-living vertebrate known to science, drifting slowly through icy deep water. Roughly how long can one live?",
+    "unit": "years",
+    "answer": 300,
+    "accept_range": [
+      250,
+      500
+    ],
+    "reasoning": "Greenland sharks can live 250 to 500 years — some alive today were born before the telescope was invented. They only mature at around 150.",
+    "source_note": "Nielsen et al. radiocarbon dating study (Science, 2016)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lifespans"
+    ]
+  },
+  {
+    "id": "gk-life-039",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The sailfish is widely considered the fastest fish in the ocean, using its sail and bill to hunt. Roughly how fast can it swim in a burst?",
+    "unit": "km/h",
+    "answer": 110,
+    "accept_range": [
+      90,
+      120
+    ],
+    "reasoning": "Sailfish can burst to around 110 km/h — as fast as a car on the motorway — folding their huge dorsal fin down to cut through the water.",
+    "source_note": "Wikipedia 'Sailfish'; ichthyology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "speeds"
+    ]
+  },
+  {
+    "id": "gk-life-040",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Dragonflies are among the fastest and most agile insects, and they were hunting long before the dinosaurs. Roughly how fast can one fly?",
+    "unit": "km/h",
+    "answer": 50,
+    "accept_range": [
+      40,
+      60
+    ],
+    "reasoning": "Dragonflies reach about 50 km/h and can fly backwards and hover. They catch prey in mid-air with a success rate above 90% — better than a lion.",
+    "source_note": "Wikipedia 'Dragonfly'; Harvard flight-mechanics research",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "speeds",
+      "insects"
+    ]
+  },
+  {
+    "id": "gk-life-041",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The Great Barrier Reef is the largest living structure on Earth, built by tiny coral animals. Roughly how long is it?",
+    "unit": "km",
+    "answer": 2300,
+    "accept_range": [
+      2000,
+      2600
+    ],
+    "reasoning": "The Great Barrier Reef stretches about 2,300 km off Australia — large enough to be seen from space and made of billions of individual coral polyps.",
+    "source_note": "UNESCO World Heritage; Great Barrier Reef Marine Park Authority",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ecosystems"
+    ]
+  },
+  {
+    "id": "gk-life-042",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Coral reefs cover under 1% of the ocean floor, yet they are astonishingly rich in life. Roughly what percentage of all marine species depend on them?",
+    "unit": "%",
+    "answer": 25,
+    "accept_range": [
+      20,
+      30
+    ],
+    "reasoning": "About 25% of all marine species rely on coral reefs at some point — a quarter of ocean life crowded onto a tiny sliver of seabed.",
+    "source_note": "NOAA Coral Reef Conservation Program; UNEP",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ecosystems"
+    ]
+  },
+  {
+    "id": "gk-life-043",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "An asteroid impact wiped out the non-bird dinosaurs. Roughly how many years ago did that happen?",
+    "unit": "years ago",
+    "answer": 66000000,
+    "accept_range": [
+      63000000,
+      68000000
+    ],
+    "reasoning": "The dinosaurs died out about 66 million years ago. Humans have only been around for a couple of hundred thousand — we missed them by a vast margin.",
+    "source_note": "Wikipedia 'Cretaceous–Paleogene extinction event'; geological consensus",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ]
+  },
+  {
+    "id": "gk-life-044",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Megalodon was a prehistoric shark that dwarfed today's great white. Roughly how long is it estimated to have grown?",
+    "unit": "m",
+    "answer": 16,
+    "accept_range": [
+      13,
+      20
+    ],
+    "reasoning": "Megalodon is estimated at around 16 m — three times a great white — with teeth the size of a human hand. It went extinct about 3.6 million years ago.",
+    "source_note": "Wikipedia 'Megalodon'; palaeontology size estimates",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ]
+  },
+  {
+    "id": "gk-life-045",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Argentinosaurus is one of the largest land animals ever to have lived. Roughly how much is it estimated to have weighed?",
+    "unit": "tonnes",
+    "answer": 80,
+    "accept_range": [
+      60,
+      100
+    ],
+    "reasoning": "Argentinosaurus is estimated at around 80 tonnes — the weight of a dozen elephants — yet it hatched from an egg you could hold in two hands.",
+    "source_note": "Wikipedia 'Argentinosaurus'; palaeontology mass estimates",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ]
+  },
+  {
+    "id": "gk-life-046",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Roughly how many cells make up the human body?",
+    "unit": "cells",
+    "answer": 37000000000000,
+    "accept_range": [
+      30000000000000,
+      40000000000000
+    ],
+    "reasoning": "The body is built from roughly 37 trillion cells. You also carry about as many bacterial cells — you are, by count, nearly half not-you.",
+    "source_note": "Bianconi et al. cell-count estimate (2013); Wikipedia 'Human body'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "microbiology"
+    ]
+  },
+  {
+    "id": "gk-life-047",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Under ideal conditions, the bacterium E. coli splits in two remarkably fast. Roughly how often does one cell divide?",
+    "unit": "minutes",
+    "answer": 20,
+    "accept_range": [
+      15,
+      30
+    ],
+    "reasoning": "E. coli can divide every 20 minutes. Left unchecked, a single cell's descendants would outweigh the Earth in about a day — food and space run out first.",
+    "source_note": "Standard microbiology (doubling time); Wikipedia 'Escherichia coli'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "microbiology"
+    ]
+  },
+  {
+    "id": "gk-life-048",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "If you uncoiled all the DNA packed inside a single human cell and stretched it out, roughly how long would it be?",
+    "unit": "m",
+    "answer": 2,
+    "accept_range": [
+      1.5,
+      2.5
+    ],
+    "reasoning": "The DNA in one cell stretches about 2 m. Uncoil all the DNA in your whole body and it would reach to the Sun and back dozens of times.",
+    "source_note": "National Human Genome Research Institute; standard cell biology",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "microbiology"
+    ]
+  },
+  {
+    "id": "gk-life-049",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The bar-tailed godwit holds the record for the longest non-stop flight of any bird — no food, no rest, no water. Roughly how far does it fly in one go?",
+    "unit": "km",
+    "answer": 13000,
+    "accept_range": [
+      11000,
+      14000
+    ],
+    "reasoning": "A bar-tailed godwit has flown about 13,000 km non-stop from Alaska to Tasmania — over a week aloft without landing once.",
+    "source_note": "Global Flyway Network satellite tracking; Guinness World Records",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "migration"
+    ]
+  },
+  {
+    "id": "gk-life-050",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The naked mole rat is a wrinkled, near-blind rodent that lives far longer than any similar-sized animal and barely gets cancer. Roughly how long can one live?",
+    "unit": "years",
+    "answer": 30,
+    "accept_range": [
+      20,
+      37
+    ],
+    "reasoning": "Naked mole rats live around 30 years — ten times longer than a mouse — and are being studied because they almost never develop cancer.",
+    "source_note": "National Institute on Aging; Wikipedia 'Naked mole-rat'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "lifespans"
+    ]
+  },
+  {
+    "id": "gk-life-051",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A blue whale's tongue alone is a heavyweight — an elephant could stand on it and be outweighed. Roughly how much does that tongue weigh?",
+    "unit": "kg",
+    "answer": 2700,
+    "accept_range": [
+      1500,
+      4500
+    ],
+    "reasoning": "About 2.7 tonnes — the mass of an adult elephant, in one muscle. Its mouth can take on nearly 90 tonnes of water and krill in a single gulp, then squeeze it back out through baleen.",
+    "source_note": "WWF; Wikipedia 'Blue whale'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-052",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Bats are the only mammals capable of true powered flight — and there are far more kinds of them than people expect. Roughly what percentage of all mammal species are bats?",
+    "unit": "%",
+    "answer": 20,
+    "accept_range": [
+      12,
+      30
+    ],
+    "reasoning": "About 20% — roughly 1,400 of the world's ~6,500 mammal species are bats. Rodents take the top slot, bats a clear second; every 'flying' squirrel and colugo is only gliding.",
+    "source_note": "Bat Conservation International; Wikipedia 'Bat' (~1,400 of ~6,500 mammal species)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-053",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A giraffe's neck contains exactly seven vertebrae — the same as yours, just enormous. How long is that neck, in metres?",
+    "unit": "m",
+    "answer": 2,
+    "accept_range": [
+      1.5,
+      2.6
+    ],
+    "reasoning": "About 2 m, built from seven bones each up to 25 cm long. That neck needs a 11 kg heart and special valves to push blood uphill to the brain without blacking out when the giraffe lowers its head to drink.",
+    "source_note": "Wikipedia 'Giraffe'; comparative anatomy references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-054",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Africa's deadliest large animal isn't the lion or the crocodile — it's the hippo. Roughly how many people are estimated to be killed by hippos each year?",
+    "unit": "people per year",
+    "answer": 500,
+    "accept_range": [
+      150,
+      3000
+    ],
+    "reasoning": "Commonly estimated around 500 a year — more than lions, and from an animal that eats only grass. Hippos are ferociously territorial in water, can outrun a human on land, and treat boats as intruders.",
+    "source_note": "BBC Earth; wildlife-safety estimates (figures are rough)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-056",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "A kangaroo can't walk backwards, but forwards it covers ground in enormous bounds. How many metres can a red kangaroo clear in a single hop?",
+    "unit": "m",
+    "answer": 9,
+    "accept_range": [
+      5,
+      13
+    ],
+    "reasoning": "Up to about 9 m in one hop, and 3 m straight up. Hopping is oddly efficient: the tendons work like springs, so a bounding kangaroo uses less energy at speed than a running animal of the same size.",
+    "source_note": "Australian Museum; Wikipedia 'Red kangaroo'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mammals"
+    ]
+  },
+  {
+    "id": "gk-life-057",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Flamingo chicks hatch out grey and only turn pink from the carotenoids in the shrimp and algae they eat. Roughly how many years does it take for a flamingo to reach full pink?",
+    "unit": "years",
+    "answer": 2,
+    "accept_range": [
+      1,
+      4
+    ],
+    "reasoning": "About two to three years. Keep a flamingo off shrimp and algae and it fades back to white — which is why zoos supplement their feed. Parents even feed chicks a pink 'crop milk', temporarily going pale themselves.",
+    "source_note": "Audubon Society; Wikipedia 'Flamingo'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-058",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "An ostrich's eye is famously bigger than its brain — the largest eye of any land animal. How wide is it, in centimetres?",
+    "unit": "cm",
+    "answer": 5,
+    "accept_range": [
+      3,
+      7
+    ],
+    "reasoning": "About 5 cm across, roughly a golf ball, sitting either side of a walnut-sized brain. It gives the ostrich sharp vision over open savanna — spotting a lion at 3 km matters more than deep thought.",
+    "source_note": "San Diego Zoo; Wikipedia 'Ostrich'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-060",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The axolotl can regrow an entire lost leg — bone, muscle, nerves and all — with no scar. Roughly how many weeks does that take?",
+    "unit": "weeks",
+    "answer": 6,
+    "accept_range": [
+      3,
+      14
+    ],
+    "reasoning": "Around six weeks for a young axolotl. Cells at the stump rewind into a stem-cell-like blob called a blastema and rebuild the limb from scratch — which is why this Mexican salamander is a superstar of regeneration research.",
+    "source_note": "Regenerative-biology research (axolotl limb regeneration); Wikipedia 'Axolotl'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-061",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "In seahorses it's the male that gets pregnant, carrying eggs in a pouch and then giving birth. Roughly how many young does one male release in a single birth?",
+    "unit": "young",
+    "answer": 300,
+    "accept_range": [
+      80,
+      1500
+    ],
+    "reasoning": "Typically a few hundred, and up to a couple of thousand in the biggest species — expelled in bursts like a puff of smoke. Fewer than one in a hundred survives to adulthood, which is why the number has to be so large.",
+    "source_note": "Wikipedia 'Seahorse'; marine-biology references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-064",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Turritopsis dohrnii, the 'immortal jellyfish', can rewind its adult body back into a juvenile polyp and start life again. How wide is the adult, in millimetres?",
+    "unit": "mm",
+    "answer": 4.5,
+    "accept_range": [
+      2,
+      12
+    ],
+    "reasoning": "About 4.5 mm — smaller than your little fingernail. The animal that may have beaten death is a speck you would never notice in a bucket of seawater. Predators still eat it; it only escapes ageing.",
+    "source_note": "Smithsonian Ocean; Wikipedia 'Turritopsis dohrnii'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-065",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The deadliest animal to humans isn't a shark or a snake — it's the mosquito, through the diseases it carries. Roughly how many human deaths a year is it linked to?",
+    "unit": "deaths per year",
+    "answer": 600000,
+    "accept_range": [
+      250000,
+      1200000
+    ],
+    "reasoning": "Several hundred thousand, dominated by malaria. Sharks kill around ten people a year. If you anchored low, you were probably thinking of the bite itself rather than the parasites riding along in it.",
+    "source_note": "World Health Organization malaria/vector-borne disease statistics",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "insects"
+    ]
+  },
+  {
+    "id": "gk-life-068",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The Amazon does NOT produce 20% of the world's oxygen — it burns nearly as much as it makes. Roughly what percentage of Earth's oxygen production comes from ocean plankton instead?",
+    "unit": "%",
+    "answer": 50,
+    "accept_range": [
+      40,
+      80
+    ],
+    "reasoning": "At least half, by most estimates. Rainforests respire and decay almost as fast as they photosynthesise, so their net contribution is close to zero. The planet's real lungs are microscopic and floating in the sea.",
+    "source_note": "NOAA; National Geographic; Yadvinder Malhi (Oxford) analyses",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "plants-trees"
+    ]
+  },
+  {
+    "id": "gk-life-072",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Stegosaurus and Tyrannosaurus rex never met — they are separated by a gulf of time bigger than the one separating us from T. rex. How many years apart did they live?",
+    "unit": "years",
+    "answer": 84000000,
+    "accept_range": [
+      55000000,
+      115000000
+    ],
+    "reasoning": "About 84 million years, versus the 66 million between T. rex and you. We are closer in time to T. rex than T. rex was to Stegosaurus. 'The age of dinosaurs' compresses 165 million years into one mental picture.",
+    "source_note": "Wikipedia 'Stegosaurus' (~150 Ma), 'Tyrannosaurus' (~66 Ma)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ]
+  },
+  {
+    "id": "gk-life-073",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "The last woolly mammoths held out on Wrangel Island in the Arctic long after the species vanished elsewhere — the pyramids of Giza were already standing. How many years ago did they finally die out?",
+    "unit": "years ago",
+    "answer": 4000,
+    "accept_range": [
+      2500,
+      7000
+    ],
+    "reasoning": "About 4,000 years ago. A dwindling herd of a few hundred outlived the Egyptian Old Kingdom, inbreeding on an island the size of a small county. Mammoths and pyramid builders overlapped by roughly 500 years.",
+    "source_note": "Wrangel Island radiocarbon dating studies; Wikipedia 'Woolly mammoth'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ]
+  },
+  {
+    "id": "gk-life-074",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Skin is the body's largest organ — and if you peeled an adult's off and laid it flat it would cover a surprising amount of floor. How many square metres?",
+    "unit": "m²",
+    "answer": 2,
+    "accept_range": [
+      1.3,
+      2.8
+    ],
+    "reasoning": "About 2 m² and 4-5 kg. Estimate it as a cylinder: roughly 1.7 m tall and about 1 m around, and you land close. You shed and rebuild the outer layer roughly every month, losing millions of cells a day.",
+    "source_note": "National Institutes of Health; standard anatomy references",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-076",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "An octopus has three hearts and a brain that isn't all in its head — much of its nervous system sits in the arms. Roughly what percentage of its neurons are in the arms rather than the central brain?",
+    "unit": "%",
+    "answer": 65,
+    "accept_range": [
+      50,
+      80
+    ],
+    "reasoning": "About two-thirds. A severed octopus arm will still reach, grab and pass food toward where a mouth would be — the arms improvise locally and report back. Its three hearts, meanwhile, stop the main one when it swims, which is why it prefers to crawl.",
+    "source_note": "Smithsonian Ocean; octopus neuroscience research (~350 million neurons, ~2/3 in arms)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-078",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The flightless kiwi lays an egg so large it crowds out the mother's own organs. The egg is roughly what percentage of the female kiwi's body weight?",
+    "unit": "%",
+    "answer": 20,
+    "accept_range": [
+      10,
+      30
+    ],
+    "reasoning": "About 20% — proportionally like a human giving birth to a four-year-old. The female can barely eat in the final days because the egg leaves no room for a stomach, and the chick hatches fully feathered, ready to walk out.",
+    "source_note": "New Zealand Department of Conservation; Wikipedia 'Kiwi (bird)'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "birds"
+    ]
+  },
+  {
+    "id": "gk-life-082",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The stapes, deep in the middle ear, is the smallest bone in the human body. How many millimetres long is it?",
+    "unit": "mm",
+    "answer": 3,
+    "accept_range": [
+      1.5,
+      6
+    ],
+    "reasoning": "About 3 mm — smaller than a grain of rice, and shaped like a stirrup. It is the last link in a chain of three tiny bones that amplify eardrum vibrations roughly twentyfold before they reach the inner ear.",
+    "source_note": "Gray's Anatomy; Wikipedia 'Stapes'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "human-body"
+    ]
+  },
+  {
+    "id": "gk-life-085",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "By sheer weight harvested, sugarcane is the world's biggest crop — ahead of wheat, rice and maize. Roughly how many tonnes are cut each year?",
+    "unit": "tonnes",
+    "answer": 1900000000,
+    "accept_range": [
+      1000000000,
+      3000000000
+    ],
+    "reasoning": "Around 1.9 billion tonnes a year, mostly from Brazil and India. It wins partly by cheating: cane is harvested wet and heavy, and much of that mass is water and fibre destined for sugar or Brazilian ethanol fuel.",
+    "source_note": "FAO production statistics (sugarcane ~1.9 billion tonnes/yr)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food-crops"
+    ]
+  },
+  {
+    "id": "gk-life-086",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Humans see colour with three types of receptor. The mantis shrimp, a punchy reef crustacean, has far more. How many types of colour receptor does it have?",
+    "unit": "receptor types",
+    "answer": 16,
+    "accept_range": [
+      8,
+      22
+    ],
+    "reasoning": "Up to 16 — though research suggests it discriminates colours worse than we do, using the extra channels as a fast hardware shortcut rather than for richer vision. It also throws a punch that accelerates like a bullet and briefly boils the water.",
+    "source_note": "Wikipedia 'Mantis shrimp'; Marshall lab vision research",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "animal-senses"
+    ]
+  },
+  {
+    "id": "gk-life-088",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "A dog's nose leaves ours far behind — it can smell in stereo, one nostril at a time. Roughly how many scent receptors does a dog have?",
+    "unit": "receptors",
+    "answer": 300000000,
+    "accept_range": [
+      120000000,
+      600000000
+    ],
+    "reasoning": "About 300 million, against roughly 6 million in a human nose — plus a far bigger share of brain devoted to processing them. That is how a trained dog picks a single suitcase out of a hold, or detects illness on someone's breath.",
+    "source_note": "Canine-olfaction research; Wikipedia 'Dog' (~300 million olfactory receptors)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "animal-senses"
+    ]
+  },
+  {
+    "id": "gk-life-090",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "Birds are living dinosaurs — the theropod line never fully died out. Roughly how many bird species are alive today?",
+    "unit": "species",
+    "answer": 11000,
+    "accept_range": [
+      6000,
+      18000
+    ],
+    "reasoning": "Around 11,000 — more than there are mammal species, by a factor of nearly two. The asteroid killed the big dinosaurs and left the small feathered ones, which then radiated into everything from hummingbirds to ostriches.",
+    "source_note": "BirdLife International / IOC World Bird List (~11,000 species)",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "prehistoric"
+    ]
+  },
+  {
+    "id": "gk-life-092",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The blue whale is the largest animal known to have ever lived — heavier than any dinosaur, because water carries the weight. How many tonnes does a big one weigh?",
+    "unit": "tonnes",
+    "answer": 150,
+    "accept_range": [
+      90,
+      220
+    ],
+    "reasoning": "About 150 tonnes and up to 30 m long — roughly 25 African elephants. On land, bone and muscle cap you out around 80 tonnes; buoyancy removes that ceiling entirely, which is why the record-holder is a swimmer.",
+    "source_note": "WWF; Wikipedia 'Blue whale'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "marine"
+    ]
+  },
+  {
+    "id": "gk-life-094",
+    "type": "fermi",
+    "category": "life",
+    "tier": 2,
+    "prompt": "Tropical rainforests hold over half of all land species on Earth. What percentage of the planet's land surface do they actually cover?",
+    "unit": "%",
+    "answer": 6,
+    "accept_range": [
+      3,
+      11
+    ],
+    "reasoning": "Only about 6%. More than half of all land plants and animals are crammed onto a sliver of the map — which is exactly why clearing a small area does outsized damage to global biodiversity.",
+    "source_note": "National Geographic; Smithsonian tropical forest data",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ecosystems"
+    ]
+  },
+  {
+    "id": "gk-life-095",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "For many turtles and crocodiles, the nest's temperature — not genetics — decides whether a hatchling is male or female. Above roughly what temperature, in °C, do sea turtle eggs mostly produce females?",
+    "unit": "°C",
+    "answer": 30,
+    "accept_range": [
+      27,
+      33
+    ],
+    "reasoning": "Around 30 °C: 'hot chicks, cool dudes', as the field mnemonic goes, and just a couple of degrees swings a whole nest. Warming beaches have already pushed some green turtle rookeries to over 99% female hatchlings.",
+    "source_note": "NOAA Fisheries; Wikipedia 'Temperature-dependent sex determination'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "reptiles-amphibians"
+    ]
+  },
+  {
+    "id": "gk-life-100",
+    "type": "fermi",
+    "category": "life",
+    "tier": 1,
+    "prompt": "The potato was domesticated in the Andes thousands of years before it reached Europe, and Andean farmers still grow a staggering variety of them. Roughly how many potato varieties are cultivated there?",
+    "unit": "varieties",
+    "answer": 4000,
+    "accept_range": [
+      1500,
+      9000
+    ],
+    "reasoning": "About 4,000 — in every colour from blue to near-black, each suited to a different altitude and frost risk. Europe imported only a handful, and that narrow genetic base is exactly what made the Irish blight so catastrophic.",
+    "source_note": "International Potato Center (CIP); Wikipedia 'Potato'",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "food-crops"
+    ]
+  }
+]

@@ -10,10 +10,19 @@ Working name only. Easily renamed.
 
 ## Core product decisions (locked)
 
-- **V1 = Rationality Duel only.** Numeric/Fermi estimates + yes-no-with-confidence. Nothing else.
-- **V1 scoring uses NO AI.** Log-scale error for Fermi, Brier score for binary. Closed-form,
+- **ONE answer format: numeric, closest wins.** (Gustav, 2026-08-04.) Binary yes/no + confidence,
+  higher/lower, and multiple-choice are CUT — research showed binary resolves skill ~4× slower
+  per round than numeric, its honest-50% floor rewards disengagement, and no mass-market game
+  has ever made a confidence slider work. Variety comes from WHAT you estimate (quantities,
+  percentages, durations, ratios), never from how you answer. Confidence-as-stakes lives in
+  the Raise. Full rationale + phases in `PLAN.md`.
+- **V1 scoring uses NO AI.** Log-scale error on the numeric answer. Closed-form,
   deterministic, sub-millisecond, free, auditable in front of the player. This is deliberate:
   a ranked ladder must never be disputable as "the AI graded me wrong."
+- **The question fixes the unit; the player types a bare number.** Typed same-dimension units
+  are converted deterministically (`parse.js` lookup tables, no NLP); wrong-dimension input is
+  refused with a message, never guessed. Units in content are always UNSCALED ("people", never
+  "million people") — the answer is absolute and magnitude shorthand ("37m") does the rest.
 - **Embeddings are Phase 2+**, only for free-text answers, and free-text launches **unranked**.
 - **EQ / video mode is out of scope** for beta. If it ever ships it's a casual plurality mode
   ("what did most players say?"), never a scored ladder — no defensible ground truth.
@@ -75,6 +84,54 @@ Strongest questions in archetype 2 are ones where the acceleration intuition is 
 Canonical example: *are more than half of all humans who ever lived alive today?* Answer is
 **no** (~7%). It punishes pattern-matching and rewards actual reasoning.
 
+### The two ways a question fakes the chain
+
+Derived from Gustav's review of live rounds, 2026-08-06. Both of these pass the derivation
+rule on a technicality — the inputs *are* available — while deleting the skill the rule
+exists to protect. Both are easy to write by accident, especially when converting a
+question from another format.
+
+**1. The prompt states its own inputs.** If every number needed is printed in the question,
+the player isn't estimating, they're calculating. **This is not a maths test** (Gustav,
+2026-08-06). The tell is a prompt with two parenthesised magnitudes and one operation
+between them.
+
+- **FAIL** — *"The Sahara covers about 9.2 million km². Roughly how many football pitches
+  (about 0.7 hectares each) would it take to tile it?"* One division, both operands
+  supplied.
+- **FAIL, purest form** — *"How many years passed between the fall of Constantinople (1453)
+  and Columbus reaching the Americas (1492)?"* The history is inside the parentheses; the
+  player does `1492 − 1453`. `history.json` contained **15** of these on one template.
+- **PASS** — the same questions with the numbers deleted. *"How many football pitches would
+  tile the Sahara?"* now requires estimating a desert and a pitch. Identical shape,
+  restored skill.
+
+Screen for it with `node tools/audit-givens.mjs` — it buckets prompts by how many
+magnitudes they volunteer. It is a heuristic (model numbers like "747-400" trip it), so
+read the buckets, don't trust the count.
+
+**2. The chain runs through a unit the player can't picture.** A hectare is not estimable —
+it is a definition you know or don't, and no reasoning recovers you. Same for acres,
+megatons, BTU, nautical miles, parsecs. This also skews by geography, which trips the
+global-by-default constraint.
+
+The precise test — a unit is only a problem when it is an **input to the chain** or the
+**answer's unit**:
+
+- **Harmless — it cancels.** *"10 million hectares cleared per year; the Amazon is 550
+  million hectares; how long?"* Hectares appear on both sides. You never need the
+  definition.
+- **Broken — it's load-bearing.** `num-032`'s own reasoning reads "× 100 ha/km², then ÷
+  0.7". Knowing that conversion *is* the question.
+- **Fixed in six words — define it inline.** `gk-earth-055`: *"One hectare of Amazon
+  rainforest — a square just 100 m on a side — can hold more tree species than entire
+  continents."* The gate is gone and the question is untouched, because the hectare isn't
+  what's being estimated.
+
+Prefer units with a mental image: metres, minutes, people, football pitches, swimming
+pools. Reach for a technical unit only when it is the answer's unit and the question
+defines it.
+
 ### Generation constraints (hard requirements, not preferences)
 
 - **Global by default.** Seed batch 01 was heavily US-centric (LA, Texas/Manhattan, McDonald's,
@@ -126,6 +183,15 @@ well as it recalls. The defence is time, not cleverness.
 
 ## How to run
 
-Nothing to run yet — currently at Phase 0 (question pipeline validation).
-To review questions: open `tools/review.html` in a browser, load a batch from
-`content/questions/`, export the reviewed file.
+- Game: `npm run dev --prefix arena` → http://localhost:5173 → Play → pick a mode.
+- **Tuning rig: http://localhost:5173/?dev** — camera sliders (answering + reveal
+  shots, live, persisted to localStorage, "copy values" emits paste-ready constants),
+  question-card style switcher, and **rehearse the reveal** (graze / solid / haymaker /
+  fatal) which runs the full charge → truth → gavel → impact chain on demand. Start a
+  match first, or the framing has nothing in it. Dynamically imported, so it is never
+  in a player's bundle. Delete `arena/dev-panel.js` and its import in `main.js` when the
+  numbers are settled.
+- Parser tests: `node tools/test-parse.mjs` (run after ANY touch of `arena/game/parse.js`).
+- GK question review: double-click `tools/review-gk.html` (self-contained; regenerate after
+  content edits with `node tools/build-gk-review.mjs`).
+- Older reasoning-bank review: `tools/review.html`, load a batch from `content/questions/`.

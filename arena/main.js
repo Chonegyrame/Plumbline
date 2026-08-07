@@ -589,12 +589,14 @@ function lightCell(cx, cz, i, colorIdx) { activeCells.push({ cx, cz, i, col: col
 
 // the truth ALWAYS lands dead center — the plumb line falls plumb.
 // the arena is an error space: distance thrown from center = how wrong you were.
-function spawnTruthColumn() {
+// `onLand` fires on the frame the column reaches full height, so the DOM can
+// stamp the truth NUMBER on the same beat as the physical landing.
+function spawnTruthColumn(onLand) {
   const mesh = new THREE.Mesh(colGeo, beamMat(new THREE.Color(1.0, 0.34, 0.18), 0.9));
   mesh.position.set(0, 5, 0);
   mesh.scale.y = 0.04;
   arena.add(mesh);
-  columns.push({ mesh, born: clockTime, life: 5.5 });
+  columns.push({ mesh, born: clockTime, life: 5.5, onLand });
   floorUniforms.uBurst.value.set(0, 0, clockTime, 1.0);
 }
 
@@ -612,9 +614,20 @@ let camReleaseAt = 0;
 const SHOT_POS = new THREE.Vector3(0, 13, 41);
 const SHOT_TGT = new THREE.Vector3(0, 3.5, 0);
 
-// The MATCH shot is framed differently from the demo shot: the HUD card owns
-// the bottom half of the screen, so the camera looks at a point BELOW the
-// duellists to push them into the upper half where they're actually visible.
+// TWO match framings, not one. A single shot used to serve the whole round,
+// framed wide enough that a fatal fly-off stays on screen — which meant every
+// round paid, in character legibility, for a moment that happens once a match.
+//
+//   ANSWER — close and low. You spend ~80% of a match here, so this is the one
+//            that has to read: close enough to see a blob brace or lean.
+//   REVEAL — the old wide framing. Pulls back as answers lock, so the world
+//            physically opens up for the verdict. The widening IS the drama.
+//
+// Both are live-tunable: run with ?dev and drag. See dev-panel.js.
+// Answering shot: Gustav's values, dialled in the ?dev panel 2026-08-06.
+const ANSWER_POS = new THREE.Vector3(0, 4.1, 14.4);
+const ANSWER_TGT = new THREE.Vector3(0, -1.1, 0);
+
 // Framed to cover the FULL width of the floor — a fatal blow throws you past
 // the rim, and that has to happen on screen. The low target pushes the
 // duellists into the upper half, clear of the HUD card.
@@ -801,10 +814,15 @@ function updateBlobs(dt, time) {
         }
       }
     }
-    // squash & stretch from vertical velocity; idle breathing at rest
+    // squash & stretch from vertical velocity; idle breathing at rest.
+    // While braced (the gather before a verdict) the blob holds a shallow
+    // crouch and its breathing goes shallow — anticipation, not sleep.
     const vy = (b.y - b.lastY) / Math.max(dt, 1e-4);
     b.lastY = b.y;
-    const sy = b.kb ? clampv(1 + vy * 0.06, 0.6, 1.35) : 1 + Math.sin(time * 2.0 + b.homeX) * 0.03;
+    b.braceAmt = b.braceAmt || 0;
+    b.braceAmt += ((b.brace && !b.kb ? 1 : 0) - b.braceAmt) * Math.min(1, dt * 6);
+    const idleSy = 1 + Math.sin(time * 2.0 + b.homeX) * 0.03 * (1 - b.braceAmt * 0.7) - b.braceAmt * 0.1;
+    const sy = b.kb ? clampv(1 + vy * 0.06, 0.6, 1.35) : idleSy;
     const sxz = 1 / Math.sqrt(sy);
     b.bodyPivot.scale.set(sxz, sy, sxz);
     const splay = clampv(Math.abs(vy) * 0.09, 0, 0.7);
@@ -865,6 +883,7 @@ function tickDemo(dt) {
     const age = clockTime - c.born;
     const grow = Math.min(age / 0.12, 1);
     c.mesh.scale.y = 0.04 + grow * 0.96;
+    if (c.onLand && grow >= 1) { const f = c.onLand; c.onLand = null; f(); }
     // hold at full strength, then a slow burn-off
     const HOLD = 1.8;
     const fade = age < HOLD ? 1 : Math.max(0, 1 - (age - HOLD) / (c.life - HOLD));
@@ -887,6 +906,24 @@ addEventListener('resize', () => {
   composer.setSize(innerWidth, innerHeight);
 });
 
+// ---------- impact time: hitstop / slow-mo / screenshake ----------
+// The whole scene runs off ONE clock (clockTime). A hitstop freezes that
+// clock for a few frames — shaders, blobs, columns, camera cuts all hold the
+// impact frame together, which is what makes a hit feel HEAVY. The DOM is
+// deliberately unaffected. Trauma-squared shake per the game-feel research:
+// linear trauma, squared amplitude, with a little roll — shake without
+// rotation reads as vibration, not impact.
+const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let hitstopUntil = 0;   // performance.now() ms — real time, so freeze length is framerate-proof
+let slowmoUntil = 0;
+let trauma = 0;
+function hitstop(ms) { if (!REDUCED_MOTION) hitstopUntil = performance.now() + ms; }
+function slowmo(ms) { if (!REDUCED_MOTION) slowmoUntil = performance.now() + ms; }
+function addTrauma(x) { if (!REDUCED_MOTION) trauma = Math.min(1, trauma + x); }
+
+// the gather: the world goes quiet while the court considers (0 = live, 1 = hushed)
+let hush = 0, hushTarget = 0;
+
 // ---------- loop ----------
 let clockTime = 0;
 const clock = new THREE.Clock();
@@ -895,7 +932,10 @@ const dustPos = dustGeo.attributes.position;
 function frame() {
   const rawDt = clock.getDelta();
   if (rawDt > 0.4) console.warn('[arena] frame stall: ' + rawDt.toFixed(2) + 's');
-  const dt = Math.min(rawDt, 0.05);
+  let dt = Math.min(rawDt, 0.05);
+  const nowMs = performance.now();
+  if (nowMs < hitstopUntil) dt = 0;               // the impact frame, held
+  else if (nowMs < slowmoUntil) dt *= 0.45;       // the fall over the rim
   clockTime += dt;
   floorUniforms.uTime.value = clockTime;
 
@@ -941,13 +981,22 @@ function frame() {
   }
   dustPos.needsUpdate = true;
 
-  // the crowd's lights breathe
+  // the crowd's lights breathe — and HUSH while the court considers.
+  // Silence before impact is the cheapest tension there is.
+  hush += (hushTarget - hush) * Math.min(1, dt * 4.0);
   crowdLights.forEach((mat, i) => {
-    mat.emissiveIntensity = 2.4 + Math.sin(clockTime * 2.1 + i * 2.7) * 0.6;
+    // During the charge the stands drop away to almost nothing and the breathing
+    // speeds up — a crowd going QUIET is more frightening than a crowd going
+    // loud, and it's the one instrument here that can't leak which side is about
+    // to be hit. Costs nothing: the crowd was already modelled and idle.
+    const rate = 2.1 + charge * 6.5;
+    const swell = 1 + charge * 0.5 * Math.sin(clockTime * rate * 1.7 + i * 1.3);
+    mat.emissiveIntensity =
+      (2.4 + Math.sin(clockTime * rate + i * 2.7) * 0.6) * (1 - hush * 0.7) * (1 - charge * 0.82) * swell;
   });
 
-  // the ribbon board circulates
-  if (ledTex) ledTex.offset.x = (ledTex.offset.x + dt * 0.014) % 1;
+  // the ribbon board circulates (and stills during the hush)
+  if (ledTex) ledTex.offset.x = (ledTex.offset.x + dt * 0.014 * (1 - hush)) % 1;
 
   // the fallen tumble into the void
   for (let i = fallers.length - 1; i >= 0; i--) {
@@ -970,6 +1019,10 @@ function frame() {
 
   tickDemo(dt);
   updateBlobs(dt, clockTime);
+  updateCharge(dt);
+  fadeCharge(dt);
+  updateGavel(dt);
+  updateShocks(dt);
 
   // broadcast-camera choreography
   if (camAnim) {
@@ -1000,6 +1053,19 @@ function frame() {
     }
   }
   if (controls.enabled) controls.update();
+
+  // screenshake rides ON TOP of whatever placed the camera this frame (cut,
+  // hold, or free orbit). Applied after lookAt/controls so the roll survives.
+  // During a hitstop dt is 0, so the displaced impact frame simply holds.
+  if (trauma > 0) {
+    trauma = Math.max(0, trauma - dt * 1.35);
+    const s = trauma * trauma;
+    const tt = clockTime * 37;
+    camera.position.x += (Math.sin(tt * 1.3) + Math.sin(tt * 2.9 + 1.7)) * 0.5 * s * 0.85;
+    camera.position.y += (Math.sin(tt * 1.7 + 2.1) + Math.sin(tt * 3.7)) * 0.5 * s * 0.6;
+    camera.rotation.z += (Math.sin(tt * 2.3 + 0.7) + Math.sin(tt * 4.1 + 3.1)) * 0.5 * s * 0.035;
+  }
+
   composer.render();
   requestAnimationFrame(frame);
 }
@@ -1008,6 +1074,269 @@ function frame() {
 let DEMO_ON = false;                 // auto knockback demo OFF — the UI drives the arena now
 const HOME_DIST = 56, ZOOM_DIST = 30;
 let targetDist = HOME_DIST;          // land on the full-size, slowly-spinning arena
+
+// ---------- the gavel: the court's verdict, physically delivered ----------
+// The truth column is EVIDENCE; the gavel is SENTENCE. It materializes above
+// the centre, cocks back, falls hard, and the strike is the exact frame the
+// damage lands and the loser is launched — hitstop, shake, shockwave and blow
+// all keyed to one contact instant, all scaled by one `impact` scalar
+// (damage / cap). A graze taps; a haymaker rocks the frame.
+const gavelMats = [];
+const gavel = (() => {
+  const g = new THREE.Group();
+  const reg = (m) => { m.transparent = true; gavelMats.push(m); return m; };
+  const core = reg(new THREE.MeshStandardMaterial({
+    color: 0x241540, roughness: 0.35, metalness: 0.55,
+    emissive: 0x5a35c8, emissiveIntensity: 0.55,
+  }));
+  const gold = reg(new THREE.MeshStandardMaterial({
+    color: 0x7a5a18, roughness: 0.3, metalness: 0.7,
+    emissive: 0xf2b957, emissiveIntensity: 2.0,
+  }));
+  const violet = reg(new THREE.MeshStandardMaterial({
+    color: 0x1a1030, roughness: 0.4, metalness: 0.3,
+    emissive: 0x8a5cff, emissiveIntensity: 1.3,
+  }));
+
+  // head: axis along X, strikes with its face
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 6.2, 28), core);
+  head.rotation.z = Math.PI / 2;
+  g.add(head);
+  for (const sx of [-1, 1]) { // gold rims at each striking face
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.17, 14, 40), gold);
+    rim.rotation.y = Math.PI / 2;
+    rim.position.x = sx * 3.1;
+    g.add(rim);
+  }
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.1, 12, 40), gold);
+  band.rotation.y = Math.PI / 2;
+  g.add(band);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 7.4, 14), violet);
+  handle.position.y = 1.5 + 3.7;
+  g.add(handle);
+  const pommel = new THREE.Mesh(new THREE.SphereGeometry(0.55, 18, 16), gold);
+  pommel.position.y = 1.5 + 7.4;
+  g.add(pommel);
+
+  g.visible = false;
+  arena.add(g); // rides the arena's bob like everything else on the floor
+  return g;
+})();
+
+// ---------- THE CHARGE: anticipation, scaled to the size of the blow ----------
+// The reveal used to deliver everything in one clump at the gavel, so there was
+// nothing to wait for. The charge splits the information in two: the world tells
+// you HOW BIG this is before it tells you WHO it lands on. Since the damage is
+// the GAP between the two answers, "this is a big one" means exactly "one of us
+// nailed it and one of us didn't" — felt by both players at once, neither
+// knowing which they are.
+//
+// Everything here is dead centre and symmetric BY CONSTRUCTION. A charge that
+// leaned toward the loser's side would leak the answer and kill the moment.
+//
+// It scales to near-nothing for a graze on purpose. A ten-round match cannot
+// afford ceremony on every round — small rounds get waved through, and that
+// contrast is what makes a big one land.
+const CHARGE_MIN = 0.22, CHARGE_MAX = 2.1;
+export function chargeDuration(impact) {
+  return CHARGE_MIN + (CHARGE_MAX - CHARGE_MIN) * Math.pow(Math.min(1, Math.max(0, impact)), 1.5);
+}
+
+let charge = 0;           // 0..1, drives crowd + gather glow
+let chargeAnim = null;
+
+// the gather: light drawn INTO the point where the truth will land
+const gatherGlow = (() => {
+  const g = new THREE.Mesh(
+    new THREE.CircleGeometry(1, 48),
+    new THREE.MeshBasicMaterial({
+      color: 0xffc978, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    }),
+  );
+  g.rotation.x = -Math.PI / 2;
+  g.position.y = 0.09;
+  g.visible = false;
+  arena.add(g);
+  return g;
+})();
+
+// ---------- the judge ----------
+// Gustav's call: an astral judge-god, seen only as the SHADOW it casts across
+// the floor. A shadow is the right answer for a reason beyond cost — the reveal
+// camera looks slightly DOWN, so a figure big enough to swing this gavel would
+// sit far above the frame and never be seen. The shadow implies the scale
+// instead of asserting it, and it reads at every camera angle we might pick.
+const judgeShadow = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const x = c.getContext('2d');
+
+  // soft-edged silhouette: hood, shoulders, and one arm raised with the gavel.
+  // Blurred hard — a crisp shadow would read as a decal stuck on the floor.
+  x.filter = 'blur(9px)';
+  x.fillStyle = '#000';
+  x.beginPath(); x.ellipse(256, 150, 54, 66, 0, 0, Math.PI * 2); x.fill();      // hood
+  x.beginPath();                                                                 // shoulders → robe
+  x.moveTo(160, 232); x.quadraticCurveTo(256, 196, 352, 232);
+  x.lineTo(410, 470); x.quadraticCurveTo(256, 430, 102, 470); x.closePath(); x.fill();
+  x.lineWidth = 34; x.strokeStyle = '#000'; x.lineCap = 'round';                 // raised arm
+  x.beginPath(); x.moveTo(330, 250); x.quadraticCurveTo(408, 190, 402, 104); x.stroke();
+  x.lineWidth = 54;                                                              // gavel head
+  x.beginPath(); x.moveTo(360, 84); x.lineTo(446, 84); x.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 30),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }),
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(0, 0.07, -7);
+  m.visible = false;
+  arena.add(m);
+  return m;
+})();
+
+// Starts the charge. onDone fires when the world is fully wound up — the truth
+// column lands on that frame, so the anticipation resolves INTO the evidence
+// rather than running alongside it.
+function playCharge(impact, onDone) {
+  if (REDUCED_MOTION) { if (onDone) onDone(); return; }
+  const dur = chargeDuration(impact);
+  chargeAnim = { t: 0, dur, impact, onDone };
+  gatherGlow.visible = true;
+  judgeShadow.visible = true;
+}
+
+function updateCharge(dt) {
+  if (!chargeAnim) return;
+  const a = chargeAnim;
+  a.t += dt;
+  const p = Math.min(a.t / a.dur, 1);
+  charge = p * a.impact;         // a graze barely disturbs the world at all
+
+  // the glow contracts as it brightens: energy drawn to a point, not a bloom
+  const s = 13 - 10 * (p * p);
+  gatherGlow.scale.set(s, s, s);
+  gatherGlow.material.opacity = 0.06 + 0.5 * p * p * (0.35 + a.impact * 0.65);
+
+  // the judge resolves out of the dark. Held well under 1 — the moment it
+  // becomes crisp it stops being a presence and starts being a sprite.
+  judgeShadow.material.opacity = p * (0.2 + a.impact * 0.42);
+  const js = 1.25 - 0.3 * p;
+  judgeShadow.scale.set(js, js, js);
+
+  if (p >= 1) {
+    chargeAnim = null;
+    if (a.onDone) a.onDone();
+  }
+}
+
+// the strike: the shadow lunges as the arm comes down, then lets go
+function judgeStrike(impact) {
+  judgeShadow.scale.set(1.05 + impact * 0.25, 1, 1.32 + impact * 0.5);
+  judgeShadow.material.opacity = 0.28 + impact * 0.5;
+}
+function fadeCharge(dt) {
+  if (chargeAnim) return;
+  if (charge > 0) charge = Math.max(0, charge - dt * 1.1);
+  if (gatherGlow.visible) {
+    gatherGlow.material.opacity = Math.max(0, gatherGlow.material.opacity - dt * 2.2);
+    if (gatherGlow.material.opacity <= 0) gatherGlow.visible = false;
+  }
+  if (judgeShadow.visible) {
+    judgeShadow.material.opacity = Math.max(0, judgeShadow.material.opacity - dt * 0.85);
+    if (judgeShadow.material.opacity <= 0) judgeShadow.visible = false;
+  }
+}
+
+const GAVEL_REST_Y = 1.5;   // head radius — face touching the floor
+let gavelAnim = null;
+
+// phase lengths (s). appear→cock→fall; strike fires at the end of `fall`.
+const G_APPEAR = 0.35, G_COCK = 0.3, G_FALL = 0.2, G_SETTLE = 0.55, G_FADE = 0.4;
+
+function playGavel(impact, onStrike) {
+  if (REDUCED_MOTION) { if (onStrike) onStrike(); return; }
+  gavel.visible = true;
+  gavel.position.set(0, 30, 0);
+  gavel.rotation.set(0, 0, 0);
+  gavelMats.forEach((m) => { m.opacity = 0; });
+  gavelAnim = { phase: 'appear', t: 0, impact, onStrike };
+}
+
+function updateGavel(dt) {
+  if (!gavelAnim) return;
+  const a = gavelAnim;
+  a.t += dt;
+  const ease = (p) => p * p * (3 - 2 * p);
+  if (a.phase === 'appear') {          // materialize, drifting down
+    const p = Math.min(a.t / G_APPEAR, 1);
+    gavelMats.forEach((m) => { m.opacity = p; });
+    gavel.position.y = 30 - ease(p) * 6;
+    gavel.rotation.y = (1 - p) * 0.6;
+    if (p >= 1) { a.phase = 'cock'; a.t = 0; }
+  } else if (a.phase === 'cock') {     // the wind-up: a breath upward
+    const p = Math.min(a.t / G_COCK, 1);
+    gavel.position.y = 24 + ease(p) * 2.2;
+    gavel.rotation.z = ease(p) * -0.14;
+    if (p >= 1) { a.phase = 'fall'; a.t = 0; }
+  } else if (a.phase === 'fall') {     // the sentence comes down FAST
+    const p = Math.min(a.t / G_FALL, 1);
+    gavel.position.y = 26.2 - p * p * (26.2 - GAVEL_REST_Y);
+    gavel.rotation.z = -0.14 * (1 - p);
+    if (p >= 1) {
+      gavel.position.y = GAVEL_REST_Y;
+      a.phase = 'settle'; a.t = 0;
+      // THE CONTACT FRAME — everything keys off this instant
+      spawnShock(a.impact);
+      judgeStrike(a.impact);   // the arm comes down: the shadow lunges with it
+      floorUniforms.uBurst.value.set(0, 0, clockTime, 0.7 + a.impact * 0.9);
+      hitstop(55 + a.impact * 45);
+      addTrauma(0.28 + a.impact * 0.55);
+      if (a.onStrike) { const f = a.onStrike; a.onStrike = null; f(); }
+    }
+  } else if (a.phase === 'settle') {   // a short honest bounce, then rest
+    const p = Math.min(a.t / G_SETTLE, 1);
+    gavel.position.y = GAVEL_REST_Y + Math.sin(p * Math.PI) * 0.7 * (1 - p);
+    if (p >= 1) { a.phase = 'fade'; a.t = 0; }
+  } else if (a.phase === 'fade') {     // dissolve back into the astral
+    const p = Math.min(a.t / G_FADE, 1);
+    gavelMats.forEach((m) => { m.opacity = 1 - p; });
+    gavel.position.y = GAVEL_REST_Y + ease(p) * 2.4;
+    if (p >= 1) { gavel.visible = false; gavelAnim = null; }
+  }
+}
+
+// the strike's shockwave — an expanding gold ring on the floor
+const shocks = [];
+const shockGeo = new THREE.RingGeometry(0.86, 1.0, 64);
+shockGeo.rotateX(-Math.PI / 2);
+function spawnShock(impact) {
+  const m = new THREE.Mesh(shockGeo, new THREE.MeshBasicMaterial({
+    color: 0xffd38a, transparent: true, opacity: 0.9,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+  }));
+  m.position.y = 0.12;
+  arena.add(m);
+  shocks.push({ mesh: m, t: 0, dur: 0.65, max: 9 + impact * 11 });
+}
+function updateShocks(dt) {
+  for (let i = shocks.length - 1; i >= 0; i--) {
+    const s = shocks[i];
+    s.t += dt;
+    const p = Math.min(s.t / s.dur, 1);
+    const scale = 1 + (1 - Math.pow(1 - p, 2)) * s.max;
+    s.mesh.scale.set(scale, 1, scale);
+    s.mesh.material.opacity = 0.9 * (1 - p) * (1 - p);
+    if (p >= 1) {
+      arena.remove(s.mesh);
+      s.mesh.material.dispose();
+      shocks.splice(i, 1);
+    }
+  }
+}
 
 // ---------- arena API: the surface the game engine drives ----------
 // The engine (game/match.js) knows nothing about three.js. It emits events;
@@ -1048,18 +1377,56 @@ const ArenaAPI = {
     runners = [];
     seatBlob(youBlob); seatBlob(oppBlob);
     youBlob.x = -HOME_X; oppBlob.x = HOME_X;
-    cutToShot(MATCH_POS, MATCH_TGT, 1.2);
+    youBlob.brace = oppBlob.brace = false;
+    hushTarget = 0; trauma = 0;
+    gavelAnim = null; gavel.visible = false;
+    chargeAnim = null; charge = 0;
+    gatherGlow.visible = false; gatherGlow.material.opacity = 0;
+    judgeShadow.visible = false; judgeShadow.material.opacity = 0;
+    cutToShot(ANSWER_POS, ANSWER_TGT, 1.2);
     camReleaseAt = 0;
   },
 
+  // a new question: come back in close for the part the player actually plays
+  playRoundStart() {
+    cutToShot(ANSWER_POS, ANSWER_TGT, 0.7);
+  },
+
+  // the gather: answers are locked, the world goes quiet, both duellists brace.
+  // the camera pulls back here — the widening is the intake of breath before
+  // the truth column lands.
+  playGather() {
+    hushTarget = 1;
+    youBlob.brace = oppBlob.brace = true;
+    cutToShot(MATCH_POS, MATCH_TGT, 0.9);
+  },
+
+  // the charge: the world winds up in proportion to how big the blow will be,
+  // WITHOUT revealing who takes it. onDone fires when it peaks — the truth
+  // lands on that frame. See playCharge() for why this exists.
+  playCharge(impact, onDone) { playCharge(impact, onDone); },
+  chargeMs(impact) { return chargeDuration(impact) * 1000; },
+
   // the truth lands dead centre — always. the arena is an error space.
-  playReveal() {
+  // onLand fires the frame the column reaches full height (the DOM stamps
+  // the truth number on that beat).
+  playReveal(r, onLand) {
     camReleaseAt = 0;
-    spawnTruthColumn();
+    spawnTruthColumn(onLand);
+  },
+
+  // the sentence: the gavel falls; onStrike fires on the contact frame —
+  // the HUD applies damage inside it, so the number and the blow share the
+  // same instant. impact scales hitstop/shake/shockwave.
+  playVerdict(r, onStrike) {
+    const impact = Math.min(1, Math.max(0, (r.damage || 0) / 3000));
+    playGavel(impact, onStrike);
   },
 
   // the blow itself: only the round's loser is moved
   playDamage(d) {
+    hushTarget = 0;
+    youBlob.brace = oppBlob.brace = false;
     const loserIsYou = d.loser === 'you';
     const b = loserIsYou ? youBlob : oppBlob;
     const dir = loserIsYou ? -1 : 1;
@@ -1069,7 +1436,13 @@ const ArenaAPI = {
 
     driveBlob(b, dir, side.cells, blow, d.fatal);
     markTrail(dir, b.lane, loserIsYou ? 0 : 1, before, side.cells, d.fatal);
-    floorUniforms.uBurst.value.set(0, 0, clockTime, 1.0);
+
+    // a death gets the camera's full attention: swing toward the doomed side
+    // and let time thicken while they go over the rim
+    if (d.fatal && !REDUCED_MOTION) {
+      cutToShot(new THREE.Vector3(dir * 6, 6, 24), new THREE.Vector3(dir * 13, -3, 0), 0.5);
+      slowmo(750);
+    }
   },
 
   playMatchEnd() {
@@ -1079,12 +1452,80 @@ const ArenaAPI = {
   endMatch() {
     seatBlob(youBlob); seatBlob(oppBlob);
     youBlob.x = -HOME_X; oppBlob.x = HOME_X;
+    youBlob.brace = oppBlob.brace = false;
+    hushTarget = 0;
     heldCells.length = 0;
     runners = [];
+    gavelAnim = null; gavel.visible = false;
+    chargeAnim = null; charge = 0;
+    gatherGlow.visible = false; gatherGlow.material.opacity = 0;
+    judgeShadow.visible = false; judgeShadow.material.opacity = 0;
     releaseCamera();
   },
 
   zoom(dist) { targetDist = dist; },
+
+  // ---- dev-only surface, used by dev-panel.js (loaded only with ?dev) ----
+  // Handing out the live vectors lets the panel mutate the framing in place and
+  // see it on the next frame, with no rebuild and no separate preview path —
+  // what you tune is literally what the match uses.
+  _dev: {
+    shots: { answer: { pos: ANSWER_POS, tgt: ANSWER_TGT }, reveal: { pos: MATCH_POS, tgt: MATCH_TGT } },
+    preview(which, dur) {
+      const s = which === 'reveal'
+        ? { pos: MATCH_POS, tgt: MATCH_TGT }
+        : { pos: ANSWER_POS, tgt: ANSWER_TGT };
+      cutToShot(s.pos, s.tgt, dur == null ? 0.45 : dur);
+    },
+    // re-apply without a transition, so dragging a slider tracks the pointer
+    apply(which) {
+      const s = which === 'reveal'
+        ? { pos: MATCH_POS, tgt: MATCH_TGT }
+        : { pos: ANSWER_POS, tgt: ANSWER_TGT };
+      shotPos.copy(s.pos); shotTgt.copy(s.tgt);
+      camAnim = null;
+      controls.enabled = false;
+    },
+
+    // Run the whole reveal — gather, pull-back, truth column, gavel, impact,
+    // launch — on demand, at whatever framing is currently dialled in. Moving
+    // the camera alone tells you nothing: the reveal shot exists to hold a
+    // gavel drop and a body thrown past the rim, so you have to SEE that
+    // happen to judge it. Beats mirror hud.js BEAT so the rehearsal matches
+    // the real thing.
+    rehearse(kind) {
+      const DAMAGE = { graze: 260, solid: 1300, haymaker: 2900, fatal: 3000 };
+      const damage = DAMAGE[kind] == null ? 1300 : DAMAGE[kind];
+      const fatal = kind === 'fatal';
+
+      // always start from a clean, repeatable pose
+      seatBlob(youBlob); seatBlob(oppBlob);
+      youBlob.x = -HOME_X; oppBlob.x = HOME_X;
+      heldCells.length = 0;
+      runners = [];
+      gavelAnim = null; gavel.visible = false;
+    chargeAnim = null; charge = 0;
+    gatherGlow.visible = false; gatherGlow.material.opacity = 0;
+    judgeShadow.visible = false; judgeShadow.material.opacity = 0;
+      trauma = 0;
+
+      const cells = fatal ? 14 : Math.max(1, Math.round((damage / 3000) * 8));
+      const r = { damage };
+      const d = { loser: 'opp', you: { cells: 0 }, opp: { cells }, fatal };
+
+      const impact = Math.min(1, damage / 3000);
+      cutToShot(ANSWER_POS, ANSWER_TGT, 0.25);
+      setTimeout(() => {
+        ArenaAPI.playGather();
+        // charge → truth → gavel, the same elastic chain the real reveal runs
+        playCharge(impact, () => {
+          ArenaAPI.playReveal(r, () => {});
+          setTimeout(() => ArenaAPI.playVerdict(r, () => ArenaAPI.playDamage(d)), 1750);
+        });
+      }, 260);
+      if (fatal) setTimeout(() => { seatBlob(oppBlob); oppBlob.x = HOME_X; }, 9000);
+    },
+  },
 };
 
 // ---------- shell wiring ----------
@@ -1106,7 +1547,10 @@ function teardown() {
   if (room) { room.leave(); room = null; }
 }
 
+let lastMatchOpts = null; // remembered so replay restarts the SAME mode
+
 async function startMatch(opts = {}) {
+  lastMatchOpts = opts;
   const [{ createMatch }, { createHud }, { createBotOpponent }] = await Promise.all([
     import('./game/match.js'),
     import('./game/hud.js'),
@@ -1264,29 +1708,28 @@ function quitMatch() {
 
 uiEl('playBtn').addEventListener('click', () => showScreen('modes'));
 
-// Mode 1 = the playable duel. Mode 2 = the demo/attract loop. 3 is still a
-// placeholder — it zooms the camera and nothing else, exactly as before.
+// Real modes. Each playable mode picks its question pool; 'friend' is the
+// Phase-4 invite-link slot — locked until the Supabase async duel exists.
 const MODES = {
-  1: () => startMatch({ botPreset: 'steady' }),
-  2: () => startDemo(),
-  3: () => openLobby(null),
+  reasoning: () => startMatch({ botPreset: 'steady', pool: 'reasoning' }),
+  gk: () => startMatch({ botPreset: 'steady', pool: 'gk' }),
+  spectate: () => startDemo(),
+  friend: () => openLobby(null),   // no longer "coming soon" — it's live
 };
 document.querySelectorAll('.modebox').forEach((box) => {
   box.addEventListener('click', () => {
     const run = MODES[box.dataset.mode];
-    if (run) return run();
-    showScreen(null);
-    targetDist = ZOOM_DIST;
+    if (run) run();
   });
 });
 
 uiEl('backBtn').addEventListener('click', quitMatch);
-// MODES[1] is a FUNCTION, so the old `startMatch(MODES[1])` handed a function
-// where the options object goes. It happened to work — destructuring a
-// function yields undefined for every key, so createMatch fell through to
-// defaults that matched mode 1 exactly — and would have broken silently the
-// moment mode 1 gained a real option.
-hudRoot.addEventListener('plumbline:replay', () => MODES[1]());
+// Replay = same mode, same opts, fresh seed (createMatch rolls one when unset).
+// Online matches never reach this: a rematch needs both players to agree, so
+// the HUD leaves the button out entirely.
+hudRoot.addEventListener('plumbline:replay', () => {
+  if (lastMatchOpts) startMatch(lastMatchOpts);
+});
 
 // Copy the invite link.
 document.addEventListener('click', (e) => {
@@ -1298,11 +1741,19 @@ document.addEventListener('click', (e) => {
 });
 
 // Arriving on ?m=CODE means someone sent you a duel — go straight to the lobby
-// with the room prefilled rather than making them find mode 3.
+// with the room prefilled rather than making them hunt for the mode card.
 (async () => {
   const net = await import('./game/net.js');
   const code = net.roomFromUrl();
   if (code) openLobby(code);
 })();
+
+// Tuning rig. Dynamically imported so it is not in the bundle a player loads —
+// visit ?dev to get camera sliders and the card-style switcher.
+if (new URLSearchParams(location.search).has('dev')) {
+  import('./dev-panel.js')
+    .then((m) => m.mountDevPanel(ArenaAPI))
+    .catch((e) => console.warn('[dev] panel failed to load', e));
+}
 
 frame();

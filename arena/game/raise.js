@@ -39,17 +39,19 @@ export const OFFER_WINDOW_MS = 3500;
 // An expired raise window is a PASS — passing is the null action, so doing
 // nothing does nothing.
 //
-// An expired offer is an ACCEPT, deliberately:
-//   - folding costs a guaranteed FOLD_FRACTION of the cap, so fold-on-timeout
-//     charges a real, certain price for a dropped frame or a second's
-//     hesitation;
-//   - by the take point below (~64%) accepting is the better call more often
-//     than not, so the default is also the percentage play;
-//   - inaction must never be the strategically distinctive choice. If timing
-//     out were ever better than acting, the optimal line becomes "stall",
-//     and that is not a game.
+// An expired offer is a FOLD (Gustav, 2026-08-06). This was argued both ways
+// and his call stands, because it is the one that can be explained to a player:
+// **never take a hit you did not agree to.** Auto-accepting doubles the stakes
+// on someone who was not there to consent, and a doubled round can end a match;
+// auto-folding costs a known, bounded FOLD_FRACTION of the cap.
+//
+// The case against, recorded so it isn't re-litigated from scratch: folding is
+// a certain loss, so a dropped frame or a second's hesitation now costs real
+// health, and by the take point below (~64%) accepting is the better call more
+// often than not — so the default is the percentage-losing play. Both true.
+// Bounded-and-explicable beat optimal-but-surprising.
 export const RAISE_TIMEOUT_CHOICE = 'pass';
-export const OFFER_TIMEOUT_CHOICE = 'accept';
+export const OFFER_TIMEOUT_CHOICE = 'fold';
 
 export const RAISE_STATE = {
   OPEN: 'open',        // both may raise

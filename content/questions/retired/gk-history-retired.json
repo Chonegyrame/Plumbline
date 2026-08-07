@@ -1,0 +1,624 @@
+[
+  {
+    "id": "gk-history-051",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: Cleopatra lived closer in time to the first Moon landing than to the building of the Great Pyramid of Giza.",
+    "answer_bool": true,
+    "reasoning": "True, and it stuns people. The pyramid was completed around 2560 BCE, roughly 2,500 years before Cleopatra, while the Moon landing was under 2,000 years after her.",
+    "source_note": "Pyramid c. 2560 BCE, Cleopatra died 30 BCE, Apollo 11 1969. Arithmetic of the gaps.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock"
+    ],
+    "retired_reason": "Fact already covered numerically by fermi gk-history-007/008; no fresh numeric core."
+  },
+  {
+    "id": "gk-history-056",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: the pyramids of Giza were already more than 2,000 years old by the time Cleopatra was born.",
+    "answer_bool": true,
+    "reasoning": "True. Cleopatra was born around 69 BCE, and the Great Pyramid was some 2,500 years old by then. She was an Egyptian ruler for whom the pyramids were ancient tourist sites.",
+    "source_note": "Pyramid c. 2560 BCE, Cleopatra born c. 69 BCE. Gap ~2,491 years.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock",
+      "egypt"
+    ],
+    "retired_reason": "Duplicate of the Cleopatra-pyramid gap already in fermi gk-history-007."
+  },
+  {
+    "id": "gk-history-057",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: the Ottoman Empire still existed when the Titanic sank in 1912.",
+    "answer_bool": true,
+    "reasoning": "True. The Ottoman Empire was not abolished until 1922, so it comfortably outlasted the Titanic. Empires we file under 'ancient history' often overlap the modern world more than we expect.",
+    "source_note": "Ottoman Empire abolished 1922; Titanic sank 1912. Wikipedia 'Ottoman Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires",
+      "temporal-shock"
+    ],
+    "retired_reason": "Ottoman lifespan already fermi gk-history-003; remaining gap (10 years) too thin to score."
+  },
+  {
+    "id": "gk-history-059",
+    "type": "binary",
+    "category": "history",
+    "tier": 2,
+    "prompt": "True or false: Harvard University is older than calculus.",
+    "answer_bool": true,
+    "reasoning": "True. Harvard was founded in 1636, while calculus was developed by Newton and Leibniz in the 1660s to 1680s. The university predates one of the pillars of modern mathematics.",
+    "source_note": "Harvard founded 1636; calculus developed c. 1665-1684. Wikipedia 'Harvard University', 'History of calculus'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock"
+    ],
+    "retired_reason": "US-centric referent and fuzzy endpoint (calculus 'developed' spans decades)."
+  },
+  {
+    "id": "gk-history-060",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: surgeons were putting patients to sleep with anaesthetic before the telephone was invented.",
+    "answer_bool": true,
+    "reasoning": "True. Ether anaesthesia was first demonstrated in surgery in 1846, thirty years before the telephone in 1876. Pain-free surgery is older than the phone call.",
+    "source_note": "First public ether anaesthesia 1846; telephone 1876. Wikipedia 'History of general anesthesia'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing"
+    ],
+    "retired_reason": "Ordering surprise dies in numeric form; gap-to-telephone template already used by gk-history-058."
+  },
+  {
+    "id": "gk-history-062",
+    "type": "binary",
+    "category": "history",
+    "tier": 2,
+    "prompt": "True or false: coffee reached Europe before the potato did.",
+    "answer_bool": false,
+    "reasoning": "False. The potato arrived from the Americas around the 1570s, while coffee spread into Europe a bit later, around the early 1600s. Two 'everyday' staples, both surprisingly recent arrivals.",
+    "source_note": "Potato introduced to Europe c. 1570s; coffee reached Venice c. 1615. Wikipedia 'Potato', 'History of coffee'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes"
+    ],
+    "retired_reason": "Pure ordering fact with fuzzy arrival dates on both ends; no defensible number."
+  },
+  {
+    "id": "gk-history-063",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: the Wright brothers' first flight (1903) is closer in time to the end of the American Civil War than to today.",
+    "answer_bool": true,
+    "reasoning": "True. The Civil War ended in 1865, only 38 years before the 1903 flight, whereas today is over 120 years after it. Powered flight is a surprisingly '19th-century-adjacent' event.",
+    "source_note": "Civil War ended 1865; first Wright flight 1903 (gap 38); to 2025 (gap 122).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "temporal-shock"
+    ],
+    "retired_reason": "US-centric; Wright-flight gap questions already covered by fermi gk-history-030."
+  },
+  {
+    "id": "gk-history-065",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: the Mongol Empire was the largest contiguous land empire in history.",
+    "answer_bool": true,
+    "reasoning": "True. At its height it stretched from Korea to Eastern Europe as one connected landmass. Only the British Empire covered more total area, but that was scattered across the seas.",
+    "source_note": "Mongol Empire is the largest contiguous land empire ever. Wikipedia 'Mongol Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "central-asia",
+      "empires"
+    ],
+    "retired_reason": "Superlative already covered numerically by fermi gk-history-018 (24M km2)."
+  },
+  {
+    "id": "gk-history-066",
+    "type": "binary",
+    "category": "history",
+    "tier": 2,
+    "prompt": "True or false: the city of Damascus has been continuously inhabited for longer than the city of Rome has even existed.",
+    "answer_bool": true,
+    "reasoning": "True. Damascus has been lived in for well over 4,000 years, often called one of the oldest continuously inhabited cities, while Rome was founded (traditionally) only in 753 BCE.",
+    "source_note": "Damascus inhabited since at least 3rd millennium BCE; Rome founded traditionally 753 BCE. Wikipedia 'Damascus'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "middle-east"
+    ],
+    "retired_reason": "'Continuously inhabited for X years' has no defensible single value (sources range 4,000-11,000)."
+  },
+  {
+    "id": "gk-history-069",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: the Roman Colosseum is older than the Leaning Tower of Pisa.",
+    "answer_bool": true,
+    "reasoning": "True, by roughly a thousand years. The Colosseum was inaugurated in 80 CE, while construction of the Leaning Tower began in 1173.",
+    "source_note": "Colosseum inaugurated 80 CE; Pisa tower begun 1173. Wikipedia 'Colosseum', 'Leaning Tower of Pisa'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders"
+    ],
+    "retired_reason": "Year-gap adds nothing new; Colosseum dating already in fermi gk-history-044."
+  },
+  {
+    "id": "gk-history-070",
+    "type": "binary",
+    "category": "history",
+    "tier": 2,
+    "prompt": "True or false: Cleopatra was, by ancestry, ethnically Egyptian.",
+    "answer_bool": false,
+    "reasoning": "False. Cleopatra belonged to the Ptolemaic dynasty, of Greek Macedonian descent from one of Alexander the Great's generals. She was reportedly the first of that line to even learn the Egyptian language.",
+    "source_note": "Ptolemaic dynasty was Macedonian Greek in origin. Wikipedia 'Cleopatra', 'Ptolemaic Kingdom'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "monarchs-leaders",
+      "egypt"
+    ],
+    "retired_reason": "Irreducibly categorical ancestry fact; no numeric core."
+  },
+  {
+    "id": "gk-history-072",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: people were using the abacus to calculate long before the number zero was written down as a numeral.",
+    "answer_bool": true,
+    "reasoning": "True. Abacus-style counting boards existed in ancient Mesopotamia thousands of years BCE, while zero as a written number was formalised in India only around the 5th to 7th century CE.",
+    "source_note": "Ancient counting boards predate written zero (Brahmagupta, 628 CE). Wikipedia 'Abacus', 'Zero'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "writing-money"
+    ],
+    "retired_reason": "Ordering fact with fuzzy dates on both ends; no clean number."
+  },
+  {
+    "id": "gk-history-073",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: the Suez Canal opened before the Panama Canal.",
+    "answer_bool": true,
+    "reasoning": "True. Suez opened in 1869, Panama in 1914, a 45-year gap. Suez was the easier build across flat desert; Panama had to cut through mountains and beat tropical disease.",
+    "source_note": "Suez Canal 1869; Panama Canal 1914.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes"
+    ],
+    "retired_reason": "Duplicate of fermi gk-history-041 (Suez-Panama gap)."
+  },
+  {
+    "id": "gk-history-074",
+    "type": "binary",
+    "category": "history",
+    "tier": 1,
+    "prompt": "True or false: at its peak the British Empire ruled roughly a quarter of the world's land.",
+    "answer_bool": true,
+    "reasoning": "True. Around 1920 it covered about 24% of the planet's land and governed a comparable share of its people, the largest empire in history by both measures.",
+    "source_note": "British Empire peak ~24% of world land area. Wikipedia 'British Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires"
+    ],
+    "retired_reason": "Duplicate of fermi gk-history-040 (24% of world land area)."
+  },
+  {
+    "id": "gk-history-078",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Which of these did NOT originate in ancient China?",
+    "options": [
+      "Paper",
+      "Gunpowder",
+      "The alphabet",
+      "The magnetic compass"
+    ],
+    "answer_index": 2,
+    "reasoning": "The alphabet came from the ancient Phoenicians of the Middle East. Paper, gunpowder and the compass are all celebrated Chinese inventions.",
+    "source_note": "Paper, gunpowder, compass are Chinese; the alphabet is Phoenician. Wikipedia 'Four Great Inventions', 'History of the alphabet'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "inventions-timing",
+      "china"
+    ],
+    "retired_reason": "Irreducibly categorical (which invention is not Chinese)."
+  },
+  {
+    "id": "gk-history-079",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Who became the first emperor of a unified China?",
+    "options": [
+      "Kublai Khan",
+      "Sun Yat-sen",
+      "Emperor Wu of Han",
+      "Qin Shi Huang"
+    ],
+    "answer_index": 3,
+    "reasoning": "Qin Shi Huang unified the warring states in 221 BCE. He standardised writing, weights and money, and was buried with the Terracotta Army.",
+    "source_note": "Qin Shi Huang unified China 221 BCE. Wikipedia 'Qin Shi Huang'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "china",
+      "monarchs-leaders"
+    ],
+    "retired_reason": "Who-question; no numeric core."
+  },
+  {
+    "id": "gk-history-080",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Which of the Seven Wonders of the Ancient World is the only one still largely standing today?",
+    "options": [
+      "The Great Pyramid of Giza",
+      "The Hanging Gardens of Babylon",
+      "The Colossus of Rhodes",
+      "The Lighthouse of Alexandria"
+    ],
+    "answer_index": 0,
+    "reasoning": "The Great Pyramid is the sole survivor, and it was also the oldest of the seven by far. The others were destroyed by earthquakes, fire or time.",
+    "source_note": "Great Pyramid is the only surviving ancient wonder. Wikipedia 'Seven Wonders of the Ancient World'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "archaeology-wonders",
+      "egypt"
+    ],
+    "retired_reason": "Which-wonder categorical; pyramid numbers already well covered."
+  },
+  {
+    "id": "gk-history-081",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Rosetta Stone was the key that let scholars finally read which ancient writing system?",
+    "options": [
+      "Sumerian cuneiform",
+      "Egyptian hieroglyphs",
+      "Mayan glyphs",
+      "Linear B"
+    ],
+    "answer_index": 1,
+    "reasoning": "The stone repeated the same decree in Greek and in Egyptian scripts, letting Champollion crack hieroglyphs in the 1820s after they had been unreadable for over a thousand years.",
+    "source_note": "Rosetta Stone enabled decipherment of Egyptian hieroglyphs. Wikipedia 'Rosetta Stone'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "writing-money",
+      "egypt"
+    ],
+    "retired_reason": "Which-script categorical; no numeric core."
+  },
+  {
+    "id": "gk-history-082",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Which explorer led the first expedition to sail all the way around the world, though he died before it was finished?",
+    "options": [
+      "Vasco da Gama",
+      "Christopher Columbus",
+      "Ferdinand Magellan",
+      "Francis Drake"
+    ],
+    "answer_index": 2,
+    "reasoning": "Magellan launched the 1519 voyage but was killed in the Philippines. His captain Juan Sebastian Elcano brought the last ship home, completing the circumnavigation.",
+    "source_note": "Magellan led the first circumnavigation expedition (1519-1522). Wikipedia 'Ferdinand Magellan'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "explorers-voyages"
+    ],
+    "retired_reason": "Who-question; Magellan voyage numbers already fermi gk-history-023/024."
+  },
+  {
+    "id": "gk-history-084",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "What was the capital of the Byzantine (Eastern Roman) Empire?",
+    "options": [
+      "Constantinople",
+      "Rome",
+      "Athens",
+      "Alexandria"
+    ],
+    "answer_index": 0,
+    "reasoning": "Constantinople, founded by Emperor Constantine on the old Greek town of Byzantium, sat astride Europe and Asia. Today it is Istanbul.",
+    "source_note": "Byzantine capital was Constantinople. Wikipedia 'Constantinople'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires"
+    ],
+    "retired_reason": "Capital-city recall; no numeric core."
+  },
+  {
+    "id": "gk-history-087",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The medieval Mali Empire of West Africa was legendary for its wealth in which commodity?",
+    "options": [
+      "Silver",
+      "Diamonds",
+      "Spices",
+      "Gold"
+    ],
+    "answer_index": 3,
+    "reasoning": "Mali controlled vast gold reserves, which made its ruler Mansa Musa possibly the richest person in history. Timbuktu grew into a centre of trade and learning on that wealth.",
+    "source_note": "Mali Empire's wealth was based on gold. Wikipedia 'Mali Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "trade-routes",
+      "africa"
+    ],
+    "retired_reason": "Which-commodity categorical; Mansa Musa already fermi gk-history-020."
+  },
+  {
+    "id": "gk-history-088",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Which of these revolutions or independence movements happened first?",
+    "options": [
+      "American independence declared",
+      "The French Revolution",
+      "The Haitian Revolution",
+      "Latin American wars of independence"
+    ],
+    "answer_index": 0,
+    "reasoning": "The American Declaration of Independence (1776) came first, then the French Revolution (1789), the Haitian Revolution (1791) and Latin America's wars (1810s). Each helped inspire the next.",
+    "source_note": "US 1776, France 1789, Haiti 1791, Latin America 1810s. Wikipedia 'Atlantic Revolutions'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "revolutions"
+    ],
+    "retired_reason": "Ordering fact; US-France revolution gap already fermi gk-history-042."
+  },
+  {
+    "id": "gk-history-089",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Meiji Restoration of 1868 rapidly modernised which country?",
+    "options": [
+      "China",
+      "Japan",
+      "Korea",
+      "Thailand"
+    ],
+    "answer_index": 1,
+    "reasoning": "Japan transformed in a single generation from a closed feudal society into an industrial power, going from samurai to steam engines and railways within decades.",
+    "source_note": "Meiji Restoration modernised Japan from 1868. Wikipedia 'Meiji Restoration'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "revolutions",
+      "japan"
+    ],
+    "retired_reason": "Which-country categorical; Meiji has no strong numeric core."
+  },
+  {
+    "id": "gk-history-090",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Which woman ruled Egypt as pharaoh in her own right, sometimes depicted wearing the traditional false beard of kingship?",
+    "options": [
+      "Nefertiti",
+      "Cleopatra",
+      "Hatshepsut",
+      "Nefertari"
+    ],
+    "answer_index": 2,
+    "reasoning": "Hatshepsut reigned around 1470 BCE as one of the most successful pharaohs. Later rulers tried to erase her from monuments, possibly uneasy about a female king.",
+    "source_note": "Hatshepsut ruled as pharaoh c. 1479-1458 BCE. Wikipedia 'Hatshepsut'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "monarchs-leaders",
+      "egypt"
+    ],
+    "retired_reason": "Who-question; no numeric core."
+  },
+  {
+    "id": "gk-history-091",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "Suleiman the Magnificent ruled which empire at its 16th-century height?",
+    "options": [
+      "The Mughal Empire",
+      "The Safavid Empire",
+      "The Byzantine Empire",
+      "The Ottoman Empire"
+    ],
+    "answer_index": 3,
+    "reasoning": "Suleiman led the Ottoman Empire at its peak, expanding into Europe as far as the gates of Vienna and overhauling its laws, which is why Turks call him 'the Lawgiver'.",
+    "source_note": "Suleiman the Magnificent, Ottoman sultan 1520-1566. Wikipedia 'Suleiman the Magnificent'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "monarchs-leaders",
+      "middle-east"
+    ],
+    "retired_reason": "Which-empire categorical; Ottoman numbers already covered."
+  },
+  {
+    "id": "gk-history-094",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Aztec capital Tenochtitlan once stood on the site of which modern city?",
+    "options": [
+      "Lima",
+      "Bogotá",
+      "Mexico City",
+      "Havana"
+    ],
+    "answer_index": 2,
+    "reasoning": "The Spanish drained the lake and built Mexico City directly on top of Tenochtitlan. The city's slow sinking today is partly a result of being built on that old lakebed.",
+    "source_note": "Mexico City is built on the site of Tenochtitlan. Wikipedia 'Mexico City'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "mesoamerica"
+    ],
+    "retired_reason": "Which-city categorical; Tenochtitlan already fermi gk-history-014."
+  },
+  {
+    "id": "gk-history-096",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Which of these regions was NOT part of the Roman Empire at its height?",
+    "options": [
+      "India",
+      "Egypt",
+      "Hispania (Spain)",
+      "Britain"
+    ],
+    "answer_index": 0,
+    "reasoning": "Rome traded with India but never ruled it. Egypt, Spain and Britain were all provinces; the empire's eastern edge stopped around Mesopotamia and the Persian frontier.",
+    "source_note": "Roman Empire never controlled India. Wikipedia 'Roman Empire'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires"
+    ],
+    "retired_reason": "Which-region-NOT categorical; no numeric core."
+  },
+  {
+    "id": "gk-history-098",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Which numbering system introduced the concept of zero to the wider world?",
+    "options": [
+      "Roman numerals",
+      "Greek numerals",
+      "Indian (Hindu-Arabic) numerals",
+      "Egyptian numerals"
+    ],
+    "answer_index": 2,
+    "reasoning": "The digits we use, including zero as a number, were developed in India and carried west by Arab scholars, which is why they are called Hindu-Arabic numerals. Try long division in Roman numerals to see why this mattered.",
+    "source_note": "Zero as a numeral developed in India. Wikipedia 'Hindu-Arabic numeral system'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "writing-money",
+      "india"
+    ],
+    "retired_reason": "Which-numerals categorical; no numeric core."
+  },
+  {
+    "id": "gk-history-099",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 1,
+    "prompt": "The Trojan War is chiefly recounted in which ancient epic poem?",
+    "options": [
+      "The Odyssey",
+      "The Aeneid",
+      "The Epic of Gilgamesh",
+      "The Iliad"
+    ],
+    "answer_index": 3,
+    "reasoning": "Homer's Iliad tells of the war's final year and the wrath of Achilles. The Odyssey is its sequel, following Odysseus's long journey home afterwards.",
+    "source_note": "The Iliad recounts the Trojan War. Wikipedia 'Iliad'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ancient-civilisations",
+      "greece"
+    ],
+    "retired_reason": "Which-epic categorical; no numeric core."
+  },
+  {
+    "id": "gk-history-100",
+    "type": "multiple_choice",
+    "category": "history",
+    "tier": 2,
+    "prompt": "Which of these lasted the longest as a recognisable civilisation or empire?",
+    "options": [
+      "Ancient Egyptian civilisation",
+      "The Western Roman Empire",
+      "The Ottoman Empire",
+      "The Mongol Empire"
+    ],
+    "answer_index": 0,
+    "reasoning": "Ancient Egypt endured roughly 3,000 years, dwarfing the others: the Western Roman Empire lasted about 500 years, the Ottomans about 620, and the unified Mongol Empire only a couple of centuries.",
+    "source_note": "Ancient Egypt c. 3,000 years vs Rome ~500, Ottoman ~620, Mongol ~160. Wikipedia articles.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "empires",
+      "egypt"
+    ],
+    "retired_reason": "Ordering fact; Egypt's 3,000-year span already fermi gk-history-043."
+  }
+]

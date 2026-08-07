@@ -1,8 +1,409 @@
 # Session State
 
-Last updated: 2026-08-07 (**IT IS AN ONLINE GAME** — mode 3 sends a friend a link and you duel
-them live, seeing each other lock in. See "Session log — 2026-08-07 (part 2)".)
+Last updated: 2026-08-07 (**IT IS AN ONLINE GAME** — the "Duel a Friend" card is live: send
+a link and play a real 1v1, each of you watching the other lock in. See "Session log —
+2026-08-07 (part 2)". The 08-06 state below is still current for content and the reveal.)
 Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21)
+
+Last updated: 2026-08-06 (**RAISE-HANG FIX + THE QUESTION-REVIEW PLAYBOOK.** Later
+session, same day. Two things shipped and PUSHED: the raise offer no longer hangs the
+match, and there's a new git-saved review tool for accept/deny/**unsure**-ing every
+question, with free-text comments. Gustav started his review pass. See "Session log —
+2026-08-06 (later)" directly below; the charge header follows it.)
+Branch: main · HEAD `7a374dc` · working tree clean · **pushed to origin/main ✅** — the
+long-standing "not yet pushed" backlog (the charge, the scoring fixes) is now all on
+GitHub too. Repo: github.com/Chonegyrame/Plumbline.
+
+---
+
+**Earlier 2026-08-06** (**THE CHARGE + THE TUNING RIG + 76 SCORING BUGS.** Everything
+through 2026-08-05 is now COMMITTED. Reveal has an anticipation phase
+scaled to the blow. Camera is two shots. Real navbar. `?dev` tuning rig with camera
+sliders, card-style switcher and reveal rehearsal. 76 questions were silently asking for
+a rescaled answer — all fixed, validator guards all three phrasings. See
+"Session log — 2026-08-06" further below.)
+
+## ⇒ START HERE — 2026-08-06
+
+### Session log — 2026-08-06 (later) — RAISE FIX + THE REVIEW PLAYBOOK
+
+**The raise offer no longer hangs the match** (`50d843a`). The bug from the last handoff's
+"STILL OPEN": when the BOT raised and it was on the player to respond, the HUD installed
+Accept/Fold with **no timer**, and `respondRaise()` is the only thing that resolves the
+OFFERED state — so not clicking sat in `PHASE.RAISE` forever. Fix: the offer now runs its
+own countdown (reuses the `#rbar` bar) and **auto-folds** on expiry — the bounded outcome,
+not an auto-doubled hit. Gated `!spectator`, like the declare window's auto-pass;
+`match.js` now carries `windowMs` on the `raise_offered` event. **Loads clean; the fold
+path itself is still Gustav's to test by hand** (needs bot-raises-you-pass, non-scriptable).
+
+**THE QUESTION-REVIEW PLAYBOOK** (`cfe45bd`, `7a374dc`) — `tools/review/`. A local tool to
+go through every question one at a time and mark it **accept / unsure / deny** + a
+free-text comment. Sectioned like the game: Reasoning (299) + the 8 GK categories = 885.
+- **Run:** `npm run review` → http://localhost:5273. Zero-dependency Node server
+  (`tools/review/server.mjs`) + a single-file UI (`tools/review/index.html`).
+- **The save IS a git-tracked file**: `content/review/decisions.json`, keyed by question id
+  → `{verdict, comment, updatedAt}`. Autosaves atomically on every change. That's the whole
+  point — it's the pause/resume state AND what Claude reads back. Cross-machine via
+  `git pull` / push (one file; don't review on both machines at once). Reads the question
+  files LIVE, so content edits show on refresh.
+- Keys: `A` accept · `U` unsure (amber) · `D` deny · `S` clear · `←/→` nav · `C` comment.
+  The `unsure` filter chip = the "come back later" bucket. Export/Import = manual JSON
+  backup only, NOT needed (the file already autosaves).
+- **Gustav's review pass STARTED: 11 done** (num-001..011 — 6 accept, 4 unsure, 1 reject).
+  His `num-001` note, "just write total weight, in kilograms otherwise good", is a pending
+  edit to apply. He confirmed `gk-history-003` (Ottoman 1299→1922) is pure subtraction —
+  exactly the "prompt states its own inputs" FAIL; the ~45 arithmetic-only questions are
+  now visible and gettable in the tool.
+- **When Gustav says the review is far enough: read `decisions.json`**, then act — retire
+  the rejects, apply the "change this" comments, mine "more like this" for new questions,
+  and re-pass the `unsure` bucket with him.
+
+### ⚠ Carried-over open items (still Gustav's calls)
+- **Reasoning-round timer** — he wants it LONGER; never gave the number. Current is
+  `words × 400ms + ANSWER_MS(5000)` in `match.js`. Options offered: +3s (`ANSWER_MS=8000`),
+  +5s (`10000`), or reasoning-pool-only. **Not applied — awaiting his number.**
+- Fold-path hand test (above). Card style / typography / reveal camera / judge shadow /
+  health rails — all still parked; see the charge handoff below.
+
+---
+
+**Run it (the game):** `npm run dev --prefix arena` → http://localhost:5173/**?dev** ← the
+`?dev` is the point. See CLAUDE.md "How to run" for the rig.
+
+### What Gustav needs to do next
+1. **Send screenshots + judge the charge.** Reload, start a match, press `fatal` in the
+   panel. Judge whether the anticipation lands. Then tune the REVEAL camera shot (still
+   at my defaults 7/25/−4.5 — he only dialled the answering shot). My read: it can come
+   in a lot, since it no longer has to serve the answering phase too.
+2. **The judge shadow is TOO SUBTLE — known, admitted, not yet fixed.** It's implemented
+   and firing, but the additive gather glow washes it out and it sits on already-bright
+   floor. Needs: darker, repositioned, and arriving BEFORE the glow rather than with it.
+   The crowd + gather carry the moment without it, so judge the idea first.
+3. **Card style: he left it on `b` — Court glass.** Never confirmed whether that's a
+   decision or where the radio happened to sit. ASK. If it's a decision, make it the
+   default and delete styles a/c.
+4. **Typography (#5) — needs his call**, blocked on nothing else. Verdict voice: a
+   high-contrast SERIF (recommended — every quiz game uses a friendly sans; a serif makes
+   a screenshot unmistakable, and the gavel/court theme argues for it) vs a heavy
+   geometric sans (safer, sportier). Instrument + human voices reuse the existing sans.
+5. **Health rails (#6) — parked by his call.** Numbers loud, bars quiet, the drain is the
+   event. Fold into the typography pass.
+6. **Character feel — parked.** He wants "rounded, animated, not just blobs" but has
+   never seen them at a readable size until today. Re-judge now.
+
+### Session log — 2026-08-06
+
+**Committed the whole 08-04/05 backlog first** (`dfcf9c3` content · `e75a9e2` engine +
+reveal · `79cd081` docs). It had been sitting uncommitted for two days.
+
+**THE CHARGE (`25f8e01`) — Gustav's design call, and the big one.**
+His insight: the reveal dumped everything at the gavel, so there was nothing to *wait*
+for. He proposed a "magician channelling spells" whose spell tier telegraphs the damage
+before you know who takes it. **The mechanic was right; the costume was rejected** — a
+wizard fights the court framing already built (truth column = evidence, gavel = sentence),
+and mixing genres is the "nobody chose anything" failure. He agreed and picked the
+in-theme version.
+- Information is now split in TIME: how big → then who. Since damage IS the gap between
+  answers, a big charge means "one of us nailed it and one of us didn't", felt by both
+  players simultaneously, neither knowing which they are.
+- Three instruments, **symmetric by construction** (leaning either way leaks the answer):
+  **the gather** (light drawn INTO the landing point, contracting as it brightens),
+  **the crowd** (stands fall to near-black, breathing speeds up — a crowd going quiet
+  beats a crowd going loud, and it was already modelled and idle), **the judge** (astral
+  judge-god seen ONLY as a floor shadow — the reveal camera looks down, so a figure big
+  enough to swing this gavel would sit above the frame forever).
+- **Elastic: ~0.2s graze → ~2.1s haymaker.** Deliberate. Ten-round matches can't afford
+  ceremony every round; the contrast is what makes a big one land. All `hud.js` BEAT
+  values now measure from the END of the charge.
+- **Staged answers**: yours lands ~560ms before theirs, so there's a real window where you
+  know your own error but not whether it won. Layout reserved via `visibility`.
+- ⚠ **Suspense has a shelf life.** Spectacular for ten matches, infuriating by the
+  hundredth. The near-zero floor for small gaps is the mitigation; a skip may be needed.
+
+**Camera: two shots, not one** (`07e6cf5`). One framing used to serve the whole round,
+framed wide so a fatal fly-off stayed on screen — every round paid in character
+legibility for a once-a-match moment. Now ANSWER (close, low) and REVEAL (wide, pulls
+back on the gather — the widening is the intake of breath). Gustav dialled the answering
+shot himself: **4.1 / 14.4 / −1.1**, baked in.
+**Correction worth keeping:** my first fix was "make the characters bigger". Gustav
+rejected it correctly — scaling a 1 m blob on a 50 m arena makes the stadium look like a
+paddling pool. It was always a camera problem.
+
+**The `?dev` tuning rig** (`07e6cf5`, `98e4fa4`) — `arena/dev-panel.js`, dynamically
+imported so it never enters a player's bundle. Camera sliders (live, no transition, so
+they track the pointer), card-style switcher, and **rehearse the reveal**. The rehearsal
+exists because the first version only MOVED the camera — judging a framing built to hold
+a gavel drop and a body flying off the rim, against an empty floor, is impossible. It
+drives the arena only, not the HUD.
+
+**76 SCORING BUGS — prompts that silently rescaled the answer.**
+Both found by *looking at the running game*, not by reading data. Worth remembering for
+the review pass: playing it finds what reading it doesn't.
+- Round 1 (`07e6cf5`, 16): "…its area, **in millions of** square kilometres?" with
+  `unit: "km²"` and an absolute answer.
+- Round 2 (`25f8e01`, 60 — ~7% of the bank): "**How many million tonnes** of crude steel…"
+  revealing as "1.9B tonnes". Different phrasing, my round-1 regex missed it entirely.
+- In every case `unit` and `answer` were CORRECT. The prompt was the liar. A player who
+  answers as written is 10⁶ out on a ladder scored in orders of magnitude.
+- `gk-culture-065` had `(answer in km)` bolted on by hand — hit once before, patched
+  once, never recognised as a pattern.
+- `validate-gk.mjs` now rejects all three phrasings. Its old check tested the `unit`
+  FIELD, which was necessary but not sufficient — that's why 76 got through.
+- Tools: `fix-scaled-prompts.mjs`, `fix-rescaling-prompts.mjs`.
+
+**Content: the derivation rule got two new teeth** (`1d87b14`, `2972851`, both in
+CLAUDE.md as "The two ways a question fakes the chain"):
+1. **The prompt states its own inputs** → arithmetic, not estimation. "It is not a maths
+   test" (Gustav). Purest case: **15 of history.json's 70 questions were ONE template** —
+   two dates in parentheses, subtract them. The history was inside the brackets. Fixed by
+   deleting the dates; accept_ranges widened ~±25-30% since you now recall from memory.
+2. **The chain runs through a unit nobody can picture** — Gustav's objection to my Sahara
+   fix, and he was right. A hectare is a definition you know or don't. **Precise test: a
+   unit only matters if it's an INPUT to the chain or the ANSWER's unit; if it cancels
+   it's harmless** (num-045 divides hectares by hectares). If load-bearing: drop it, or
+   define it inline in six words — `gk-earth-055` already did this correctly.
+- `tools/audit-givens.mjs` screens for prompts supplying their own inputs. **Measured
+  10.4%, NOT systemic** — I guessed "systemic" first and was wrong by 4×. Read the
+  buckets, never the count: model names ("747-400"), "4K", and inline unit definitions
+  all trip it.
+- **~45 genuinely arithmetic-only questions REMAIN** (77 at 2+ givens, minus ~15 false
+  positives and those fixed). Each needs a judgment call: strip the givens, or retire.
+
+**Also fixed:** ASCII units (`1dd5d89`) — `m^3`/`km^2` resolve to NOTHING in `parse.js`'s
+tables, so those questions had unit-tolerant input **silently switched off**. 38 fields
+normalised; `km³` added to the volume table (was never there); 44/44 parser cases.
+**Navbar** — `X Y Z W D` replaced with real raised 3D tiles. Labels are stand-ins; the
+SHAPE was the decision.
+
+### ⚠ STILL OPEN (nothing here is done)
+- **The raise offer can HANG the match.** `hud.js:239` — `raise_offered` calls
+  `clearRaiseTimer()` and installs Accept/Fold with **no replacement timer**. The declare
+  window auto-passes (`hud.js:223`); the offer never resolves itself. Don't click and the
+  match sits forever. Real defect, small fix, not yet done.
+- Judge shadow too subtle (above). Reveal camera untuned. Card style unconfirmed.
+  Typography undecided. Health rails parked. Character feel parked.
+- **~45 arithmetic-only questions**, and the bigger unmeasured risk: trivia-wearing-a-
+  lab-coat among the 711 zero-given questions. Not script-detectable; needs judgment.
+- **Nothing in the bank is `verified: true`.** None of it is ranked-legal.
+- Match length still 10.8 rounds avg — Gustav deferred, "always something I can tweak later".
+- Sound port from `prototype/duel.html` still queued.
+
+---
+
+Last updated: 2026-08-05 (**THE BINARY CUT + THE REVEAL MOMENT.** One answer format now:
+numeric closest-wins — all 583 binary/higher-lower/MC questions converted to fermi or
+retired (playable bank: 885, 100% fermi). Real mode-select UI (Rationality / GK /
+Spectate / locked Friend-duel slot). Unit-tolerant answer parsing. **The reveal moment is
+BUILT** — five beats, astral-gavel verdict, hitstop/shake/shockwave, all impact-scaled.
+See "Session log — 2026-08-04/05" + `PLAN.md`. NOT YET COMMITTED.)
+Branch: main (first commit d4d786d — full working state snapshotted 2026-07-21;
+synced to origin/main 244636c; this session's work is uncommitted in the working tree)
+
+## Session log — 2026-08-04/05 — THE BINARY CUT + REAL MODES
+
+**The decision (Gustav's, research-backed): CUT all binary questions — and with them
+higher/lower and multiple-choice, which share the same Brier-with-confidence structure.
+ONE answer format survives: numeric, closest wins.** Full decision record in `PLAN.md`;
+core rationale now also in CLAUDE.md's locked decisions. The research that drove it
+(two agents: prior art + closed-form math, both reports in this session's transcript):
+binary's per-round skill signal-to-noise is ~0.33 vs numeric's ~0.67 (4 binary rounds =
+1 numeric round of information); at 25% of rounds binaries carried ~60% of match damage
+variance; the honest-50% slider guarantees 2500 (a zero-variance disengagement refuge);
+under knockout incentives optimal play corrupts the slider toward extremes
+(Lichtendahl & Winkler 2007); and NO mass-market game has ever shipped a confidence
+slider — mass-market confidence is always stakes (Wits & Wagers chips, Final Jeopardy,
+På spåret's clue ladder), which Plumbline already has: **the Raise IS the confidence
+mechanic now.** Gustav explicitly likes keeping confidence-as-stakes + the Raise.
+
+### Content: 583 questions converted or retired (4 parallel agents, wrote-as-they-went)
+- **Playable bank is now 100% fermi: 299 reasoning + 586 GK = 885 questions.**
+- GK (was 800): 128 converted, 214 retired → 586. Reasoning: binary 98 converted/7 retired,
+  seed 10/2, higher-lower 51/9 → 299 (numeric 120 + binary-file 98 + HL 51 + seed 30).
+- Retired questions are NOT deleted: verbatim + `retired_reason` in
+  `content/questions/retired/` (232 entries, 11 files).
+- Converted questions keep their ids/positions. Pre-existing fermi content verified
+  untouched (agents diffed against HEAD). All conversions are STILL `verified:false`,
+  `status:"draft"` — Gustav's review + source pass still owed on everything.
+- Agents flagged ~35 weak/borderline conversions by id in their reports (this session's
+  transcript) — worth eyeballing first in review.
+- The old "binary true/false skew" open decision is DEAD — superseded by the cut.
+- **New invariant: units are UNSCALED** ("people", never "million people") — scaled units
+  make typed input ambiguous ("37 million" on a million-people question). Answers are
+  absolute; magnitude shorthand ("37m") does the typing work. `tools/normalize-units.mjs`
+  rewrote 100 questions mechanically; `validate-gk.mjs` now rejects scaled units.
+- 7 pre-existing culture questions had degenerate accept_ranges ([12,12], one [0,4]) —
+  widened to ±1 bands per the file's own convention.
+- `tools/validate-gk.mjs` REWRITTEN for the fermi-only contract (the old 100-per-file /
+  format-mix / true-false-balance checks are gone with the world they validated).
+  `tools/review-gk.html` regenerated — 586 questions. ✅ ALL GOOD as of this write.
+
+### Engine: pools + fermi-only serving
+- `questions.js`: two pools — `reasoning` (numeric+binary+hl+seed files) and `gk` (8 GK
+  files). `pickRounds(count, seed, {pool, formats})`; **formats defaults to `['fermi']`**.
+  `bankStats(pool)`. Binary/HL scoring code stays in `scoring.js`, dormant deliberately.
+- `match.js`: `pool` option passed through to pickRounds.
+- `hud.js`: shows a category chip (from `categories.js` names) when the question has one
+  (GK pool); binary/HL input paths still exist but are never served.
+
+### Unit-tolerant answer input (`parse.js` + hud wiring)
+The question fixes the unit; the player types a bare number. NEW: a typed same-dimension
+unit converts deterministically ("0.5 tonnes" on a kg question → 500; "3 days" on hours
+→ 72); wrong-dimension input gets a red echo message and no lock-in, never a guess.
+Lookup tables only (mass/length/time/volume/area) — same no-NLP philosophy as scoring.
+Pinned collisions: bare `k` suffix = thousand ALWAYS; the word `kilo` = kg on mass
+questions only; single letters (k/m/b/t/q) stay magnitudes unless the question's own
+dimension claims them ("8849m" on a metres question = metres, "500 m" on a people
+question = 500 million). **`tools/test-parse.mjs` (new) — 40 cases; run after ANY touch
+of parse.js.** The old inline 15-case check is superseded.
+
+### Shell: real mode select (arena/index.html + main.js)
+Play → four cards: **Rationality Duel** (reasoning pool vs bot) · **General Knowledge**
+(gk pool vs bot) · **Spectate** (the bot-vs-bot attract loop) · **Duel a Friend**
+(locked, "coming soon" chip — the Phase-4 slot). Fixed a latent replay bug (the replay
+event passed a FUNCTION as match opts; now lastMatchOpts restarts the same mode, fresh
+seed). Verified live end-to-end: GK round played vs bot with category chip; Rationality
+served a converted HL question with its unit in the input; locked card ignores clicks.
+`.claude/launch.json` added (`arena` config) so the app opens in the browser pane.
+
+### ⚠ BALANCE CONSEQUENCE — matches are longer now (needs Gustav's call)
+All-fermi removed binary's ±5000 swings. Re-measured (`tools/sim-balance.mjs`, now
+FORMATS=['fermi']): **average knockout round 10.8** (was 8.3), avg damage/round 1,557
+(was 2,001), still 100% knockouts, max single round = the 3000 cap. Options measured:
+DAMAGE_CURVE 0.42 → 9.9 avg · 0.35 → 9.2 · reaching ~8.3 needs ~0.25 (flattens closeness
+sensitivity) or a higher fermi DAMAGE_CAP. **Not applied — the damage numbers are
+Gustav's.** Note: longer matches also burn ~30% more questions/day per player.
+
+### THE REVEAL MOMENT — BUILT (2026-08-05, later the same session)
+Gustav unparked it and added the design key: **an astral GAVEL delivers the verdict.**
+Theme decision that preceded it: he floated retheming the arena (Roman sand /
+Olympus court / pickable maps) and accepted the counter — no retheme before signal;
+the current arena already reads as the god-court (truth descends, loser cast into the
+void); skins parked as post-signal cosmetics. The gavel completes that framing:
+truth column = EVIDENCE, gavel = SENTENCE.
+
+Five beats, replacing the old all-at-once fade + 900ms setTimeout:
+1. **Gather** — world hushes (crowd lights dim, ribbon stills), both blobs brace.
+2. **Truth** — column slams centre; the truth NUMBER stamps on the card on the frame
+   the column reaches full height (arena → DOM callback, not a parallel timer).
+3. **Answers** — scores count up (rAF ticker), then the off-by money lines stamp.
+4. **Sentence** — the gavel (procedural: violet core, gold rims, emissive handle)
+   materializes above centre, cocks, falls hard. CONTACT FRAME = `match.applyDamage()`
+   runs inside the arena's onStrike callback → damage number, health-rail drain,
+   hitstop (55–100ms), trauma²-screenshake-with-roll, expanding gold shockwave ring,
+   floor burst, and the loser's launch are all ONE instant.
+5. **Settle** — reasoning fades in; gavel bounces once and dissolves.
+**Fatal:** camera swings to the doomed side + 750ms slow-mo (timeScale 0.45) while
+they go over the rim. **`impact = r.damage/3000` scales everything** (hitstop, shake,
+shockwave, burst) — a graze taps, a haymaker rocks the frame.
+
+Implementation notes (all presentation; engine untouched):
+- ONE clock: hitstop freezes `clockTime` (dt=0) so shaders/blobs/columns/camera hold
+  the impact frame together; DOM unaffected. Shake applied AFTER lookAt/controls so
+  the roll survives; static during hitstop by construction.
+- Beat timings in `hud.js` `BEAT = {truth:250, scores:950, off:1450, verdict:1700,
+  why:3050}` — strike lands ≈2.55s after reveal (gavel appear/cock/fall = 0.85s in
+  `G_*` constants, main.js). ALL tuning dials in those two places.
+- `prefers-reduced-motion`: gavel/hitstop/shake/slow-mo all skip; instant reveal.
+- Demo driver needed NO change — it advances on the damage EVENT, which now fires at
+  gavel contact.
+- New CSS: `.rslot` (layout reserved via visibility, arrives per-beat), `stampIn`.
+
+**VERIFIED live (spectate loop):** full beat order correct; strike applies damage
+label + rail drain on the same sample; zero console errors across multiple rounds.
+**NOT yet eyeballed: the FATAL cinematic** (camera swing + slow-mo + result card) —
+automation timers are throttled, so watch a knockout by hand (mode: Spectate, wait
+~2 matches; console logs `[demo] match N — KNOCKOUT`).
+
+### NEXT UP
+1. **Gustav eyeballs the reveal** (Spectate or a played match) and tunes: beat
+   timings, gavel size/speed, shake amount, hush depth. Then the fatal cinematic.
+2. Sound port from `prototype/duel.html` — the reveal beats are natural hook points
+   (gather = silence, truth = drop, strike = hit, fatal = fall).
+3. Match-length option (keep 10.8 avg / curve tweak / raise fermi cap) — his call.
+4. Gustav reviews the 586 in `tools/review-gk.html`; then the apply-back script.
+5. Phase 4 when called: friend duel — async invite link (sketch in PLAN.md).
+6. Commit this session's work (everything above is uncommitted).
+
+## Session log — 2026-07-29 — GK CONTENT RUN (800 questions)
+
+Gustav's call: the real bottleneck is content, not more engine features. "Fixa frågor till alla
+GK-subgenrer, minst 100 per, men de kan inte vara tråkiga." Generated **800 General-Knowledge
+questions**, 100 for each of the 8 sub-genres from `arena/game/categories.js` (earth, life,
+science, space, history, society, culture, sport). Files: `content/questions/gk/<cat>.json`.
+
+**Answer-type decision this session (the design thread before generation).** GK does NOT use naked
+multiple choice. Three types, all reusing the two existing scorers so they drive arena knockback:
+1. `fermi` = "closest numeric wins" (the workhorse, ~50%) — engine-playable now.
+2. `binary` + confidence (~25%) — engine-playable now.
+3. `multiple_choice` + confidence (~25%, new `type`) — for genuinely categorical facts (who/which/
+   where) that turn boring as a number. **Engine does NOT consume this type yet** — needs a small
+   format addition in `arena/game/` + `tools/review.html` before MC is playable/reviewable.
+   Rationale walked through with Gustav: MC-with-single-pick-confidence is the SAME binary Brier
+   (outcome = did your pick hit), a proper scoring rule, arena-compatible. Its only cost vs binary
+   is luck-variance (the pick has a 1/4 lucky baseline; binary's honest 50% sits on the Brier
+   break-even so the coin flip can't move your score). So MC is fine for casual GK, noisier for
+   ranked. Naked MC (flat right/wrong, guessing floor) stays barred.
+
+**Standard used:** `content/GK-EDITORIAL-BRIEF.md` (new) — the "what makes a fun vs boring GK
+question" research, made operational (inspiration: På spåret / 0-100 / QI). It is to GK what the
+derivation rule is to the reasoning ladder. Key bans: naked date recall, memorise-or-nothing
+obscurity as tier 1, cultural (US/Western) bias, template fatigue, time-drift.
+
+**Constraints hit:** 70 tier-1 / 30 tier-2 (no tier-3) exact in every file. Format mix ≈50/25/25
+(culture skews 43/19/38, allowed). Global-by-default enforced. 8 parallel general-purpose agents,
+each wrote to file as it went (the hard rule from the 07-23 recovery), self-validated, and
+returned per-file borderline-id flags for Gustav's verification pass.
+
+**Tooling added:** `tools/validate-gk.mjs` (JSON/count/id/tier/format/accept-range checks + binary
+true-false balance + MC answer_index distribution), `tools/fix-gk.mjs` (one-off cleanup),
+`tools/build-gk-review.mjs` + the generated `tools/review-gk.html` (see review tool below).
+
+**Review tool built + shipped (Gustav's request): `tools/review-gk.html`.** Self-contained —
+all 800 questions embedded, no server, just double-click. Navigate ←/→; Accept (A) / Decline (D)
+/ clear (S); optional per-question reject note; renders all three types incl. `multiple_choice`
+with the correct option marked, plus category/tier/tags/why/source_note. **Decisions autosave to
+localStorage so you can close it and resume where you left off** (a "first undecided" button jumps
+back to the stall point). Export/Import decisions as JSON for durability across machines/clears.
+Filter by decision state or category. Regenerate after any question edit with
+`node tools/build-gk-review.mjs`. NOT YET DONE: an apply-back script that writes the exported
+decisions (status + note) into the source `content/questions/gk/*.json` — offered, build on request.
+
+**Cleanup already applied (via fix-gk.mjs, re-validated ✅):**
+- 5 fermi temperature questions had answer ≤ 0 (negative °C / zero) — invalid for log-scale
+  scoring. Reframed 4 as "how many degrees BELOW zero" (positive, stays an estimation question)
+  and swapped the water-freezing gimme to boiling point. ids: gk-earth-029, gk-science-017/018,
+  gk-space-023/042.
+- MC `answer_index` was clustered (science 25/0/0/0, society 24/…) — rebalanced to ~7/6/6/6 per
+  file by reordering options (question unchanged; options are a set).
+
+**KNOWN ISSUE STILL OPEN — binary true/false skew.** Binaries are 76–96% "true" in 7 of 8 files
+(only culture is balanced at 58%). Exploitable: answer "true" high-confidence = free points on a
+ranked ladder. NOT YET FIXED — it needs content rewrite (flip ~half the true claims to false,
+keeping them real/checkable) and should be done SURGICALLY (return only the flipped binaries by id,
+splice programmatically) so the ~600 non-binary questions are never at risk. Awaiting Gustav's go.
+
+**Fairness status:** every one of the 800 is `verified:false` / `status:"draft"` / `source_url:null`
+with a real `source_note` naming where to check. NONE is ranked-legal until Gustav's source pass.
+GK content is NOT yet wired into `arena/game/questions.js` (it's a separate mode; wire after review).
+
+**Committed + pushed to origin/main (backup done):**
+- `1412d2f` — the 800 GK questions + brief + validate/fix tools
+- `ed269bf` — the review page + build script
+Desktop and GitHub are in sync at `ed269bf`.
+
+**IMMEDIATE NEXT STEP for the GK thread — one OPEN DECISION for Gustav:**
+1. **Binary true/false rebalance** — STILL PENDING his go-ahead. 76–96% "true" in 7 files is
+   exploitable on a ranked ladder. Fix = rewrite ~half the true claims to false, kept real/checkable,
+   done SURGICALLY (agents return only the flipped binaries by id → splice programmatically → the
+   ~600 non-binary questions never at risk → re-run validate-gk.mjs). He was asked; not yet answered.
+2. Then Gustav reviews the 800 via `review-gk.html` (on his own time — "en annan dag").
+3. Build the apply-back script once he has decisions to apply.
+4. Source-verify the ones he approves (`verified:true`) before any ranked use — still owed for ALL 800.
+
+Bigger-picture next steps (unchanged from the 07-25 game thread, still valid): the reveal moment
+(parked till Gustav says go), sound port from `prototype/duel.html`, then share card → Supabase
+async duel. And eventually: wire GK into a mode + add the `multiple_choice` format to the engine
+(`arena/game/` scoring + hud) and to `tools/review.html`.
 
 ## ⇒ START HERE (next session pick-up)
 
@@ -215,6 +616,44 @@ exceeds the 5s window, so I can't click in time — Gustav should test this by h
 **KNOWN GAP: `tools/sim-balance.mjs` does NOT model the raise**, so the measured 8.3-round
 average is now optimistic — doubled rounds will shorten matches somewhat. Re-measure before
 tuning anything else.
+
+---
+
+## Session log — 2026-08-07 (part 3) — THE MERGE
+
+⚠ **This session started on a STALE base.** Local `main` was at `f0081f0`, seventeen commits
+behind `origin/main`. All of the 08-07 work below was built without the GK content run, the
+binary cut, THE REVEAL, the two-phase camera, or the 08-06 raise fix. Discovered only when the
+push was rejected. **Next session: `git fetch` and check before building anything.**
+
+Consequences, all now resolved on branch `online-duel`:
+- **The raise hang was fixed twice.** `50d843a` (08-06) fixed it in the HUD with an auto-FOLD;
+  this session fixed it in the ENGINE with an auto-ACCEPT. **Gustav's auto-fold wins** — it is
+  the version that can be explained to a player (*never take a hit you did not agree to*), and
+  auto-doubling a round on someone who was not there to consent can end a match. The counter-
+  argument is recorded in `raise.js` so it is not re-litigated: folding is a certain loss, so a
+  dropped frame now costs real health, and accepting is the percentage play by the take point.
+  Bounded-and-explicable beat optimal-but-surprising. The DECISION moved into the engine
+  (`OFFER_TIMEOUT_CHOICE`); the HUD bar is display-only.
+  **Balance note: matches got LONGER** (8 → 11 rounds in the soak) because a fold deals
+  `FOLD_FRACTION` instead of a doubled round. Re-measure before tuning anything.
+- **THE REVEAL survived intact and won.** This session had moved `applyDamage` into the engine
+  on a 900ms timer, which would have pre-empted the charge/verdict beats. The choreography
+  applies damage itself, inside the arena's contact-frame callback, so the number, the shake
+  and the launch are one instant — that frame-accuracy is the whole point. The engine's timer
+  is now a **liveness backstop at 8s**: `applyDamage` is idempotent, so the view wins and the
+  backstop only fires if the view is broken, torn down or absent.
+- **`pool` adopted** — `createMatch` passes it to `pickRounds`, so online duels can pick the
+  reasoning or GK bank the same way the bot modes do.
+- **The "Duel a Friend" card was already there, marked `locked` / "coming soon".** Unlocked and
+  wired to the lobby.
+- Their `lastMatchOpts` replay fix kept over this session's (it restarts the same MODE).
+- `pickRounds` defaults to **fermi only**, so the per-format work here (bot `FORMAT_MS`,
+  binary/higher-lower HUD paths, the 2:1 damage caps) is correct but largely dormant.
+
+**Re-verified after the merge:** 27/27 engine assertions, 11/11 two-client wire assertions,
+clean Vite build. The only test that failed was this session's own assertion that an unanswered
+offer ACCEPTS — updated to assert FOLD.
 
 ---
 

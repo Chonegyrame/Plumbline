@@ -581,12 +581,12 @@
     "id": "num-027",
     "type": "fermi",
     "tier": 3,
-    "prompt": "Roughly how many million tonnes of cereal grains - wheat, rice, maize, and other grains combined - are produced worldwide each year?",
-    "unit": "million tonnes",
-    "answer": 2800,
+    "prompt": "Roughly how many tonnes of cereal grains - wheat, rice, maize, and other grains combined - are produced worldwide each year?",
+    "unit": "tonnes",
+    "answer": 2800000000,
     "accept_range": [
-      1800,
-      4000
+      1800000000,
+      4000000000
     ],
     "reasoning": "The big three staples each account for several hundred million tonnes to over a billion tonnes: maize is grown in huge volumes partly because so much goes to livestock feed and industrial uses, wheat is a staple across much of the world, and rice feeds a huge share of Asia. Add smaller grains like barley, sorghum, and oats, and the combined global cereal harvest comes to somewhere around 2.5-3 billion tonnes a year.",
     "source_note": "Check FAO global cereal production statistics (sum of wheat, rice, maize, and other grains) for the most recent year.",
@@ -692,14 +692,14 @@
     "id": "num-032",
     "type": "fermi",
     "tier": 1,
-    "prompt": "The Sahara Desert covers about 9.2 million km². Roughly how many standard football (soccer) pitches (about 0.7 hectares each) would it take to tile the entire desert?",
+    "prompt": "Roughly how many standard football (soccer) pitches would it take to tile the entire Sahara Desert?",
     "unit": "pitches",
     "answer": 1300000000,
     "accept_range": [
-      500000000,
-      3000000000
+      300000000,
+      5000000000
     ],
-    "reasoning": "Convert desert area to hectares (9.2 million km² × 100 ha/km² = 920 million ha), then divide by a pitch's area (~0.7 ha): 920,000,000 ÷ 0.7 ≈ 1.3 billion pitches.",
+    "reasoning": "A pitch is about 100 m × 70 m, so roughly 7,000 m². The Sahara is around 9 million km² — near enough the size of the United States — and a km² is a million m², so that's about 9 × 10¹² m². Divide: ≈1.3 billion pitches. The chain is two areas and one division; the trap is dropping a factor of a million on the km² conversion.",
     "source_note": "Sahara Desert area commonly cited at ~9.2 million km² (UN/FAO desert extent surveys); FIFA-recommended pitch area ~0.62–0.82 ha.",
     "source_url": null,
     "verified": false,
@@ -851,12 +851,12 @@
     "id": "num-039",
     "type": "fermi",
     "tier": 1,
-    "prompt": "The Great Pyramid of Giza has a volume of about 2.6 million m³, built mostly from limestone with a density of roughly 2,500 kg/m³. Roughly how many million tonnes of stone does the pyramid contain?",
-    "unit": "million tonnes",
-    "answer": 6.5,
+    "prompt": "The Great Pyramid of Giza has a volume of about 2.6 million m³, built mostly from limestone with a density of roughly 2,500 kg/m³. Roughly how many tonnes of stone does the pyramid contain?",
+    "unit": "tonnes",
+    "answer": 6500000,
     "accept_range": [
-      4,
-      10
+      4000000,
+      10000000
     ],
     "reasoning": "Multiply volume by density: 2.6 million m³ × 2,500 kg/m³ = 6.5 billion kg = 6.5 million tonnes.",
     "source_note": "Great Pyramid volume ~2.6 million m³ (published Egyptological/engineering surveys); limestone density ~2,500 kg/m³.",
@@ -1149,10 +1149,10 @@
     "tier": 3,
     "prompt": "A mature hurricane releases latent heat energy roughly equivalent to a 10-megaton nuclear bomb exploding every 20 minutes it remains active — a widely cited meteorological comparison. One 10-megaton bomb releases about 4.2×10¹⁶ joules. Roughly how many joules of energy does a hurricane release over a full 24-hour day at that rate?",
     "unit": "joules",
-    "answer": 3e+18,
+    "answer": 3000000000000000000,
     "accept_range": [
-      1e+18,
-      6e+18
+      1000000000000000000,
+      6000000000000000000
     ],
     "reasoning": "Find how many 20-minute intervals occur in a day (24×60 ÷ 20 = 72), then multiply by energy per interval: 72 × 4.2×10¹⁶ J ≈ 3×10¹⁸ J — comparable to a small country's total annual energy use.",
     "source_note": "Classic NOAA hurricane FAQ comparison: latent heat release of a mature hurricane ≈ one 10-megaton nuclear detonation every 20 minutes.",
@@ -1264,12 +1264,12 @@
     "id": "num-057",
     "type": "fermi",
     "tier": 3,
-    "prompt": "The Dead Sea has a surface area of about 605 km², an average depth of roughly 150 m, and a salinity of about 34% (compared to ~3.5% for typical seawater). Assuming the brine's average density is about 1,240 kg/m³, roughly how many billion tonnes of dissolved salt does the Dead Sea contain?",
-    "unit": "billion tonnes",
-    "answer": 38,
+    "prompt": "The Dead Sea has a surface area of about 605 km², an average depth of roughly 150 m, and a salinity of about 34% (compared to ~3.5% for typical seawater). Assuming the brine's average density is about 1,240 kg/m³, roughly how many tonnes of dissolved salt does the Dead Sea contain?",
+    "unit": "tonnes",
+    "answer": 38000000000,
     "accept_range": [
-      15,
-      80
+      15000000000,
+      80000000000
     ],
     "reasoning": "Compute total volume (605 km² × 150 m ≈ 9.08×10¹⁰ m³), multiply by brine density for total mass (≈1.13×10¹⁴ kg), then take 34% of that as salt content: ≈3.8×10¹³ kg ≈ 38 billion tonnes.",
     "source_note": "Dead Sea surface area ~605 km², salinity ~34% (Israeli/Jordanian hydrological surveys, post water-level decline).",
@@ -2056,11 +2056,11 @@
     "type": "fermi",
     "tier": 1,
     "prompt": "What is the combined mass of every living human on Earth today, in million tonnes?",
-    "unit": "million tonnes",
-    "answer": 400,
+    "unit": "tonnes",
+    "answer": 400000000,
     "accept_range": [
-      280,
-      550
+      280000000,
+      550000000
     ],
     "reasoning": "World population (~8.1 billion) times an average mass across all ages — pulled down from a typical adult's ~60-70kg by the fact that a large share of the population is children — gives roughly 50kg per person on average. 8.1 billion × ~50kg ≈ 400 million tonnes.",
     "source_note": "Cross-check: Walpole et al., 'The weight of nations' (BMC Public Health, 2012), scaled up from ~2005 population/biomass estimate to current population.",
@@ -2078,12 +2078,12 @@
     "id": "num-093",
     "type": "fermi",
     "tier": 3,
-    "prompt": "Roughly how many times does the human heart beat, in total, across all living humans combined, in a single day? Answer in trillions of beats.",
-    "unit": "trillion heartbeats per day",
-    "answer": 800,
+    "prompt": "Roughly how many times does the human heart beat, in total, across all living humans combined, in a single day?",
+    "unit": "heartbeats per day",
+    "answer": 800000000000000,
     "accept_range": [
-      500,
-      1200
+      500000000000000,
+      1200000000000000
     ],
     "reasoning": "An average resting heart rate is about 70-80 beats per minute, and there are 1,440 minutes in a day. 8.1 billion people × ~75 beats/min × 1,440 min/day ≈ 8.7×10^14 beats, i.e. roughly 800-900 trillion.",
     "source_note": "Standard resting heart rate range (60-100bpm, midpoint ~75) from general physiology references; population from UN estimates.",
@@ -2125,11 +2125,11 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "How many people worldwide currently live in urban areas (cities and towns), rather than rural areas?",
-    "unit": "billion people",
-    "answer": 4.6,
+    "unit": "people",
+    "answer": 4600000000,
     "accept_range": [
-      3.8,
-      5.4
+      3800000000,
+      5400000000
     ],
     "reasoning": "The world passed the '50% urban' milestone around 2007-2008 and has kept climbing since; a reasonable current estimate is that a bit more than half of humanity — roughly 55-60% — now lives in urban areas. 8.1 billion × ~0.57 ≈ 4.6 billion.",
     "source_note": "UN DESA World Urbanization Prospects.",
@@ -2148,11 +2148,11 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "How many children under the age of 15 are alive in the world today?",
-    "unit": "billion people",
-    "answer": 2.0,
+    "unit": "people",
+    "answer": 2000000000,
     "accept_range": [
-      1.6,
-      2.4
+      1600000000,
+      2400000000
     ],
     "reasoning": "A commonly known demographic rule of thumb is that roughly a quarter of the world's population is under 15 (higher in poorer, younger-skewing countries, lower in aging developed ones). 8.1 billion × ~0.25 ≈ 2 billion.",
     "source_note": "UN World Population Prospects age-structure data.",
@@ -2193,12 +2193,12 @@
     "id": "num-098",
     "type": "fermi",
     "tier": 2,
-    "prompt": "Roughly how much physical cash — all banknotes and coins in circulation worldwide, across every currency — exists right now, in trillions of US dollars?",
-    "unit": "trillion US dollars",
-    "answer": 8,
+    "prompt": "Roughly how much physical cash — all banknotes and coins in circulation worldwide, across every currency — exists right now?",
+    "unit": "US dollars",
+    "answer": 8000000000000,
     "accept_range": [
-      4,
-      14
+      4000000000000,
+      14000000000000
     ],
     "reasoning": "Estimate an average amount of physical cash held per person worldwide — a mix of people in cash-heavy economies holding relatively more and people in card/mobile-payment-heavy economies holding very little — maybe $800-1,200 per person on average. 8.1 billion × ~$1,000 ≈ $8 trillion.",
     "source_note": "Cross-check against major central bank currency-in-circulation figures (Federal Reserve, ECB, Bank of Japan, PBOC).",
@@ -2217,11 +2217,11 @@
     "type": "fermi",
     "tier": 3,
     "prompt": "How much does the world collectively spend on coffee in a year, in billion US dollars?",
-    "unit": "billion US dollars per year",
-    "answer": 400,
+    "unit": "US dollars per year",
+    "answer": 400000000000,
     "accept_range": [
-      150,
-      750
+      150000000000,
+      750000000000
     ],
     "reasoning": "A commonly cited estimate is about 2 billion cups of coffee consumed worldwide per day. Blend a low home-brewed price (cents per cup) with a much higher café price (a few dollars) to get a rough average of ~$0.50-0.75 per cup. 2 billion × 365 days × ~$0.60 ≈ $440 billion.",
     "source_note": "Cups-per-day figure widely cited by coffee industry bodies (e.g. National Coffee Association); price blend is an independent estimate.",
@@ -2451,11 +2451,11 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "How many people worldwide currently do NOT have access to the internet?",
-    "unit": "billion people",
-    "answer": 2.7,
+    "unit": "people",
+    "answer": 2700000000,
     "accept_range": [
-      2.0,
-      3.5
+      2000000000,
+      3500000000
     ],
     "reasoning": "Global internet penetration is around two-thirds of the population, not close to 100% as it can feel from inside a wealthy, connected country. 8.1 billion × (1 - ~0.66) ≈ 2.7 billion still offline.",
     "source_note": "ITU (International Telecommunication Union) global internet-use statistics.",
@@ -2497,11 +2497,11 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "How many people worldwide live within 100 kilometres of a coastline?",
-    "unit": "billion people",
-    "answer": 3.2,
+    "unit": "people",
+    "answer": 3200000000,
     "accept_range": [
-      2.3,
-      4.2
+      2300000000,
+      4200000000
     ],
     "reasoning": "Coastal areas have always attracted settlement for trade, fishing, and climate, but huge inland populations (much of China, India, and Africa) pull the global share well below half. A reasonable estimate is that around 40% of humanity lives within 100km of the coast: 8.1 billion × ~0.4 ≈ 3.2 billion.",
     "source_note": "UN Atlas of the Oceans coastal-population estimates.",
@@ -2520,11 +2520,11 @@
     "type": "fermi",
     "tier": 2,
     "prompt": "How many people worldwide currently live in a country other than the one they were born in (international migrants)?",
-    "unit": "million people",
-    "answer": 280,
+    "unit": "people",
+    "answer": 280000000,
     "accept_range": [
-      180,
-      380
+      180000000,
+      380000000
     ],
     "reasoning": "International migration gets outsized attention in media and in migrant-heavy cities, but for most people worldwide, moving countries is expensive, legally difficult, and disruptive to family ties — so the true global share is a small single-digit percentage. 8.1 billion × ~3.5% ≈ 280 million.",
     "source_note": "UN DESA International Migrant Stock estimates.",

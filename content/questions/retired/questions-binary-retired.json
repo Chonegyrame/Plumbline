@@ -1,0 +1,144 @@
+[
+  {
+    "id": "binary-077",
+    "type": "binary",
+    "tier": 2,
+    "prompt": "Is Venice, Italy located farther north (higher latitude) than Toronto, Canada?",
+    "answer_bool": true,
+    "reasoning": "Toronto's brutal winters make it feel more 'northern', but the Gulf Stream keeps much of Europe temperate at latitudes that would be frigid in North America. Venice sits at about 45.4°N while Toronto sits at about 43.7°N — Venice is actually roughly 190 km farther north despite its Mediterranean climate.",
+    "source_note": "Compare the published latitude coordinates of Venice, Italy and Toronto, Ontario.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "geography",
+      "comparison",
+      "latitude",
+      "counterintuitive",
+      "europe",
+      "north-america",
+      "batch-02"
+    ],
+    "retired_reason": "City latitude is a looked-up coordinate - there is no reasoning chain to 45.4 degrees north, so the numeric core fails the derivation rule."
+  },
+  {
+    "id": "binary-091",
+    "type": "binary",
+    "tier": 2,
+    "prompt": "Is Venus's average surface temperature higher than Mercury's maximum daytime surface temperature, even though Mercury is closer to the Sun?",
+    "answer_bool": true,
+    "reasoning": "Mercury has essentially no atmosphere, so despite sitting closest to the Sun its dayside peaks around 430 degrees C then plunges at night. Venus has a crushing, mostly-CO2 atmosphere that traps heat so effectively its surface sits at a nearly uniform ~465 degrees C day and night. The chain is: no blanket means wild swings and a lower peak; a thick greenhouse blanket means a higher, steadier floor that beats even the other planet's hottest moment.",
+    "source_note": "Compare published average Venus surface temperature to Mercury's peak dayside temperature from planetary data sheets.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronomy",
+      "comparison",
+      "counterintuitive",
+      "batch-02"
+    ],
+    "retired_reason": "Venus's surface temperature is a single memorized magnitude; the size of its greenhouse effect cannot be chained from common-knowledge inputs."
+  },
+  {
+    "id": "binary-097",
+    "type": "binary",
+    "tier": 2,
+    "prompt": "Is Venus's rotation period (the time for one full spin on its axis) longer than its orbital period (the time to circle the Sun once)?",
+    "answer_bool": true,
+    "reasoning": "Venus spins unusually slowly and backwards. One full spin takes about 243 Earth days, while one full trip around the Sun takes about 225 Earth days. So by the time Venus has even finished rotating once, it has already completed an entire year. The chain here is structural, not computational: an almost-stalled retrograde spin plus a relatively short, close-in orbit is enough to flip the usual day-shorter-than-year assumption.",
+    "source_note": "Compare Venus's published sidereal rotation period (~243 Earth days) to its orbital period (~224.7 Earth days).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "astronomy",
+      "comparison",
+      "counterintuitive",
+      "structural-chain",
+      "batch-02"
+    ],
+    "retired_reason": "Venus's rotation period is memorize-or-nothing - no chain of estimable inputs reaches 243 days."
+  },
+  {
+    "id": "binary-104",
+    "type": "binary",
+    "tier": 1,
+    "prompt": "Owls can rotate their heads a full 360 degrees, all the way around in a complete circle.",
+    "answer_bool": false,
+    "reasoning": "Owls have extra neck vertebrae and adapted blood vessels that let them swivel their heads about 270 degrees from center-facing forward — roughly three-quarters of a full turn — but not a complete 360-degree loop. Their eyes can't rotate in the socket at all, which is why the neck does so much work, but a true full circle isn't anatomically possible.",
+    "source_note": "Documented in raptor neck-anatomy research (e.g., studies on owl cervical vasculature) and standard ornithology references.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "nature",
+      "animals",
+      "myth",
+      "comparison",
+      "counterintuitive",
+      "batch-02"
+    ],
+    "retired_reason": "Owl head rotation is a single memorized anatomical figure, and the plausible band (180-360 degrees) is too narrow for log-scale scoring to discriminate."
+  },
+  {
+    "id": "binary-106",
+    "type": "binary",
+    "tier": 1,
+    "prompt": "Wind speeds inside the calm eye of a hurricane are typically lower than the wind speeds of an ordinary breezy day (roughly 20-30 km/h).",
+    "answer_bool": true,
+    "reasoning": "The eye is a region of sinking, clearing air surrounded by the storm's violent eyewall; inside it winds are usually light, often near calm, well under a normal breeze. The extreme winds people associate with a hurricane are concentrated in the eyewall ring around the eye, not inside it.",
+    "source_note": "National Hurricane Center / meteorology references describing eye structure and typical eye wind speeds.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "weather",
+      "comparison",
+      "counterintuitive",
+      "batch-02"
+    ],
+    "retired_reason": "No numeric core worth estimating - 'winds in the eye are near calm' is a qualitative fact, not a magnitude with a chain."
+  },
+  {
+    "id": "binary-114",
+    "type": "binary",
+    "tier": 3,
+    "prompt": "The Amazon rainforest is a net producer of oxygen for the rest of the planet — that is, each year it releases significantly more oxygen into the atmosphere than it consumes.",
+    "answer_bool": false,
+    "reasoning": "A mature rainforest's plants do generate enormous amounts of oxygen through photosynthesis, but nearly all of it is consumed again by the respiration of that same vegetation and by decomposition of dead leaves, wood, and soil organic matter. A stable, mature forest is therefore close to oxygen-neutral overall — a genuine net oxygen surplus requires net carbon storage (a growing forest or peat accumulation), not just high photosynthetic output, which is why the popular 'lungs of the Earth' framing is considered a myth by atmospheric scientists.",
+    "source_note": "Search for scientific rebuttals of the 'Amazon produces 20% of the world's oxygen' claim (widely covered after 2019, citing forest carbon/oxygen cycling research).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "nature",
+      "earth-system",
+      "myth",
+      "comparison",
+      "counterintuitive",
+      "batch-02"
+    ],
+    "retired_reason": "Purely qualitative claim about net oxygen flux; there is no number to estimate."
+  },
+  {
+    "id": "binary-116",
+    "type": "binary",
+    "tier": 2,
+    "prompt": "The air inside a lightning bolt's channel briefly reaches a hotter temperature than the surface of the Sun.",
+    "answer_bool": true,
+    "reasoning": "A lightning channel superheats surrounding air almost instantaneously to roughly 30,000 K, about five times hotter than the Sun's visible surface (the photosphere), which sits around 5,500°C (~5,800 K). Lightning is an extremely brief, localized pulse rather than a sustained energy source, so despite the Sun being vastly more powerful overall, the flash itself is the hotter of the two temperatures.",
+    "source_note": "Compare published lightning-channel temperature estimates (atmospheric physics research) with the Sun's photosphere temperature (standard astrophysics figures).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "weather",
+      "earth-system",
+      "comparison",
+      "counterintuitive",
+      "batch-02"
+    ],
+    "retired_reason": "Lightning channel temperature is a memorized magnitude - reaching 30,000 K needs plasma physics, not common-knowledge inputs."
+  }
+]

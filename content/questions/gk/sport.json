@@ -1,0 +1,1489 @@
+[
+  {
+    "id": "gk-sport-001",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A full-size football (soccer) pitch always looks bigger from the stands than you'd guess. Roughly how long is a standard pitch, from goal line to goal line, in metres?",
+    "unit": "metres",
+    "answer": 105,
+    "accept_range": [
+      95,
+      115
+    ],
+    "reasoning": "FIFA allows pitch length between 90 and 120 metres, but for top-level matches the standard is 105 metres by 68 metres. That 105 x 68 box is now used for almost every major stadium so pitches can be compared fairly.",
+    "source_note": "FIFA Laws of the Game, Law 1 (The Field of Play); the 105x68m standard is specified for professional competitions.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-002",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A football goal is wider than most people picture. How wide is the goal mouth, between the inside of the posts, in metres?",
+    "unit": "metres",
+    "answer": 7.32,
+    "accept_range": [
+      6.5,
+      8.2
+    ],
+    "reasoning": "The goal is 7.32 metres wide (8 yards) and 2.44 metres high (8 feet). The odd metric numbers are just the old imperial dimensions converted, which is why they look so specific.",
+    "source_note": "FIFA Laws of the Game, Law 1: goal is 8 yards (7.32m) wide by 8 feet (2.44m) high.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-003",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How high above the floor is a basketball hoop (the rim), in metres?",
+    "unit": "metres",
+    "answer": 3.05,
+    "accept_range": [
+      2.7,
+      3.4
+    ],
+    "reasoning": "The rim sits at exactly 10 feet, which is 3.05 metres. James Naismith picked 10 feet in 1891 simply because that was the height of the running track railing he nailed the peach baskets to, and it has never changed.",
+    "source_note": "FIBA and NBA rules: rim height is 3.05m (10 feet).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "basketball",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-004",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "A basketball only just fits through the hoop. What is the inner diameter of the rim, in centimetres?",
+    "unit": "centimetres",
+    "answer": 46,
+    "accept_range": [
+      38,
+      54
+    ],
+    "reasoning": "The rim is 18 inches (about 46cm) across, while a men's basketball is about 24cm in diameter. So two balls could not pass side by side, which is exactly why a clean shot needs to be so accurate.",
+    "source_note": "FIBA/NBA equipment specs: rim inner diameter 18 inches (45.7cm).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "basketball",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-005",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "The marathon has a famously precise distance. How long is a marathon, in kilometres?",
+    "unit": "kilometres",
+    "answer": 42.195,
+    "accept_range": [
+      40,
+      44
+    ],
+    "reasoning": "42.195 km. The oddly exact figure was fixed at the 1908 London Olympics, when the course was extended so it could start at Windsor Castle and finish in front of the royal box. That one-off royal tweak became the world standard.",
+    "source_note": "World Athletics: marathon distance standardised at 42.195 km (26 miles 385 yards) after the 1908 London Olympics.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "athletics",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-006",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players from one team are on the field at the start of a rugby union match?",
+    "unit": "players",
+    "answer": 15,
+    "accept_range": [
+      13,
+      17
+    ],
+    "reasoning": "Rugby union fields 15 players a side; its cousin rugby league fields 13. The extra forwards in union are what make its scrums so much bigger.",
+    "source_note": "World Rugby Laws: rugby union is 15 players per side.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rugby",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-007",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "A tennis net sags in the middle on purpose. How high is the net at its centre, in metres?",
+    "unit": "metres",
+    "answer": 0.914,
+    "accept_range": [
+      0.75,
+      1.1
+    ],
+    "reasoning": "The net is 1.07m at the posts but dips to 0.914m (3 feet) in the centre, held down by a strap. Players aim over the low middle, which is why so many passing shots go down the centre of the court.",
+    "source_note": "ITF Rules of Tennis: net height 1.07m at posts, 0.914m at centre.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tennis",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-008",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "An Olympic (long-course) swimming pool has a fixed length. How long is it, in metres?",
+    "unit": "metres",
+    "answer": 50,
+    "accept_range": [
+      44,
+      56
+    ],
+    "reasoning": "50 metres. 'Long course' means 50m; 'short course' pools are 25m, which is why the same swimmer posts different times in each. World records are tracked separately for the two lengths.",
+    "source_note": "World Aquatics (FINA) facility rules: Olympic pool is 50m long.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "swimming",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-009",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many holes are played in a standard full round of golf?",
+    "unit": "holes",
+    "answer": 18,
+    "accept_range": [
+      16,
+      20
+    ],
+    "reasoning": "18 holes. The number is said to have been standardised at St Andrews in Scotland, whose layout of 18 holes became the template the rest of the golfing world copied.",
+    "source_note": "R&A / St Andrews history: 18 holes standardised in the 18th century.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "golf",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-010",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "In the men's Olympic 110m hurdles, how high is each hurdle, in centimetres?",
+    "unit": "centimetres",
+    "answer": 106.7,
+    "accept_range": [
+      90,
+      120
+    ],
+    "reasoning": "Men's high hurdles stand at 106.7cm (3 feet 6 inches) - up to a runner's chest. Because they clip and topple rather than trip, elite sprinters attack them almost flat out rather than jumping.",
+    "source_note": "World Athletics technical rules: men's 110m hurdle height 1.067m.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "athletics",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-011",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "The fastest serves in tennis are terrifying. Roughly how fast, in km/h, is the fastest serve ever officially recorded in a match?",
+    "unit": "km/h",
+    "answer": 263,
+    "accept_range": [
+      220,
+      300
+    ],
+    "reasoning": "Australia's Sam Groth was clocked at 263 km/h in 2012. At that speed the ball crosses the court in under half a second, which is why returning a big first serve is more reflex than reaction.",
+    "source_note": "Fastest recorded serve: Sam Groth, 263 km/h (163.4 mph), Busan 2012.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tennis",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-012",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Usain Bolt's 100 metres world record has stood since 2009. What time did he run, in seconds?",
+    "unit": "seconds",
+    "answer": 9.58,
+    "accept_range": [
+      9.3,
+      9.9
+    ],
+    "reasoning": "9.58 seconds, set in Berlin in 2009. It has stood untouched for over a decade despite huge advances in training and shoe technology, which is part of why it feels almost superhuman.",
+    "source_note": "World Athletics record book: 100m men, Usain Bolt 9.58s, Berlin 2009.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "athletics",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-013",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "During his record 100m run, what was Usain Bolt's peak speed, in km/h?",
+    "unit": "km/h",
+    "answer": 44.7,
+    "accept_range": [
+      37,
+      50
+    ],
+    "reasoning": "Bolt hit about 44.7 km/h at his fastest, roughly 12.4 metres per second. That is faster than a city speed limit in many places - a human briefly moving quicker than the cars beside the track.",
+    "source_note": "Biomechanical analysis of Berlin 2009 100m: Bolt's peak velocity ~12.4 m/s (~44.7 km/h).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "athletics",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-014",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "The hole on a golf green is smaller than most people think. What is its diameter, in millimetres?",
+    "unit": "millimetres",
+    "answer": 108,
+    "accept_range": [
+      85,
+      130
+    ],
+    "reasoning": "108mm (4.25 inches). The size is said to trace back to a Scottish club that used a piece of drainage pipe to line the hole - and the whole world's golf holes have matched that pipe ever since.",
+    "source_note": "R&A/USGA equipment rules: hole diameter 4.25 inches (108mm).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "golf",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-015",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many squares are there on a standard chessboard?",
+    "unit": "squares",
+    "answer": 64,
+    "accept_range": [
+      56,
+      72
+    ],
+    "reasoning": "64 squares, an 8x8 grid. The board's size is fixed, but the number of possible games is astronomically larger than the number of atoms in the observable universe - all from those 64 squares.",
+    "source_note": "FIDE Laws of Chess: 8x8 board, 64 squares.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chess",
+      "board-games"
+    ]
+  },
+  {
+    "id": "gk-sport-016",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many chess pieces does each player start a game with?",
+    "unit": "pieces",
+    "answer": 16,
+    "accept_range": [
+      14,
+      18
+    ],
+    "reasoning": "16 pieces each: 8 pawns, plus 2 each of rooks, knights and bishops, and a single queen and king. Only the king can never be captured - lose it and the game is over.",
+    "source_note": "FIDE Laws of Chess: each side starts with 16 pieces.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "chess",
+      "board-games"
+    ]
+  },
+  {
+    "id": "gk-sport-017",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "In the board game Go, stones are placed on the intersections of a grid. On a standard board, how many playable intersections are there?",
+    "unit": "intersections",
+    "answer": 361,
+    "accept_range": [
+      300,
+      420
+    ],
+    "reasoning": "A Go board is 19 lines by 19 lines, giving 19 x 19 = 361 points. That larger board is why Go has vastly more possible positions than chess, and why computers took decades longer to master it.",
+    "source_note": "Go rules: standard board is 19x19 lines = 361 intersections.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "board-games"
+    ]
+  },
+  {
+    "id": "gk-sport-018",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players from one team are on the pitch at kickoff in a football (soccer) match?",
+    "unit": "players",
+    "answer": 11,
+    "accept_range": [
+      9,
+      13
+    ],
+    "reasoning": "11 a side, one of whom is the goalkeeper. If a team drops below 7 through red cards or injury with no subs left, the match is abandoned.",
+    "source_note": "FIFA Laws of the Game, Law 3: each team has 11 players.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-019",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A cricket pitch (the strip between the two sets of stumps) has a fixed length. How long is it, in metres?",
+    "unit": "metres",
+    "answer": 20.12,
+    "accept_range": [
+      16,
+      24
+    ],
+    "reasoning": "22 yards, which is 20.12 metres. That '22 yards' is such a fixture in cricket that a chain of exactly 22 yards was once a standard unit of land measurement in England.",
+    "source_note": "MCC Laws of Cricket: pitch length 22 yards (20.12m) between the wickets.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cricket",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-020",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players are there in a cricket team on the field?",
+    "unit": "players",
+    "answer": 11,
+    "accept_range": [
+      9,
+      13
+    ],
+    "reasoning": "11 players per side - the same number as football. Cricket and football both settling on 11 is a coincidence of Victorian English club sport, where both games were codified.",
+    "source_note": "MCC Laws of Cricket: a team consists of 11 players.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cricket",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-021",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "The men's shot put uses a solid metal ball. How much does it weigh, in kilograms?",
+    "unit": "kilograms",
+    "answer": 7.26,
+    "accept_range": [
+      5,
+      9.5
+    ],
+    "reasoning": "7.26 kg (16 pounds) - about the weight of a bowling ball or a large house cat. Throwers push rather than throw it, because the rules forbid the arm from dropping behind the shoulder.",
+    "source_note": "World Athletics: men's shot weighs 7.26 kg (16 lb).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "athletics",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-022",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "The Tour de France is cycling's toughest race. Roughly how far do the riders travel in total over the three weeks, in kilometres?",
+    "unit": "kilometres",
+    "answer": 3400,
+    "accept_range": [
+      2800,
+      4000
+    ],
+    "reasoning": "About 3,400 km, split over roughly 21 stages. The riders cover a distance similar to crossing the United States coast to coast, but with mountain passes stacked in the middle.",
+    "source_note": "Tour de France: total route length typically ~3,300-3,500 km across ~21 stages.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cycling",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-023",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many interlocking rings are on the Olympic flag?",
+    "unit": "rings",
+    "answer": 5,
+    "accept_range": [
+      4,
+      6
+    ],
+    "reasoning": "Five rings, one for each inhabited continent (grouping the Americas as one). The colours - blue, yellow, black, green, red, on white - were chosen so that at least one appears in every national flag in the world.",
+    "source_note": "International Olympic Committee: five rings representing the continents.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "olympics",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-024",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "An NBA basketball court is a set size. How long is it, in metres?",
+    "unit": "metres",
+    "answer": 28.65,
+    "accept_range": [
+      22,
+      34
+    ],
+    "reasoning": "28.65 metres (94 feet) long and 15.24 metres wide. Players can cover its length in about 3 seconds at a sprint, which is why fast-break basketball is such a track event in disguise.",
+    "source_note": "NBA rulebook: court is 94 feet (28.65m) by 50 feet (15.24m).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "basketball",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-025",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "A table tennis table has an official length. How long is it, in metres?",
+    "unit": "metres",
+    "answer": 2.74,
+    "accept_range": [
+      2.2,
+      3.3
+    ],
+    "reasoning": "2.74 metres (9 feet) long by 1.525 metres wide, sitting 76cm off the floor. On that small surface, top players return smashes travelling well over 100 km/h from barely a metre away.",
+    "source_note": "ITTF equipment rules: table is 2.74m long, 1.525m wide, 0.76m high.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "table-tennis",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-026",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How fast is the men's world record for the 50 metres freestyle in swimming - roughly how many seconds to swim 50 metres?",
+    "unit": "seconds",
+    "answer": 21,
+    "accept_range": [
+      18,
+      25
+    ],
+    "reasoning": "About 20.9 seconds - so the world's fastest swimmers cover 50 metres in the time it takes to read this sentence. Over such a short sprint the start and the underwater dolphin kick decide the race.",
+    "source_note": "World Aquatics record book: men's 50m freestyle long course ~20.9s.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "swimming",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-027",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many Grand Slam tournaments are there in professional tennis each year?",
+    "unit": "tournaments",
+    "answer": 4,
+    "accept_range": [
+      3,
+      5
+    ],
+    "reasoning": "Four: the Australian Open, French Open, Wimbledon and US Open. Winning all four in one calendar year is a 'Grand Slam' - a feat only a handful of players in history have managed in singles.",
+    "source_note": "The four majors: Australian Open, Roland Garros, Wimbledon, US Open.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tennis",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-028",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A standard NHL ice hockey rink has a fixed length. How long is it, in metres?",
+    "unit": "metres",
+    "answer": 61,
+    "accept_range": [
+      50,
+      72
+    ],
+    "reasoning": "About 61 metres (200 feet) long by 26 metres wide. European international rinks are wider, which is why the North American game, played on a narrower surface, is famously more physical.",
+    "source_note": "NHL rulebook: rink is 200 feet (61m) by 85 feet (25.9m).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ice-hockey",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-029",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players from one team are on the ice at a time in ice hockey (at full strength)?",
+    "unit": "players",
+    "answer": 6,
+    "accept_range": [
+      5,
+      7
+    ],
+    "reasoning": "Six, including the goaltender. Teams often pull that goalie for an extra attacker in the dying minutes when losing - a gamble that leaves the net wide open.",
+    "source_note": "NHL/IIHF rules: six skaters per side at full strength (five plus goaltender).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "ice-hockey",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-030",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A football (soccer ball) has a regulated size. What is its circumference, in centimetres?",
+    "unit": "centimetres",
+    "answer": 69,
+    "accept_range": [
+      60,
+      78
+    ],
+    "reasoning": "A size 5 ball is 68-70cm around. That standard is why a free kick behaves the same in Buenos Aires or Berlin - the ball is identical, only the boot changes.",
+    "source_note": "FIFA Laws of the Game, Law 2: circumference 68-70cm (size 5).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-031",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "In snooker, what is the highest possible break (score in a single visit to the table) in a standard frame?",
+    "unit": "points",
+    "answer": 147,
+    "accept_range": [
+      120,
+      170
+    ],
+    "reasoning": "147 - the 'maximum break', made by potting all 15 reds each followed by a black, then clearing the colours. It is snooker's equivalent of a perfect game and still draws gasps every time.",
+    "source_note": "World Snooker rules: maximum break is 147 points.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "snooker",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-032",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "In darts, what is the highest score you can hit with a single throw of three darts?",
+    "unit": "points",
+    "answer": 180,
+    "accept_range": [
+      150,
+      200
+    ],
+    "reasoning": "180 - three darts in the treble 20. It is the magic number crowds chant for, even though the treble 20 bed is only about a centimetre wide.",
+    "source_note": "Darts scoring: maximum with three darts is 3 x treble 20 = 180.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "darts",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-033",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players from one team are on the court in indoor volleyball?",
+    "unit": "players",
+    "answer": 6,
+    "accept_range": [
+      4,
+      8
+    ],
+    "reasoning": "Six a side, who rotate positions clockwise each time they win the serve back. Beach volleyball, by contrast, is played just two against two on the sand.",
+    "source_note": "FIVB rules: six players per team on court in indoor volleyball.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "volleyball",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-034",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A Formula 1 Grand Prix has a minimum race distance (Monaco aside). Roughly how far is it, in kilometres?",
+    "unit": "kilometres",
+    "answer": 305,
+    "accept_range": [
+      250,
+      350
+    ],
+    "reasoning": "The rules set the race at the fewest laps exceeding 305 km. Monaco is the historic exception at about 260 km, kept short because its tight street circuit would otherwise take far too long.",
+    "source_note": "FIA F1 Sporting Regulations: race distance is the least number of laps exceeding 305 km.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "motorsport",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-035",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "The Indianapolis 500 is named for its distance. How many laps of the 2.5-mile oval do the drivers complete?",
+    "unit": "laps",
+    "answer": 200,
+    "accept_range": [
+      160,
+      240
+    ],
+    "reasoning": "200 laps of the 2.5-mile oval makes exactly 500 miles. The race has been run at the same Indianapolis Motor Speedway since 1911, making it one of the oldest events in all of motorsport.",
+    "source_note": "Indianapolis 500: 200 laps x 2.5 miles = 500 miles.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "motorsport",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-036",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "In baseball, how far is the pitcher's mound from home plate, in metres?",
+    "unit": "metres",
+    "answer": 18.44,
+    "accept_range": [
+      14,
+      23
+    ],
+    "reasoning": "60 feet 6 inches, or 18.44 metres. A 95 mph fastball covers that gap in under 0.4 seconds - less time than it takes to blink twice - which is why hitting a baseball is considered one of sport's hardest acts.",
+    "source_note": "MLB rules: pitching rubber is 60 feet 6 inches (18.44m) from home plate.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "baseball",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-037",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "The men's Olympic javelin has a set weight. How heavy is it, in grams?",
+    "unit": "grams",
+    "answer": 800,
+    "accept_range": [
+      600,
+      1000
+    ],
+    "reasoning": "800 grams and at least 2.6 metres long. The design was actually altered in 1986 - shifting its centre of gravity forward so it nose-dives sooner - because throws were getting so long they threatened to fly out of stadiums.",
+    "source_note": "World Athletics: men's javelin minimum weight 800g.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "athletics",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "gk-sport-038",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Swimmer Michael Phelps is the most decorated Olympian ever. How many Olympic GOLD medals did he win across his career?",
+    "unit": "medals",
+    "answer": 23,
+    "accept_range": [
+      18,
+      28
+    ],
+    "reasoning": "23 golds (28 medals in total) across four Games. That is more gold medals than most entire countries have ever won in Olympic history - one man outscoring nations.",
+    "source_note": "International Olympic Committee: Michael Phelps won 23 gold, 28 total medals.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "olympics",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-039",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "In professional boxing, how long is a single round, in seconds?",
+    "unit": "seconds",
+    "answer": 180,
+    "accept_range": [
+      120,
+      240
+    ],
+    "reasoning": "Three minutes, or 180 seconds, with a one-minute rest between rounds. Championship fights run up to 12 of them - 36 minutes of actual boxing that can leave fighters having thrown over a thousand punches.",
+    "source_note": "Professional boxing rules: rounds are 3 minutes with 1-minute rest.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "boxing",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-040",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players from one team are in the water at a time in water polo (including the goalkeeper)?",
+    "unit": "players",
+    "answer": 7,
+    "accept_range": [
+      5,
+      9
+    ],
+    "reasoning": "Seven, and none may touch the bottom of the pool. Players tread water for the entire match, which is why water polo is one of the most brutally exhausting of all Olympic team sports.",
+    "source_note": "World Aquatics rules: seven players per team in the water.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "water-polo",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-041",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "In netball, a sport played worldwide especially across the Commonwealth, how many players are on the court per team?",
+    "unit": "players",
+    "answer": 7,
+    "accept_range": [
+      5,
+      9
+    ],
+    "reasoning": "Seven per side, each locked to specific zones of the court marked by their bib letters. Unlike basketball, players cannot run with the ball or dribble - they must pass within three seconds of catching it.",
+    "source_note": "World Netball rules: seven players per team.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "netball",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-042",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "In darts, how many points do you score for hitting the very centre of the board (the inner bullseye)?",
+    "unit": "points",
+    "answer": 50,
+    "accept_range": [
+      40,
+      60
+    ],
+    "reasoning": "50 points for the inner bull, and 25 for the green outer ring around it. Oddly, the bullseye is not the highest-scoring target - a treble 20 is worth 60.",
+    "source_note": "Darts scoring: inner bullseye 50, outer bull 25.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "darts",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-043",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "In American football, how many players from one team are on the field during a play?",
+    "unit": "players",
+    "answer": 11,
+    "accept_range": [
+      9,
+      13
+    ],
+    "reasoning": "11 a side, the same as football and cricket. But American football uses entirely different squads for offence, defence and special teams, so a roster carries far more than the 11 on the field.",
+    "source_note": "NFL rules: 11 players per team on the field per play.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "american-football",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-044",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Michael Schumacher held the record for most Formula 1 world drivers' titles for years. How many did he win?",
+    "unit": "titles",
+    "answer": 7,
+    "accept_range": [
+      5,
+      9
+    ],
+    "reasoning": "Seven championships. His record stood alone until Lewis Hamilton equalled it, giving the two of them the same tally at the very top of F1 history.",
+    "source_note": "FIA records: Michael Schumacher won seven F1 World Championships (later equalled by Hamilton).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "motorsport",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-045",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Rugby league fields fewer players than rugby union. How many players per side start a rugby league match?",
+    "unit": "players",
+    "answer": 13,
+    "accept_range": [
+      11,
+      15
+    ],
+    "reasoning": "13, compared with union's 15. The two extra bodies missing from league are forwards, which is one reason league is a faster, more open running game.",
+    "source_note": "Rugby league laws: 13 players per side.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rugby",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-046",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many players from the fielding team are on the field in baseball?",
+    "unit": "players",
+    "answer": 9,
+    "accept_range": [
+      7,
+      11
+    ],
+    "reasoning": "Nine: pitcher, catcher, four infielders and three outfielders. The batting side has just one player active at a time, so a baseball diamond is a rare team sport where one side hugely outnumbers the other on the field.",
+    "source_note": "MLB rules: nine defensive players on the field.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "baseball",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-047",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A men's singles final at Wimbledon is best-of-five sets. How many sets must a player win to take the match?",
+    "unit": "sets",
+    "answer": 3,
+    "accept_range": [
+      2,
+      4
+    ],
+    "reasoning": "Three sets wins a best-of-five match. That format is why the longest match in tennis history, at Wimbledon in 2010, stretched over 11 hours across three days - the final set alone went to 70 games to 68.",
+    "source_note": "Wimbledon rules: men's singles is best of five sets (first to three).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "tennis",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-048",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many drivers does each team field in a Formula 1 race?",
+    "unit": "drivers",
+    "answer": 2,
+    "accept_range": [
+      1,
+      3
+    ],
+    "reasoning": "Two per team, which is why teammates are often each other's fiercest rivals - the person with identical machinery is the truest measure of your own pace. Some of F1's bitterest feuds have been between team-mates.",
+    "source_note": "FIA F1 Sporting Regulations: two cars/drivers per team.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "motorsport",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-049",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "In the ancient board game backgammon, how many narrow triangular 'points' are there on the board?",
+    "unit": "points",
+    "answer": 24,
+    "accept_range": [
+      18,
+      30
+    ],
+    "reasoning": "24 points, in four quadrants of six. Backgammon is one of the oldest known board games, with versions traced back nearly 5,000 years to the ancient Near East.",
+    "source_note": "Backgammon rules: board has 24 points.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "board-games"
+    ]
+  },
+  {
+    "id": "gk-sport-050",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "How many minutes of regular play are there in a football (soccer) match, not counting stoppage time?",
+    "unit": "minutes",
+    "answer": 90,
+    "accept_range": [
+      80,
+      100
+    ],
+    "reasoning": "90 minutes, in two halves of 45. The referee then adds 'stoppage time' for delays - a discretionary few minutes that has decided countless matches, most famously injury-time winners in cup finals.",
+    "source_note": "FIFA Laws of the Game, Law 7: two 45-minute halves.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-051",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Since 1896, how many times have the modern Olympic Games been cancelled outright?",
+    "unit": "times",
+    "answer": 3,
+    "accept_range": [
+      2,
+      4
+    ],
+    "reasoning": "Three times — 1916, 1940 and 1944, all to the World Wars. Nothing else has ever stopped them entirely; even the pandemic only managed to postpone Tokyo 2020 by a year.",
+    "source_note": "IOC history: Games cancelled 1916, 1940, 1944; Tokyo 2020 postponed to 2021.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "olympics",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-053",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "A cricket Test match — which can still end in a draw — is scheduled to last up to how many days?",
+    "unit": "days",
+    "answer": 5,
+    "accept_range": [
+      4,
+      6
+    ],
+    "reasoning": "Five full days, and if the game isn't finished in time it's simply a draw: a uniquely cricket outcome where a working week of play can produce no winner at all.",
+    "source_note": "ICC Test cricket playing conditions: up to five days; a draw is a valid result.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cricket",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-056",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "On Apollo 14 in 1971, astronaut Alan Shepard hit a golf ball on the Moon and joked it flew 'miles and miles'. Modern analysis of mission photos shows it actually travelled roughly how many metres?",
+    "unit": "metres",
+    "answer": 36,
+    "accept_range": [
+      15,
+      80
+    ],
+    "reasoning": "Only about 36 metres — a modest chip shot, even in one-sixth gravity, because he swung one-handed in a rigid pressure suit. The 'miles and miles' line was pure golfer's bravado.",
+    "source_note": "2021 imaging analysis (USGA/Andy Saunders): Shepard's second ball travelled ~36 m (40 yards).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "golf",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-058",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Football's men's World Cup has been played more than 20 times — yet remarkably few nations have ever won it. How many different countries have lifted the trophy?",
+    "unit": "countries",
+    "answer": 8,
+    "accept_range": [
+      6,
+      10
+    ],
+    "reasoning": "Just 8 — Brazil, Germany, Italy, Argentina, France, Uruguay, England and Spain. Every single one is European or South American; no team from Africa, Asia, North America or Oceania has ever won it.",
+    "source_note": "FIFA World Cup winners list: 8 nations through the 2022 tournament.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-059",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Basketball was invented in 1891, but the NBA only introduced the three-point line much later. How many years did the sport's top league go without one?",
+    "unit": "years",
+    "answer": 88,
+    "accept_range": [
+      70,
+      105
+    ],
+    "reasoning": "88 years — the line only arrived for the 1979-80 NBA season, borrowed from the upstart ABA. For nearly nine decades every basket was worth the same, which makes today's three-point-obsessed game a very recent invention.",
+    "source_note": "Basketball invented 1891 (Naismith); NBA adopted the three-point line in 1979.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "basketball",
+      "rules"
+    ]
+  },
+  {
+    "id": "gk-sport-061",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "A standard 3x3 Rubik's Cube has roughly how many quintillion (billion billion) possible arrangements?",
+    "unit": "quintillion arrangements",
+    "answer": 43,
+    "accept_range": [
+      10,
+      100
+    ],
+    "reasoning": "About 43 quintillion — 43,252,003,274,489,856,000 to be exact. That's more states in one palm-sized toy than there are stars in hundreds of Milky Ways, which is why random twisting will never solve it.",
+    "source_note": "Rubik's Cube permutation count: 4.3 x 10^19. Standard combinatorics result.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "games"
+    ]
+  },
+  {
+    "id": "gk-sport-067",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "Olympic curling stones are carved from rare granite from Ailsa Craig, a tiny Scottish island. Roughly how many kilograms does one stone weigh?",
+    "unit": "kilograms",
+    "answer": 19,
+    "accept_range": [
+      14,
+      26
+    ],
+    "reasoning": "About 19-20 kg — roughly an airline's checked-bag limit, sliding on a sheet of ice. Nearly every top-level stone on Earth comes from that one uninhabited island in the Firth of Clyde.",
+    "source_note": "World Curling Federation: stone weight max 19.96 kg; Ailsa Craig granite.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "winter-sports",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-070",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "The board game Go has vastly more legal positions than chess — about 10 raised to the power of what number?",
+    "unit": "power of ten",
+    "answer": 170,
+    "accept_range": [
+      100,
+      250
+    ],
+    "reasoning": "About 10^170 — a number that dwarfs the count of atoms in the observable universe (~10^80). This combinatorial explosion is why computers beat chess grandmasters two decades before AI finally cracked Go in 2016.",
+    "source_note": "Legal Go positions: ~2.1 x 10^170 (Tromp & Farneback computation).",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "board-games"
+    ]
+  },
+  {
+    "id": "gk-sport-071",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Boxing joined the programme of the ancient Greek Olympics in 688 BCE. Roughly how many years ago is that?",
+    "unit": "years",
+    "answer": 2714,
+    "accept_range": [
+      2450,
+      2950
+    ],
+    "reasoning": "About 2,700 years. Ancient fighters wrapped their hands in leather straps and fought with no rounds, no points and no weight classes — a bout simply ran until one man could not continue.",
+    "source_note": "Ancient Olympic history: boxing (pygmachia) introduced c. 688 BCE.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "olympics",
+      "boxing"
+    ]
+  },
+  {
+    "id": "gk-sport-073",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "The fastest badminton smash ever recorded in competition sent the shuttlecock flying at roughly how many km/h?",
+    "unit": "km/h",
+    "answer": 426,
+    "accept_range": [
+      300,
+      550
+    ],
+    "reasoning": "426 km/h — faster than a Formula 1 car at full speed, from a flick of the wrist. The feathered shuttle brakes almost instantly, which is the only reason anyone can return it.",
+    "source_note": "Fastest competition smash: Mads Pieler Kolding, 426 km/h (2017). Guinness/BWF speed records.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "badminton",
+      "records"
+    ]
+  },
+  {
+    "id": "gk-sport-074",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "Gymnast Nadia Comaneci scored the first perfect 10 in Olympic history at Montreal 1976 — the scoreboard, unable to show a 10, displayed '1.00'. How old was she?",
+    "unit": "years old",
+    "answer": 14,
+    "accept_range": [
+      13,
+      16
+    ],
+    "reasoning": "Just 14. She collected six more perfect 10s at those same Games. Rule changes since mean no one so young can compete at the Olympics today — the record is effectively frozen forever.",
+    "source_note": "IOC: Nadia Comaneci, born November 1961, scored the first Olympic 10 in July 1976 aged 14.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "gymnastics",
+      "olympics"
+    ]
+  },
+  {
+    "id": "gk-sport-079",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Brazil has won the men's FIFA World Cup more times than any other nation. How many titles?",
+    "unit": "titles",
+    "answer": 5,
+    "accept_range": [
+      4,
+      6
+    ],
+    "reasoning": "Five — 1958, 1962, 1970, 1994 and 2002 — and Brazil is the only nation to have appeared at every World Cup finals. Germany and Italy trail on four apiece.",
+    "source_note": "FIFA: Brazil five men's World Cup titles.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "football"
+    ]
+  },
+  {
+    "id": "gk-sport-080",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "England and Australia have contested cricket's Ashes since 1882, playing for one of sport's most storied trophies — a terracotta urn that is surprisingly tiny. How tall is it, in centimetres?",
+    "unit": "centimetres",
+    "answer": 10.5,
+    "accept_range": [
+      5,
+      20
+    ],
+    "reasoning": "About 10.5 cm — smaller than a coffee mug. It reputedly holds the ashes of a burnt cricket bail, from a mock obituary declaring English cricket dead. The real urn is so fragile it almost never leaves its London museum.",
+    "source_note": "MCC: the Ashes urn is ~10.5 cm tall.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "cricket"
+    ]
+  },
+  {
+    "id": "gk-sport-081",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "Chess descends from the Indian game chaturanga, whose infantry, cavalry, elephants and chariots became pawns, knights, bishops and rooks. Roughly how many years old is the chess family of games?",
+    "unit": "years",
+    "answer": 1500,
+    "accept_range": [
+      1100,
+      2000
+    ],
+    "reasoning": "About 1,500 years — chaturanga was being played in India by the 6th century CE. The queen only became the board's superpower around the 15th century; before that the piece could barely crawl one square at a time.",
+    "source_note": "Chaturanga attested c. 6th century CE. Wikipedia 'History of chess'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "board-games"
+    ]
+  },
+  {
+    "id": "gk-sport-088",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "New Zealand's All Blacks, famous for their pre-match haka, are statistically among the most successful teams in any sport. Roughly what percentage of all their test matches have they won since 1903?",
+    "unit": "percent",
+    "answer": 77,
+    "accept_range": [
+      65,
+      88
+    ],
+    "reasoning": "About 77% — across more than a century of rugby against everyone, everywhere. For comparison, football's best national sides hover around 60%. Sustaining that for 120 years is the real dynasty.",
+    "source_note": "All Blacks all-time test win rate ~77%. New Zealand Rugby / ESPN records.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "rugby"
+    ]
+  },
+  {
+    "id": "gk-sport-089",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 1,
+    "prompt": "Nintendo's Mario is the best-selling video-game series in history. Roughly how many copies have Mario games sold in total?",
+    "unit": "copies",
+    "answer": 830000000,
+    "accept_range": [
+      500000000,
+      1200000000
+    ],
+    "reasoning": "Over 830 million — roughly one Mario game for every ten people on Earth. The moustachioed plumber has starred in platformers, kart racers, sports games and puzzlers across four decades of consoles.",
+    "source_note": "Nintendo sales data: Mario franchise 830+ million units (2024). Wikipedia 'List of best-selling video game franchises'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "video-games"
+    ]
+  },
+  {
+    "id": "gk-sport-096",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "The 1950 World Cup final at Rio's Maracana holds the record for the biggest attendance in football history. Roughly how many people were inside the stadium?",
+    "unit": "people",
+    "answer": 200000,
+    "accept_range": [
+      150000,
+      250000
+    ],
+    "reasoning": "Around 200,000 — official paid attendance was 173,850, with real numbers estimated near 200,000. Host Brazil's shock defeat to Uruguay that day is still mourned nationally as the 'Maracanazo'.",
+    "source_note": "1950 World Cup final: 173,850 paid, ~200,000 estimated. FIFA; Wikipedia 'Maracanazo'.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "stadiums",
+      "football"
+    ]
+  },
+  {
+    "id": "gk-sport-097",
+    "type": "fermi",
+    "category": "sport",
+    "tier": 2,
+    "prompt": "Snooker's World Championship is played in Sheffield's Crucible Theatre, famous for its intimacy — the crowd sits within feet of the players. How many spectators does it hold?",
+    "unit": "seats",
+    "answer": 980,
+    "accept_range": [
+      600,
+      1600
+    ],
+    "reasoning": "Just 980 — smaller than many school halls, for a world championship watched by hundreds of millions on TV. That claustrophobic closeness is deliberate: the Crucible's pressure is part of snooker legend.",
+    "source_note": "Crucible Theatre capacity ~980. World Snooker Tour.",
+    "source_url": null,
+    "verified": false,
+    "status": "draft",
+    "tags": [
+      "snooker",
+      "stadiums"
+    ]
+  }
+]
